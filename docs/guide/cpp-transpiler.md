@@ -51,10 +51,12 @@ compiler's object files stay valid for the unchanged parts.
 | `report.json` | with `--compare`: every comparison and the timing |
 
 The design API takes parameters as string key/value pairs (missing ones take their defaults) and a
-level (High = `build`, Low = `buildLod`, Coarse = `buildCoarse`, Max = `buildMax`), and returns one
+level (High = `build`, Low = `buildLod`, Coarse = `buildCoarse`, Max = `buildMax` where a design has one), and returns one
 `MeshOut` per material: the material (name, sRGB colour, roughness, metalness, double-sided) and flat
 `positions`, `normals` and `colors` (colour multipliers, 1 where the design sets none), the same data the
 in-memory GLB holds ([../models/export.md](../models/export.md)).
+A tree's `foliage` at High is bare leaf cards: a consumer needs the pictures and texture coordinates of
+`tree-cards.js` to draw leaves on them ([../models/leaf-cards.md](../models/leaf-cards.md)), or draws Low.
 
 ## How it works
 

@@ -3,10 +3,11 @@
 // leaflet pairs (a drooping ribbon at low detail). Five numbered seeds,
 // each a growth habit of its own;
 // docs/models/trees.md. No Node APIs.
+import { drawCards } from "./cardFoliage.ts";
 import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
 import {
   TREE_SEED, add, bearing, broadleafParts, jitterOf, mul, random,
-  type BroadleafOptions, type BroadleafStyle, type Frond, type Layout, type Parts, type Station,
+  type BroadleafOptions, type BroadleafStyle, type Frond, type Layout, type Parts, type Station, type TreeDetail,
 } from "./treeKit.ts";
 
 export const PALM_COLORS = { trunk: "#94703a", foliage: "#4fa443" };
@@ -54,19 +55,19 @@ function palmLayout(o: BroadleafOptions): Layout {
     fronds.push({ at: add(top, add(mul(dir, 0.18), [0, y, 0])), dir, length: length * habit.reach * (0.9 + rng() * 0.2),
       rise: rise * habit.lift * (0.88 + rng() * 0.24), droop: droop * (droop < 0 ? habit.lift : habit.hang) * (0.88 + rng() * 0.24), tone: level + (k < 4 ? 0.06 : k < 9 ? 0 : -0.07) + jit(0.04) });
   }
-  return { stem, stemSides: [6, 12, 4], limbs: [], twigs: [], clumps: [], groups: [], fronds, knobs };
+  return { stem, stemSides: [6, 4], limbs: [], twigs: [], clumps: [], groups: [], fronds, knobs };
 }
 
 const PALM_STYLE: BroadleafStyle = {
   colors: PALM_COLORS, top: 10,
   leaf: [[0.05, 0.24, 0.06], [0.22, 0.55, 0.18], [0.62, 0.86, 0.32]], bark: [[0.35, 0.25, 0.13], [0.72, 0.56, 0.33]],
-  tufts: { high: 0, highAiry: 0, max: 0, maxAiry: 0 }, leaves: { high: 0, max: 0 }, leafLength: { high: 0, max: 0 },
-  massSides: 6, fronds: { high: 11, max: 44, lowSegments: 5 },
+  massSides: 6, frondSegments: 5,
+  cards: { draw: drawCards, twig: "frond", filled: 0.8 },
 };
 
 /** The layout and style the palm is drawn from, for its leaf cards (treeCards.ts). */
 export const palmPlan = (o: BroadleafOptions) => ({ plan: palmLayout(o), style: PALM_STYLE });
-export function palmParts(detail: "max" | "high" | "low" | "coarse", options: Partial<BroadleafOptions> = {}): Parts {
+export function palmParts(detail: TreeDetail, options: Partial<BroadleafOptions> = {}): Parts {
   const o = { ...DEFAULT_PALM, ...options };
   if (!Number.isFinite(o.seed) || ![o.width, o.height, o.spread, o.density].every((v) => Number.isFinite(v) && v > 0))
     throw new Error("Invalid palm options");

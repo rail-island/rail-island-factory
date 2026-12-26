@@ -70,11 +70,10 @@ changed, and anything else under `export/refs/` is deleted.
 The JSON documents are rewritten every run and
 carry no timestamp, so they are deterministic too.
 
-**Max detail.** A design may supply `buildMax`, exported as an optional function
-in its existing JS module. The catalog carries `maxDetail: true` only for such
-designs (currently every tree) and for the vehicles whose max level has a file of its
-own, `js-max/<id>.js` ([max-detail.md](max-detail.md)). The build also checks a tree's geometry against the hard
-10,000-triangle cap and the flicker guard. Default thumbnails, source trees,
+**Max detail.** The catalog carries `maxDetail: true` for the vehicles whose max level has a
+file of its own, `js-max/<id>.js` ([max-detail.md](max-detail.md)). A design may instead
+supply `buildMax`, exported from its own JS module and checked against a 10,000-triangle cap
+and the flicker guard; none does today. Default thumbnails, source trees,
 metadata triangle counts and exports continue to describe full detail.
 
 **Guarded.** Before anything is written, every design is checked for z-fighting

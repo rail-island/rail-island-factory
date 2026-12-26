@@ -246,8 +246,8 @@ lands.
 The model detail panel has a **Level of detail** select: *Full detail* (initially),
 *Low (LOD)*, and for a model whose record carries `coarse` (the trees) *Coarse
 (distant forest)*, which builds its `buildCoarse`. A model with `maxDetail`
-(every tree, and the vehicles of [max-detail.md](max-detail.md)) also offers *Max detail*,
-calling its `buildMax`, a tree's capped at 10,000 triangles and a vehicle's at 100,000. Switching to a model without Max detail shows full detail.
+(the vehicles of [max-detail.md](max-detail.md)) also offers *Max detail*,
+calling its `buildMax`, at most 100,000 triangles. Switching to a model without Max detail shows full detail.
 The choice persists while stepping
 between models; a model without a coarse level shows its LOD while *Coarse* is chosen. Enabling it loads
 the model's JS export even at default parameters. Switching resolution keeps the

@@ -1,5 +1,5 @@
-// A tree drawn with leaf cards in the 3D preview (docs/models/leaf-cards.md): the design's
-// own trunk under the cards of export/tree-cards.js, with the twig on them rasterised here.
+// A full tree on the site (docs/models/leaf-cards.md): the design's own wood under the
+// cards of export/tree-cards.js, with the twig on them rasterised here.
 // The game draws the same data with its own material (wind, light through the leaves); this
 // one is just enough to judge the shape and the pictures.
 
@@ -78,7 +78,7 @@ function cardMaterial(color: MeshStandardMaterial["color"], pixels: Uint8Array<A
   map.generateMipmaps = true;
   map.anisotropy = 4;
   map.needsUpdate = true;
-  const m = new MeshStandardMaterial({ color: color.clone().multiplyScalar(2), roughness: 1, vertexColors: true, map, alphaTest: 0.4, side: DoubleSide });
+  const m = new MeshStandardMaterial({ color: color, roughness: 1, vertexColors: true, map, alphaTest: 0.4, side: DoubleSide });
   m.name = "foliage";
   // both faces take the crown's outward normal, so the crown shades as one mass
   m.onBeforeCompile = (shader) => {
@@ -96,7 +96,10 @@ const geometry = (parts: { position: number[]; normal: number[]; color: number[]
   return g;
 };
 
-/** `full`, the design's full tree, with its foliage swapped for cards; as it is for a species without. */
+/** The picture holds its colours halved (rasterTwig), so the cards' own are doubled: a material's may not pass 1 in a downloaded GLB. */
+const doubled = (cards: TreeCards["foliage"]): TreeCards["foliage"] => ({ ...cards, color: cards.color.map((v) => v * 2) });
+
+/** `full`, the design's full tree, with leaves on its bare cards; as it is for a species without. */
 export function leafCardTree(full: Object3D, module: TreeCardsModule, id: string, params: Record<string, string>): Object3D {
   const species = module.speciesOf(id, params);
   const cards = species ? module.treeCards(species, params) : null;
@@ -111,9 +114,8 @@ export function leafCardTree(full: Object3D, module: TreeCardsModule, id: string
   if (!pictures.has(cards.twig)) pictures.set(cards.twig, rasterTwig(module.twigPicture(cards.twig)));
   const group = new Group();
   group.name = full.name;
-  group.userData.lod = "cards";
-  group.add(trunk, new Mesh(geometry(cards.foliage), cardMaterial(leaves.color, pictures.get(cards.twig)!)));
-  if (cards.solids.position.length) group.add(new Mesh(geometry(cards.solids), trunk.material));
+  Object.assign(group.userData, full.userData);
+  group.add(trunk, new Mesh(geometry(doubled(cards.foliage)), cardMaterial(leaves.color, pictures.get(cards.twig)!)));
   foliage.geometry.dispose();
   leaves.dispose();
   return group;
