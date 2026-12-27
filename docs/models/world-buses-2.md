@@ -44,6 +44,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-tedom-c12` | TEDOM C 12 | city | 12.03 x 2.55 x 3.0 (CNG 3.35) | 2.61 / 8.63 | 3 | 2007 / 100 | 8,650 |
 | `veh-tedom-kronos-123` | TEDOM Kronos 123 | city | 11.99 x 2.55 x 3.0 (CNG 3.33) | 2.61 / 8.63 | 3 (BusLine 2) | 2004 / 116 | about 9,800 |
 | `veh-sor-ns` | SOR NS | city; NS 18 articulated | 12 x 2.55 x 3.05 (CNG 3.42); 18.75 | 2.7 / 8.6; 2.7 / 8.6 / 15.35 | 3; 4 | 2017 / 95; 150 | about 10,000; 13,200 |
+| `veh-solaris-urbino-iv` | Solaris Urbino IV | city; Urbino 18 articulated | 12 x 2.55 x 3.07 (CNG, electric 3.33); 18 | 2.7 / 8.6; 2.7 / 8.6 / 14.6 | 3; 4 | 2014 / 95; 145 | 8,670; 12,382 |
 | `veh-irisbus-crossway-le` | Irisbus Crossway LE (draft) | low entry | 11.995 x 2.55 x 3.052 | 2.673 / 8.703 | 2; 3 (LE City) | 2007 / 95 | 9,502 (LE); 9,712 (LE City) |
 | `veh-skoda-24tr` | Skoda 24Tr | city, trolley | 11.99 x 2.5 x 2.92 (roof gear 3.5) | 2.71 / 8.83 | 3 | 2004 / 99 | about 9,700 |
 | `veh-sor-nb12` | SOR NB 12 | city | 12 x 2.55 x 3 | 2.8 / 8.7 | 3 | 2010 / 100 | 2,956 |

@@ -1865,6 +1865,8 @@ export const FACTS: Readonly<Record<string, ModelFacts>> = {
   "proc-vehicle-solaris-urbino-15": { country: "pl", maker: "Solaris", year: 1999,
     blurb: "The Solaris Urbino 15 is a 15-metre, three-axle low-floor city bus of the Polish Urbino family. It succeeded the Neoplan N4020, was first built by Neoplan Polska and has been produced since 2001 by Solaris Bus & Coach in Bolechowo near Poznan, including a CNG version.",
   },
+  "proc-vehicle-solaris-urbino-iv": { country: "pl", maker: "Solaris", year: 2014,
+    blurb: "The fourth generation of the Solaris Urbino, built near Poznan since 2014: a low-floor city bus as the 12-metre Urbino 12 and the articulated Urbino 18, with a diesel engine, on natural gas or battery-electric. An angular face, wheel surrounds and roof fairing set it apart from the rounder buses before it. Brno, Ostrava and Tallinn run it." },
   "proc-vehicle-songthaew": { country: "th", year: 1980, approx: true },
   "proc-vehicle-sor-cn85": { country: "cz", maker: "SOR", year: 2008, approx: true,
     blurb: "The SOR CN 8,5 is a Czech low-entry midibus of SOR Libchavy for quiet suburban and rural lines: 8.4 metres long on a 3.6-metre wheelbase, with the face, the two doors and the raised rear of the longer CN 12. It runs in the Liberec region's IDOL network, among many others.",

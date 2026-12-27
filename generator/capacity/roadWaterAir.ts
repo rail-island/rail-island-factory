@@ -106,6 +106,7 @@ export const ROAD_WATER_AIR: Readonly<Record<string, VehicleCapacityEntry>> = {
   "proc-vehicle-skoda-706-rto": { seats: 41, source: "Skoda 706 RTO intercity: 41 seats (approx.)" },
   "proc-vehicle-small-airplane": { seats: 3, source: "size: judged from a Cessna-type four-seat light aircraft (pilot + 3)" },
   "proc-vehicle-solaris-urbino-15": { seats: 130, source: "Solaris Urbino 15: about 130 passengers (Solaris)" },
+  "proc-vehicle-solaris-urbino-iv": { seats: 95, source: "Solaris Urbino 12 (IV): about 95 passengers, the Urbino 18 about 145 (Solaris, approx.)" },
   "proc-vehicle-sor-ns": { seats: 95, source: "SOR NS 12: about 95 passengers, the NS 18 about 150 (SOR, approx.)" },
   "proc-vehicle-sor-cn85": { seats: 57, source: "SOR CN 8,5: 57 passengers, 24-25 of them seated (Czech Wikipedia on Prelouc's bus; SOR's leaflet for the seats)" },
   "proc-vehicle-sor-cn12": { seats: 90, source: "SOR CN 12: about 90 passengers (Czech Wikipedia, approx.)" },

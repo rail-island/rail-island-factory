@@ -282,6 +282,7 @@ and 18M, Mercedes-Benz Citaro, O 345 G, Solaris Urbino 15, Bus 1. Trolleybuses (
 | 43f | `veh-sor-cn85` | SOR CN 8.5 | CZ | 2008 | low-entry midibus; a player's request | livery |
 | 43b | `veh-tedom-c12` | TEDOM C 12 | CZ | 2007 | low floor, CNG; a player's request | livery; fuel: CNG, diesel |
 | 43c | `veh-sor-ns` | SOR NS | CZ | 2017 | low floor, city; NS 18 articulated; a player's request | length: NS 12, NS 18; fuel: diesel, CNG; livery |
+| 43d | `veh-solaris-urbino-iv` | Solaris Urbino IV | PL | 2014 | low floor, city; Urbino 18 articulated; a player's request | length: Urbino 12, Urbino 18; drive: diesel, CNG, electric; livery |
 | 43d | `veh-irisbus-crossway-le` | Irisbus Crossway LE | CZ | 2007 | low entry; a player's request | version: LE, LE City; livery |
 | 43e | `veh-tedom-kronos-123` | TEDOM Kronos 123 | CZ | 2004 | low floor, CNG; a player's request | livery; fuel: CNG, diesel |
 | 44 | `veh-skoda-14tr` | Skoda 14Tr | CZ | 1982 | trolley | livery |
