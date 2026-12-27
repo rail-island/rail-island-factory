@@ -42,6 +42,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-sor-cn12` | SOR CN 12 | city, low entry; BN 12 | 11.79 x 2.525 x 2.9 (rear 3.12, CNG 3.5); 12.3 m: 12.27 | 2.35 / 8.53 (12.3 m: rear +0.48) | CN 2; BN 3 | 2004 / 90 | about 9,200 |
 | `veh-sor-cn85` | SOR CN 8.5 (draft) | midibus, low entry | 8.4 x 2.525 x 2.9 (rear 3.12, roof box 3.27) | 2.35 / 5.95 | 2 | 2008 / 57 | 9,281-9,941 |
 | `veh-tedom-c12` | TEDOM C 12 | city | 12.03 x 2.55 x 3.0 (CNG 3.35) | 2.61 / 8.63 | 3 | 2007 / 100 | 8,650 |
+| `veh-tedom-kronos-123` | TEDOM Kronos 123 | city | 11.99 x 2.55 x 3.0 (CNG 3.33) | 2.61 / 8.63 | 3 (BusLine 2) | 2004 / 116 | about 9,800 |
 | `veh-sor-ns` | SOR NS | city; NS 18 articulated | 12 x 2.55 x 3.05 (CNG 3.42); 18.75 | 2.7 / 8.6; 2.7 / 8.6 / 15.35 | 3; 4 | 2017 / 95; 150 | about 10,000; 13,200 |
 | `veh-irisbus-crossway-le` | Irisbus Crossway LE (draft) | low entry | 11.995 x 2.55 x 3.052 | 2.673 / 8.703 | 2; 3 (LE City) | 2007 / 95 | 9,502 (LE); 9,712 (LE City) |
 | `veh-skoda-24tr` | Skoda 24Tr | city, trolley | 11.99 x 2.5 x 2.92 (roof gear 3.5) | 2.71 / 8.83 | 3 | 2004 / 99 | about 9,700 |
@@ -186,6 +187,14 @@ Crossway LE's `version` and `livery`, whose lettering and bands differ by operat
   (`WorldBusSpec.trolley` `hinge`, `tip`). `livery` (title "Livery") `zlin` ("DSZO Zlín", default: No. 203), `plzen`
   ("PMDP Plzeň": No. 503), `marienbad` ("MDML 52": Marianske Lazne's, a white roof and rear corners on orange and blue) or
   `prototype` ("MDML 51": the white prototype).
+- **TEDOM Kronos 123** (a player's request): the C 12's forerunner, 17 built in 2004-2006 (Czech
+  Wikipedia's figures: 11.99 m, 3.333 m over the CNG bottles, 27-29 seats and 88-95 standing, 210 kW). Its ends
+  and paint are its own (`tedomKronos.ts`, [recognisable-buses.md](recognisable-buses.md)); its doors, windows
+  and hoods are the C 12's (`tedomC12.ts`). `livery` (title "Livery") `dpmlj` ("DPMLJ Liberec", default: No. 610, yellow
+  with the "cng" swirl round the tail), `dpmljOrange` ("DPMLJ 506": orange), `busline` ("BusLine": yellow with
+  green lettering, no door behind the rear axle), `mielec` ("MKS Mielec": yellow with the swirl and CNG lettering),
+  `bardejov` ("SAD Prešov": plain yellow) or `praha` ("Praha 1036": the diesel tried in Prague, white and red);
+  `fuel` (title "Fuel") `cng` (default, the 123 G) or `diesel` (the 123 D: a bare roof, 10.7 t against 11.3 t).
 
 - `livery` (title "Livery"): two operators' colours, the default first, each value's title
   the operator's name, kept verbatim in every language (`text/verbatim.json`): Ribble /
