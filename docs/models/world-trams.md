@@ -120,7 +120,7 @@ standing room); exterior triangles at the defaults.
 | `veh-dubai-citadis` | Dubai Tram | 7 | 44 x 2.65 x 3.3 | modern, 2 cabs | BBBB | none | 1435 | 2014 / 300 | 15,502 | - |
 | `veh-porto-eurotram` | Porto Eurotram | 7 | 35 x 2.65 x 3.42 | own, 2 cabs | BBBB | arm | 1435 | 2002 / 216 | 31,392 | - |
 
-Every parameter value title is in the 14 languages (`text/`): the city liveries with their own
+Every parameter value title is in the 15 languages (`text/`): the city liveries with their own
 names in other languages (Prague, Munich, The Hague, ...) are translated, the others and every
 type designation are verbatim (`text/verbatim.json`); the generic titles (Steam
 Tram, Hong Kong Tram, ...) are translated.

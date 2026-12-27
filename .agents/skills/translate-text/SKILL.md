@@ -1,14 +1,14 @@
 ---
 name: translate-text
-description: Fill the factory's exported text in all 14 game languages - translate every missing English string into text/<code>.json, drop stale phrases, mark proper-noun titles verbatim - so `pnpm test` (test/text.test.ts) and the game's import pass. Use in every change that adds or rewords exported text (a model title, a parameter title or value, a set type name or description, a woods or species name), as the last step of the model skills, and whenever test/text.test.ts reports gaps.
+description: Fill the factory's exported text in all 15 game languages - translate every missing English string into text/<code>.json, drop stale phrases, mark proper-noun titles verbatim - so `pnpm test` (test/text.test.ts) and the game's import pass. Use in every change that adds or rewords exported text (a model title, a parameter title or value, a set type name or description, a woods or species name), as the last step of the model skills, and whenever test/text.test.ts reports gaps.
 ---
 
 # Translate exported text
 
-The factory exports its text in the game's 14 languages (docs/models/text.md). English is
+The factory exports its text in the game's 15 languages (docs/models/text.md). English is
 authored where it lives (a design's `title`, its parameters' titles, the set registry, the
-woods types); the other 13 languages are phrasebooks in `text/<code>.json` keyed by the
-English itself. A change that adds or rewords exported text carries all 13 translations in
+woods types); the other 14 languages are phrasebooks in `text/<code>.json` keyed by the
+English itself. A change that adds or rewords exported text carries all 14 translations in
 the same change.
 
 ## Steps
