@@ -673,6 +673,10 @@ plough; cream over caramel, beige sweeps at the ends. Detail in [tra-emu100.md](
 
 Held by `test/face-tra-e1000.test.ts`; listed in [tra-e1000.md](tra-e1000.md#the-nose).
 
+## TRA DR1000 (`tra-dr1000`)
+
+Held by `test/face-tra-dr1000.test.ts`; listed in [tra-dr1000.md](tra-dr1000.md#the-ends).
+
 ## TRA EMU3000 (`tra-emu3000`)
 
 `generator/traEmu3000Nose.ts` and `traEmu3000Car.ts`, measured on nine photographs in `assets/tra-emu3000` (set 3011

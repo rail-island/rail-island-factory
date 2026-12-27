@@ -917,6 +917,10 @@ export const RAIL_UNITS_A: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "8" }, seats: 312 },
     ],
   },
+  "proc-vehicle-tra-dr1000": {
+    seats: 52,
+    source: "Taiwan Railway: DR1000 air-conditioned diesel cars seat 46 or 52; seats only",
+  },
   "proc-vehicle-tra-emu3000": {
     seats: 40,
     source: "Wikipedia (zh): seats by car, end car 40, motor and plain trailer cars 52, pantograph cars 38 (car 3) and 26 (car 7), business car 30; 538 in twelve cars; seats only",
