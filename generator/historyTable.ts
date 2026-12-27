@@ -774,6 +774,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-tra-dt650": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build the most iconic trains of Taiwan from photographs: DT668, the preserved DT650 steam locomotive, with its red plates, white-edged deflectors and tender." },
   ],
+  "proc-vehicle-tra-dr2700": [
+    { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the stainless DR2700 diesel railcar with its yellow front, fluted sides and radiator hump, its trailer and trains of two or three cars." },
+  ],
   "proc-vehicle-tra-e1000": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the E1000 push-pull express with its sloping silver and orange power car, its coach and trains of three to eight cars." },
   ],
