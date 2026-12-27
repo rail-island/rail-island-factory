@@ -53,13 +53,8 @@ const PAINTS: Record<string, MaterialSpec> = {
 const SIDES: ReadonlyArray<readonly [number, number, string]> = [[0, A, "steelHem"], [A, WAIST[0], "steelSide"], [WAIST[0], WAIST[1], "stripeBlue"], [WAIST[1], WAIST[2], "stripeYellow"], [WAIST[2], EDGE, "steelSide"], [EDGE, 9, "yellow"]];
 const LIVERY: ShinkansenLivery = {
   title: "Blue and yellow", number: "", palette: PAINTS, bands: [[0, A, "steelHem"], [A, 9, "steelSide"]], lodSides: SIDES, roof: "roofGrey", skirt: "steelHem",
-  // the rubber where the two leaves meet, their grip plates
-  leafShapes: [
-    { inner: true, mat: "seam", pts: box(DOOR.w / 2 - 0.011, DOOR.w / 2 + 0.011, DOOR_Y[0] + 0.02, Y), proud: 0.0135 },
-    { inner: true, mat: "seam", pts: box(DOOR.w / 2 - 0.011, DOOR.w / 2 + 0.011, Y, DOOR_Y[1] - 0.02), proud: 0.0135 },
-    { inner: true, mat: "handle", pts: box(DOOR.w / 2 - 0.075, DOOR.w / 2 - 0.055, 1.5, 1.62), proud: 0.012 },
-    { inner: true, mat: "handle", pts: box(DOOR.w / 2 + 0.055, DOOR.w / 2 + 0.075, 1.5, 1.62), proud: 0.012 },
-  ],
+  // the grip plate by each leaf's meeting edge
+  leafShapes: [true, false].map((inner) => ({ inner, mat: "handle", pts: box(0.055, 0.075, 1.5, 1.62), proud: 0.012 })),
   doors: [[0, WAIST[0], "steelSide"], [WAIST[0], WAIST[1], "stripeBlue"], [WAIST[1], WAIST[2], "stripeYellow"], [WAIST[2], 9, "steelSide"]],
 };
 
@@ -70,9 +65,10 @@ function layoutOf(car: Emu800Car, turned: boolean): SeriesLayout {
   const k = CARS[car], from = car === "ed" ? JOIN : 0;
   const at = (w: readonly [number, number]): Span => (turned ? [MID_BODY - w[1], MID_BODY - w[0]] : [w[0] - from, w[1] - from]);
   const row = (ws: ReadonlyArray<readonly [number, number]>): Span[] => { const out = ws.map(at); return turned ? out.reverse() : out; };
-  const doors = k.doors.map((d): Door => { const [a, b] = at([d - DOOR.w / 2, d + DOOR.w / 2]); return [a, b, 1]; });
+  // two leaves a doorway, each sliding away from the other
+  const doors = (turned ? [...k.doors].reverse() : k.doors).flatMap((d): Door[] => { const [a, b] = at([d - DOOR.w / 2, d + DOOR.w / 2]), c = (a + b) / 2; return [[a, c, -1], [c, b, 1]]; });
   const main = car === "ep" ? k.windows.slice(0, 5) : k.windows;
-  return { doors: turned ? doors.reverse() : doors, windows: row(main), rows: [row(main), car === "ep" ? row(k.windows.slice(5)) : []] };
+  return { doors, windows: row(main), rows: [row(main), car === "ep" ? row(k.windows.slice(5)) : []] };
 }
 
 /** One intermediate car as the series' fields: its layout, fittings and pantograph, turned or not. */
@@ -110,7 +106,7 @@ const seriesIn = (lone: Slot): ShinkansenSeries => {
     endLength: END_LENGTH, midLength: MID_LENGTH, W, Y, S, C, lean, B, A, arc: BODY.arc, bodyStep: 3, tiltSection: { wa: BODY.wa, wl: BODY.wl, roofPower: BODY.roofPower, foldLower: true },
     nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: FACE, ownCabCoupler: true,
     windows: [PANE_Y, LAVATORY_Y], windowW: 1.18, pitch: 1.37, windowCornerR: 0.13, windowFrameMat: "gasket",
-    door: DOOR_Y, doorW: DOOR.w, doorGlassW: DOOR.glass, doorGlassPair: DOOR.pair, doorGlassR: 0.11, noDoorStep: true,
+    door: DOOR_Y, doorW: DOOR.w / 2, doorGlassW: DOOR.glass, doorGlassR: 0.11, noDoorStep: true,
     bogieCentres: 14.4, wheelR: BOGIE.r, wheelbase: 2 * BOGIE.half, wholeSkirt: true,
     endBogies: [CARS.ed.trucks[0] - JOIN, CARS.ed.trucks[1] - JOIN],
     middleCarAt: (n, k) => { const s = slotsOf(n)[k - 1]!; return { ...middle(s[0], s[1], s[2]), ...(n > 6 ? { lodMiddleRoofBlocks: [] } : {}) }; },

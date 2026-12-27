@@ -13,6 +13,7 @@ import { extrude } from "./dieselParts.ts";
 import { box, disc, threes, type At } from "./traTemu2000Skin.ts";
 import { between, fan, strip } from "./traTemu1000Skin.ts";
 import { BODY, HALF, JOIN, paint, paints, rounded } from "./traEmu900Skin.ts";
+import type { LeafShape } from "./usTransit.ts";
 
 /** An intermediate car's body between its end walls; an end car's end wall behind its tip. */
 export const MID_BODY = 19.8, END_WALL = 20.95;
@@ -67,6 +68,14 @@ export const WINDOW_ROWS: ReadonlyArray<readonly [number, number]> = [[2.11, 2.8
 export const DOOR_Y: readonly [number, number, number, number] = [1.12, 3.02, 2.08, 2.8];
 /** The crew door and the cab's oval window, d behind the tip. */
 const CREW: Pt = [2.86, 3.5], OVAL: Pt = [2.21, 2.73];
+
+/** What rides on each door leaf, u from the meeting edge: its black notice with a white line and a round sign, the handle by the edge. */
+export const LEAF_SHAPES: LeafShape[] = [true, false].flatMap((inner): LeafShape[] => [
+  { inner, mat: "gasket", pts: box(0.05, 0.585, 2.865, 2.945), proud: 0.0125 },
+  { inner, mat: "white", pts: box(0.17, 0.52, 2.893, 2.917), proud: 0.015 },
+  { inner, mat: "signBlue", pts: Array.from({ length: 7 }, (_, i): Pt => [0.11 + 0.026 * Math.cos((2 * Math.PI * i) / 7), 2.905 + 0.026 * Math.sin((2 * Math.PI * i) / 7)]), proud: 0.015 },
+  { inner, mat: "seamDark", pts: box(0.04, 0.075, 1.3, 1.38), proud: 0.0125 },
+]);
 
 export interface Openings { doors: Array<[number, number, number]>; rows: [Array<[number, number]>, Array<[number, number]>] }
 /** A car's openings on its body, d from the body's front end. */
@@ -140,14 +149,6 @@ function sideMarks(m: MeshBuilder, X: At, e: number, s: number, car: CarNumber):
       const arch = (v: number): Pt[] => [-0.66, -0.52, -0.25, 0.25, 0.52, 0.66].map((u, k): Pt => [dm + u, 3.09 + v + [0, 0.032, 0.045, 0.045, 0.032, 0][k]!]);
       paints(m, X, s, "rain", between(arch(0), arch(0.02)), 0.018);
       paints(m, X, s, "seamDark", between(arch(-0.012), arch(0)), 0.0055);
-      for (const k of [-1, 1]) {
-        // each leaf's black notice with its white line and round sign, the handle by the edge
-        const u = (p: number): number => dm + k * p, span = (p: number, q: number, y0: number, y1: number): Pt[] => box(Math.min(u(p), u(q)), Math.max(u(p), u(q)), y0, y1);
-        paint(m, X, s, "gasket", span(0.05, 0.585, 2.865, 2.945), 0.0125);
-        paint(m, X, s, "white", span(0.17, 0.52, 2.893, 2.917), 0.015);
-        paint(m, X, s, "signBlue", disc(u(0.11), 2.905, 0.026, 0.026, 7), 0.015);
-        paint(m, X, s, "seamDark", span(0.04, 0.075, 1.3, 1.38), 0.0125);
-      }
       // the car number's grey plate at the viewer's right of the door, a sign under it
       const d = left ? a - 0.21 : b + 0.21, digit = car === 10 ? "10" : String(car);
       paint(m, X, s, "plate", box(d - 0.1, d + 0.1, 2.36, 2.55), 0.005);

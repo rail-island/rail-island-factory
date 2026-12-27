@@ -12,7 +12,7 @@ import { c, NO_NOSE } from "./seriesHelpers.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
 import { BODY, JOIN } from "./traEmu900Skin.ts";
 import { COUPLER, drawEmu900Nose, REACH } from "./traEmu900Nose.ts";
-import { BOGIE, carFittings, CARS, DOOR_Y, drawBogie, END_TRUCKS, MID_TRUCKS, openings, pantographGear, WINDOW_ROWS, type CarNumber } from "./traEmu900Car.ts";
+import { BOGIE, carFittings, CARS, DOOR_Y, drawBogie, END_TRUCKS, LEAF_SHAPES, MID_TRUCKS, openings, pantographGear, WINDOW_ROWS, type CarNumber } from "./traEmu900Car.ts";
 
 const { W, Y, S, C, lean, B, A } = BODY;
 /** Published: 21,580 and 20,300 mm over the couplers. */
@@ -47,7 +47,7 @@ const PAINTS: Record<string, MaterialSpec> = {
 const BANDS: ReadonlyArray<readonly [number, number, string]> = [[0, 1.042, "doorFrame"], [1.042, 1.447, "silver"], [1.447, 1.747, "green"], [1.747, 9, "silver"]];
 /** The doors' leaves folded where the side folds at the belly. */
 const LEAF: ReadonlyArray<readonly [number, number, string]> = [[0, Y, "silver"], [Y, 1.447, "silver"], [1.447, 1.747, "green"], [1.747, 9, "silver"]];
-const LIVERY: ShinkansenLivery = { title: "Green stripe", number: "", palette: PAINTS, bands: BANDS, roof: "roofWhite", skirt: "silver", doors: LEAF, lodSides: [[0, 1.447, "silver"], [1.447, 1.747, "green"], [1.747, 9, "silver"]] };
+const LIVERY: ShinkansenLivery = { title: "Green stripe", number: "", palette: PAINTS, bands: BANDS, roof: "roofWhite", skirt: "silver", doors: LEAF, leafShapes: LEAF_SHAPES, lodSides: [[0, 1.447, "silver"], [1.447, 1.747, "green"], [1.747, 9, "silver"]] };
 
 function layoutOf(car: CarNumber): SeriesLayout {
   const o = openings(car);

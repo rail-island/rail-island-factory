@@ -67,7 +67,7 @@ export const CARS: Record<Emu800Car, CarSpec> = {
 export const PANE_Y: Pt = [2.2, 2.86];
 export const LAVATORY_Y: Pt = [2.42, 2.88];
 export const DOOR_Y: readonly [number, number, number, number] = [1.225, 3.1, 2.18, 2.94];
-export const DOOR = { w: 1.24, glass: 0.4, pair: 0.64 } as const;
+export const DOOR = { w: 1.24, glass: 0.4 } as const;
 /** The crew door behind the cab: from, to, foot, head. */
 const CREW: readonly [number, number, number, number] = [3.45, 4.06, 1.25, 3.12];
 /** The pantograph's centre on the pantograph car, at its far end. */
@@ -108,7 +108,7 @@ function carNumber(m: MeshBuilder, X: At, e: number, s: number, prefix: string, 
 /** A passenger door's surround: the frame, the seal behind the leaves, the arched rain guard, the step. */
 function doorway(m: MeshBuilder, X: At, s: number, c: number): void {
   const [y0, y1] = [DOOR_Y[0], DOOR_Y[1]], h = DOOR.w / 2, a = c - h, b = c + h, w = 0.045;
-  paints(m, X, s, "seal", [box(a - 0.008, a + w, y0 - 0.008, y1 + 0.008), box(b - w, b + 0.008, y0 - 0.008, y1 + 0.008), box(a + w, b - w, y0 - 0.008, y0 + w), box(a + w, b - w, y1 - w, y1 + 0.008), box(c - 0.03, c + 0.03, y0 + w, y1 - w)], -0.012);
+  paints(m, X, s, "seal", [box(a - 0.008, a + w, y0 - 0.008, y1 + 0.008), box(b - w, b + 0.008, y0 - 0.008, y1 + 0.008), box(a + w, b - w, y0 - 0.008, y0 + w), box(a + w, b - w, y1 - w, y1 + 0.008)], -0.012);
   paints(m, X, s, "steelBright", [box(a - 0.05, a - 0.012, y0, y1 + 0.045), box(b + 0.012, b + 0.05, y0, y1 + 0.045), box(a - 0.012, b + 0.012, y1 + 0.012, y1 + 0.045)], 0.006);
   // the panel joints either side of the doorway
   paints(m, X, s, "seamPale", [box(a - 0.12, a - 0.113, BODY.B + 0.01, EDGE - 0.005), box(b + 0.113, b + 0.12, BODY.B + 0.01, EDGE - 0.005)], 0.003);

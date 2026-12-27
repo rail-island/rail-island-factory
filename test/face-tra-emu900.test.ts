@@ -100,3 +100,17 @@ it("keeps the green stripe in the distant model of every car and train", () => {
     expect([...lod.groups.keys()], JSON.stringify(params)).toContain("green");
   }
 });
+
+it("carries each door leaf's notice and handle on the leaf, so they slide with it", () => {
+  interface Parts { groups: Map<string, { pos: number[]; part: number[] }>; parts: Array<{ name: string }> }
+  const m = DESIGNS.get(ID)!.build({ unit: "endCar" }) as unknown as Parts;
+  const riders = (mat: string, y0: number, y1: number): string[] => {
+    const g = m.groups.get(mat)!, out: string[] = [];
+    g.part.forEach((p, t) => { const y = [1, 4, 7].map((k) => g.pos[t * 9 + k]!); if (Math.min(...y) > y0 && Math.max(...y) < y1) out.push(p < 0 ? "body" : m.parts[p]!.name); });
+    return out;
+  };
+  for (const names of [riders("white", 2.89, 2.92), riders("signBlue", 2.87, 2.94)]) {
+    expect(new Set(names).size).toBe(12);
+    for (const n of names) expect(n).toMatch(/door\d+-\d+$/);
+  }
+});
