@@ -237,6 +237,11 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "8" }, seats: 200 },
     ],
   },
+  "proc-vehicle-tra-chu-kuang": {
+    seats: 52,
+    source: "35FPK10500 and 40FP10000: 52 seats (Wikipedia; painted on 40FP10037); generator van 45PBK10500: 4 t of baggage, painted on 45PBK10502",
+    variants: [{ params: { car: "generatorVan" }, seats: 0, tonnes: 4, commodities: ["mail"] }],
+  },
   "proc-vehicle-tatra-k2": { seats: 157, source: "Tatra K2: 157 seated and standing (Wikipedia)" },
   "proc-vehicle-tatra-kt4": { seats: 120, source: "Tatra KT4: about 120 seated and standing (Wikipedia)" },
   "proc-vehicle-tatra-kt8": { seats: 230, source: "Tatra KT8D5: about 230 seated and standing (Wikipedia)" },

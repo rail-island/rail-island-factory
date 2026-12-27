@@ -1493,6 +1493,9 @@
     "cars",
     "livery"
   ],
+  "proc-vehicle-tra-chu-kuang": [
+    "car"
+  ],
   "proc-vehicle-tra-e1000": [
     "unit",
     "cars"

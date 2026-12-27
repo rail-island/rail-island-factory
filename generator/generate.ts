@@ -152,6 +152,7 @@ import { TRA_EMU100 } from "./traEmu100.ts";
 import { TRA_E1000_DESIGNS } from "./traE1000.ts";
 import { TRA_EMU500 } from "./traEmu500.ts";
 import { TRA_DR1000_DESIGNS } from "./traDr1000.ts";
+import { TRA_CHU_KUANG_DESIGNS } from "./traChuKuang.ts";
 import { JNR_LOCOS } from "./jpLocos.ts";
 import { TRA_STEAM } from "./traDt650.ts";
 import { TRA_EMD } from "./traEmdDesigns.ts";
@@ -354,6 +355,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: TRA_E1000_DESIGNS, source: "traE1000.ts", meta: "vehicles" },
   { designs: TRA_EMU500, source: "traEmu500.ts", meta: "vehicles" },
   { designs: TRA_DR1000_DESIGNS, source: "traDr1000.ts", meta: "vehicles" },
+  { designs: TRA_CHU_KUANG_DESIGNS, source: "traChuKuang.ts", meta: "vehicles" },
   { designs: JNR_LOCOS, source: "jpLocos.ts", meta: "vehicles" },
   { designs: TRA_STEAM, source: "traDt650.ts", meta: "vehicles" },
   { designs: TRA_EMD, source: "traEmdDesigns.ts", meta: "vehicles" },

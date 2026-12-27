@@ -792,6 +792,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-tra-emu800": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the EMU800 commuter train with its blue face and yellow smile, three kinds of car and trains of three to eight cars." },
   ],
+  "proc-vehicle-tra-chu-kuang": [
+    { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the orange and cream Chu-Kuang express coaches: the automatic-door coach, the folding-door coach and the generator van." },
+  ],
   "proc-vehicle-tra-ct270": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the preserved steam locomotive CT273 with its red plates, white-edged running board and tender." },
   ],

@@ -523,6 +523,10 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     formations: [formation("with n-coaches", {}, { unit: "bn" }, { unit: "abn" }, { unit: "bdnrf" })],
   }),
   "proc-vehicle-jr-kiha40": pax(66, RAIL, { presets: presets(...each("livery", "tarako", "jnr")) }),
+  "proc-vehicle-tra-chu-kuang": pax(52, RAIL, {
+    variants: [at({ car: "generatorVan" }, { capacity: 4, cargo: "MAIL", refitClasses: ["mail", "express"] })],
+    presets: presets({ car: "foldingDoors" }, { car: "generatorVan" }),
+  }),
   "proc-vehicle-tra-dr2700": pax(60, RAIL, {
     variants: [at({ unit: "trailer" }, { capacity: 64 })],
     presets: presets(...each("unit", "trailer")),
