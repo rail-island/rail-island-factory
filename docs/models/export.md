@@ -31,7 +31,7 @@ the same JS models and trees on demand ([../site/catalog-site.md](../site/catalo
 | `export/tree-cards.js` | every tree species' leaf cards and the twigs on them, in one standalone module ([leaf-cards.md](leaf-cards.md)) |
 | `export/woods.meta.json` | every woods type and every tree species, for the game to import ([woods.md](woods.md)) |
 | `export/sets/<set>.meta.json`, `export/sets/<set>.js`, `<set>.d.ts`, `pins.json` | every set's ids, order, default and aliases, a landed set's definitions in one standalone module with its declarations, and the landed sets' pins ([sets.md](sets.md)) |
-| `export/text/<code>.json` | every exported text in each of the game's 14 languages ([text.md](text.md)) |
+| `export/text/<code>.json` | every exported text in each of the game's 15 languages ([text.md](text.md)) |
 | `export/textures/*.jpg`, `export/surfaces.meta.json` | the texture library and every named surface, for the game to import ([surfaces.md](surfaces.md)) |
 | `export/catalog.json` | what the site lists |
 | `export/parade.json`, `export/parade/img/*.webp`, `export/parade/index.html`, `export/.parade-keys.json` | the train parade railisland.com drives across its landing page, its overview page (`/parade/`), and what each image was rendered for, written incrementally by `pnpm build:parade`, not `build:models` ([../site/train-parade.md](../site/train-parade.md)) |

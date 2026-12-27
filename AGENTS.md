@@ -68,7 +68,7 @@ document that owns it in the same change.** Conventions:
   designs) instead of regenerating it whole.
 - The site UI is **English only**, but every text the game shows from the factory -
   model titles, parameter titles and values, set type names and descriptions,
-  woods and species names, categories - is **exported in the game's 14 languages**
+  woods and species names, categories - is **exported in the game's 15 languages**
   (docs/models/text.md). A change that adds or rewords such text carries all 13
   translations in `text/<code>.json` (the `translate-text` skill); `pnpm test`
   fails on any gap. Proper-noun titles go to `text/verbatim.json`.

@@ -473,13 +473,13 @@ export function drawBogie(m: MeshBuilder, xc: number): void {
     const x = xc + dx, axle = ngon(8, 0.08, 0, x, ay);
     m.sweep("steel", "z", axle, -0.9, axle, 0.9);
     for (const s of [-1, 1]) {
-      extrude(m, "tread", "z", ngon(N, r, 0, x, ay), side(s, 0.505, 0.635));
-      m.facets("wheelPlate", tri(disc(x, ay, r * 0.84, r * 0.84, 16)).map((p): Vec3 => [p[0], p[1], s * 0.639]), [0, 0, s]);
+      extrude(m, "tread", "z", ngon(N, r, Math.PI / N, x, ay), side(s, 0.665, 0.8)); // the tread over the game's rails, not the real 1,067 mm
+      m.facets("wheelPlate", tri(disc(x, ay, r * 0.84, r * 0.84, 16)).map((p): Vec3 => [p[0], p[1], s * 0.804]), [0, 0, s]);
     }
   });
   m.scope("frame", () => {
     for (const s of [-1, 1]) {
-      const z = side(s, 0.78, 1.0);
+      const z = side(s, 0.82, 1.0);
       for (const e of [-1, 1]) {
         // the beam: level over the axle, dipping to the bolster plate
         const top: readonly Pt[] = [[0, 0.74], [0.5, 0.78], [0.78, 0.86], [1.42, 0.86]], low: readonly Pt[] = [[0, 0.52], [0.42, 0.54], [0.72, 0.68], [1.42, 0.7]];
@@ -489,13 +489,13 @@ export function drawBogie(m: MeshBuilder, xc: number): void {
         }
         const x = xc + e * half;
         m.scope("axle box", () => {
-          extrude(m, "bogieFrame", "z", ngon(10, 0.2, 0, x, ay), side(s, 0.7, 1.0));
+          extrude(m, "bogieFrame", "z", ngon(10, 0.2, 0, x, ay), side(s, 0.79, 1.0));
           extrude(m, "bogieLight", "z", ngon(10, 0.125, 0, x, ay), side(s, 1.0, 1.06));
           // the rubber springs either side of the box, under the beam
           for (const dx of [-0.24, 0.24]) {
-            m.prism("rubberSpring", ngon(6, 0.088, Math.PI / 6, x + dx, s * 0.9), 0.4, 0.69, false);
-            m.prism("bogieLight", ngon(6, 0.103, Math.PI / 6, x + dx, s * 0.9), 0.361, 0.4);
-            m.cap("bogieLight", ngon(6, 0.103, Math.PI / 6, x + dx, s * 0.9), 0.361, false);
+            m.prism("rubberSpring", ngon(6, 0.088, Math.PI / 6, x + dx, s * 0.915), 0.4, 0.69, false);
+            m.prism("bogieLight", ngon(6, 0.103, Math.PI / 6, x + dx, s * 0.915), 0.361, 0.4);
+            m.cap("bogieLight", ngon(6, 0.103, Math.PI / 6, x + dx, s * 0.915), 0.361, false);
           }
           block(m, "bogieFrame", x - 0.29, x + 0.29, 0.3, 0.36, ...side(s, 0.82, 0.98));
         });
@@ -519,7 +519,7 @@ export function drawBogie(m: MeshBuilder, xc: number): void {
         m.prism("spring", at(0.35), 0.91, HEM);
       });
     }
-    for (const x of [-0.28, 0.28]) block(m, "bogieFrame", xc + x - 0.11, xc + x + 0.11, 0.42, 0.68, -0.79, 0.79);
+    for (const x of [-0.28, 0.28]) block(m, "bogieFrame", xc + x - 0.11, xc + x + 0.11, 0.42, 0.68, -0.83, 0.83);
   });
   m.scope("drive", () => { for (const e of [-1, 1]) { const c = ngon(6, 0.21, 0, xc + e * (half - 0.36), 0.44); m.sweep("caseDark", "z", c, -0.45, c, 0.45); } });
 }

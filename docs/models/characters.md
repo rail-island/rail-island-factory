@@ -23,7 +23,7 @@ game's walk mode (`docs/specs/2026-10-31-walking-avatar.md` in the webapp)
 A character is an ordinary design (thumbnail, JS model, LOD, catalog page) that the game never
 places on a map or offers in a picker: its walk mode shows it and moves it. Ids are
 `proc-char-<name>` and permanent like every model id. A character's title is exported game
-text in all 14 languages (`model.<id>`, [text.md](text.md)). It is listed only in
+text in all 15 languages (`model.<id>`, [text.md](text.md)). It is listed only in
 `characters.meta.json`, never in the building, village, vehicle or prop metas. The avatar is
 listed first, then the crowd figure, then the four animals.
 
@@ -65,7 +65,7 @@ box (or a rod) on the part it moves with, so the clips need no change.
 **Presets** (`AVATAR_PRESETS`, `CharacterPreset`): ten named looks the game offers as avatar
 types - Classic (the defaults), Conductor, Worker, Hiker, Tourist, Traveller, Student,
 Business, Commuter, Pensioner. Each is a set of parameter values (the rest at their defaults),
-an English title exported as `model.proc-char-avatar.preset.<id>` in all 14 languages, and a
+an English title exported as `model.proc-char-avatar.preset.<id>` in all 15 languages, and a
 `nameGender` (`female` / `male`): the grammatical gender of the first name the game gives a new
 avatar of that look. Preset ids are stored in saved maps like parameter values.
 

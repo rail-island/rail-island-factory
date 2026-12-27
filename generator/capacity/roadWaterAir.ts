@@ -160,4 +160,5 @@ export const ROAD_WATER_AIR: Readonly<Record<string, VehicleCapacityEntry>> = {
     source: "53 ft dry van: about 20 t legal payload (US 80,000 lb gross); a 48 ft flatbed about 22 t (approx.)",
     variants: [{ params: { body: "flatbed" }, tonnes: 22, commodities: ["steel", "wood", "goods", "lumber", "cement"] }],
   },
+  "proc-vehicle-yutong-u10": { seats: 81, source: "Yutong U10: up to 81 passengers (Yutong's leaflet, February 2026)" },
 };

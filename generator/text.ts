@@ -1,11 +1,11 @@
-// The factory's exported text in the game's 14 languages (docs/models/text.md).
+// The factory's exported text in the game's 15 languages (docs/models/text.md).
 //
 // Every string the game shows from the factory -- model titles, parameter titles
 // and values, set type names and descriptions, woods and species names, building
 // categories, traction names, commodity names -- is listed here by a stable key
 // with its English, which stays where it is authored (the design's `title`, a
 // parameter's titles, the set registry, the woods types, the label tables below).
-// The other 13 languages live in text/<code>.json as a PHRASEBOOK keyed by the
+// The other 14 languages live in text/<code>.json as a PHRASEBOOK keyed by the
 // English itself:
 //
 //   { "phrases":   { "<English>": "<translation>" },
@@ -49,7 +49,7 @@ export const TEXT_EXPORT_DIR = "text";
  * The game's languages (its src/i18n/locales.ts LOCALES), English first here. The
  * game's import refuses an export whose list differs from its own.
  */
-export const LOCALES = ["en", "cs", "de", "es", "fr", "it", "hu", "nl", "pl", "pt", "sk", "ko", "ja", "zh"] as const;
+export const LOCALES = ["en", "cs", "de", "es", "fr", "it", "hu", "nl", "pl", "pt", "sk", "ko", "ja", "zh", "zh-TW"] as const;
 export type Locale = (typeof LOCALES)[number];
 /** Every language but English: the ones with a phrasebook. */
 export const TRANSLATED_LOCALES = LOCALES.filter((l) => l !== "en") as Exclude<Locale, "en">[];

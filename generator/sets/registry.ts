@@ -8,7 +8,7 @@
 // alias instead.
 //
 // English names and descriptions live here and are the source of the exported
-// text (text.ts); the other 13 languages are in text/<code>.json.
+// text (text.ts); the other 14 languages are in text/<code>.json.
 //
 // No node: imports: the site may import types from here.
 

@@ -2710,8 +2710,28 @@
         "size": 4,
         "page": 2
       },
+      "proc-vehicle-db-silberling?livery=mint": {
+        "id": 608,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-db-silberling?livery=mint&unit=karlsruher": {
+        "id": 612,
+        "size": 4,
+        "page": 2
+      },
       "proc-vehicle-db-silberling?livery=oceanBlue&unit=karlsruher": {
         "id": 555,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-db-silberling?livery=trafficRed": {
+        "id": 616,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-db-silberling?livery=trafficRed&unit=karlsruher": {
+        "id": 620,
         "size": 4,
         "page": 2
       },

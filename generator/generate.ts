@@ -20,7 +20,7 @@
 //   export/woods.meta.json          the woods types and the tree species, for the game
 //   export/sets/<set>.meta.json     every set's ids, order, default, aliases (sets/setsExport.ts)
 //   export/sets/<set>.js            a landed set's definitions in one module, for the game
-//   export/text/<code>.json         every exported text in each of the 14 languages (text.ts)
+//   export/text/<code>.json         every exported text in each of the 15 languages (text.ts)
 //   export/textures/*.jpg           the texture library (surfacesExport.ts)
 //   export/surfaces.meta.json       the textures and every named surface, for the game
 //   export/catalog.json             what the site lists (catalog.ts)

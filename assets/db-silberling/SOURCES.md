@@ -21,7 +21,10 @@ BDnf's 50 80 82-11 214-7 are illustrative with valid check digits.
 
 The Karlsruhe cab's orange stripes on bare steel (`livery` silver) follow the text of de.wikipedia "n-Wagen" and Commons
 "BA 740 50 80 82 34 192-8 1998-05-30 Luebeck Hbf.jpg", which is not stored here (its licence reads "Copyrighted free use").
-The same cab in later liveries is in `../db-n-wagen`.
+The later liveries are read off photographs in `../db-n-wagen`: `mint` off `photo-bdnrf-iv-friedrichshafen-1998.jpg`, `trafficRed`
+off `photo-bdnrf-vr-three-quarter-koeln-2012.jpg` and `photo-bdnrf-vr-front-nienburg-2003.jpg` (the cab) and off the Muenchen
+photograph above (the coach's side and end, and its number 50 80 22-34 366-1). Both show the Karlsruhe cab car with a plain window
+where its luggage door was. No photograph of the Hasenkasten in either livery was found: its end there is a guess.
 
 ## Published figures
 

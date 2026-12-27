@@ -5,13 +5,17 @@
 //   the yellow line over them), `hasenkasten` the driving trailer BDnf 738 with its upright end and a
 //   gangway door, `karlsruher` the BDnrzf 740 with the Karlsruhe cab.
 // - `silver` as built: black solebars. `oceanBlue` as painted from 1975: ocean blue solebars, the
-//   Karlsruhe cab ocean blue and ivory.
+//   Karlsruhe cab ocean blue and ivory. `mint` and `trafficRed` as repainted from the late 1980s and from
+//   1996: the steel under paint (no brushing), the paint up on the roof's shoulder, and the Karlsruhe cab
+//   car's luggage door replaced by a window.
 //
 // Measured on assets/db-silberling: photo-bn-wendezug.jpg (a whole silver train; the driving trailer's
 // side by a 1-D projective fit over its eight equal 1.67 m window bays, residual under 0.02 m; its end in
 // px/m from the buffers' 1.75 m) and the Koblenz photograph (the Karlsruhe cab, 308 px/m). The end wall's
 // shell, gangway, buffers and draw gear are the DB coaches' own (deIcCoachBody.ts: the same UIC-X
 // section, 26.4 m over the buffers). d runs from the -X end; a driving trailer's cab is at +X.
+// The paint edges of `trafficRed` are read off the
+// Koeln, Nienburg and Muenchen photographs, those of `mint` off the Friedrichshafen one (assets/db-n-wagen).
 // See docs/models/germany-trains.md.
 
 import { ngon, type MaterialSpec, type MeshBuilder } from "./meshBuilder.ts";
@@ -32,7 +36,9 @@ import { fitLod, lodBogie, lodSideBox, windowBands, LOD_GLASS, type LodRect } fr
 import { volumeShell } from "./lodTrams.ts";
 
 type Unit = "bn" | "abn" | "hasenkasten" | "karlsruher";
-type Livery = "silver" | "oceanBlue";
+type Livery = "silver" | "oceanBlue" | "mint" | "trafficRed";
+type Painted = "mint" | "trafficRed";
+const isPainted = (l: Livery): l is Painted => l === "mint" || l === "trafficRed";
 
 const L = 26.4;
 const MID = L / 2;
@@ -67,6 +73,8 @@ interface DoorSpec {
 interface Layout {
   windows: Pt[];
   frosted: Pt[];
+  /** Windows in one piece, without a drop light. */
+  fixed?: Pt[];
   doors: DoorSpec[];
   /** The first class's yellow line. */
   yellow?: Pt;
@@ -108,10 +116,18 @@ export const SILBERLING_LAYOUT: Record<Unit, Layout> = {
   karlsruher: TRAILER,
 };
 
+/** A car in a livery: the repainted Karlsruhe cab car has a window where its luggage door was. */
+export const silberlingLayout = (unit: Unit, livery: Livery): Layout =>
+  unit === "karlsruher" && isPainted(livery) ? { ...TRAILER, fixed: [about(L - 5.6, 1.18)], doors: TRAILER.doors.filter((d) => !("luggage" in d)) } : SILBERLING_LAYOUT[unit];
+
 /** The running numbers: the mixed coach's and the Karlsruhe cab's are photographed, the others are illustrative with valid check digits. */
 export const SILBERLING_NUMBERS: Record<Unit, string> = {
   bn: "50 80 22-11 366-8", abn: "50 80 31-45 319-6", hasenkasten: "50 80 82-11 214-7", karlsruher: "50 80 82-34 083-9",
 };
+/** The repainted second-class coach: the photographed Bnrz 451.0. */
+export const SILBERLING_REPAINTED: Pick<Record<Unit, string>, "bn"> = { bn: "50 80 22-34 366-1" };
+const numberOf = (unit: Unit, livery: Livery): string => (unit === "bn" && isPainted(livery) ? SILBERLING_REPAINTED.bn : SILBERLING_NUMBERS[unit]);
+const typeOf = (unit: Unit, livery: Livery): string => (unit === "bn" && isPainted(livery) ? "BNRZ 451" : TYPE[unit]);
 const TYPE: Record<Unit, string> = { bn: "BNB 719", abn: "ABNR 704", hasenkasten: "BDNF 738", karlsruher: "BDNRZF 740" };
 
 const PALETTE: Record<string, MaterialSpec> = {
@@ -123,11 +139,42 @@ const PALETTE: Record<string, MaterialSpec> = {
   lampWhite: { color: "#f3f1e4", roughness: 0.2, lamp: { role: "head" } }, lampRed: { color: "#b3202a", roughness: 0.25, lamp: { role: "tail" } }, display: c("#c9d2cf", 0.3),
   boxDark: c("#2e3133", 0.8), tank: c("#3b3f41", 0.7), lightTread: c("#c4c6c2", 0.6),
 };
-const SKIRT: Record<Livery, MaterialSpec> = { silver: c("#1f2224", 0.7), oceanBlue: c("#175a78", 0.5) };
+const SKIRT: Record<Livery, MaterialSpec> = { silver: c("#1f2224", 0.7), oceanBlue: c("#175a78", 0.5), mint: c("#c3c8c5", 0.55), trafficRed: c("#6b7276", 0.6) };
+/** What each livery adds to the palette, or changes in it. */
+const LIVERY_PALETTE: Record<Livery, Record<string, MaterialSpec>> = {
+  silver: { trimCab: c("#c9cbc8", 0.4) },
+  oceanBlue: { trimCab: c("#d8cda6", 0.45) },
+  mint: { trimCab: c("#c4c9c7", 0.45), light: c("#dde1de", 0.5), mint: c("#2f8f8e", 0.5), pastel: c("#79bdb9", 0.5), gutter: c("#aeb4b2", 0.6), roofG: c("#8f9698", 0.65), roofSeam: c("#7f8688", 0.7), endDoor: c("#c9cdcb", 0.5) },
+  trafficRed: { trimCab: c("#b9bdbf", 0.4, 0.2), light: c("#e2e4e1", 0.5), red: c("#c4121b", 0.45), doorGrey: c("#d3d6d4", 0.5), gutter: c("#a81119", 0.6), roofG: c("#6f767b", 0.65), roofSeam: c("#646b70", 0.7), endDoor: c("#c9cdcb", 0.5) },
+};
 
-const bandsOf = (): Volume["bands"] => [[FOOT, SILBERLING_BRUSHED[0], "skirt"], [...SILBERLING_BRUSHED, "brushed"], [SILBERLING_BRUSHED[1], SEAM, "silver"]];
+type Bands = Array<[number, number, string]>;
+/** The paint of a repainted car: its sides, the strip up on the roof's shoulder, its plain ends and the driving ends' lower paint. */
+const PAINT: Record<Painted, { side: Bands; shoulder: [number, string]; end: Bands; cab: Bands }> = {
+  mint: {
+    side: [[FOOT, 1.1, "skirt"], [1.1, 1.6, "light"], [1.6, 1.9, "pastel"], [1.9, 3.04, "mint"], [3.04, SEAM, "light"]],
+    shoulder: [3.36, "light"],
+    end: [[1.0, SEAM, "light"]],
+    cab: [[FOOT, 1.3, "light"], [1.3, 1.85, "mint"], [1.85, SEAM, "light"]],
+  },
+  trafficRed: {
+    side: [[FOOT, 1.1, "skirt"], [1.1, 1.33, "light"], [1.33, 3.0, "red"], [3.0, SEAM, "light"]],
+    shoulder: [3.43, "red"],
+    end: [[1.0, 1.1, "skirt"], [1.1, 1.33, "light"], [1.33, 3.0, "red"], [3.0, SEAM, "light"]],
+    cab: [[FOOT, 1.1, "skirt"], [1.1, 1.33, "light"], [1.33, 1.85, "red"], [1.85, SEAM, "roofG"]],
+  },
+};
+
+const bandsOf = (livery: Livery): Volume["bands"] => isPainted(livery) ? PAINT[livery].side : [[FOOT, SILBERLING_BRUSHED[0], "skirt"], [...SILBERLING_BRUSHED, "brushed"], [SILBERLING_BRUSHED[1], SEAM, "silver"]];
 /** The paint the shared end wall takes: light bare steel under the grey roof. */
 const END: IcPaint = { bands: [[1.0, SEAM, "endSilver"], [SEAM, 4.2, "roofG"]], modern: false, endDoor: "endDoor", roof: "roofG", skirt: "skirt", frame: "trim", rim: "seam", mark: "mark", number: "" };
+/** The end wall's paint in a livery: a repainted one takes the shoulder's strip round with it. */
+const endOf = (livery: Livery, driving = false): IcPaint => {
+  if (!isPainted(livery)) return END;
+  const { shoulder: [top, mat], end, cab } = PAINT[livery];
+  // the Hasenkasten's mint end carries the cab's band under its windows
+  return { ...END, bands: [...(driving && livery === "mint" ? cab : end), [SEAM, top, mat], [top, 4.2, "roofG"]] };
+};
 
 // --- the Karlsruhe cab ----------------------------------------------------------------------
 
@@ -141,8 +188,35 @@ const SCREENS = [-0.47, 0.47] as const;
 const KK_LAMPS = 0.79;
 const box = (x0: number, x1: number, y0: number, y1: number): Pt[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y0], [x1, y1], [x0, y1]];
 
+/** The back edge of a repainted cab's front paint. */
+const FRONT_EDGE = 0.87;
+/** The mint window band's front edge, d behind the tip by height: a shallow arrow. */
+export const mintEdge = (y: number): number => (y > 2.2 ? 2.3 + (y - 2.2) * 0.2 : 2.3 + (2.2 - y) * 0.35);
+
+/** The repainted cab's sides: the car's own paint as far forward as the photographs show it. */
+function paintedSides(livery: Painted): NoseLayer[] {
+  const { side, shoulder: [top, mat] } = PAINT[livery];
+  const strip = (paint: string, name: string, y0: number, y1: number, from: (y: number) => number): NoseLayer => ({
+    mat: paint, name, where: { side: true, y: [y0, y1] }, inside: (q) => q.side && q.y >= y0 && q.y < y1 && q.d > from(q.y),
+  });
+  if (livery === "trafficRed") return [
+    strip("red", "red side", 1.85, SEAM, () => FRONT_EDGE),
+    strip("light", "line", 3.0, SEAM, () => 2.05),
+    strip(mat, "shoulder", SEAM, top, () => FRONT_EDGE),
+  ];
+  return [
+    // the front's mint band ends on a slant behind the corner, the windows' band behind the cab
+    strip("light", "light side", 1.3, 1.85, (y) => FRONT_EDGE + (1.85 - y) * 0.5),
+    strip("pastel", "pastel band", 1.6, 1.9, mintEdge),
+    strip("mint", "mint band", 1.9, side[3]![1], mintEdge),
+    // the white dome ends where the roof's grey begins
+    { mat: "roofG", name: "roof", where: { y: [top, 4.05] }, inside: (q) => q.y >= top && q.d > 0.95 },
+  ];
+}
+
 function kkLayers(livery: Livery): NoseLayer[] {
   const out: NoseLayer[] = [];
+  if (isPainted(livery)) return [...paintedSides(livery), ...kkGlass()];
   const ocean = livery === "oceanBlue";
   if (ocean) {
     out.push({ mat: "cabBlue", name: "stripe", where: { side: true, y: [1.1, SEAM] }, inside: (q) => q.side && q.y >= 1.1 && q.y < SEAM && q.d > paintEdge(q.y) - 0.22 });
@@ -155,6 +229,12 @@ function kkLayers(livery: Livery): NoseLayer[] {
     out.push({ mat: "warning", name: "lower warning wedge", where: { y: [1.28, 1.96] }, inside: (q) => q.y < 1.96 && q.y >= wedgeFoot(q) && (!q.side || q.d < WEDGE_END) });
     out.push({ mat: "warning", name: "upper warning wedge", where: { y: [3.14, 3.52] }, inside: (q) => q.y >= 3.14 && q.y < wedgeHead(q) && (!q.side || q.d < WEDGE_END) });
   }
+  return [...out, ...kkGlass()];
+}
+
+/** The two screens and the pane round each corner, in their frames. */
+function kkGlass(): NoseLayer[] {
+  const out: NoseLayer[] = [];
   const on = (mat: string, name: string, y0: number, y1: number, e: number, u0: number, u1: number): NoseLayer => ({
     mat, name, where: { face: true, y: [y0 - e, y1 + e] },
     inside: (q) => Math.abs(q.u) <= 2 && inRoundRect(Math.abs(q.lat), q.y, (u0 + u1) / 2, (y0 + y1) / 2, (u1 - u0) / 2 + e, (y1 - y0) / 2 + e, 0.09 + e),
@@ -169,11 +249,12 @@ function kkLayers(livery: Livery): NoseLayer[] {
 }
 
 const kkFace = (livery: Livery): BusFace => ({
-  bands: livery === "oceanBlue"
+  bands: isPainted(livery) ? PAINT[livery].cab
+    : livery === "oceanBlue"
     ? [[FOOT, 1.82, "cabBlue"], [1.82, SEAM, "ivory"]]
     // as delivered from 1971: bare steel, orange wedges under and over the screens
     : [[FOOT, 1.1, "skirt"], [1.1, SEAM, "endSilver"]],
-  roof: "roofG",
+  roof: livery === "mint" ? "light" : "roofG",
   face: {
     dJoin: CAB,
     joinBack: [[FOOT, CAB], [SEAM, CAB], [SEAM + 0.001, CAB_ROOF], [4.05, CAB_ROOF]],
@@ -183,14 +264,14 @@ const kkFace = (livery: Livery): BusFace => ({
     bulge: 0.05,
     cols: [4, 3, 1, 1],
     tolerance: 0.035,
-    rows: livery === "oceanBlue" ? [FOOT, 1.1, 1.135, 1.72, 1.82, 2.55, SEAM, 3.14, 3.43, 3.65, 3.85, 4.05] : [FOOT, 1.1, 1.72, 1.96, SEAM, 3.14, 3.5, 3.85, 4.05],
+    rows: isPainted(livery) ? [FOOT, 1.1, 1.3, 1.33, 1.6, 1.72, 1.85, 1.9, 2.2, 2.55, 3.0, 3.04, SEAM, 3.14, PAINT[livery].shoulder[0], 3.65, 3.85, 4.05] : livery === "oceanBlue" ? [FOOT, 1.1, 1.135, 1.72, 1.82, 2.55, SEAM, 3.14, 3.43, 3.65, 3.85, 4.05] : [FOOT, 1.1, 1.72, 1.96, SEAM, 3.14, 3.5, 3.85, 4.05],
     roofFrom: SEAM,
     panes: [],
     layers: kkLayers(livery),
     fittings: (m, n) => kkFittings(m, n, livery),
   },
 });
-const KK_FACES: Record<Livery, BusFace> = { silver: kkFace("silver"), oceanBlue: kkFace("oceanBlue") };
+const KK_FACES: Record<Livery, BusFace> = { silver: kkFace("silver"), oceanBlue: kkFace("oceanBlue"), mint: kkFace("mint"), trafficRed: kkFace("trafficRed") };
 
 function kkFittings(m: MeshBuilder, n: CabNose, livery: Livery): void {
   const lift = ([lat, y]: Pt, proud: number): Vec3 => { const f = n.frameAt(lat, y); return [f.p[0] + f.n[0] * proud, f.p[1] + f.n[1] * proud, f.p[2] + f.n[2] * proud]; };
@@ -219,11 +300,11 @@ function kkFittings(m: MeshBuilder, n: CabNose, livery: Livery): void {
     }
   });
   m.scope("emblem", () => {
-    if (livery === "oceanBlue") {
+    if (livery !== "silver") {
       n.plate("logoRed", 0, 1.61, plate(0.44, 0.31, 0.03), 0.012, 0.03);
       n.plate("white", 0, 1.61, plate(0.39, 0.26, 0.015), 0.016, 0.01);
     }
-    const ink = livery === "oceanBlue" ? "logoRed" : "mark";
+    const ink = livery === "silver" ? "mark" : "logoRed";
     for (const [u, glyph] of [[-0.165, "D"], [0.015, "B"]] as const) {
       const bar = (x0: number, x1: number, y0: number, y1: number) => n.plate(ink, u + (x0 + x1) / 2, (y0 + y1) / 2, [[-(x1 - x0) / 2, -(y1 - y0) / 2], [(x1 - x0) / 2, -(y1 - y0) / 2], [(x1 - x0) / 2, (y1 - y0) / 2], [-(x1 - x0) / 2, (y1 - y0) / 2]], 0.02, 0.006, { lat: 0, y: 1.61 });
       bar(0, 0.045, 1.52, 1.7);
@@ -244,7 +325,7 @@ function kkFittings(m: MeshBuilder, n: CabNose, livery: Livery): void {
 function karlsruherKopf(m: MeshBuilder, livery: Livery): void {
   m.scope("face", () => drawFaceOn(m, KK_FACES[livery], 1, X(L - TIP), icOutline(FOOT)));
   const at = (d: number): number => X(L - TIP - d);
-  const paint = livery === "oceanBlue" ? "cabBlue" : "skirt";
+  const paint = livery === "oceanBlue" ? "cabBlue" : livery === "mint" ? "light" : "skirt";
   for (const s of [-1, 1])
     m.scope(s < 0 ? "left cab side" : "right cab side", () => {
       const apron: Pt[] = [[at(0.38), FOOT + 0.01], [at(0.4), 0.64], [at(0.98), 0.64], [at(1.06), FOOT + 0.01]];
@@ -262,10 +343,11 @@ function karlsruherKopf(m: MeshBuilder, livery: Livery): void {
 /** The upright end's windows and lamps, [lat, y]; drawn at the -X end, then turned. */
 export const HASENKASTEN = { window: { x0: 0.67, x1: 1.12, y0: 2.13, y1: 2.76 }, red: [0.92, 1.58, 0.13], white: [1.05, 1.36, 0.095], lamp: [3.56, 0.135] } as const;
 
-function hasenkasten(m: MeshBuilder): void {
+function hasenkasten(m: MeshBuilder, livery: Livery): void {
+  const end = endOf(livery, true);
   const xw = X(0.15);
   const flat = (mat: string, pts: readonly Pt[], proud: number): void => fan(m, mat, pts.map(([z, y]): Vec3 => [xw - proud, y, z]), [-1, 0, 0]);
-  endShell(m, FULL, END);
+  endShell(m, FULL, end);
   m.scope("gangway door", () => {
     const { half, y0, y1 } = RECESS;
     // the white leaf a little behind the wall, its window off the middle
@@ -308,7 +390,7 @@ function hasenkasten(m: MeshBuilder): void {
     flat("mark", rounded({ x0: -0.12, x1: 0.12, y0: 1.72, y1: 1.74 }, 0.004), -0.026);
   });
   drawGear(m);
-  cornerMarks(m, FULL, END);
+  cornerMarks(m, FULL, end);
 }
 
 // --- the side -------------------------------------------------------------------------------
@@ -336,8 +418,9 @@ function brushing(m: MeshBuilder, spans: readonly Pt[]): void {
 
 /** What one side carries, drawn on the right (+Z); `at` maps a span from the -X end to the side drawn. */
 function sideFittings(m: MeshBuilder, unit: Unit, livery: Livery, at: (s: Pt) => Pt): void {
-  const y = SILBERLING_LAYOUT[unit];
+  const y = silberlingLayout(unit, livery);
   const kk = unit === "karlsruher";
+  const painted = isPainted(livery);
   const [from, to] = at([FULL, kk ? L - TIP - CAB : L - FULL]);
   // the brushing runs on over the cab's side as far as its paint
   const brushed = at([FULL, kk ? L - TIP - (livery === "silver" ? WEDGE_END : paintEdge(SILBERLING_BRUSHED[1]) + 0.05) : L - FULL]);
@@ -346,23 +429,32 @@ function sideFittings(m: MeshBuilder, unit: Unit, livery: Livery, at: (s: Pt) =>
   let edge = brushed[0] + 0.02;
   for (const [a, b] of doors) { spans.push([edge, a - 0.03]); edge = b + 0.03; }
   spans.push([edge, brushed[1] - 0.02]);
-  brushing(m, spans);
+  if (!painted) brushing(m, spans);
   if (y.yellow) { const [a, b] = at(y.yellow); m.scope("first class line", () => patch(m, "classYellow", a, b, 3.025, 3.09, 0.004)); }
   m.scope("class signs", () => {
     for (const d of y.doors) {
       if (d.luggage) continue;
       const [a, b] = at(d.at);
-      for (const q of [a - 0.15, b + 0.08]) text(m, "mark", unit === "abn" && q > 8 && q < L - 8 ? "1" : "2", q, 2.42, 0.15, 0.55, 0.16);
+      for (const q of [a - (painted ? 0.2 : 0.15), b + 0.08]) text(m, painted ? "white" : "mark", unit === "abn" && q > 8 && q < L - 8 ? "1" : "2", q, 2.42, painted ? 0.24 : 0.15, 0.55, 0.16);
     }
   });
   const mid = (at([MID, MID + 0.001])[0]) - (unit === "bn" || unit === "abn" ? 0 : 0.6);
   m.scope("emblem", () => {
-    if (livery === "silver") dbLogo(m, "mark", null, mid, 1.55, 0.27);
+    if (painted) {
+      // small and low, beside the number: on the light strip of the red car, under the pastel line of the mint one
+      const y0 = livery === "mint" ? 1.24 : 1.125;
+      const x = mid + 1.0;
+      patch(m, "logoRed", x, x + 0.27, y0, y0 + 0.19, 0.003);
+      patch(m, "white", x + 0.018, x + 0.252, y0 + 0.018, y0 + 0.172, 0.0045);
+      text(m, "logoRed", "DB", x + 0.045, y0 + 0.045, 0.1, 0.7, 0.22, 0.007);
+      if (livery === "trafficRed") text(m, "white", "REGIO", mid - 0.45, 1.6, 0.15, 0.62, 0.18);
+    } else if (livery === "silver") dbLogo(m, "mark", null, mid, 1.55, 0.27);
     else { patch(m, "logoRed", mid - 0.19, mid + 0.19, 1.42, 1.7, 0.003); patch(m, "white", mid - 0.165, mid + 0.165, 1.445, 1.675, 0.0045); text(m, "logoRed", "DB", mid - 0.13, 1.485, 0.15, 0.7, 0.22, 0.007); }
   });
   m.scope("running number", () => {
-    text(m, "mark", SILBERLING_NUMBERS[unit], mid - 0.62, 1.29, 0.075, 0.6, 0.15);
-    text(m, "mark", TYPE[unit], mid - 0.24, 1.17, 0.065, 0.6, 0.15);
+    const low = livery === "trafficRed";
+    text(m, "mark", numberOf(unit, livery), mid - 0.62, low ? 1.235 : 1.29, 0.075, 0.6, 0.15);
+    text(m, "mark", typeOf(unit, livery), mid - 0.24, low ? 1.13 : 1.17, 0.065, 0.6, 0.15);
     for (const [d, w] of [[0.3, 0.3], [0.8, 0.16], [1.2, 0.24], [1.7, 0.4], [2.4, 0.2]] as const) patch(m, "stencil", mid + d, mid + d + w, 0.98, 1.03, 0.004);
   });
   m.scope("gutters", () => {
@@ -376,7 +468,7 @@ function sideFittings(m: MeshBuilder, unit: Unit, livery: Livery, at: (s: Pt) =>
     m.scope(`step well ${i + 1}`, () => {
       for (const [p, o] of [[a, -1], [b, 1]] as const) {
         const wing: Pt[] = [[X(p), FOOT + 0.005], [X(p + o * 0.46), FOOT + 0.005], [X(p + o * 0.12), 0.42], [X(p), 0.42]];
-        m.sweep("skirt", "z", wing, 1.33, wing, HALF - 0.012);
+        m.sweep(livery === "mint" ? "boxDark" : "skirt", "z", wing, 1.33, wing, HALF - 0.012);
       }
       across(m, "dark", X(a), X(b), 0.45, FOOT + 0.03, 1.02, 1.04);
       across(m, "tread", X(a), X(b), 0.72, 0.745, 1.04, 1.37);
@@ -479,33 +571,37 @@ const DOOR_Y: Pt = [SILBERLING_BRUSHED[0] + 0.01, 3.05];
 
 /** One coach at full detail. */
 export function silberling(unit: Unit, livery: Livery): MeshBuilder {
-  const coach = new Coach({ ...PALETTE, trimCab: livery === "oceanBlue" ? c("#d8cda6", 0.45) : c("#c9cbc8", 0.4), skirt: SKIRT[livery] }, MID);
+  const coach = new Coach({ ...PALETTE, ...LIVERY_PALETTE[livery], skirt: SKIRT[livery] }, MID);
   const m = coach.m;
-  const y = SILBERLING_LAYOUT[unit];
+  const y = silberlingLayout(unit, livery);
+  const paint = isPainted(livery) ? PAINT[livery] : null;
+  const end = endOf(livery);
   const kk = unit === "karlsruher";
   const far = kk ? L - TIP - CAB : L - FULL;
   const boxOf = ([x0, x1]: Pt): Box => ({ x0, x1, y0: DOOR_Y[0], y1: DOOR_Y[1] });
   const body: Volume = {
-    name: "body", section: icOutline(FOOT), plan: [[FULL, HALF], [far, HALF]], bands: bandsOf(),
+    name: "body", section: icOutline(FOOT), plan: [[FULL, HALF], [far, HALF]], bands: bandsOf(livery),
     openings: [1, -1].flatMap((s) => y.doors.map((d) => coach.doorOpening(s, boxOf(d.at), 0.014))),
   };
-  const windows = [...y.windows.map((w) => ({ w, glass: "glass" })), ...y.frosted.map((w) => ({ w, glass: "frosted" }))].sort((a, b) => a.w[0] - b.w[0]);
+  const windows = [...y.windows.map((w) => ({ w, glass: "glass", rail: RAIL })), ...y.frosted.map((w) => ({ w, glass: "frosted", rail: RAIL })), ...(y.fixed ?? []).map((w) => ({ w, glass: "glass", rail: undefined }))].sort((a, b) => a.w[0] - b.w[0]);
   m.scope("body", () => {
     coach.volume(body);
     // the roof apart, so the doorways do not cut it; the end shells carry its hoods
-    coach.volume({ name: "roof", section: body.section, plan: [[1.35, HALF], [kk ? L - TIP - CAB_ROOF : L - 1.35, HALF]], bands: [[SEAM, 4.2, "roofG"]] });
+    coach.volume({ name: "roof", section: body.section, plan: [[1.35, HALF], [kk ? L - TIP - CAB_ROOF : L - 1.35, HALF]], bands: [[paint?.shoulder[0] ?? SEAM, 4.2, "roofG"]] });
+    // the paint's strip up on the roof's shoulder
+    if (paint) coach.volume({ name: "shoulder", section: body.section, plan: [[FULL, HALF], [kk ? L - TIP - CAB_ROOF : L - FULL, HALF]], bands: [[SEAM, ...paint.shoulder]] });
     for (const s of [1, -1])
       m.scope(s > 0 ? "right side" : "left side", () => {
-        windows.forEach(({ w, glass }, i) =>
+        windows.forEach(({ w, glass, rail }, i) =>
           m.scope(`window ${i + 1}`, () => {
             const b: Box = { x0: w[0], x1: w[1], y0: ROW[0], y1: ROW[1] };
-            pane(m, s, b, 0.1, { rim: "seam", frame: "trim" }, glass, 0.004, RAIL);
+            pane(m, s, b, 0.1, { rim: "seam", frame: "trim" }, glass, 0.004, rail);
             coachWindow(coach, s, inset(b, 0.052));
           }),
         );
         y.doors.forEach((d, i) =>
           m.scope(`door ${i + 1}`, () =>
-            coach.door(body, s, boxOf(d.at), "bands", {
+            coach.door(body, s, boxOf(d.at), livery === "trafficRed" && !d.luggage ? "doorGrey" : "bands", {
               seam: 0.014,
               opens: d.leaves === 1 ? { kind: "swing", leaves: 1 } : { kind: "fold", leaves: d.leaves },
               leafWork: (clip) =>
@@ -519,21 +615,21 @@ export function silberling(unit: Unit, livery: Livery): MeshBuilder {
       });
   });
   m.scope("rear end", () => {
-    endShell(m, FULL, END);
-    m.scope("gangway", () => { gangway(m); endDoor(m, FULL, END); });
+    endShell(m, FULL, end);
+    m.scope("gangway", () => { gangway(m); endDoor(m, FULL, end); });
     tailLamps(m);
     drawGear(m);
-    cornerMarks(m, FULL, END);
+    cornerMarks(m, FULL, end);
   });
   m.scope("front end", () => {
     if (kk) return karlsruherKopf(m, livery);
     m.turned(0, () => {
-      if (unit === "hasenkasten") return hasenkasten(m);
-      endShell(m, FULL, END);
-      m.scope("gangway", () => { gangway(m); endDoor(m, FULL, END); });
+      if (unit === "hasenkasten") return hasenkasten(m, livery);
+      endShell(m, FULL, end);
+      m.scope("gangway", () => { gangway(m); endDoor(m, FULL, end); });
       tailLamps(m);
       drawGear(m);
-      cornerMarks(m, FULL, END);
+      cornerMarks(m, FULL, end);
     });
   });
   m.scope("right fittings", () => sideFittings(m, unit, livery, (s) => s));
@@ -546,7 +642,8 @@ export function silberling(unit: Unit, livery: Livery): MeshBuilder {
 
 /** The coach from afar (docs/models/lod.md): one shell in its bands, the window bands, the cab's own paint and glass. */
 export function silberlingFar(unit: Unit, livery: Livery): MeshBuilder {
-  const y = SILBERLING_LAYOUT[unit];
+  const y = silberlingLayout(unit, livery);
+  const painted = isPainted(livery) ? PAINT[livery] : null;
   const kk = unit === "karlsruher";
   const half: Pt[] = [[HALF, FOOT], [HALF, SEAM], [1.225, 3.545], [0.82, 3.85], [0.38, 4.01]];
   const nose: Pt[] = kk ? [[L - 0.5, HALF], [L - TIP, 1.05]] : [[L - FULL, HALF], [L - 0.15, 1.16]];
@@ -554,22 +651,24 @@ export function silberlingFar(unit: Unit, livery: Livery): MeshBuilder {
     name: "lod", section: [...half, ...[...half].reverse().map(([z, h]): Pt => [-z, h])],
     plan: [[0.15, 1.16], [FULL, HALF], ...nose],
     top: [[0.15, 3.8], [1.2, 4.01], ...(kk ? [[L - 1.5, 4.01], [L - 0.55, 3.65], [L - 0.4, SEAM], [L - TIP, 1.75]] : [[L - 1.2, 4.01], [L - 0.15, 3.8]]) as Pt[]],
-    bands: bandsOf(),
+    bands: bandsOf(livery),
   };
   const tab = volumeShell(v, { X });
   const row = (list: readonly Pt[], gap: number): LodRect[] => windowBands(list.map((w) => ({ u: [X(w[0]), X(w[1])] as const, y: ROW })), gap);
   const front = KK_FACES[livery].bands;
   const paint = kk ? front : [[FOOT, 1.1, "skirt"], [1.1, SEAM, "endSilver"]] as const;
-  const side = [...bandsOf(), [SEAM, 4.2, "roofG"]] as Array<[number, number, string]>;
-  const endBands = [[FOOT, 1.1, "skirt"], [1.1, SEAM, "endSilver"], [SEAM, 4.2, "roofG"]] as Array<[number, number, string]>;
-  const frontBands = [...paint, [SEAM, 4.2, "roofG"]] as Array<[number, number, string]>;
+  // from afar the shoulder's strip joins the band under it, and the thin line between them is left out
+  const over: Bands = painted ? [[SEAM, ...painted.shoulder], [painted.shoulder[0], 4.2, "roofG"]] : [[SEAM, 4.2, "roofG"]];
+  const side: Bands = livery === "trafficRed" ? [[FOOT, 1.1, "skirt"], [1.1, 1.33, "light"], [1.33, painted!.shoulder[0], "red"], over[1]!] : [...bandsOf(livery), ...over];
+  const endBands: Bands = painted ? [...painted.end, ...over] : [[FOOT, 1.1, "skirt"], [1.1, SEAM, "endSilver"], [SEAM, 4.2, "roofG"]];
+  const frontBands: Bands = painted && !kk ? [...endOf(livery, unit === "hasenkasten").bands] : [...(paint as Bands), [SEAM, 4.2, livery === "mint" ? "light" : "roofG"]];
   return fitLod({
-    palette: { ...PALETTE, trimCab: PALETTE.trim!, skirt: SKIRT[livery] },
+    palette: { ...PALETTE, ...LIVERY_PALETTE[livery], trimCab: PALETTE.trim!, skirt: SKIRT[livery] },
     shells: [{
       y0: tab.y0, hw: tab.hw, front: { ...tab.front, paint: frontBands }, rear: { ...tab.rear, paint: endBands },
       side, roof: "roofG",
       ...(kk && livery === "oceanBlue" ? { cabs: [{ x0: X(L - 2.75), x1: 1e3, side: frontBands }] } : {}),
-      sideWindows: row(y.windows, 0.9),
+      sideWindows: row([...y.windows, ...(y.fixed ?? [])], 0.9),
       endWindows: kk ? [{ u: [-0.9, 0.9], y: [2.2, 2.95], mat: LOD_GLASS, ends: [1] }] : unit === "hasenkasten" ? [{ u: [-1.08, 1.08], y: [2.13, 2.76], mat: LOD_GLASS, ends: [1] }] : [],
     }],
     parts: [
@@ -581,7 +680,7 @@ export function silberlingFar(unit: Unit, livery: Livery): MeshBuilder {
 
 export const SILBERLING_PARAMS: ParamSpec[] = [
   enumParam("unit", "Car", { bn: "Second class", abn: "First and second", hasenkasten: "Hasenkasten cab", karlsruher: "Karlsruhe cab" }),
-  enumParam("livery", "Livery", { silver: "Silver", oceanBlue: "Ocean blue" }),
+  enumParam("livery", "Livery", { silver: "Silver", oceanBlue: "Ocean blue", mint: "Mint", trafficRed: "Traffic red" }),
 ];
 const pick = (v?: ParamValues): [Unit, Livery] => { const p = resolveParams(SILBERLING_PARAMS, v); return [p.unit as Unit, p.livery as Livery]; };
 export function dbSilberling(v?: ParamValues): MeshBuilder { return silberling(...pick(v)); }
