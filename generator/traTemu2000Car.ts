@@ -131,8 +131,8 @@ function letters(text: string, h: number, w: number, gap: number, stroke: number
 const middle = (text: string, h: number, w: number, gap: number, stroke: number): Pt[] => letters(text, h, w, gap, stroke, -strokeWidth(text, w, gap) / 2);
 const tri = (p: readonly Pt[]): Pt[] => { const out: Pt[] = []; for (let i = 1; i + 1 < p.length; i++) out.push(p[0]!, p[i]!, p[i + 1]!); return out; };
 
-/** The railway's emblem: a ring broken at the top and across the middle, a rail's section standing in it. */
-function emblem(): Pt[] {
+/** The railway's emblem (the Taroko's too): a ring broken at the top and across the middle, a rail's section standing in it. */
+export function emblem(): Pt[] {
   const out: Pt[] = [], r = 0.2, w = 0.033, g = 0.018;
   const arc = (a0: number, a1: number, n: number): void => {
     for (let i = 0; i < n; i++) {
