@@ -406,6 +406,14 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-concorde": [
     { title: "Wikipedia: Concorde", url: "https://en.wikipedia.org/wiki/Concorde" },
     { title: "Wikimedia Commons: 02.03.69 1er vol de Concorde (1969) - 53Fi1931 - cropped.jpg", url: "https://commons.wikimedia.org/wiki/File:02.03.69_1er_vol_de_Concorde_(1969)_-_53Fi1931_-_cropped.jpg" },
+    { title: "Wikimedia Commons: British Airways Concorde G-BOAC 03.jpg", url: "https://commons.wikimedia.org/wiki/File:British_Airways_Concorde_G-BOAC_03.jpg" },
+    { title: "Wikimedia Commons: Concorde G-BOAB at Heathrow.jpg", url: "https://commons.wikimedia.org/wiki/File:Concorde_G-BOAB_at_Heathrow.jpg" },
+    { title: "Wikimedia Commons: Concorde Ramp.jpg", url: "https://commons.wikimedia.org/wiki/File:Concorde_Ramp.jpg" },
+    { title: "Wikimedia Commons: Concorde.highup.arp.750pix.jpg", url: "https://commons.wikimedia.org/wiki/File:Concorde.highup.arp.750pix.jpg" },
+    { title: "Wikimedia Commons: Sinsheim Auto & Technik Museum.jpg", url: "https://commons.wikimedia.org/wiki/File:Sinsheim_Auto_%26_Technik_Museum.jpg" },
+    { title: "Wikimedia Commons: ConcordeBG.jpg", url: "https://commons.wikimedia.org/wiki/File:ConcordeBG.jpg" },
+    { title: "Wikimedia Commons: Air France Concorde; F-BVFF@GVA;09.09.1995 (6083478845).jpg", url: "https://commons.wikimedia.org/wiki/File:Air_France_Concorde;_F-BVFF@GVA;09.09.1995_(6083478845).jpg" },
+    { title: "Wikimedia Commons: 215ey - Air France Concorde; F-BVFB@CDG;19.03.2003 (4708436781).jpg", url: "https://commons.wikimedia.org/wiki/File:215ey_-_Air_France_Concorde;_F-BVFB@CDG;19.03.2003_(4708436781).jpg" },
   ],
   "proc-vehicle-convair-880": [
     { title: "Wikipedia: Convair 880", url: "https://en.wikipedia.org/wiki/Convair_880" },
