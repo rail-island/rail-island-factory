@@ -842,6 +842,7 @@
     "proc-vehicle-swiss-standard-tram": 748,
     "proc-vehicle-sydney-leyland-atlantean": 518,
     "proc-vehicle-sydney-r-class": 815,
+    "proc-vehicle-taipei-c301": 945,
     "proc-vehicle-talgo-iii": 248,
     "proc-vehicle-tata-lpt": 434,
     "proc-vehicle-tata-starbus": 513,
@@ -5277,6 +5278,31 @@
       "proc-vehicle-sqns-container-wagon?": {
         "id": 1552,
         "size": 16
+      },
+      "proc-vehicle-taipei-c301?": {
+        "id": 1032,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-taipei-c301?formation=3 cars": {
+        "id": 1044,
+        "size": 9,
+        "page": 2
+      },
+      "proc-vehicle-taipei-c301?formation=6 cars": {
+        "id": 1053,
+        "size": 18,
+        "page": 2
+      },
+      "proc-vehicle-taipei-c301?unit=middleCar": {
+        "id": 1040,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-taipei-c301?unit=motorCar": {
+        "id": 1036,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-talgo-iii?": {
         "id": 8138,
