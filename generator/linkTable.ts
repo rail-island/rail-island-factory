@@ -196,6 +196,15 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia (zh): Taiwan Railway E1000", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B5E1000%E5%9E%8B%E9%9B%BB%E5%8A%9B%E6%A9%9F%E8%BB%8A" },
     { title: "Wikipedia (zh): push-pull Tze-Chiang", url: "https://zh.wikipedia.org/wiki/%E6%8E%A8%E6%8B%89%E5%BC%8F%E8%87%AA%E5%BC%B7%E8%99%9F" },
   ],
+  "proc-vehicle-tra-emu900": [
+    { title: "Wikipedia: EMU900 series", url: "https://en.wikipedia.org/wiki/Taiwan_Railways_EMU900_series" },
+    { title: "Wikipedia (zh): Taiwan Railway EMU900", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B5EMU900%E5%9E%8B%E9%9B%BB%E8%81%AF%E8%BB%8A" },
+    { title: "Wikimedia Commons: TRA ED902 1.jpg", url: "https://commons.wikimedia.org/wiki/File:TRA_ED902_1.jpg" },
+    { title: "Wikimedia Commons: TRA EM902 1.jpg", url: "https://commons.wikimedia.org/wiki/File:TRA_EM902_1.jpg" },
+    { title: "Wikimedia Commons: TRA EP902 1.jpg", url: "https://commons.wikimedia.org/wiki/File:TRA_EP902_1.jpg" },
+    { title: "Wikimedia Commons: TRA ED9092 at Platform 2B, Baifu Station 20220313.jpg", url: "https://commons.wikimedia.org/wiki/File:TRA_ED9092_at_Platform_2B,_Baifu_Station_20220313.jpg" },
+    { title: "Wikimedia Commons: TRA ED903 EMC603 at Shulin Station 20210828.jpg", url: "https://commons.wikimedia.org/wiki/File:TRA_ED903_EMC603_at_Shulin_Station_20210828.jpg" },
+  ],
   "proc-vehicle-tra-emu3000": [
     { title: "Wikipedia: EMU3000 series", url: "https://en.wikipedia.org/wiki/EMU3000_series" },
     { title: "Wikipedia (zh): Taiwan Railway EMU3000", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B5EMU3000%E5%9E%8B%E9%9B%BB%E8%81%AF%E8%BB%8A" },

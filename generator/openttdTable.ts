@@ -414,6 +414,11 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     formations: [formation("5 cars", {}, { unit: "motorCar" }, { unit: "middleCar" }, { unit: "middleCar" }, [{ unit: "drivingTrailer" }, "turned"])],
   }),
   "proc-vehicle-tra-e1000": series(0, 52, ELRL, { cars: 8 }),
+  "proc-vehicle-tra-emu900": pax(30, ELRL, {
+    variants: [at({ unit: "middleCar" }, { capacity: 44 }), at({ unit: "pantographCar" }, { capacity: 54 })],
+    presets: presets(...each("unit", "middleCar", "pantographCar")),
+    formations: [formation("6 cars", {}, { unit: "middleCar" }, { unit: "pantographCar" }, { unit: "middleCar" }, { unit: "middleCar" }, [{}, "turned"])],
+  }),
   "proc-vehicle-tra-emu3000": pax(40, ELRL, {
     variants: [at({ unit: "middleCar" }, { capacity: 52 }), at({ unit: "pantographCar" }, { capacity: 38 }), at({ unit: "businessClass" }, { capacity: 30 })],
     presets: presets(...each("unit", "middleCar", "pantographCar", "businessClass"), ...each("livery", "blue")),
