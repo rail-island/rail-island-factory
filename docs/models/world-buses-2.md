@@ -119,8 +119,8 @@ Fourth batch, `worldBuses4.ts`:
 
 Every parameter of the batches is a finish (`finishParams`): it changes colours only, never
 the geometry, and each non-default value is an OpenTTD preset - except the Irisbus Citelis's,
-the SOR CN 12's and the SOR NS's `length` and `fuel`, the TEDOM C 12's `fuel` and the Irisbus
-Crossway LE's `version` and `livery`, whose lettering and bands differ by operator (below).
+the SOR CN 12's and the SOR NS's `length` and `fuel`, the TEDOM C 12's `fuel`, the TEDOM Kronos
+123's `fuel` and `livery` (BusLine's bus has two doors), and the Irisbus Crossway LE's `version` and `livery`, whose lettering and bands differ by operator (below).
 
 - **Irisbus Citelis**: `length` (title "Length") `12` ("12M", 11.99 m, three
   doors) or `18` ("18M", 17.83 m, articulated with one joint behind the middle axle, four
