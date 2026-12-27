@@ -617,3 +617,7 @@ Held by `test/face-cr-blue-arrow.test.ts`; listed in [china-units-3.md](china-un
 - **Cars**: twenty windows in car 10, eighteen in car 9, seventeen farther apart and one door a side in car 6.
 - **Roof**: two dark walkways; on cars 4 and 9 a single-arm pantograph between tall shields, long covers before and behind.
 - **Differs**: 3.25 m wide, not 3.38 (the gauge); car 6's side is inferred from its published seat pitch.
+
+## TRA TEMU2000 Puyuma (`tra-temu2000`)
+
+Held by `test/face-tra-temu2000.test.ts`; listed in [tra-temu2000.md](tra-temu2000.md#the-nose).

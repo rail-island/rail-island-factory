@@ -139,6 +139,7 @@ import { US_FREIGHT } from "./usFreight.ts";
 import { SHINKANSEN_DESIGNS } from "./shinkansen.ts";
 import { THSR_DESIGNS } from "./thsr700t.ts";
 import { JP_EMUS } from "./jpEmus.ts";
+import { TRA_TEMU2000_DESIGNS } from "./traTemu2000.ts";
 import { JNR_LOCOS } from "./jpLocos.ts";
 import { TRA_STEAM } from "./traDt650.ts";
 import { ALISHAN_LOCOS } from "./alishanShay.ts";
@@ -326,6 +327,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: SHINKANSEN_DESIGNS, source: "shinkansen.ts", meta: "vehicles" },
   { designs: THSR_DESIGNS, source: "thsr700t.ts", meta: "vehicles" },
   { designs: JP_EMUS, source: "jpEmus.ts", meta: "vehicles" },
+  { designs: TRA_TEMU2000_DESIGNS, source: "traTemu2000.ts", meta: "vehicles" },
   { designs: JNR_LOCOS, source: "jpLocos.ts", meta: "vehicles" },
   { designs: TRA_STEAM, source: "traDt650.ts", meta: "vehicles" },
   { designs: ALISHAN_LOCOS, source: "alishanShay.ts", meta: "vehicles" },

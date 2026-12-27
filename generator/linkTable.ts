@@ -166,6 +166,9 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-jr-e235": [
     { title: "Wikipedia: E235 series", url: "https://en.wikipedia.org/wiki/E235_series" },
   ],
+  "proc-vehicle-tra-temu2000": [
+    { title: "Wikipedia: Puyuma Express", url: "https://en.wikipedia.org/wiki/Puyuma_Express" },
+  ],
   "proc-vehicle-jr-e259": [
     { title: "Wikipedia: E259 series", url: "https://en.wikipedia.org/wiki/E259_series" },
   ],

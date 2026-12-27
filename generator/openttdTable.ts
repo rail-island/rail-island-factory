@@ -396,6 +396,11 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     presets: presets({ unit: "middleCar" }, { livery: "original" }),
     formations: [formation("6 cars", {}, { unit: "middleCar" }, { unit: "middleCar" }, { unit: "middleCar" }, { unit: "middleCar" }, [{}, "turned"])],
   }),
+  "proc-vehicle-tra-temu2000": pax(34, ELRL, {
+    variants: [at({ unit: "middleCar" }, { capacity: 52 }), at({ unit: "pantographCar" }, { capacity: 48 })],
+    presets: presets(...each("unit", "middleCar", "pantographCar")),
+    formations: [formation("8 cars", {}, { unit: "middleCar" }, { unit: "pantographCar" }, { unit: "middleCar" }, [{ unit: "middleCar" }, "turned"], [{ unit: "pantographCar" }, "turned"], [{ unit: "middleCar" }, "turned"], [{}, "turned"])],
+  }),
   "proc-vehicle-jnr-485": pax(48, ELRL, {
     variants: [at({ unit: "middleCar" }, { capacity: 64 })],
     presets: presets({ unit: "middleCar" }, { livery: "kyushu" }),
