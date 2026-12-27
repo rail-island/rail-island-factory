@@ -68,6 +68,7 @@
 | [models/tra-emu500.md](models/tra-emu500.md) | Taiwan Railway's EMU500, the stainless commuter train of 1995: the front with its standing gangway frame, the four kinds of car, the two-leaf doors, roofs, figures and tests |
 | [models/tra-emu900.md](models/tra-emu900.md) | Taiwan Railway's EMU900: the measured nose with its light strip, the cars of set EMU902, short trains, what differs and tests |
 | [models/tra-emu3000.md](models/tra-emu3000.md) | Taiwan Railway's EMU3000: the nose on two grids, the five kinds of car, the two strip colours, the short trains and tests |
+| [models/tra-emu800.md](models/tra-emu800.md) | Taiwan Railway's EMU800 commuter unit: cars and trains, the smiling nose, stripes, bogies, what differs |
 | [models/jp-emus.md](models/jp-emus.md) | the Japanese conventional-line units E235, 103, Romancecar GSE, Hinotori, E259, 485 and Hankyu 9000 on the series kit: commuter doors, flat cabs, liveries and tests |
 | [models/jnr-locos.md](models/jnr-locos.md) | the JNR C62 and D51 steam engines, the EF66 electric, the DD51 diesel, the Blue Train 24-series coach and Taiwan's DT650: kits, variants and tests |
 | [models/tra-temu1000.md](models/tra-temu1000.md) | Taiwan Railway's TEMU1000 Taroko: cars and trains, the measured nose, the stripe, roof, tilting bogies, what differs |

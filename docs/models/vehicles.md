@@ -63,6 +63,7 @@ how to add one.
 | `proc-vehicle-tra-dr1000` | TRA DR1000 | Taiwan's single diesel railcar of the branch lines (`traDr1000.ts`), a cab at each end, one with the gangway hood. See [tra-dr1000.md](tra-dr1000.md) |
 | `proc-vehicle-tra-emu900` | TRA EMU900 | Taiwan Railway's commuter set on the series kit (`traEmu900.ts`): end, middle and pantograph car and a train of 3 - 8 cars. See [tra-emu900.md](tra-emu900.md) |
 | `proc-vehicle-tra-emu3000` | TRA EMU3000 | Taiwan Railway's limited express on the series kit (`traEmu3000.ts`): end, middle, pantograph and business car and a train of 3 - 8 cars, two strip colours. See [tra-emu3000.md](tra-emu3000.md) |
+| `proc-vehicle-tra-emu800` | TRA EMU800 | Taiwan Railway's smiling commuter unit on the series kit (`traEmu800.ts`): end, motor and pantograph car, train of 3 - 8 cars. See [tra-emu800.md](tra-emu800.md) |
 | `proc-vehicle-jnr-c62`, `-jnr-d51`, `-jnr-ef66`, `-jnr-dd51`, `-blue-train-24` | JNR C62, D51, EF66, DD51, Blue Train 24 series | JNR locomotives and the Blue Train coach (`jpLocos.ts`). See [jnr-locos.md](jnr-locos.md) |
 | `proc-vehicle-tra-ct270` | TRA CT270 | Taiwan's C57, CT273 of Changhua: `unit` locomotive or tender; barred pilot, six door clamps, folded deflector tops, cooler pipes on both flanks. See [jnr-locos.md](jnr-locos.md) |
 | `proc-vehicle-tra-dt650` | TRA DT650 | Taiwan's D51, DT668 of Changhua: `unit` locomotive or tender; barred pilot, six door clamps, white-edged deflectors, high coal sides. See [jnr-locos.md](jnr-locos.md) |

@@ -234,6 +234,10 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: TRA ED9092 at Platform 2B, Baifu Station 20220313.jpg", url: "https://commons.wikimedia.org/wiki/File:TRA_ED9092_at_Platform_2B,_Baifu_Station_20220313.jpg" },
     { title: "Wikimedia Commons: TRA ED903 EMC603 at Shulin Station 20210828.jpg", url: "https://commons.wikimedia.org/wiki/File:TRA_ED903_EMC603_at_Shulin_Station_20210828.jpg" },
   ],
+  "proc-vehicle-tra-emu800": [
+    { title: "Wikipedia: EMU800 series", url: "https://en.wikipedia.org/wiki/EMU800_series" },
+    { title: "Wikipedia (zh): Taiwan Railway EMU800", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B5EMU800%E5%9E%8B%E9%9B%BB%E8%81%AF%E8%BB%8A" },
+  ],
   "proc-vehicle-tra-emu3000": [
     { title: "Wikipedia: EMU3000 series", url: "https://en.wikipedia.org/wiki/EMU3000_series" },
     { title: "Wikipedia (zh): Taiwan Railway EMU3000", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B5EMU3000%E5%9E%8B%E9%9B%BB%E8%81%AF%E8%BB%8A" },

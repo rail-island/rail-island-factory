@@ -721,3 +721,7 @@ square on, cameras fitted to three three-quarter views); the document is [tra-em
   long pale air conditioners a car, sloped ahead; the dome 0.26 m above the roof, sinking into it.
 - **Rear**: pale shields beside the gangway, louvred at their feet; a small toilet window and the round TRA emblem.
 - **Differs**: the bogie is the E259's with lighter paint; the roof gear and the underfloor equipment are simplified.
+
+## TRA EMU800 (`tra-emu800`)
+
+Held by `test/face-tra-emu800.test.ts`; listed in [tra-emu800.md](tra-emu800.md#the-nose).
