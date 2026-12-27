@@ -29,23 +29,23 @@ export const CROWN = 3.35;
 export const JOIN = 0.38;
 export const REACH = 0.25;
 
-type At = (d: number, y: number, lat: number) => Vec3;
+export type At = (d: number, y: number, lat: number) => Vec3;
 /** Model points off the face's tip plane. */
-const placed = (n: CabNose): At => (d, y, lat) => [n.s.e * (n.s.xTip - d), y, -n.s.e * lat];
-const sorted = (ys: readonly number[]): number[] => [...new Set(ys)].sort((a, b) => a - b);
-const fan = (p: readonly Pt[]): Pt[] => { const out: Pt[] = []; for (let i = 1; i + 1 < p.length; i++) out.push(p[0]!, p[i]!, p[i + 1]!); return out; };
-const rect = (a: number, e: number, y0: number, y1: number): Pt[] => [[a, y0], [e, y0], [e, y1], [a, y1]];
-const rounded = (a: number, e: number, y0: number, y1: number, r: number): Pt[] => roundedOutline(a, e, y0, y1, r);
-const grown = (r: FaceRect, by: number, mat: string): FaceRect => ({ lat: [r.lat[0] - by, r.lat[1] + by], y: [r.y[0] - by, r.y[1] + by], r: r.r + by, mat });
+export const placed = (n: CabNose): At => (d, y, lat) => [n.s.e * (n.s.xTip - d), y, -n.s.e * lat];
+export const sorted = (ys: readonly number[]): number[] => [...new Set(ys)].sort((a, b) => a - b);
+export const fan = (p: readonly Pt[]): Pt[] => { const out: Pt[] = []; for (let i = 1; i + 1 < p.length; i++) out.push(p[0]!, p[i]!, p[i + 1]!); return out; };
+export const rect = (a: number, e: number, y0: number, y1: number): Pt[] => [[a, y0], [e, y0], [e, y1], [a, y1]];
+export const rounded = (a: number, e: number, y0: number, y1: number, r: number): Pt[] => roundedOutline(a, e, y0, y1, r);
+export const grown = (r: FaceRect, by: number, mat: string): FaceRect => ({ lat: [r.lat[0] - by, r.lat[1] + by], y: [r.y[0] - by, r.y[1] + by], r: r.r + by, mat });
 
 /** Lettering on the skin, from lat a, its foot at y. */
-function text(n: CabNose, mat: string, t: string, a: number, y: number, h: number, w: number, stroke: number, proud: number): void {
+export function text(n: CabNose, mat: string, t: string, a: number, y: number, h: number, w: number, stroke: number, proud: number): void {
   n.decal(mat, strokeText(t, a, y, h, w, w * 0.28, false, stroke), proud);
 }
 const widthOf = (t: string, w: number): number => strokeWidth(t, w, w * 0.28);
 
 /** The Hochbahn's emblem: the castle with H H over A, about (lat, y), `r` its ring's radius. */
-function emblem(n: CabNose, lat: number, y: number, r: number, castle: string, gate: string, proud: number): void {
+export function emblem(n: CabNose, lat: number, y: number, r: number, castle: string, gate: string, proud: number): void {
   const at = (p: readonly Pt[]): Pt[] => p.map(([u, v]): Pt => [lat + u * r, y + v * r]);
   const box = (a: number, e: number, y0: number, y1: number): Pt[] => fan(at(rect(a, e, y0, y1)));
   n.decal(castle, [
@@ -60,14 +60,14 @@ function emblem(n: CabNose, lat: number, y: number, r: number, castle: string, g
   ], proud + 0.003);
 }
 /** A thin ring on the skin. */
-function ring(n: CabNose, mat: string, lat: number, y: number, r0: number, r1: number, proud: number): void {
+export function ring(n: CabNose, mat: string, lat: number, y: number, r0: number, r1: number, proud: number): void {
   const k = 20, tris: Pt[] = [];
   const at = (i: number, r: number): Pt => [lat + r * Math.cos((2 * Math.PI * i) / k), y + r * Math.sin((2 * Math.PI * i) / k)];
   for (let i = 0; i < k; i++) tris.push(at(i, r0), at(i, r1), at(i + 1, r1), at(i, r0), at(i + 1, r1), at(i + 1, r0));
   n.decal(mat, tris, proud);
 }
 /** The HVV's mark: the bent line and its letters. */
-function hvv(n: CabNose, line: string, letters: string, a: number, y: number, proud: number): void {
+export function hvv(n: CabNose, line: string, letters: string, a: number, y: number, proud: number): void {
   n.decal(line, [...fan(rect(a, a + 0.17, y, y + 0.012)), ...fan([[a + 0.155, y], [a + 0.175, y], [a + 0.225, y + 0.09], [a + 0.205, y + 0.09]]), ...fan(rect(a + 0.21, a + 0.4, y + 0.08, y + 0.092))], proud);
   text(n, letters, "HVV", a + 0.225, y + 0.006, 0.062, 0.044, 0.013, proud);
 }
@@ -98,8 +98,8 @@ function bar(m: MeshBuilder, mat: string, P: At, section: ReadonlyArray<readonly
 
 /** The ribbed bumper: a dark bar `hw` wide each side with four ribs standing out of it. */
 export const BUMPER = { hw: 0.9, y: [0.885, 1.045] as const, proud: 0.12 };
-function bumper(m: MeshBuilder, P: At, rib: string, groove: string, hw: number, y0: number, y1: number): void {
-  const p = BUMPER.proud, k = 4, h = (y1 - y0) / k;
+export function bumper(m: MeshBuilder, P: At, rib: string, groove: string, hw: number, y0: number, y1: number, proud = BUMPER.proud): void {
+  const p = proud, k = 4, h = (y1 - y0) / k;
   bar(m, groove, P, [[0.06, y0 + 0.004, hw + 0.04], [-p + 0.035, y0 + 0.004, hw - 0.03], [-p + 0.035, y1 - 0.004, hw - 0.03], [0.06, y1 - 0.004, hw + 0.04]]);
   for (let i = 0; i < k; i++) {
     const a = y0 + i * h;
@@ -156,7 +156,7 @@ function ledge(m: MeshBuilder, n: CabNose, P: At): void {
 }
 
 /** The sign's text beside the line's coloured box. */
-function sign(n: CabNose, r: FaceRect, line: string, box: string, digits: string, dest: string, ink: string, width: number, proud = 0): void {
+export function sign(n: CabNose, r: FaceRect, line: string, box: string, digits: string, dest: string, ink: string, width: number, proud = 0): void {
   const [a, e] = r.lat, h = (r.y[1] - r.y[0]) * 0.62, y = (r.y[0] + r.y[1] - h) / 2, b = 0.24;
   n.decal(box, fan(rect(a + 0.05, a + 0.05 + b, r.y[0] + 0.006, r.y[1] - 0.006)), proud + 0.006);
   text(n, digits, line, a + 0.05 + (b - widthOf(line, 0.075)) / 2, y, h, 0.075, 0.017, proud + 0.01);
@@ -202,7 +202,7 @@ export function dt3OldFace(): SeriesCabFace {
 }
 
 /** A wiper: its spindle's box, the arm and the blade over the glass. */
-function wiper(m: MeshBuilder, P: At, a: number, y0: number, b: number, y1: number, d1: number): void {
+export function wiper(m: MeshBuilder, P: At, a: number, y0: number, b: number, y1: number, d1: number): void {
   const mid: Pt = [a + (b - a) * 0.45, y0 + (y1 - y0) * 0.45];
   m.rod("wiperArm", P(-0.03, y0, a), P(-0.045 + d1 * 0.5, mid[1], mid[0]), 0.013, 5);
   m.rod("rubber", P(-0.035 + d1 * 0.4, mid[1] - (y1 - y0) * 0.1, mid[0] - (b - a) * 0.1), P(-0.03 + d1, y1, b), 0.01, 5);
@@ -210,7 +210,8 @@ function wiper(m: MeshBuilder, P: At, a: number, y0: number, b: number, y1: numb
 }
 
 /** The Scharfenberg coupler: its head 0.25 m ahead of the tip, the cable boxes at its foot; the dark aprons beside it. */
-function underFront(m: MeshBuilder, P: At): void {
+export function underFront(m: MeshBuilder, P: At): void { couplerHead(m, P); aprons(m, P); }
+export function couplerHead(m: MeshBuilder, P: At): void {
   m.scope("coupler", () => {
     const f = -REACH, face = (mat: string, o: readonly Pt[], d0: number, d1: number): void => {
       const a = P(d0, 0, 0), b = P(d1, 0, 0);
@@ -236,6 +237,8 @@ function underFront(m: MeshBuilder, P: At): void {
     const hose: Vec3[] = [P(-0.13, 0.97, 0.06), P(-0.17, 0.88, 0.05), P(f + 0.08, 0.79, 0.02)];
     for (let i = 0; i + 1 < hose.length; i++) m.rod("rubber", hose[i]!, hose[i + 1]!, 0.013, 5);
   });
+}
+function aprons(m: MeshBuilder, P: At): void {
   m.scope("aprons", () => {
     // two dark plates under the front's corners, stepped down beside the coupler
     for (const s of [-1, 1]) {

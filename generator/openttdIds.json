@@ -365,6 +365,7 @@
     "proc-vehicle-helsinki-valmet": 777,
     "proc-vehicle-hess-lightram": 496,
     "proc-vehicle-heuliez-gx337": 459,
+    "proc-vehicle-hha-dt2": 930,
     "proc-vehicle-hha-dt3": 895,
     "proc-vehicle-hha-dt4": 901,
     "proc-vehicle-hino-300": 424,
@@ -872,8 +873,22 @@
     "proc-vehicle-toronto-flexity": 791,
     "proc-vehicle-toyama-portram": 804,
     "proc-vehicle-toyota-coaster": 486,
+    "proc-vehicle-tra-blue-coach": 934,
+    "proc-vehicle-tra-chu-kuang": 940,
+    "proc-vehicle-tra-ct270": 943,
+    "proc-vehicle-tra-dr1000": 939,
+    "proc-vehicle-tra-dr2700": 933,
     "proc-vehicle-tra-dt650": 928,
+    "proc-vehicle-tra-e1000": 937,
+    "proc-vehicle-tra-e200": 944,
+    "proc-vehicle-tra-emu100": 936,
     "proc-vehicle-tra-emu3000": 927,
+    "proc-vehicle-tra-emu500": 938,
+    "proc-vehicle-tra-emu800": 932,
+    "proc-vehicle-tra-emu900": 935,
+    "proc-vehicle-tra-r100": 942,
+    "proc-vehicle-tra-r20": 941,
+    "proc-vehicle-tra-temu1000": 931,
     "proc-vehicle-tra-temu2000": 926,
     "proc-vehicle-translohr": 758,
     "proc-vehicle-transmilenio": 502,
@@ -3118,6 +3133,16 @@
         "id": 5746,
         "size": 6
       },
+      "proc-vehicle-hha-dt2?": {
+        "id": 762,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-hha-dt2?formation=2 cars": {
+        "id": 766,
+        "size": 4,
+        "page": 2
+      },
       "proc-vehicle-hha-dt3?": {
         "id": 12198,
         "size": 4
@@ -5342,6 +5367,66 @@
         "size": 4,
         "page": 2
       },
+      "proc-vehicle-tra-blue-coach?": {
+        "id": 859,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-blue-coach?unit=spk32700": {
+        "id": 863,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-chu-kuang?": {
+        "id": 988,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-chu-kuang?car=foldingDoors": {
+        "id": 992,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-chu-kuang?car=generatorVan": {
+        "id": 996,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-ct270?": {
+        "id": 1008,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-ct270?formation=with tender": {
+        "id": 1016,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-ct270?unit=tender": {
+        "id": 1012,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-dr1000?": {
+        "id": 984,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-dr2700?": {
+        "id": 842,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-dr2700?formation=3 cars": {
+        "id": 850,
+        "size": 9,
+        "page": 2
+      },
+      "proc-vehicle-tra-dr2700?unit=trailer": {
+        "id": 846,
+        "size": 4,
+        "page": 2
+      },
       "proc-vehicle-tra-dt650?": {
         "id": 746,
         "size": 4,
@@ -5354,6 +5439,61 @@
       },
       "proc-vehicle-tra-dt650?unit=tender": {
         "id": 750,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-e1000?": {
+        "id": 928,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-e1000?formation=8 cars": {
+        "id": 936,
+        "size": 24,
+        "page": 2
+      },
+      "proc-vehicle-tra-e1000?unit=middleCar": {
+        "id": 932,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-e200?": {
+        "id": 1020,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-e200?series=e300": {
+        "id": 1024,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-e200?series=e400": {
+        "id": 1028,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu100?": {
+        "id": 897,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu100?formation=5 cars": {
+        "id": 913,
+        "size": 15,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu100?unit=drivingTrailer": {
+        "id": 909,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu100?unit=middleCar": {
+        "id": 905,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu100?unit=motorCar": {
+        "id": 901,
         "size": 4,
         "page": 2
       },
@@ -5384,6 +5524,96 @@
       },
       "proc-vehicle-tra-emu3000?unit=pantographCar": {
         "id": 716,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu500?": {
+        "id": 960,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu500?formation=4 cars": {
+        "id": 972,
+        "size": 12,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu500?unit=middleCar": {
+        "id": 968,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu500?unit=pantographCar": {
+        "id": 964,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu800?": {
+        "id": 806,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu800?formation=8 cars": {
+        "id": 818,
+        "size": 24,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu800?unit=middleCar": {
+        "id": 810,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu800?unit=pantographCar": {
+        "id": 814,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu900?": {
+        "id": 867,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu900?formation=6 cars": {
+        "id": 879,
+        "size": 18,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu900?unit=middleCar": {
+        "id": 871,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu900?unit=pantographCar": {
+        "id": 875,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-r100?": {
+        "id": 1004,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-r20?": {
+        "id": 1000,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-temu1000?": {
+        "id": 770,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-temu1000?formation=8 cars": {
+        "id": 782,
+        "size": 24,
+        "page": 2
+      },
+      "proc-vehicle-tra-temu1000?unit=middleCar": {
+        "id": 774,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-temu1000?unit=pantographCar": {
+        "id": 778,
         "size": 4,
         "page": 2
       },
