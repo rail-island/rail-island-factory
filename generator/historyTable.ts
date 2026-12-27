@@ -1318,6 +1318,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (slanted screen over a black hood, white and blue sweeps, doors on one side, single axles)." },
     { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length and the figures to the published ones (36 m, 39.2 t, 625 kW, 70 km/h)." },
   ],
+  "proc-vehicle-yutong-u10": [
+    { date: "2026-12-25", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Yutong U10 bus in the liveries of MobiCascais, Carris and Monbus." },
+  ],
   "proc-woods-hazel-woodland-edge": [
     { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "Fit its trees' solid crowns to the new leafy ones: a few percent smaller or larger." },
   ],

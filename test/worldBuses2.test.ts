@@ -28,9 +28,9 @@ const span = (ts: readonly Tri[], axis: number): [number, number] => {
 };
 
 describe("the later world buses", () => {
-  it("are 78 designs in the catalog's buses besides the camello, each with its OpenTTD entry", () => {
-    expect(LATER).toHaveLength(78);
-    expect(new Set(LATER.map((b) => b.id)).size).toBe(78);
+  it("are 79 designs in the catalog's buses besides the camello, each with its OpenTTD entry", () => {
+    expect(LATER).toHaveLength(79);
+    expect(new Set(LATER.map((b) => b.id)).size).toBe(79);
     for (const b of LATER) {
       const id = proceduralId(b.id);
       expect(DESIGNS.has(id), id).toBe(true);

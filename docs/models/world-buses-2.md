@@ -98,6 +98,7 @@ Fourth batch, `worldBuses4.ts`:
 | `veh-hyundai-elec-city` | Hyundai Elec City | city | 11 x 2.49 x 3 | 2.5 / 7.6 | 2 | 2017 / 70 | 2,796 |
 | `veh-daewoo-bs106` | Daewoo BS106 | city | 11 x 2.49 x 3.1 | 2.4 / 8 | 2 | 1991 / 70 | 2,952 |
 | `veh-yutong-e12` | Yutong E12 | city | 12 x 2.55 x 3 | 2.6 / 8.6 | 2 | 2016 / 80 | 2,808 |
+| `veh-yutong-u10` | Yutong U10 | city | 10.57 x 2.55 x 3.19 | 2.75 / 7.15 | 3 | 2023 / 81 | 9,624-9,936 |
 | `veh-king-long-coach` | King Long XMQ6127 | coach | 12 x 2.55 x 3.7 | 2.6 / 8.6 | 2 | 2010 / 53 | 2,672 |
 | `veh-dennis-trident-hk` | Dennis Trident | double | 12 x 2.5 x 4.4 | 2.5 / 8.55 / 9.9 | 2 | 1997 / 130 | 3,794 |
 | `veh-singapore-double-deck` | MAN A95 | double | 11.97 x 2.55 x 4.2 | 2.6 / 8.3 / 9.65 | 2 | 2015 / 131 | 3,790 |

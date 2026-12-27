@@ -119,6 +119,7 @@ export const SOUND_TABLE: Readonly<Record<string, DeclaredSounds>> = {
   "proc-vehicle-hess-lightram": { sounds: { engine: { id: "electric-engine-converter" } } },
   "proc-vehicle-proterra-catalyst": { sounds: { engine: { id: "electric-engine-converter" } } },
   "proc-vehicle-hyundai-elec-city": { sounds: { engine: { id: "electric-engine-converter" } } },
+  "proc-vehicle-yutong-u10": { sounds: { engine: { id: "electric-engine-converter" } } },
   "proc-vehicle-yutong-e12": { sounds: { engine: { id: "electric-engine-converter" } } },
   // The world trams (worldTramsWorld.ts): every tram rings the derived tram bell; the
   // steam tram's engine whistles and beats like a small locomotive, its trailer is silent.
