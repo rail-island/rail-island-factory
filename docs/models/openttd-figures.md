@@ -122,6 +122,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `emd-f7` | EMD F7 | train RAIL | 1949 | 0 PASS | 72 / 32 | 4 | A-B, A-B-B-A |
 | `ge-p42dc` | GE P42DC Genesis | train RAIL | 1996 | 0 PASS | 135 / 73 | 3 | - |
 | `siemens-alc42` | Siemens ALC-42 Charger | train RAIL | 2022 | 0 PASS | 139 / 73 | 2 | - |
+| `ge-v8` | GE 2-C+C-2 V8 | train ELRL | 1940 | 0 PASS | 120 / 67 | 2 | - |
 | `prr-gg1` | PRR GG1 | train ELRL | 1935 | 0 PASS | 138 / 79 | 3 | - |
 | `amtrak-superliner` | Amtrak Superliner | train RAIL | 1979 | 74 PASS | 51 / 14 | 2 | - |
 | `amtrak-acela` | Acela Express | train ELRL | 2000 | 0 PASS | 183 / 102 | 4 | 8 cars |
