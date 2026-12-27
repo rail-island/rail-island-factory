@@ -105,6 +105,15 @@ seen only from the side. Simplified: the doors open on the right alone, with dar
   side's window count is read off Toronto 4500; the interurban cars' roof lamp is left out. Toronto and
   Philadelphia are colours on this body.
 
+## lisbon-articulado
+
+`generator/tramLisbonArticulado.ts`, `test/face-lisbon-articulado.test.ts`; Carris 502 on route 15E, in yellow, white and grey.
+
+- **Front and tail** (one shape): a tall, nearly flat screen (0.83-2.62 m, leaning back 0.4 m) in a yellow frame, two framed lamp units (white inside, red outside) in the black panel at its foot; Carris's white and blue rings and "502" on the yellow under it; a jutting grey bumper in three parts; the pale roof rolled down over the yellow brow, two aerials in a V. The front adds "15 ALGES", two crossed-in wipers and one mirror on a yellow arm, on the doors' side only; the tail shows "15".
+- **Side**: a cab window with a raked front edge and a foot falling toward the front; white cornice over the windows, starting behind the yellow cab; four yellow two-leaf doors with narrow lights on the right, five panes an end section on the blind left; a small side display in the cornice of the short middle section; the grey skirt covers the wheels.
+- **Measured** on a true side view (0323) by a projective fit to the published 24.02 m, on 502 head-on (108 px/m), 509 and 501 for the doors.
+- **Differs**: standard-gauge wheelsets under the real car's 900 mm gauge; the height (3.2 m) follows Valencia's sister class; the roof boxes are plain; the middle bogie turns, the real one hardly does; the certification marks are plain rings, and the maker's plate, the accent of Alges and all advertising are left out.
+
 ## porto-eurotram
 
 `generator/tramPortoEurotram.ts`, `test/face-porto-eurotram.test.ts`; MP 006 in Metro do Porto's yellow, silver and black.

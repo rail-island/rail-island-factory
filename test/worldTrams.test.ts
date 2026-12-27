@@ -27,7 +27,7 @@ const span = (ts: readonly Tri[], axis: number): [number, number] => {
 
 describe("the world trams", () => {
   it("are the list's 99 designs (the horse tram moved to the animal-drawn trams) and the Porto Eurotram in the catalog's trams, each with its OpenTTD entry", () => {
-    expect(WORLD_TRAM_SPECS).toHaveLength(100);
+    expect(WORLD_TRAM_SPECS).toHaveLength(101);
     for (const t of WORLD_TRAM_SPECS) {
       const id = proceduralId(t.id);
       const d = DESIGNS.get(id);
