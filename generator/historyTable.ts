@@ -786,6 +786,12 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-tra-emu3000": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build the most iconic trains of Taiwan from photographs: the EMU3000 intercity train, with its black canopy, four kinds of car, two strip colours and trains of three to eight cars." },
   ],
+  "proc-vehicle-tra-r100": [
+    { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the orange R100 diesel locomotive with its low pointed nose and white V." },
+  ],
+  "proc-vehicle-tra-r20": [
+    { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the orange R20 diesel locomotive with its full-height short hood and white V." },
+  ],
   "proc-vehicle-tra-temu1000": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the tilting Taroko express with its rounded white nose and curving orange stripe, three kinds of car and trains of three to eight cars." },
   ],
