@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import type { CatalogRecord } from "../src/catalogQuery";
 import { catalogRecord, metaEntry } from "../generator/catalog";
 import { checkOpenttdProperties, type ProceduralDesign } from "../generator/design";
-import { ALL_VEHICLES, DESIGNS } from "../generator/generate";
+import { ALL_VEHICLES, checkOpenttdDesign, DESIGNS } from "../generator/generate";
 import { tarStore } from "../src/tar";
 import { downsamplePremultiplied, flipRows, unpremultiply, zoomImages } from "../src/openttd/pixels";
 import { HEADINGS, RENDER_ZOOM, TRAM_LANE_SHIFT, applyMatrix, spriteAnchor, spriteViews, vehicleScale, type ModelBox } from "../src/openttd/projection";
@@ -340,6 +340,15 @@ describe("the openttd block in the build", () => {
     const declared = ALL_VEHICLES.filter((d) => d.openttd);
     expect(declared.length).toBeGreaterThan(0);
     for (const d of declared) expect(() => checkOpenttdProperties(d, true)).not.toThrow();
+  });
+
+  // The Alishan Shay stated no presets: every suite passed and only the whole catalog build refused it.
+  it("passes the build's own check on every vehicle, its presets and required facts included", () => {
+    const carLength = () => 1; // the build measures the models; short here, so that no reserved id block is too small
+    const refused = ALL_VEHICLES.flatMap((d) => {
+      try { checkOpenttdDesign(d, carLength); return []; } catch (e) { return [(e as Error).message]; }
+    });
+    expect(refused).toEqual([]);
   });
 
   it("reaches the site's catalog record but not the game's meta entry", () => {
