@@ -797,6 +797,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-lner-a3": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with its own boiler, cab, running gear and tender." },
+    { date: "2026-12-27", kind: "changed", by: "Claude Opus 5.6", prompt: "Add more liveries of Flying Scotsman, a choice of tenders and a feature of its own such as the train headboard." },
   ],
   "proc-vehicle-lner-a4": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with the streamlined wedge casing, its valances and the right tender of each engine." },

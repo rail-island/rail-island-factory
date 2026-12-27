@@ -54,7 +54,7 @@ export const WORLD_STEAM: Record<string, SteamDesign> = {
   "proc-vehicle-lner-a4": { base: { ...UK, title: "LNER A4", lead: 2, coupled: 3, trail: 1, leadD: 0.97, coupledD: 2.03, trailD: 1.17, boilerR: 0.85, deflectors: "none", domes: 1, palette: { paint: "#1d3f80", wheel: "#a51a1f", frame: "#a51a1f", smokebox: "#1c1d22" }, tender: { length: 8.6, axles: 4, d: 1.0 }, number: "4468 MALLARD" },
     liveries: { garterBlue: { title: "Garter blue", palette: { paint: "#1d3f80", wheel: "#a51a1f", frame: "#a51a1f", smokebox: "#1c1d22" }, number: "4468 MALLARD" }, brGreen: { title: "BR green", palette: { paint: "#1f4d2e", wheel: "#1f4d2e", frame: "#1d1e20", smokebox: "#1c1d22" }, number: "60022" } } },
   "proc-vehicle-lner-a3": { base: { ...UK, title: "LNER A3", lead: 2, coupled: 3, trail: 1, leadD: 0.97, coupledD: 2.03, trailD: 1.12, boilerR: 0.85, deflectors: "witte", domes: 1, palette: { paint: "#3a7a3a", wheel: "#3a7a3a", frame: "#7a2e22", smokebox: "#1c1d22" }, tender: { length: 8.0, axles: 4, d: 1.0 }, number: "4472" },
-    liveries: { appleGreen: { title: "Apple green", palette: { paint: "#3a7a3a", wheel: "#3a7a3a", frame: "#7a2e22", smokebox: "#1c1d22" }, number: "4472" }, brGreen: { title: "BR green", palette: { paint: "#1f4d2e", wheel: "#1f4d2e", frame: "#1d1e20", smokebox: "#1c1d22" }, number: "60103" } } },
+    liveries: { appleGreen: { title: "Apple green", palette: { paint: "#3a7a3a", wheel: "#3a7a3a", frame: "#7a2e22", smokebox: "#1c1d22" }, number: "4472" }, brGreen: { title: "BR green", palette: { paint: "#1f4d2e", wheel: "#1f4d2e", frame: "#1d1e20", smokebox: "#1c1d22" }, number: "60103" }, usTour: { title: "US tour", palette: { paint: "#3a7a3a", wheel: "#3a7a3a", frame: "#7a2e22", smokebox: "#1c1d22" }, number: "4472" }, preserved: { title: "Preserved green", palette: { paint: "#3a7a3a", wheel: "#3a7a3a", frame: "#7a2e22", smokebox: "#1c1d22" }, number: "4472" }, wartimeBlack: { title: "Wartime black", palette: { paint: "#1d1e20", wheel: "#1d1e20", frame: "#1d1e20", smokebox: "#1c1d22" }, number: "502" } } },
   "proc-vehicle-gwr-castle": GWR_CASTLE_WORLD,
   "proc-vehicle-lms-black-five": LMS_BLACK_FIVE_WORLD,
   "proc-vehicle-br-9f": BR9F_WORLD,
@@ -77,6 +77,12 @@ function paramsOf(d: SteamDesign): ParamSpec[] {
 const PARAMS: Record<string, ParamSpec[]> = Object.fromEntries(Object.entries(WORLD_STEAM).map(([id, d]) => [id, paramsOf(d)]));
 // the Rocket as built for Rainhill or as rebuilt in 1830 (rocket.ts)
 PARAMS["proc-vehicle-rocket"] = [UNIT_PARAM, enumParam("version", "Version", Object.fromEntries(Object.entries(ROCKET_VERSIONS).map(([k, v]) => [k, v.title])))];
+
+// the A3's tenders and its headboard (lnerA3.ts)
+PARAMS["proc-vehicle-lner-a3"]!.push(
+  { ...enumParam("tender", "Tender type", { corridor: "Corridor", coalRails: "Coal rails", water: "Water only" }), when: { name: "unit", values: ["tender"] } },
+  { ...enumParam("headboard", "Headboard", { none: "None", flyingScotsman: "Flying Scotsman" }), when: { name: "unit", values: ["locomotive"] } },
+);
 
 /** The spec of a design's engine or tender for the given values. */
 export function worldSteamSpec(id: string, v?: ParamValues) {
@@ -125,8 +131,8 @@ export function gwrCastle(v?: ParamValues): MeshBuilder { return buildLoco(gwrCa
 export function gwrCastleLod(v?: ParamValues): MeshBuilder { return steamLocoLod(gwrCastleLodSpec(gwrCastleUnit(v))); }
 // the A3 is drawn with its own parts (lnerA3.ts); its WORLD_STEAM entry gives the title, the measures and the livery keys
 const lnerA3Params = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-lner-a3"]!, v);
-export function lnerA3(v?: ParamValues): MeshBuilder { const p = lnerA3Params(v); return buildLoco(lnerA3Spec(p.unit!, p.livery!)); }
-export function lnerA3Lod(v?: ParamValues): MeshBuilder { const p = lnerA3Params(v); return steamLocoLod(lnerA3LodSpec(p.unit!, p.livery!)); }
+export function lnerA3(v?: ParamValues): MeshBuilder { const p = lnerA3Params(v); return buildLoco(lnerA3Spec(p.unit!, p.livery!, p)); }
+export function lnerA3Lod(v?: ParamValues): MeshBuilder { const p = lnerA3Params(v); return steamLocoLod(lnerA3LodSpec(p.unit!, p.livery!, p)); }
 // the Black Five is drawn from its own spec (lmsBlackFive.ts)
 const lmsBlackFiveUnit = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-lms-black-five"]!, v).unit!;
 export function lmsBlackFive(v?: ParamValues): MeshBuilder { return buildLoco(lmsBlackFiveSpec(lmsBlackFiveUnit(v))); }
@@ -174,6 +180,14 @@ const steamGame = (weight: number, power: number, maxspeed: number, tender: numb
   weight, power, maxspeed, accel: null, variants: [{ params: { unit: "tender" }, weight: tender, power: 0 }],
 });
 
+/** The A3's: a variant matches its whole selection, so every livery's every tender is listed. */
+const lnerA3Game = (weight: number, power: number, maxspeed: number, tender: number): GameProperties => ({
+  ...steamGame(weight, power, maxspeed, tender),
+  variants: ["", ...Object.keys(WORLD_STEAM["proc-vehicle-lner-a3"]!.liveries!).slice(1)].flatMap((livery) => ["", "coalRails", "water"].map((kind) => ({
+    params: { unit: "tender", ...(livery ? { livery } : {}), ...(kind ? { tender: kind } : {}) }, weight: tender, power: 0,
+  }))),
+});
+
 const design = (id: string, build: (v?: ParamValues) => MeshBuilder, buildLod: (v?: ParamValues) => MeshBuilder, game: GameProperties, references: string, loadingGauge?: "uk" | "us"): ProceduralDesign => ({
   id, title: WORLD_STEAM[id]!.base.title, build, buildLod, params: PARAMS[id]!, game, catalog: STEAM_CATALOG, references, ...(loadingGauge ? { loadingGauge } : {}),
 });
@@ -186,7 +200,7 @@ export const WORLD_STEAM_DESIGNS: ProceduralDesign[] = [
   design("proc-vehicle-renfe-141f", renfe141f, renfe141fLod, steamGame(103, 1460, 90, 63.5), "renfe-141f"),
   design("proc-vehicle-renfe-242f", renfe242f, renfe242fLod, steamGame(142.5, 1990, 135, 70.2), "renfe-242f"),
   design("proc-vehicle-lner-a4", lnerA4, lnerA4Lod, steamGame(104, 1360, 160, 65), "lner-a4", "uk"),
-  design("proc-vehicle-lner-a3", lnerA3, lnerA3Lod, steamGame(98, 1300, 160, 58), "lner-a3", "uk"),
+  design("proc-vehicle-lner-a3", lnerA3, lnerA3Lod, lnerA3Game(98, 1300, 160, 58), "lner-a3", "uk"),
   design("proc-vehicle-gwr-castle", gwrCastle, gwrCastleLod, steamGame(81, 1100, 145, 47), "gwr-castle", "uk"),
   design("proc-vehicle-lms-black-five", lmsBlackFive, lmsBlackFiveLod, steamGame(73, 1000, 130, 54), "lms-black-five", "uk"),
   design("proc-vehicle-br-9f", br9f, br9fLod, steamGame(88, 1500, 145, 53), "br-9f", "uk"),

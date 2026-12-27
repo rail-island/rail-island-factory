@@ -4,10 +4,13 @@
 import { describe, expect, it } from "vitest";
 import { isLeaf, type LeafNode, type TreeNode } from "../generator/sourceTree";
 import { A3_AXLES, A3_BOARD, A3_TENDER_AXLES } from "../generator/lnerA3";
-import { lnerA3, lnerA3Lod } from "../generator/worldSteamLocos";
+import { findCoplanarOverlaps } from "../generator/coplanar";
+import type { ParamValues } from "../generator/design";
+import { toGlb } from "../generator/generate";
+import { lnerA3, lnerA3Lod, WORLD_STEAM_DESIGNS } from "../generator/worldSteamLocos";
 
 type Model = ReturnType<typeof lnerA3>;
-const LIVERIES = ["appleGreen", "brGreen"] as const;
+const LIVERIES = ["appleGreen", "brGreen", "usTour", "preserved", "wartimeBlack"] as const;
 /** The drawn parts under the scope `id` (everything without one). */
 function parts(m: Model, id?: string): LeafNode[] {
   const leaves = (n: TreeNode): LeafNode[] => (isLeaf(n) ? [n] : n.children.flatMap(leaves));
@@ -95,5 +98,55 @@ describe("the LNER A3", () => {
       expect(Math.abs(near.max[1]! - far.max[1]!)).toBeLessThan(0.12);
       expect(Math.abs(near.max[0]! - far.max[0]!)).toBeLessThan(0.6);
     }
+  });
+
+  it("draws the later states from their photographs: the tour's pilot, bell and arms, the deflectors of 2004 and 2012", () => {
+    const has = (livery: string, id: string) => parts(lnerA3({ livery }), id).length > 0;
+    for (const id of ["pilot", "bell", "arms"]) for (const livery of LIVERIES) expect(has(livery, id), `${livery} ${id}`).toBe(livery === "usTour");
+    for (const livery of LIVERIES) expect(has(livery, "smoke-deflectors"), livery).toBe(["brGreen", "preserved", "wartimeBlack"].includes(livery));
+    // the pilot clears the rail and stays ahead of the bogie's wheels
+    const pilot = box(parts(lnerA3({ livery: "usTour" }), "pilot"));
+    expect(pilot.min[1]).toBeGreaterThan(0.1);
+    expect(back(pilot.min[0]!)).toBeLessThan(A3_AXLES.lead[0] - 0.965 / 2);
+    // plain black is not lined
+    expect(has("preserved", "lining")).toBe(true);
+    expect(has("wartimeBlack", "lining")).toBe(false);
+  });
+
+  it("carries the train's headboard over the door's handrail, on the engine only when chosen", () => {
+    expect(parts(lnerA3({}), "headboard")).toHaveLength(0);
+    for (const livery of LIVERIES) {
+      const m = lnerA3({ livery, headboard: "flyingScotsman" });
+      const b = box(parts(m, "headboard"));
+      expect(b.min[1]).toBeGreaterThan(3.3);
+      expect(b.max[1]).toBeLessThan(3.9);
+      expect(m.exteriorTriangleCount(), livery).toBeLessThanOrEqual(16_000);
+    }
+  });
+
+  it("offers three tenders: the corridor one, coal rails without a corridor, a second one without coal", () => {
+    const has = (tender: string, id: string) => parts(lnerA3({ unit: "tender", tender }), id).length > 0;
+    expect(["coal", "coal-rails", "corridor-connection", "water-deck"].map((id) => has("corridor", id))).toEqual([true, false, true, false]);
+    expect(["coal", "coal-rails", "corridor-connection", "water-deck"].map((id) => has("coalRails", id))).toEqual([true, true, false, false]);
+    expect(["coal", "coal-rails", "corridor-connection", "water-deck"].map((id) => has("water", id))).toEqual([false, false, true, true]);
+    for (const tender of ["coalRails", "water"]) for (const livery of LIVERIES) {
+      const [near, far] = [box(parts(lnerA3({ livery, unit: "tender", tender }))), box(parts(lnerA3Lod({ livery, unit: "tender", tender })))];
+      expect(near.max[1]).toBeLessThanOrEqual(4.0);
+      expect(Math.abs(near.max[1]! - far.max[1]!), `${livery} ${tender}`).toBeLessThan(0.12);
+    }
+  });
+
+  it("weighs every livery's every tender as a tender without power", () => {
+    const d = WORLD_STEAM_DESIGNS.find((x) => x.id === "proc-vehicle-lner-a3")!;
+    for (const livery of LIVERIES) for (const tender of ["corridor", "coalRails", "water"]) {
+      const chosen = { unit: "tender", ...(livery === "appleGreen" ? {} : { livery }), ...(tender === "corridor" ? {} : { tender }) };
+      const v = d.game!.variants!.find((x) => JSON.stringify(Object.entries(x.params).sort()) === JSON.stringify(Object.entries(chosen).sort()));
+      expect(v?.power, JSON.stringify(chosen)).toBe(0);
+    }
+  });
+
+  it("has no flickering faces in any livery, with the headboard or behind any tender", () => {
+    for (const livery of LIVERIES) for (const v of [{ headboard: "flyingScotsman" }, { unit: "tender" }, { unit: "tender", tender: "coalRails" }, { unit: "tender", tender: "water" }] as ParamValues[])
+      expect(findCoplanarOverlaps(toGlb("x", lnerA3({ livery, ...v }))), JSON.stringify({ livery, ...v })).toEqual([]);
   });
 });

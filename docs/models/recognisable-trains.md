@@ -298,7 +298,8 @@ not drawn; the raised collector is the rear outer one, where the photographs rai
 ## lner-a3
 
 `generator/lnerA3.ts`, held by `test/face-lner-a3.test.ts`. 60103 side-on gives 84 px/m by its axles (1.29, 3.195, 4.871,
-7.081, 9.291, 12.187 m from the front buffers); 4472's works photograph gives the state of the 1920s. One livery, one state:
+7.081, 9.291, 12.187 m from the front buffers); 4472's works photograph gives the state of the 1920s. One livery, one state; first the two
+of `appleGreen` and `brGreen`:
 
 - **Front**: a round door 1.6 m wide in its rim on a smokebox of 1.86 m, two straps from the hinge on the engine's left;
   4472's straps and centre plate are bright, 60103 has its number plate over the upper one and the 34A shed plate.
@@ -314,6 +315,19 @@ not drawn; the raised collector is the rear outer one, where the photographs rai
 - **Tender**: four axles, plain high sides turned in at the top (black on 4472), L N E R in gold shaded red or the lion
   crest, arched plates over the coal.
 - **Rear**: the corridor connection 1.2 m wide to 3.45 m between green plates, a round window on the right.
+
+The later liveries are the same engine at another date, each from its own photograph (`assets/lner-a3/SOURCES.md`):
+
+- **`usTour`** (4472, 1969): the long low dome with a single chimney and no deflectors; a red pilot of leaning bars under
+  the beam, a knuckle coupler, a bell on the platform at the engine's right, red name plates, a green panel on each
+  cylinder and the railway's arms on the cab where the number was.
+- **`preserved`** (4472, 2004): apple green with the double chimney and the deflectors, which carry the works plate.
+- **`wartimeBlack`** (502, 2012): unlined black, yellow figures shaded red, a red beam edged white. `NE` on the tender is
+  the wartime practice, not read from a photograph.
+- **`headboard`**: a waisted plate on the lamp iron, 0.86 m wide; red on the black engine (2012), black on the others (1989).
+- **`tender`**: `corridor`; `coalRails`, the Great Northern type of 1922 with sides upright to 2.86 m, a flared coping and three
+  open rails, no corridor; `water`, the second tender of 1966 with a plated roof, lettered with the number (the arms or crest
+  stays on `brGreen`, which never had one).
 
 Known differences: the third cylinder and its valve gear are not drawn; the crest is a few flat shapes; the bogie has no
 frame of its own; the tender's front plate and the backhead are simplified.
