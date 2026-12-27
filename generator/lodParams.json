@@ -1304,6 +1304,9 @@
   "proc-vehicle-heuliez-gx337": [
     "livery"
   ],
+  "proc-vehicle-hha-dt2": [
+    "unit"
+  ],
   "proc-vehicle-hha-dt3": [
     "unit",
     "cars",
@@ -1492,10 +1495,6 @@
     "unit",
     "cars",
     "livery"
-  ],
-  "proc-vehicle-tra-temu2000": [
-    "unit",
-    "cars"
   ],
   "proc-vehicle-jr-kiha40": [
     "livery"
@@ -2412,6 +2411,10 @@
     "unit",
     "cars",
     "livery"
+  ],
+  "proc-vehicle-tra-temu2000": [
+    "unit",
+    "cars"
   ],
   "proc-vehicle-tupolev-tu104": [
     "livery"

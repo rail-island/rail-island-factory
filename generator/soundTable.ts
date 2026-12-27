@@ -53,6 +53,9 @@ export interface DeclaredSounds {
 }
 
 export const SOUND_TABLE: Readonly<Record<string, DeclaredSounds>> = {
+  // A metro train gets no engine from its group; the Hamburg DT2's is an old resistor-controlled electric unit
+  // (docs/models/hha-dt2.md), heard as one.
+  "proc-vehicle-hha-dt2": { sounds: { engine: { id: "electric-engine-resistor" } } },
   // The helicopters (worldRotorcraft.ts): the rotor and turbine loop, pinned by rotor size
   // (0 a 10.2 m rotor, 1 a 21.3 m one: (diameter - 10.2) / 11.1) and the main blade count.
   "proc-vehicle-bell-206": { sounds: { engine: { id: "helicopter", params: { size: 0, blades: 2 } } } },

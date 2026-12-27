@@ -46,6 +46,8 @@ export interface Dt3Car {
   figure: string;
   /** The DT3-E: grey posts under the pale collars, figures in one line. */
   rebuilt: boolean;
+  /** The windows with an opening light, one flag for each of `sides.windows`, alike on both sides (the DT2); the DT3's own rule without it. */
+  lights?: readonly boolean[];
 }
 
 const fan = (poly: readonly Pt[]): Pt[] => { const out: Pt[] = []; for (let i = 1; i + 1 < poly.length; i++) out.push(poly[0]!, poly[i]!, poly[i + 1]!); return out; };
@@ -90,7 +92,7 @@ export function sides(m: MeshBuilder, b: SliceBody, X: At, car: Dt3Car): void {
     // the bar under the opening light: the outer two of the three windows on the left, the middle one on the right
     for (const s of [1, -1]) for (const w of [...car.sides.windows, ...(s > 0 ? car.sides.right : car.sides.left)]) {
       const i = car.sides.windows.indexOf(w), half = w[1] - w[0] < 0.8;
-      const open = car.end ? (i < 0 ? !half : i === 3 || (i === 1) === (s > 0)) : i === 0 || i === 3;
+      const open = car.lights ? i < 0 || car.lights[i]! : car.end ? (i < 0 ? !half : i === 3 || (i === 1) === (s > 0)) : i === 0 || i === 3;
       if (!open) continue;
       sidePanel(m, b, X, s, "sash", L(w[0]) + 0.045, L(w[1]) - 0.045, 2.53, 2.56, 0.02, 0.012);
       sidePanel(m, b, X, s, "sash", L(w[0]) + 0.06, L(w[1]) - 0.06, 2.712, 2.732, 0.02, 0.012);
@@ -164,15 +166,15 @@ function endCollar(m: MeshBuilder, b: SliceBody, X: At, e: number, w: number, re
   block(m, "recess", Math.min(x, x + dir * 0.07), Math.max(x, x + dir * 0.07), 1.0, 1.86, -0.9, 0.9);
 }
 
-/** The ventilators' places along one side of the roof; they stand on its shoulder, no higher than the crown. */
+/** The ventilators' places along the roof, alike on both sides unless `only` one is drawn (the DT2, whose cowls stand `h` higher); they stand on its shoulder, no higher than the crown. */
 export const END_VENTS = [1.75, 3.0, 6.6, 9.9, 13.05];
 export const MID_VENTS = [0.6, 3.7, 6.82, 9.92];
-export function ventilators(m: MeshBuilder, b: SliceBody, X: At, places: readonly number[], join: number): void {
+export function ventilators(m: MeshBuilder, b: SliceBody, X: At, places: readonly number[], join: number, only?: 1 | -1, h = 0.066): void {
   const z = 0.74, k = Math.sign(X(0) - X(1));
-  for (const s of [1, -1]) places.forEach((d, i) => m.scope(`ventilator ${i + 1}`, () => {
-    const c = X(d - join), y = crownPoint(b, d - join, z)[1], h = 0.066;
+  for (const s of [1, -1]) if (only === undefined || only === s) places.forEach((d, i) => m.scope(`ventilator ${i + 1}`, () => {
+    const c = X(d - join), y = crownPoint(b, d - join, z)[1];
     // a flat pale cowl; the ones behind it are round domes with a short snout to the car's middle
-    const flat = i === 0 && join > 0;
+    const flat = only === undefined && i === 0 && join > 0;
     if (flat) {
       const lid = (hx: number, hz: number): Array<[number, number]> => [[c - hx, s * z - hz * 0.7], [c - hx, s * z + hz * 0.7], [c - hx * 0.8, s * z + hz], [c + hx * 0.8, s * z + hz], [c + hx, s * z + hz * 0.7], [c + hx, s * z - hz * 0.7], [c + hx * 0.8, s * z - hz], [c - hx * 0.8, s * z - hz]];
       m.loft("vent", lid(0.42, 0.18), y - 0.05, lid(0.36, 0.13), y + h * 0.75);
@@ -272,10 +274,10 @@ function bogieBetween(m: MeshBuilder, x: number, h: number, u0: number, u1: numb
   });
 }
 export function cabBogie(m: MeshBuilder, x: number): void { bogieBetween(m, x, WHEELBASE.cab / 2, -3, 3); }
-export function jointBogie(m: MeshBuilder, x: number): void { bogieBetween(m, x, WHEELBASE.joint / 2, -3, 3); }
+export function jointBogie(m: MeshBuilder, x: number, wheelbase = WHEELBASE.joint): void { bogieBetween(m, x, wheelbase / 2, -3, 3); }
 /** A lone car's own half of a joint's bogie at its axle x, k the direction to the joint: nothing past the body's end. */
-export function loneAxle(m: MeshBuilder, x: number, k: number): void {
-  const h = WHEELBASE.joint / 2, c = x + k * h;
+export function loneAxle(m: MeshBuilder, x: number, k: number, wheelbase = WHEELBASE.joint): void {
+  const h = wheelbase / 2, c = x + k * h;
   if (k > 0) bogieBetween(m, c, h, -3, -0.26);
   else bogieBetween(m, c, h, 0.26, 3);
 }
