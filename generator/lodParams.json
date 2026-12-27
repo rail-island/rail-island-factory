@@ -828,6 +828,10 @@
   "proc-vehicle-convair-880": [
     "livery"
   ],
+  "proc-vehicle-cp-2240": [
+    "unit",
+    "livery"
+  ],
   "proc-vehicle-cp-2300": [
     "unit",
     "cars",
@@ -990,9 +994,7 @@
   "proc-vehicle-csd-classic-green-coach": [
     "variant"
   ],
-  "proc-vehicle-csd-m131": [
-    "unit"
-  ],
+  "proc-vehicle-csd-m131": [],
   "proc-vehicle-csd-m296": [
     "variant"
   ],
@@ -1080,6 +1082,10 @@
   "proc-vehicle-db-ice4": [
     "unit",
     "cars",
+    "livery"
+  ],
+  "proc-vehicle-db-silberling": [
+    "unit",
     "livery"
   ],
   "proc-vehicle-db-v200": [
@@ -1273,6 +1279,9 @@
   "proc-vehicle-ge-p42dc": [
     "livery"
   ],
+  "proc-vehicle-ge-v8": [
+    "livery"
+  ],
   "proc-vehicle-glacier-express": [],
   "proc-vehicle-gm-new-look": [
     "livery"
@@ -1457,6 +1466,10 @@
     "cars",
     "livery"
   ],
+  "proc-vehicle-jnr-c57": [
+    "unit",
+    "engine"
+  ],
   "proc-vehicle-jnr-c62": [
     "unit"
   ],
@@ -1565,9 +1578,14 @@
   "proc-vehicle-lms-black-five": [
     "unit"
   ],
-  "proc-vehicle-lner-a3": [
+  "proc-vehicle-lms-coronation": [
     "unit",
     "livery"
+  ],
+  "proc-vehicle-lner-a3": [
+    "unit",
+    "livery",
+    "tender"
   ],
   "proc-vehicle-lner-a4": [
     "unit",
@@ -1780,6 +1798,10 @@
   ],
   "proc-vehicle-nyc-hudson": [
     "unit"
+  ],
+  "proc-vehicle-nyc-hudson-j1": [
+    "unit",
+    "version"
   ],
   "proc-vehicle-nyc-r160": [
     "unit"
@@ -2204,6 +2226,9 @@
   "proc-vehicle-skoda-15t": [
     "livery"
   ],
+  "proc-vehicle-skoda-24tr": [
+    "livery"
+  ],
   "proc-vehicle-skoda-706-rt": [
     "body"
   ],
@@ -2272,6 +2297,11 @@
   "proc-vehicle-solaris-urbino-12e": [
     "livery"
   ],
+  "proc-vehicle-solaris-urbino-iv": [
+    "length",
+    "drive",
+    "livery"
+  ],
   "proc-vehicle-songthaew": [
     "colour"
   ],
@@ -2279,6 +2309,9 @@
     "version",
     "length",
     "fuel",
+    "livery"
+  ],
+  "proc-vehicle-sor-cn85": [
     "livery"
   ],
   "proc-vehicle-sor-nb12": [
@@ -2329,12 +2362,19 @@
   "proc-vehicle-tatra-phoenix": [
     "body"
   ],
+  "proc-vehicle-tatra-t2r": [
+    "livery"
+  ],
   "proc-vehicle-tatra-t3": [
     "variant",
     "livery"
   ],
   "proc-vehicle-tatra-t4": [],
   "proc-vehicle-tedom-c12": [
+    "livery",
+    "fuel"
+  ],
+  "proc-vehicle-tedom-kronos-123": [
     "livery",
     "fuel"
   ],
@@ -2467,6 +2507,9 @@
   ],
   "proc-vehicle-yutong-e12": [
     "colour"
+  ],
+  "proc-vehicle-yutong-u10": [
+    "livery"
   ],
   "proc-vehicle-zeppelin-nt": [
     "livery"

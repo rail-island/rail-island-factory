@@ -13,8 +13,11 @@ import { crosswayLeShape } from "./crosswayLe.ts";
 import * as citelis from "./irisbusCitelis.ts";
 import * as kl from "./karosaLiaz.ts";
 import { D2U, D2U_FACES, d2uExtras } from "./bussingD2u.ts";
+import { SKODA24_LIVERIES, skoda24trShape } from "./skoda24tr.ts";
 import { tedomC12Shape } from "./tedomC12.ts";
+import { tedomKronosShape } from "./tedomKronos.ts";
 import { worldBus, worldBusLod, type WorldBusSpec } from "./worldBusKit.ts";
+import { urbinoIv, type UrbinoDrive, type UrbinoLength } from "./solarisUrbinoIv.ts";
 import { coach, doubleDeck, highFloor, lowFloor, twoBodies, worldBusDesign, type WorldBus, g } from "./worldBuses.ts";
 
 /** A livery parameter: its values (the default first), each an operator's name, a proper noun. */
@@ -366,6 +369,31 @@ export function urbino12eSpec(p?: ParamValues): WorldBusSpec {
   });
 }
 
+/**
+ * The Solaris Urbino 12 and 18 of the fourth generation (assets/solaris-urbino-iv/), 2014 on: low
+ * floor the whole length, as the diesel, on CNG with its tanks under a hump of the roof fairing, or
+ * as the battery-electric bus. Its shape is solarisUrbinoIv.ts. Liveries from the photographs: DPMB
+ * Brno, DPO Ostrava, MPK Czestochowa.
+ */
+export const URBINO_IV_PARAMS: readonly ParamSpec[] = [
+  { name: "length", title: "Length", default: "12", values: [{ value: "12", title: "Urbino 12" }, { value: "18", title: "Urbino 18" }] },
+  { name: "drive", title: "Drive", default: "diesel", values: [{ value: "diesel", title: "Diesel" }, { value: "cng", title: "CNG" }, { value: "electric", title: "Electric" }] },
+  ...liveryParam(["dpmb", "DPMB Brno"], ["dpo", "DPO Ostrava"], ["mpk", "MPK Cz\u0119stochowa"]),
+];
+
+export function urbinoIvSpec(p?: ParamValues): WorldBusSpec {
+  const v = resolveParams(URBINO_IV_PARAMS, p);
+  const length = v.length as UrbinoLength;
+  // nose, strip, bumper: the front panel over the lamps, the line between them, below; skirt, waist, line: the
+  // sides; arch: the wheel surrounds; cove, edge, roof: over the windows, the roof fairing's flanks and top; lid: the tail's
+  const livery = pick(URBINO_IV_PARAMS, {
+    dpmb: { body: "#f1f2f0", nose: "#f1f2f0", crease: "#d4d7d8", strip: "#d3202a", bumper: "#d3202a", number: "#d3202a", skirt: "#d3202a", waist: "#f1f2f0", line: "#f1f2f0", arch: "#d3202a", cove: "#15181b", edge: "#f1f2f0", roof: "#e6e8e6", lid: "#f1f2f0", lidInk: "#d3202a", tailBumper: "#d3202a" },
+    dpo: { body: "#1ba3dc", nose: "#1ba3dc", crease: "#1690c4", strip: "#c9ced1", bumper: "#1ba3dc", number: "#f4f6f6", skirt: "#1ba3dc", waist: "#1ba3dc", line: "#c9ced1", arch: "#1ba3dc", cove: "#1ba3dc", edge: "#1ba3dc", roof: "#1894ca", lid: "#1ba3dc", lidInk: "#f4f6f6", tailBumper: "#1ba3dc" },
+    mpk: { body: "#eeefed", nose: "#eeefed", crease: "#cfd3d5", strip: "#cf2030", bumper: "#cf2030", number: "#2b2e31", skirt: "#cf2030", waist: "#eeefed", line: "#8f979d", arch: "#8f979d", cove: "#a3abb0", edge: "#cf2030", roof: "#c01d2c", lid: "#eeefed", lidInk: "#2b2e31", tailBumper: "#cf2030" },
+  }, p);
+  return urbinoIv({ length, drive: v.drive as UrbinoDrive, livery, cove: v.livery !== "dpmb", number: ({ dpmb: "2676", dpo: "7235", mpk: "066" } as Record<string, string>)[v.livery as string]!, name: `URBINO ${length}` });
+}
+
 export const SM11_PARAMS = liveryParam(["dpp", "DPP Praha"], ["csad", "\u010cSAD"]);
 
 export function sm11Spec(p?: ParamValues): WorldBusSpec {
@@ -409,6 +437,37 @@ export function c12Spec(p?: ParamValues): WorldBusSpec {
   // (Czech Wikipedia); the body about 3.0 m
   const base = lowFloor({ length: 12.03, width: 2.55, height: 3.0, axles: [{ at: 2.61 }, { at: 8.63, drive: true }], doors: [], livery: {} });
   return { ...base, ...tedomC12Shape(v.livery as string, v.fuel === "cng") };
+}
+
+/**
+ * The Skoda 24Tr (assets/skoda-24tr/): Skoda Electric's low-floor trolleybus on the Irisbus Citybus
+ * 12M's body, the first 22 of the type (2003-2005; the later ones have the Citelis's). Its shape and
+ * liveries are skoda24tr.ts.
+ */
+export const SKODA24TR_PARAMS = liveryParam(...SKODA24_LIVERIES);
+
+export function skoda24trSpec(p?: ParamValues): WorldBusSpec {
+  const v = resolveParams(SKODA24TR_PARAMS, p);
+  const base = lowFloor({ length: 11.99, width: 2.5, height: 2.924, axles: [{ at: 2.71 }, { at: 8.83, drive: true }], doors: [], livery: {} });
+  return { ...base, ...skoda24trShape(v.livery as string) };
+}
+
+/**
+ * The TEDOM Kronos 123 (assets/tedom-kronos-123/): TEDOM's first city bus, 17 built in Trebic in
+ * 2004-2006, the C 12's forerunner: low floor the whole length, three double doors, the engine in the
+ * left rear corner. The 123 G (default) carries its CNG bottles under a hood over the front half, the
+ * diesel 123 D has a bare roof. Its shape and liveries are tedomKronos.ts.
+ */
+export const KRONOS_PARAMS: readonly ParamSpec[] = [
+  { name: "livery", title: "Livery", default: "dpmlj", values: [{ value: "dpmlj", title: "DPMLJ Liberec" }, { value: "dpmljOrange", title: "DPMLJ 506" }, { value: "busline", title: "BusLine" }, { value: "mielec", title: "MKS Mielec" }, { value: "bardejov", title: "SAD Pre\u0161ov" }, { value: "praha", title: "Praha 1036" }] },
+  { name: "fuel", title: "Fuel", default: "cng", values: [{ value: "cng", title: "CNG" }, { value: "diesel", title: "Diesel" }] },
+];
+
+export function kronosSpec(p?: ParamValues): WorldBusSpec {
+  const v = resolveParams(KRONOS_PARAMS, p);
+  // 11.99 x 2.55 m, 3.05 m high, 3.333 m over the gas bottles' hood (Czech Wikipedia); the axles as the C 12's
+  const base = lowFloor({ length: 11.99, width: 2.55, height: 3.0, axles: [{ at: 2.61 }, { at: 8.63, drive: true }], doors: [], livery: {} });
+  return { ...base, ...tedomKronosShape(v.livery as string, v.fuel === "cng") };
 }
 
 export const NB12_PARAMS = liveryParam(["dpp", "DPP Praha"], ["dpmb", "DPMB Brno"]);
@@ -472,6 +531,31 @@ export function cn12Spec(p?: ParamValues): WorldBusSpec {
     doors, livery: { ...sor.CN_TRIM, ...l },
   });
   return sor.sorCn12(base, { cng, length, doors });
+}
+
+/**
+ * The SOR CN 8.5 (assets/sor-cn85/): the CN 12's midibus sister for quiet rural lines, 8.4 m
+ * long on a 3.6 m wheelbase, with the same face, raised rear and tail. IDOL is the Liberec
+ * region's white with red signs, as CSAD Liberec runs it (black bonnet lid); Arriva's red over
+ * grey and KAD's white with blue lettering follow the photographs.
+ */
+export const CN85_PARAMS = liveryParam(["idol", "IDOL Liberec"], ["arriva", "Arriva"], ["kad", "KAD"]);
+
+export function cn85Spec(p?: ParamValues): WorldBusSpec {
+  const v = resolveParams(CN85_PARAMS, p);
+  const white = { body: "#f1f2f0", front: "#f1f2f0", skirt: "#f1f2f0", stripe: "#f1f2f0", line: "#f1f2f0", upper: "#f1f2f0", nose: "#f1f2f0", flap: "#f1f2f0", hood: "#f1f2f0", pod: "#e9ebe9", vent: "#e4e6e4" };
+  const l = pick(CN85_PARAMS, {
+    idol: { ...white, hood: "#1b1d22", sign: "#b8343a", white: "#f6f7f5" },
+    arriva: { body: "#d8301f", front: "#d8301f", skirt: "#8c9196", stripe: "#8c9196", line: "#d8301f", upper: "#d8301f", nose: "#8c9196", flap: "#d8301f", hood: "#d8301f", pod: "#d8301f", vent: "#d8301f", white: "#f6f7f5" },
+    kad: { ...white, sign: "#1f6fc4" },
+  }, p);
+  const { length, axles } = sor.CN85;
+  const base = lowFloor({
+    length, width: 2.525, height: 2.9,
+    axles: [{ at: axles[0] }, { at: axles[1], drive: true }],
+    doors: [], livery: { ...sor.CN_TRIM, ...l },
+  });
+  return sor.sorCn85(base, v.livery as sor.Cn85Livery);
 }
 
 /**
@@ -640,15 +724,23 @@ export function ivecoCrosswayLod(p?: ParamValues): MeshBuilder { return worldBus
 export function irizarI8(p?: ParamValues): MeshBuilder { return worldBus(i8Spec(p)); }
 export function irizarI8Lod(p?: ParamValues): MeshBuilder { return worldBusLod(i8Spec(p)); }
 export function solarisUrbino12e(p?: ParamValues): MeshBuilder { return worldBus(urbino12eSpec(p)); }
+export function solarisUrbinoIv(p?: ParamValues): MeshBuilder { return worldBus(urbinoIvSpec(p)); }
+export function solarisUrbinoIvLod(p?: ParamValues): MeshBuilder { return worldBusLod(urbinoIvSpec(p)); }
 export function solarisUrbino12eLod(p?: ParamValues): MeshBuilder { return worldBusLod(urbino12eSpec(p)); }
 export function karosaSm11(p?: ParamValues): MeshBuilder { return worldBus(sm11Spec(p)); }
 export function karosaSm11Lod(p?: ParamValues): MeshBuilder { return worldBusLod(sm11Spec(p)); }
 export function tedomC12(p?: ParamValues): MeshBuilder { return worldBus(c12Spec(p)); }
 export function tedomC12Lod(p?: ParamValues): MeshBuilder { return worldBusLod(c12Spec(p)); }
+export function skoda24tr(p?: ParamValues): MeshBuilder { return worldBus(skoda24trSpec(p)); }
+export function skoda24trLod(p?: ParamValues): MeshBuilder { return worldBusLod(skoda24trSpec(p)); }
+export function tedomKronos(p?: ParamValues): MeshBuilder { return worldBus(kronosSpec(p)); }
+export function tedomKronosLod(p?: ParamValues): MeshBuilder { return worldBusLod(kronosSpec(p)); }
 export function sorNb12(p?: ParamValues): MeshBuilder { return worldBus(nb12Spec(p)); }
 export function sorNb12Lod(p?: ParamValues): MeshBuilder { return worldBusLod(nb12Spec(p)); }
 export function sorCn12(p?: ParamValues): MeshBuilder { return worldBus(cn12Spec(p)); }
 export function sorCn12Lod(p?: ParamValues): MeshBuilder { return worldBusLod(cn12Spec(p)); }
+export function sorCn85(p?: ParamValues): MeshBuilder { return worldBus(cn85Spec(p)); }
+export function sorCn85Lod(p?: ParamValues): MeshBuilder { return worldBusLod(cn85Spec(p)); }
 export function sorNs(p?: ParamValues): MeshBuilder { return worldBus(nsSpec(p)); }
 export function sorNsLod(p?: ParamValues): MeshBuilder { return worldBusLod(nsSpec(p)); }
 export function irisbusCrosswayLe(p?: ParamValues): MeshBuilder { return worldBus(crosswayLeSpec(p)); }
@@ -687,10 +779,14 @@ export const WORLD_BUS_SPECS_2: readonly WorldBus[] = [
   { id: "veh-iveco-crossway", title: "Iveco Crossway", spec: crosswaySpec, build: ivecoCrossway, buildLod: ivecoCrosswayLod, params: CROSSWAY_PARAMS, finishParams: ["livery"], game: g(11.5, 265, 100), references: "iveco-crossway" },
   { id: "veh-irizar-i8", title: "Irizar i8", spec: i8Spec, build: irizarI8, buildLod: irizarI8Lod, params: I8_PARAMS, finishParams: ["livery"], game: g(14.5, 375, 100), references: "irizar-i8" },
   { id: "veh-solaris-urbino-12e", title: "Solaris Urbino 12 Electric", spec: urbino12eSpec, build: solarisUrbino12e, buildLod: solarisUrbino12eLod, params: URBINO12E_PARAMS, finishParams: ["livery"], game: g(13.0, 160, 70), references: "solaris-urbino-12e" },
+  { id: "veh-solaris-urbino-iv", title: "Solaris Urbino IV", spec: urbinoIvSpec, build: solarisUrbinoIv, buildLod: solarisUrbinoIvLod, params: URBINO_IV_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(10.9, 209, 80, [{ params: { drive: "cng" }, weight: 11.6, power: 239 }, { params: { drive: "electric" }, weight: 13.3, power: 160 }, { params: { length: "18" }, weight: 16.4, power: 239 }, { params: { length: "18", drive: "cng" }, weight: 17.3, power: 239 }, { params: { length: "18", drive: "electric" }, weight: 19.0, power: 240 }]), references: "solaris-urbino-iv" },
   { id: "veh-karosa-sm11", title: "Karosa SM 11", spec: sm11Spec, build: karosaSm11, buildLod: karosaSm11Lod, params: SM11_PARAMS, finishParams: ["livery"], game: g(9.0, 154, 70), references: "karosa-sm11" },
   { id: "veh-tedom-c12", title: "TEDOM C 12", spec: c12Spec, build: tedomC12, buildLod: tedomC12Lod, params: C12_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.6, 210, 80, [{ params: { fuel: "diesel" }, weight: 10.9 }]), references: "tedom-c12" },
+  { id: "veh-skoda-24tr", title: "Skoda 24Tr", spec: skoda24trSpec, build: skoda24tr, buildLod: skoda24trLod, params: SKODA24TR_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.5, 210, 65), references: "skoda-24tr" },
+  { id: "veh-tedom-kronos-123", title: "TEDOM Kronos 123", spec: kronosSpec, build: tedomKronos, buildLod: tedomKronosLod, params: KRONOS_PARAMS, lodTriangles: 200, game: g(11.3, 210, 80, [{ params: { fuel: "diesel" }, weight: 10.7 }]), references: "tedom-kronos-123" },
   { id: "veh-sor-nb12", title: "SOR NB 12", spec: nb12Spec, build: sorNb12, buildLod: sorNb12Lod, params: NB12_PARAMS, finishParams: ["livery"], game: g(11.0, 213, 80), references: "sor-nb12" },
   { id: "veh-sor-cn12", title: "SOR CN 12", spec: cn12Spec, build: sorCn12, buildLod: sorCn12Lod, params: CN12_PARAMS, finishParams: ["livery"], game: g(9.7, 194, 90, [{ params: { fuel: "cng" }, weight: 10.5, power: 213 }, { params: { version: "bn" }, weight: 8.8 }, { params: { version: "bn", fuel: "cng" }, weight: 9.6, power: 213 }]), references: "sor-cn12" },
+  { id: "veh-sor-cn85", title: "SOR CN 8.5", spec: cn85Spec, build: sorCn85, buildLod: sorCn85Lod, params: CN85_PARAMS, finishParams: ["livery"], game: g(7.8, 137, 100), references: "sor-cn85" },
   { id: "veh-sor-ns", title: "SOR NS", spec: nsSpec, build: sorNs, buildLod: sorNsLod, params: NS_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.2, 210, 80, [{ params: { fuel: "cng" }, weight: 11.9, power: 213 }, { params: { length: "18" }, weight: 16.9, power: 243 }, { params: { length: "18", fuel: "cng" }, weight: 17.8, power: 265 }]), references: "sor-ns" },
   { id: "veh-irisbus-crossway-le", title: "Irisbus Crossway LE", spec: crosswayLeSpec, build: irisbusCrosswayLe, buildLod: irisbusCrosswayLeLod, params: CROSSWAY_LE_PARAMS, game: g(10.9, 213, 90), references: "irisbus-crossway-le" },
   { id: "veh-ikarus-55", title: "Ikarus 55", spec: ikarus55Spec, build: ikarus55, buildLod: ikarus55Lod, game: g(8.0, 107, 90), references: "ikarus-55" },

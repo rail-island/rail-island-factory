@@ -372,6 +372,12 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-citroen-h-van": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with a wedge nose, ribbed panels, round wings, taller rubber-framed windows and small round tail lamps." },
   ],
+  "proc-vehicle-concorde": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "A player asked for Concorde: rebuild the draft from photographs with the ogee wing, paired box nacelles, the visor over a drooping nose, the filleted fin and the British Airways and Air France liveries." },
+  ],
+  "proc-vehicle-cp-2240": [
+    { date: "2026-12-23", kind: "created", by: "Claude Opus 5.6", prompt: "Add the CP 2240 three-car regional electric unit of Portugal." },
+  ],
   "proc-vehicle-cp-2300": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its raked face in a thick red frame, a cab door behind the front and two-leaf doors with tall windows." },
   ],
@@ -566,6 +572,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-db-e10": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the blunt front with rounded panes and three round lamps, slatted ventilators on both sides, and a real roof, foot and bogies." },
   ],
+  "proc-vehicle-db-silberling": [
+    { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Silberling, the silver commuter coach once seen all over Germany." },
+  ],
   "proc-vehicle-db-ic-coach": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with a dark grey end wall between white corners, rubber gangway tubes, square buffers, each type's own windows, doors and steps, and real MD 36 bogies." },
   ],
@@ -647,6 +656,11 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-ge-es44ac": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild BNSF 5824, UP 5304 and CSX 795 with a curved plough, open steps, a deep tank with two reservoirs and solid CSX letters." },
+  ],
+  "proc-vehicle-ge-v8": [
+    { date: "2026-12-26", kind: "created", by: "Claude Opus 5.6", prompt: "Add the GE 2-C+C-2 V8 electric locomotive of Brazil." },
+    { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "Add more liveries to the GE 2-C+C-2 V8." },
+    { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "Add the red RFFSA livery and the Central do Brasil's blue and yellow Papo Amarelo to the GE 2-C+C-2 V8." },
   ],
   "proc-vehicle-glacier-express": [
     { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the panorama roof should be plain blue, without the sky's reflection." },
@@ -741,6 +755,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-jnr-485": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with a round overhanging bonnet, the Hibari headboard, an upright winged emblem, a rounded lamp pod, new bogies and the full Red Express lettering." },
   ],
+  "proc-vehicle-jnr-c57": [
+    { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the JNR C57, Japan's express Pacific; build it with its tender as C57 180 and C57 1." },
+  ],
   "proc-vehicle-jnr-c62": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild smoke deflectors that slope down to the beam, big open cylinders with full Walschaerts gear, dark Boxpok wheels and new pipework." },
   ],
@@ -807,11 +824,20 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-light-jet": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as a Learjet 45 with a wraparound windscreen, drooping nose, port door, eight windows, striped winglets and low gear." },
   ],
+  "proc-vehicle-lisbon-articulado": [
+    { date: "2026-12-24", kind: "created", by: "Claude Opus 5.6", prompt: "Add the tram of Lisbon's route 15E." },
+  ],
   "proc-vehicle-lms-black-five": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its tapered boiler, Belpaire firebox, steam pipes, side-window cab and turned-in tender." },
   ],
+  "proc-vehicle-lms-coronation": [
+    { date: "2026-12-26", kind: "created", by: "Claude Opus 5.6", prompt: "Add the LMS Coronation class, Stanier's streamlined express locomotive." },
+    { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "More versions of the LMS Coronation: add the engine without its casing in crimson, blue and green, and the streamlined one in wartime black." },
+    { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "More liveries for the LMS Coronation: British Railways maroon, the LMS's lined black and blue-grey of 1946, and the streamlined engine in works grey." },
+  ],
   "proc-vehicle-lner-a3": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with its own boiler, cab, running gear and tender." },
+    { date: "2026-12-27", kind: "changed", by: "Claude Opus 5.6", prompt: "Add more liveries of Flying Scotsman, a choice of tenders and a feature of its own such as the train headboard." },
   ],
   "proc-vehicle-lner-a4": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with the streamlined wedge casing, its valances and the right tender of each engine." },
@@ -920,6 +946,12 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-nyc-hudson": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with a round boiler and piping, a tall nose fin with its grille, a narrow shroud with ladders and stacked cylinder covers." },
+  ],
+  "proc-vehicle-nyc-hudson-j1": [
+    { date: "2026-12-26", kind: "created", by: "Claude Opus 5.6", prompt: "More versions of the New York Central Hudson, with and without streamlining: add the J-1 as delivered, as it ran after the war, and as the streamlined Commodore Vanderbilt." },
+    { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "Add the Hudson with the long tender: 5272 with the fourteen-wheeled PT tender it ran with after the war." },
+    { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "Remake 5344, the Commodore Vanderbilt, without its streamlining: add it as it ran after 1945, on disc drivers with the long tender." },
+    { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "Add the J-3a Hudson without streamlining: 5405 as delivered in 1937 and 5444 as it ran after the war." },
   ],
   "proc-vehicle-obb-1012": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its blunt nose, low windscreen under a dark brow, small lamps, slatted sides and deep skirt." },
@@ -1183,6 +1215,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-skoda-15tr": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (two-pane windscreen, folded lamp panel, grey bellows, rope retrievers)." },
   ],
+  "proc-vehicle-skoda-24tr": [
+    { date: "2026-12-23", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the Skoda 24Tr trolleybus with the Citybus body." },
+  ],
   "proc-vehicle-skoda-706-rto": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (rounded nose, split windscreen, chrome grille)." },
   ],
@@ -1217,10 +1252,16 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (windscreen dropping to the kerb, silver lamp strip, dark display cap)." },
     { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "The display and the rear window should reflect the sky like the other windows." },
   ],
+  "proc-vehicle-solaris-urbino-iv": [
+    { date: "2026-12-23", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the fourth-generation Solaris Urbino 12 and 18 with the diesel, CNG and electric drives." },
+  ],
   "proc-vehicle-sor-cn12": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked windscreen, U-shaped bonnet lid, windows climbing to the raised rear)." },
     { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the power, the weight and the wheelbase to the published figures (194 kW, 9.7 t, 6.18 m)." },
     { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length and width, and the BN 12's axles, doors and weights, to the published figures (11.79 x 2.525 m)." },
+  ],
+  "proc-vehicle-sor-cn85": [
+    { date: "2026-12-24", kind: "created", by: "Claude Opus 5.6", prompt: "Add the SOR CN 8.5 midibus in the Liberec region's IDOL paint and another livery or two." },
   ],
   "proc-vehicle-sor-ns": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (V across the nose, coloured hoop round the windscreen, louvred black rear window)." },
@@ -1252,6 +1293,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-tatra-kt8": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (flat raked windscreen with corner posts, route boxes, stacked door lights, ribbed roof cover)." },
   ],
+  "proc-vehicle-tatra-t2r": [
+    { date: "2026-12-23", kind: "created", by: "Claude Opus 5.6", prompt: "Add the modernised Tatra T2R tram as it ran in Liberec until 2018." },
+  ],
   "proc-vehicle-tatra-t3": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (bowed windscreen, roof dome with the route plate, round lamps in the red belt)." },
   ],
@@ -1261,6 +1305,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-tedom-c12": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (lamps in a white lid, two-stepped roof hood, louvred tail)." },
+  ],
+  "proc-vehicle-tedom-kronos-123": [
+    { date: "2026-12-23", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the TEDOM Kronos 123 G in the colours of Liberec and of the other places it ran." },
   ],
   "proc-vehicle-tgv": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (creased wedge nose, wrapped lamp panels, coupler cover, roof hood)." },
@@ -1306,6 +1353,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-zurich-cobra": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (slanted screen over a black hood, white and blue sweeps, doors on one side, single axles)." },
     { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length and the figures to the published ones (36 m, 39.2 t, 625 kW, 70 km/h)." },
+  ],
+  "proc-vehicle-yutong-u10": [
+    { date: "2026-12-25", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Yutong U10 bus in the liveries of MobiCascais, Carris and Monbus." },
   ],
   "proc-woods-hazel-woodland-edge": [
     { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "Fit its trees' solid crowns to the new leafy ones: a few percent smaller or larger." },

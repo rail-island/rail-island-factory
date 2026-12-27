@@ -40,9 +40,13 @@ Second batch, `worldBuses2.ts`:
 | `veh-solaris-urbino-12e` | Solaris Urbino 12 Electric | city | 12 x 2.55 x 2.9 | 2.7 / 8.6 | 3 | 2013 / 90 | 2,968 |
 | `veh-karosa-sm11` | Karosa SM 11 | city | 11.04 x 2.5 x 2.9 | 2.35 / 7.65 | 3 | 1964 / 100 | 9,568 |
 | `veh-sor-cn12` | SOR CN 12 | city, low entry; BN 12 | 11.79 x 2.525 x 2.9 (rear 3.12, CNG 3.5); 12.3 m: 12.27 | 2.35 / 8.53 (12.3 m: rear +0.48) | CN 2; BN 3 | 2004 / 90 | about 9,200 |
+| `veh-sor-cn85` | SOR CN 8.5 (draft) | midibus, low entry | 8.4 x 2.525 x 2.9 (rear 3.12, roof box 3.27) | 2.35 / 5.95 | 2 | 2008 / 57 | 9,281-9,941 |
 | `veh-tedom-c12` | TEDOM C 12 | city | 12.03 x 2.55 x 3.0 (CNG 3.35) | 2.61 / 8.63 | 3 | 2007 / 100 | 8,650 |
+| `veh-tedom-kronos-123` | TEDOM Kronos 123 | city | 11.99 x 2.55 x 3.0 (CNG 3.33) | 2.61 / 8.63 | 3 (BusLine 2) | 2004 / 116 | about 9,800 |
 | `veh-sor-ns` | SOR NS | city; NS 18 articulated | 12 x 2.55 x 3.05 (CNG 3.42); 18.75 | 2.7 / 8.6; 2.7 / 8.6 / 15.35 | 3; 4 | 2017 / 95; 150 | about 10,000; 13,200 |
+| `veh-solaris-urbino-iv` | Solaris Urbino IV | city; Urbino 18 articulated | 12 x 2.55 x 3.07 (CNG, electric 3.33); 18 | 2.7 / 8.6; 2.7 / 8.6 / 14.6 | 3; 4 | 2014 / 95; 145 | 8,670; 12,382 |
 | `veh-irisbus-crossway-le` | Irisbus Crossway LE (draft) | low entry | 11.995 x 2.55 x 3.052 | 2.673 / 8.703 | 2; 3 (LE City) | 2007 / 95 | 9,502 (LE); 9,712 (LE City) |
+| `veh-skoda-24tr` | Skoda 24Tr | city, trolley | 11.99 x 2.5 x 2.92 (roof gear 3.5) | 2.71 / 8.83 | 3 | 2004 / 99 | about 9,700 |
 | `veh-sor-nb12` | SOR NB 12 | city | 12 x 2.55 x 3 | 2.8 / 8.7 | 3 | 2010 / 100 | 2,956 |
 | `veh-ikarus-55` | Ikarus 55 | coach | 9.5 x 2.5 x 3 | 2 / 6.7 | 1 | 1953 / 41 | 2,564 |
 | `veh-laz-695` | LAZ-695 | city | 9.19 x 2.5 x 3 | 2.3 / 6.5 | 2 | 1956 / 67 | 2,871 |
@@ -98,6 +102,7 @@ Fourth batch, `worldBuses4.ts`:
 | `veh-hyundai-elec-city` | Hyundai Elec City | city | 11 x 2.49 x 3 | 2.5 / 7.6 | 2 | 2017 / 70 | 2,796 |
 | `veh-daewoo-bs106` | Daewoo BS106 | city | 11 x 2.49 x 3.1 | 2.4 / 8 | 2 | 1991 / 70 | 2,952 |
 | `veh-yutong-e12` | Yutong E12 | city | 12 x 2.55 x 3 | 2.6 / 8.6 | 2 | 2016 / 80 | 2,808 |
+| `veh-yutong-u10` | Yutong U10 | city | 10.57 x 2.55 x 3.19 | 2.75 / 7.15 | 3 | 2023 / 81 | 9,624-9,936 |
 | `veh-king-long-coach` | King Long XMQ6127 | coach | 12 x 2.55 x 3.7 | 2.6 / 8.6 | 2 | 2010 / 53 | 2,672 |
 | `veh-dennis-trident-hk` | Dennis Trident | double | 12 x 2.5 x 4.4 | 2.5 / 8.55 / 9.9 | 2 | 1997 / 130 | 3,794 |
 | `veh-singapore-double-deck` | MAN A95 | double | 11.97 x 2.55 x 4.2 | 2.6 / 8.3 / 9.65 | 2 | 2015 / 131 | 3,790 |
@@ -114,8 +119,8 @@ Fourth batch, `worldBuses4.ts`:
 
 Every parameter of the batches is a finish (`finishParams`): it changes colours only, never
 the geometry, and each non-default value is an OpenTTD preset - except the Irisbus Citelis's,
-the SOR CN 12's and the SOR NS's `length` and `fuel`, the TEDOM C 12's `fuel` and the Irisbus
-Crossway LE's `version` and `livery`, whose lettering and bands differ by operator (below).
+the SOR CN 12's and the SOR NS's `length` and `fuel`, the TEDOM C 12's `fuel`, the TEDOM Kronos
+123's `fuel` and `livery` (BusLine's bus has two doors), and the Irisbus Crossway LE's `version` and `livery`, whose lettering and bands differ by operator (below).
 
 - **Irisbus Citelis**: `length` (title "Length") `12` ("12M", 11.99 m, three
   doors) or `18` ("18M", 17.83 m, articulated with one joint behind the middle axle, four
@@ -176,6 +181,21 @@ Crossway LE's `version` and `livery`, whose lettering and bands differ by operat
   the sides); `fuel` (title "Fuel") `cng` (default, the C 12 G: the bottles under the two-stepped
   hood over the front half, 0.35 m over the roof) or `diesel` (the C 12 D: a short conditioner's
   hood alone; 10.9 t against the C 12 G's 11.6 t, both 210 kW).
+
+- **Skoda 24Tr** (a player's request): the trolleybus on the Citybus 12M's body, the first 22 of the type; the
+  Citelis-bodied ones are not modelled. `skoda24tr.ts` draws the ends and sides through `citybus.ts`
+  (`Citybus.own`: its marks in place of the bus's) and the roof itself; the poles are the kit's, on a base of its own
+  (`WorldBusSpec.trolley` `hinge`, `tip`). `livery` (title "Livery") `zlin` ("DSZO Zlín", default: No. 203), `plzen`
+  ("PMDP Plzeň": No. 503), `marienbad` ("MDML 52": Marianske Lazne's, a white roof and rear corners on orange and blue) or
+  `prototype` ("MDML 51": the white prototype).
+- **TEDOM Kronos 123** (a player's request): the C 12's forerunner, 17 built in 2004-2006 (Czech
+  Wikipedia's figures: 11.99 m, 3.333 m over the CNG bottles, 27-29 seats and 88-95 standing, 210 kW). Its ends
+  and paint are its own (`tedomKronos.ts`, [recognisable-buses.md](recognisable-buses.md)); its doors, windows
+  and hoods are the C 12's (`tedomC12.ts`). `livery` (title "Livery") `dpmlj` ("DPMLJ Liberec", default: No. 610, yellow
+  with the "cng" swirl round the tail), `dpmljOrange` ("DPMLJ 506": orange), `busline` ("BusLine": yellow with
+  green lettering, no door behind the rear axle), `mielec` ("MKS Mielec": yellow with the swirl and CNG lettering),
+  `bardejov` ("SAD Prešov": plain yellow) or `praha` ("Praha 1036": the diesel tried in Prague, white and red);
+  `fuel` (title "Fuel") `cng` (default, the 123 G) or `diesel` (the 123 D: a bare roof, 10.7 t against 11.3 t).
 
 - `livery` (title "Livery"): two operators' colours, the default first, each value's title
   the operator's name, kept verbatim in every language (`text/verbatim.json`): Ribble /

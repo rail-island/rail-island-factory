@@ -102,7 +102,9 @@ import { DT3_DESIGNS } from "./hhaDt3.ts";
 import { CP2300_DESIGNS } from "./cp2300.ts";
 import { CP2500_DESIGNS } from "./cp2500.ts";
 import { CP3500_DESIGNS } from "./cp3500.ts";
+import { CP2240_DESIGNS } from "./cp2240.ts";
 import { CP3400_DESIGNS } from "./cp3400.ts";
+import { GE_V8_DESIGNS } from "./geV8.ts";
 import { ML95_DESIGNS } from "./lisbonMetroMl95.ts";
 import { DB472_DESIGNS } from "./db472.ts";
 import { DT4_DESIGNS } from "./hhaDt4.ts";
@@ -148,6 +150,7 @@ import { DE_UNITS } from "./deUnits.ts";
 import { DE_LOCOS } from "./deLocos.ts";
 import { WORLD_STEAM_DESIGNS } from "./worldSteamLocos.ts";
 import { WORLD_COACHES } from "./worldCoaches.ts";
+import { DB_SILBERLING } from "./deSilberling.ts";
 import { FR_UNITS } from "./frUnits.ts";
 import { FR_LOCOS } from "./frLocos.ts";
 import { NL_UNITS } from "./nlUnits.ts";
@@ -337,6 +340,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: DE_LOCOS, source: "deLocos.ts", meta: "vehicles" },
   { designs: WORLD_STEAM_DESIGNS, source: "worldSteamLocos.ts", meta: "vehicles" },
   { designs: WORLD_COACHES, source: "worldCoaches.ts", meta: "vehicles" },
+  { designs: [DB_SILBERLING], source: "deSilberling.ts", meta: "vehicles" },
   { designs: FR_UNITS, source: "frUnits.ts", meta: "vehicles" },
   { designs: FR_LOCOS, source: "frLocos.ts", meta: "vehicles" },
   { designs: NL_UNITS, source: "nlUnits.ts", meta: "vehicles" },
@@ -381,6 +385,8 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: CP2500_DESIGNS, source: "cp2500.ts", meta: "vehicles" },
   { designs: CP3500_DESIGNS, source: "cp3500.ts", meta: "vehicles" },
   { designs: CP3400_DESIGNS, source: "cp3400.ts", meta: "vehicles" },
+  { designs: GE_V8_DESIGNS, source: "geV8.ts", meta: "vehicles" },
+  { designs: CP2240_DESIGNS, source: "cp2240.ts", meta: "vehicles" },
   { designs: ML95_DESIGNS, source: "lisbonMetroMl95.ts", meta: "vehicles" },
   { designs: DB472_DESIGNS, source: "db472.ts", meta: "vehicles" },
   { designs: DT4_DESIGNS, source: "hhaDt4.ts", meta: "vehicles" },

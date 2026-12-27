@@ -11,7 +11,7 @@ import { ngon } from "./meshBuilder.ts";
 import { pipe, sidePlate, turned } from "./deSteam01Parts.ts";
 import { ENGINE, NUMBERS, coupler, d51Palette, endPlate, endRail, headlamp, type D51Variant } from "./jnrD51Parts.ts";
 
-const L = 19.73 - ENGINE;
+export const L = 19.73 - ENGINE;
 const AXLES = [1.25, 2.75, 4.65, 6.15];
 const TANK = [0.52, 6.8] as const;
 const FOOT = 1.2, LOW = 3.0, TOP = 3.36, HALF = 1.4;
@@ -87,7 +87,8 @@ function frame(t: Steam): void {
   });
 }
 
-function rear(t: Steam, number: string): void {
+/** The rear beam, rail, coupler, lamp, plate and grab irons; the C57's tender ends in the same. */
+export function rear(t: Steam, number: string): void {
   const m = t.m;
   const X1 = TANK[1];
   m.scope("rear beam", () => {
@@ -133,9 +134,9 @@ function rear(t: Steam, number: string): void {
 }
 
 /** A truck: plate frames over the wheels with a leaf spring and a hung axle box at each axle. */
-function truck(t: Steam, b: { x0: number; x1: number }): void {
+export function truck(t: Steam, b: { x0: number; x1: number }, all: readonly number[] = AXLES): void {
   const mid = (b.x0 + b.x1) / 2;
-  const axles = AXLES.filter((x) => x > b.x0 && x < b.x1);
+  const axles = all.filter((x) => x > b.x0 && x < b.x1);
   for (const s of [-1, 1]) {
     const P = (o: readonly Pt[], mt = "fitting", a = 0.92, c = 0.98) => sidePlate(t, mt, s, o, a, c);
     P([[b.x0, 0.62], [b.x1, 0.62], [b.x1, 0.8], [b.x1 - 0.12, 0.9], [b.x0 + 0.12, 0.9], [b.x0, 0.8]]);
@@ -161,7 +162,7 @@ export function d51Tender(v: D51Variant): LocoSpec {
     title: "JNR D51 tender", palette: d51Palette(v), heads: [0, L],
     beams: { front: false, rear: false },
     bogies: [{ x0: 0.72, x1: 3.28, y: 0.55 }, { x0: 4.12, x1: 6.68, y: 0.55 }],
-    ownTruckFrames: true, drawOnTruckFrame: truck, gear: GEAR,
+    ownTruckFrames: true, drawOnTruckFrame: (t, b) => truck(t, b), gear: GEAR,
     extras: (t) => { body(t); frame(t); rear(t, NUMBERS[v]); },
   };
 }

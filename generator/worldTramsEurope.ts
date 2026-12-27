@@ -16,9 +16,11 @@ import { baselCombinoSpec } from "./tramCombinoBasel.ts";
 import { viennaUlfCarSpec } from "./tramUlfVienna.ts";
 import { cobraSpec } from "./tramCobra.ts";
 import { eurotramSpec } from "./tramEurotram.ts";
+import { lisbonArticuladoSpec } from "./tramLisbonArticulado.ts";
 import { portoEurotramSpec } from "./tramPortoEurotram.ts";
 import { forCitySpec } from "./tramSkoda15t.ts";
 import { k2Spec, type K2Livery } from "./tatraK2.ts";
+import { t2rSpec, type T2rLivery } from "./tatraT2r.ts";
 import { balloonFarSpec, balloonSpec } from "./blackpoolBalloon.ts";
 
 const lod = (s: WorldTramSpec): MeshBuilder => worldTramLod(s, tramLodBudget(s));
@@ -57,6 +59,13 @@ export function tatraT2Spec(): WorldTramSpec {
     paint: [[0.9, "skirt"], [1.05, "upper"], [1.55, "body"], [3.5, "upper"]],
     roofBoxes: [[10.4, 12.4, 0.5, 0.3, "roofBox"]],
   });
+}
+
+/** Liberec's last cars by their running numbers (18 as rebuilt, 21 of the 1990s) and Brno's red and cream. */
+export const T2R_PARAMS: readonly ParamSpec[] = [liveryParam(["liberec", "Liberec 18"], ["liberec90", "Liberec 21"], ["brno", "Brno"])];
+
+export function tatraT2rSpec(p?: ParamValues): WorldTramSpec {
+  return t2rSpec(resolveParams(T2R_PARAMS, p).livery as T2rLivery);
 }
 
 export const T4_PARAMS: readonly ParamSpec[] = [unitParam("Trailer B4D")];
@@ -906,6 +915,7 @@ export function skoda16tSpec(): WorldTramSpec {
 
 export function strasbourgEurotramSpec(): WorldTramSpec { return eurotramSpec(); }
 export { portoEurotramSpec };
+export { lisbonArticuladoSpec };
 
 export const MONTPELLIER_PARAMS: readonly ParamSpec[] = [liveryParam(["line1", "Swallows"], ["line2", "Flowers"])];
 
@@ -967,6 +977,8 @@ export function tatraT1(): MeshBuilder { return worldTram(tatraT1Spec()); }
 export function tatraT1Lod(): MeshBuilder { return lod(tatraT1Spec()); }
 export function tatraT2(): MeshBuilder { return worldTram(tatraT2Spec()); }
 export function tatraT2Lod(): MeshBuilder { return lod(tatraT2Spec()); }
+export function tatraT2r(p?: ParamValues): MeshBuilder { return worldTram(tatraT2rSpec(p)); }
+export function tatraT2rLod(p?: ParamValues): MeshBuilder { return lod(tatraT2rSpec(p)); }
 export function tatraT4(p?: ParamValues): MeshBuilder { return worldTram(tatraT4Spec(p)); }
 export function tatraT4Lod(p?: ParamValues): MeshBuilder { return lod(tatraT4Spec(p)); }
 export function tatraK2(p?: ParamValues): MeshBuilder { return worldTram(tatraK2Spec(p)); }
@@ -1091,6 +1103,8 @@ export function skoda16t(): MeshBuilder { return worldTram(skoda16tSpec()); }
 export function skoda16tLod(): MeshBuilder { return lod(skoda16tSpec()); }
 export function strasbourgEurotram(): MeshBuilder { return worldTram(strasbourgEurotramSpec()); }
 export function strasbourgEurotramLod(): MeshBuilder { return lod(strasbourgEurotramSpec()); }
+export function lisbonArticulado(): MeshBuilder { return worldTram(lisbonArticuladoSpec()); }
+export function lisbonArticuladoLod(): MeshBuilder { return lod(lisbonArticuladoSpec()); }
 export function portoEurotram(): MeshBuilder { return worldTram(portoEurotramSpec()); }
 export function portoEurotramLod(): MeshBuilder { return lod(portoEurotramSpec()); }
 export function montpellierCitadis(p?: ParamValues): MeshBuilder { return worldTram(montpellierCitadisSpec(p)); }
@@ -1111,6 +1125,7 @@ const T = (id: string, title: string, spec: WorldTram["spec"], build: WorldTram[
 export const EUROPE_TRAM_SPECS: readonly WorldTram[] = [
   T("tatra-t1", "Tatra T1", tatraT1Spec, tatraT1, tatraT1Lod, g(15.8, 160, 60)),
   T("tatra-t2", "Tatra T2", tatraT2Spec, tatraT2, tatraT2Lod, g(16.5, 160, 55)),
+  T("tatra-t2r", "Tatra T2R", tatraT2rSpec, tatraT2r, tatraT2rLod, g(18.1, 160, 65), { params: T2R_PARAMS }),
   T("tatra-t4", "Tatra T4D", tatraT4Spec, tatraT4, tatraT4Lod, g(16.0, 176, 55, [{ params: { unit: "trailer" }, weight: 10.5, power: 0 }]), { params: T4_PARAMS }),
   T("tatra-k2", "Tatra K2", tatraK2Spec, tatraK2, tatraK2Lod, g(22.0, 160, 65), { params: K2_PARAMS, finishParams: ["livery"] }),
   T("tatra-t5c5", "Tatra T5C5", tatraT5c5Spec, tatraT5c5, tatraT5c5Lod, g(18.0, 176, 65)),
@@ -1174,6 +1189,7 @@ export const EUROPE_TRAM_SPECS: readonly WorldTram[] = [
   T("wroclaw-skoda-16t", "Skoda 16T", skoda16tSpec, skoda16t, skoda16tLod, g(39.0, 540, 70)),
   T("strasbourg-eurotram", "Strasbourg Eurotram", strasbourgEurotramSpec, strasbourgEurotram, strasbourgEurotramLod, g(40.0, 324, 70)),
   T("porto-eurotram", "Porto Eurotram", portoEurotramSpec, portoEurotram, portoEurotramLod, g(40.5, 600, 80)),
+  T("lisbon-articulado", "Lisbon Articulado", lisbonArticuladoSpec, lisbonArticulado, lisbonArticuladoLod, g(30.0, 412, 70)),
   T("montpellier-citadis", "Montpellier Citadis 302", montpellierCitadisSpec, montpellierCitadis, montpellierCitadisLod, g(40.0, 520, 70), { params: MONTPELLIER_PARAMS, finishParams: ["livery"] }),
   T("gmunden-vario", "Gmunden Traunseetram", gmundenVarioSpec, gmundenVario, gmundenVarioLod, g(42.0, 480, 70)),
   T("sarajevo-k2yu", "Tatra K2YU", tatraK2yuSpec, tatraK2yu, tatraK2yuLod, g(22.0, 160, 65)),

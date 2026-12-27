@@ -94,6 +94,11 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
     source: "DB Avmz 54 seats, Bpmz about 72 seats (Wikipedia)",
     variants: [{ params: { unit: "bpmz" }, seats: 72 }],
   },
+  "proc-vehicle-db-silberling": {
+    seats: 96,
+    source: "n-Wagen: 96 seats second class, 2 x 24 second and 30 first in the mixed coach, 64 in the driving trailers (de.wikipedia, n-Wagen)",
+    variants: [{ params: { unit: "abn" }, seats: 78 }, { params: { unit: "hasenkasten" }, seats: 64 }, { params: { unit: "karlsruher" }, seats: 64 }],
+  },
   "proc-vehicle-dr-sbahn-berlin": {
     seats: 126,
     source: "DR double-deck coach: about 126 seats, driving trailer about 110 (approx.)",
@@ -211,6 +216,7 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
   },
   "proc-vehicle-sqns-container-wagon": { tonnes: 69, commodities: ["goods", "steel", "lumber", "cement", "grain"], source: "Sqns 60 ft container wagon: payload about 69 t; containers carry anything boxed or bagged: goods, steel, lumber, cement, and grain in lined boxes" },
   "proc-vehicle-metrans-sggmrss": { tonnes: 105.5, commodities: ["goods", "steel", "lumber", "cement", "grain"], source: "Sggmrss 90' articulated container wagon (Tatravagonka): payload 105.5 t at 22.5 t axle load; containers carry anything boxed or bagged: goods, steel, lumber, cement, and grain in lined boxes" },
+  "proc-vehicle-lisbon-articulado": { seats: 155, source: "de.wikipedia (Carris-Baureihe Articulados): 65 seats and 90 standing at 4 a square metre" },
   "proc-vehicle-porto-eurotram": { seats: 216, source: "pt.wikipedia (Metro do Porto, MP001 to MP072): 80 seats and 136 standing" },
   "proc-vehicle-strasbourg-eurotram": { seats: 210, source: "Eurotram (33 m): about 210 seated and standing" },
   "proc-vehicle-talgo-iii": {
@@ -229,6 +235,7 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
   "proc-vehicle-tatra-k2": { seats: 157, source: "Tatra K2: 157 seated and standing (Wikipedia)" },
   "proc-vehicle-tatra-kt4": { seats: 120, source: "Tatra KT4: about 120 seated and standing (Wikipedia)" },
   "proc-vehicle-tatra-kt8": { seats: 230, source: "Tatra KT8D5: about 230 seated and standing (Wikipedia)" },
+  "proc-vehicle-tatra-t2r": { seats: 100, source: "Tatra T2R: 25 seated and 75 standing (Wikipedia)" },
   "proc-vehicle-tatra-t3": {
     seats: 110,
     source: "Tatra T3: 110 seated and standing (Wikipedia); Vario LF: 20 + 3 seats and 79 standing at 4 a square metre (VKV Praha type drawing)",

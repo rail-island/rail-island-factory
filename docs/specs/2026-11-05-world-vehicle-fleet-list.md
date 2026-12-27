@@ -279,11 +279,15 @@ and 18M, Mercedes-Benz Citaro, O 345 G, Solaris Urbino 15, Bus 1. Trolleybuses (
 | 42 | `veh-karosa-sm11` | Karosa SM 11 | CZ | 1964 | city bus | livery |
 | 43 | `veh-sor-nb12` | SOR NB 12 | CZ | 2010 | low floor | livery |
 | 43a | `veh-sor-cn12` | SOR CN 12 | CZ | 2004 | low entry, suburban; a player's request | version: CN 12, BN 12; length: 12 m, 12.3 m; fuel: diesel, CNG; livery |
+| 43f | `veh-sor-cn85` | SOR CN 8.5 | CZ | 2008 | low-entry midibus; a player's request | livery |
 | 43b | `veh-tedom-c12` | TEDOM C 12 | CZ | 2007 | low floor, CNG; a player's request | livery; fuel: CNG, diesel |
 | 43c | `veh-sor-ns` | SOR NS | CZ | 2017 | low floor, city; NS 18 articulated; a player's request | length: NS 12, NS 18; fuel: diesel, CNG; livery |
+| 43d | `veh-solaris-urbino-iv` | Solaris Urbino IV | PL | 2014 | low floor, city; Urbino 18 articulated; a player's request | length: Urbino 12, Urbino 18; drive: diesel, CNG, electric; livery |
 | 43d | `veh-irisbus-crossway-le` | Irisbus Crossway LE | CZ | 2007 | low entry; a player's request | version: LE, LE City; livery |
+| 43e | `veh-tedom-kronos-123` | TEDOM Kronos 123 | CZ | 2004 | low floor, CNG; a player's request | livery; fuel: CNG, diesel |
 | 44 | `veh-skoda-14tr` | Skoda 14Tr | CZ | 1982 | trolley | livery |
 | 45 | `veh-skoda-15tr` | Skoda 15Tr | CZ | 1988 | articulated, trolley | livery |
+| 45b | `veh-skoda-24tr` | Skoda 24Tr | CZ | 2004 | low floor, trolley, Citybus body; a player's request | livery |
 | 46 | `veh-ikarus-55` | Ikarus 55 | HU | 1953 | coach, rear engine | - |
 | 47 | `veh-ikarus-260` | Ikarus 260 | HU | 1971 | city bus | livery |
 | 48 | `veh-ikarus-280` | Ikarus 280 | HU | 1973 | articulated | livery |
@@ -321,6 +325,7 @@ and 18M, Mercedes-Benz Citaro, O 345 G, Solaris Urbino 15, Bus 1. Trolleybuses (
 | 80 | `veh-daewoo-bs106` | Daewoo BS106 | KR | 1991 | city bus | livery |
 | 81 | `veh-byd-k9` | BYD K9 | CN | 2010 | low floor, battery | livery |
 | 82 | `veh-yutong-e12` | Yutong E12 | CN | 2016 | low floor, battery | livery |
+| 82b | `veh-yutong-u10` | Yutong U10 | CN | 2023 | low floor, battery; a player's request | livery |
 | 83 | `veh-king-long-coach` | King Long XMQ6127 | CN | 2010 | coach | livery |
 | 84 | `veh-dennis-trident-hk` | Dennis Trident | GB/HK | 1997 | tri-axle double deck | livery |
 | 85 | `veh-singapore-double-deck` | MAN A95 | DE/SG | 2015 | double deck | - |
@@ -557,6 +562,8 @@ San Francisco cable car. Light-rail vehicles appear only where they run as trams
 | 99 | `veh-turin-2800` | Turin Series 2800 | IT | 1958 | articulated | - |
 | 100 | `veh-dubai-citadis` | Dubai Tram | AE | 2014 | multi-section, ground power | - |
 | + | `veh-porto-eurotram` | Porto Eurotram | PT | 2002 | seven modules, raked nose; added 2026-12 on request | - |
+| + | `veh-lisbon-articulado` | Lisbon Articulado | PT | 1995 | three sections, route 15E, doors on one side; added 2026-12 on request | - |
+| + | `veh-tatra-t2r` | Tatra T2R | CZ | 1976 | the T2 rebuilt with two head lamps, own faces; added 2026-12 on request | livery |
 
 ## Cable car cabins (10)
 
