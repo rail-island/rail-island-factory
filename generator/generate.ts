@@ -138,6 +138,7 @@ import { PIONEER_ZEPHYR } from "./pioneerZephyr.ts";
 import { US_FREIGHT } from "./usFreight.ts";
 import { SHINKANSEN_DESIGNS } from "./shinkansen.ts";
 import { JP_EMUS } from "./jpEmus.ts";
+import { TRA_EMU3000 } from "./traEmu3000.ts";
 import { JNR_LOCOS } from "./jpLocos.ts";
 import { DE_UNITS } from "./deUnits.ts";
 import { DE_LOCOS } from "./deLocos.ts";
@@ -322,6 +323,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: US_FREIGHT, source: "usFreight.ts", meta: "vehicles" },
   { designs: SHINKANSEN_DESIGNS, source: "shinkansen.ts", meta: "vehicles" },
   { designs: JP_EMUS, source: "jpEmus.ts", meta: "vehicles" },
+  { designs: TRA_EMU3000, source: "traEmu3000.ts", meta: "vehicles" },
   { designs: JNR_LOCOS, source: "jpLocos.ts", meta: "vehicles" },
   { designs: DE_UNITS, source: "deUnits.ts", meta: "vehicles" },
   { designs: DE_LOCOS, source: "deLocos.ts", meta: "vehicles" },

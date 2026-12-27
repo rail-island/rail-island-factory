@@ -879,6 +879,21 @@ export const RAIL_UNITS_A: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "8" }, seats: 392 },
     ],
   },
+  "proc-vehicle-tra-emu3000": {
+    seats: 40,
+    source: "Wikipedia (zh): seats by car, end car 40, motor and plain trailer cars 52, pantograph cars 38 (car 3) and 26 (car 7), business car 30; 538 in twelve cars; seats only",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 52 },
+      { params: { unit: "pantographCar" }, seats: 38 },
+      { params: { unit: "businessClass" }, seats: 30 },
+      { params: { unit: "train" }, seats: 170 },
+      { params: { unit: "train", cars: "3" }, seats: 118 },
+      { params: { unit: "train", cars: "5" }, seats: 200 },
+      { params: { unit: "train", cars: "6" }, seats: 252 },
+      { params: { unit: "train", cars: "7" }, seats: 304 },
+      { params: { unit: "train", cars: "8" }, seats: 330 },
+    ],
+  },
   "proc-vehicle-jr-kiha40": {
     seats: 96,
     source: "JNR capacity: KiHa 40 96 (~66 seats + standing)",

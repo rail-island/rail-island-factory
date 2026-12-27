@@ -2357,6 +2357,11 @@
   "proc-vehicle-toyota-coaster": [
     "colour"
   ],
+  "proc-vehicle-tra-emu3000": [
+    "unit",
+    "cars",
+    "livery"
+  ],
   "proc-vehicle-tupolev-tu104": [
     "livery"
   ],
