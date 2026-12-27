@@ -681,6 +681,10 @@ Held by `test/face-tra-e1000.test.ts`; listed in [tra-e1000.md](tra-e1000.md#the
 
 Held by `test/face-tra-dr2700.test.ts`; listed in [tra-dr2700.md](tra-dr2700.md#the-front).
 
+## TRA Chu-Kuang coach (`tra-chu-kuang`)
+
+Held by `test/face-tra-chu-kuang.test.ts`; listed in [tra-chu-kuang.md](tra-chu-kuang.md#paint).
+
 ## TRA R20 and R100 (`tra-r20`, `tra-r100`)
 
 Held by `test/face-tra-r20.test.ts` and `test/face-tra-r100.test.ts`; listed in [tra-emd.md](tra-emd.md#what-tells-them-apart).

@@ -178,6 +178,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `tra-temu1000` | TRA TEMU1000 Taroko | train ELRL | 2007 | 36 PASS | 35 / 10 | 3 | 8 cars |
 | `tra-temu2000` | TRA TEMU2000 Puyuma | train ELRL | 2013 | 34 PASS | 34 / 9 | 3 | 8 cars |
 | `tra-e1000` | TRA E1000 | train ELRL | 1996 | 0 PASS | 60 / 32 | 2 | 8 cars |
+| `tra-chu-kuang` | TRA Chu-Kuang Coach | train RAIL | 1999 | 52 PASS | 38 / 12 | 3 | - |
 | `jnr-485` | JNR 485 series | train ELRL | 1964 | 48 PASS | 68 / 28 | 3 | 6 cars |
 | `hankyu-9000` | Hankyu 9000 series | train ELRL | 2006 | 120 PASS | 88 / 42 | 3 | 6 cars |
 | `tra-emu100` | TRA EMU100 | train ELRL | 1978 | 40 PASS | 60 / 22 | 4 | 5 cars |
