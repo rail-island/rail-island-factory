@@ -8,8 +8,7 @@
 
 General Electric built 37 of these locomotives for Brazil on the pattern of the New Haven's EP-4: 22 for the
 Companhia Paulista de Estradas de Ferro (from 1940, nicknamed V8) and 15 for the Central do Brasil. The Paulista
-engines passed to FEPASA and the last ran in 1998. The model is a requested model and starts in the Inbox (on
-neither `catalogModels.json` nor `draftModels.json`).
+engines passed to FEPASA and the last ran in 1998.
 
 ## Published figures
 
