@@ -879,6 +879,20 @@ export const RAIL_UNITS_A: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "8" }, seats: 392 },
     ],
   },
+  "proc-vehicle-tra-temu2000": {
+    seats: 34,
+    source: "Wikipedia (zh): TED 34, TEMA 52, TEP 48, TEMB 52, 372 a train of eight",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 52 },
+      { params: { unit: "pantographCar" }, seats: 48 },
+      { params: { unit: "train" }, seats: 168 },
+      { params: { unit: "train", cars: "3" }, seats: 116 },
+      { params: { unit: "train", cars: "5" }, seats: 220 },
+      { params: { unit: "train", cars: "6" }, seats: 272 },
+      { params: { unit: "train", cars: "7" }, seats: 320 },
+      { params: { unit: "train", cars: "8" }, seats: 372 },
+    ],
+  },
   "proc-vehicle-jr-kiha40": {
     seats: 96,
     source: "JNR capacity: KiHa 40 96 (~66 seats + standing)",

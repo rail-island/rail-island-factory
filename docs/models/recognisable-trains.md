@@ -603,3 +603,7 @@ low grey fairings on the hood's rim; sides folding at 2.4 m, door leaves with on
 ## DJJ1 Blue Arrow (`cr-blue-arrow`)
 
 Held by `test/face-cr-blue-arrow.test.ts`; listed in [china-units-3.md](china-units-3.md#the-djj1-blue-arrows-body).
+
+## TRA TEMU2000 Puyuma (`tra-temu2000`)
+
+Held by `test/face-tra-temu2000.test.ts`; listed in [tra-temu2000.md](tra-temu2000.md#the-nose).

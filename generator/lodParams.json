@@ -1480,6 +1480,10 @@
     "cars",
     "livery"
   ],
+  "proc-vehicle-tra-temu2000": [
+    "unit",
+    "cars"
+  ],
   "proc-vehicle-jr-kiha40": [
     "livery"
   ],

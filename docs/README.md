@@ -65,6 +65,7 @@
 | [models/us-freight.md](models/us-freight.md) | the cupola caboose, the 50 ft boxcar, the double-stack well car and the San Francisco cable car: measures, parameters, the double-stack gauge and tests |
 | [models/shinkansen.md](models/shinkansen.md) | the later Shinkansen N700S, E5 / H5, 500, 700 / 923 Doctor Yellow, E6, 100 and E4 Max: series specs, cars and trains, liveries and tests |
 | [models/jp-emus.md](models/jp-emus.md) | the Japanese conventional-line units E235, 103, Romancecar GSE, Hinotori, E259, 485 and Hankyu 9000 on the series kit: commuter doors, flat cabs, liveries and tests |
+| [models/tra-temu2000.md](models/tra-temu2000.md) | Taiwan Railway's TEMU2000 Puyuma: cars and trains, the measured nose, the script and stripes, roof, bogies, what differs |
 | [models/jnr-locos.md](models/jnr-locos.md) | the JNR C62 and D51 steam engines, the EF66 electric, the DD51 diesel and the Blue Train 24-series coach: kits, variants and tests |
 | [models/germany-trains.md](models/germany-trains.md) | the German designs of the eight-country plan: ICE 3, 4, T and 2, the S-Bahn 423, Desiro 642, RegioShuttle, railbus and Fliegender Hamburger, the 103, 101, 120, E 18, E 94, V 200 and 218, the 01, 52 and P 8, the Intercity coaches |
 | [models/austria-trains.md](models/austria-trains.md) | the Austrian designs: Railjet, Talent, Cityjet, 4020, Transalpin, 5047, Desiro, WESTbahn KISS, Himmelstreppe, CityShuttle double-deck coach, Nightjet; the 1116, 1144, 1142, 1110, 1189, 2016, 2043, 1099 and BBO 214 |
