@@ -293,7 +293,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `br-class-66` | Class 66 | train RAIL | 1998 | 0 PASS | 104 / 58 | 3 | - |
 | `br-class-86` | Class 86 | train ELRL | 1965 | 0 PASS | 127 / 70 | 2 | - |
 | `lner-a4` | LNER A4 | train RAIL | 1935 | 0 PASS | 86 / 37 | 3 | with tender |
-| `lner-a3` | LNER A3 | train RAIL | 1923 | 0 PASS | 85 / 36 | 3 | with tender |
+| `lner-a3` | LNER A3 | train RAIL | 1923 | 0 PASS | 85 / 36 | 6 | with tender, US tour |
 | `gwr-castle` | GWR Castle | train RAIL | 1923 | 0 PASS | 77 / 32 | 2 | with tender |
 | `lms-black-five` | LMS Black Five | train RAIL | 1934 | 0 PASS | 71 / 30 | 2 | with tender |
 | `br-9f` | BR 9F | train RAIL | 1954 | 0 PASS | 87 / 40 | 3 | with tender |

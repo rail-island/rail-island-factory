@@ -1563,7 +1563,8 @@
   ],
   "proc-vehicle-lner-a3": [
     "unit",
-    "livery"
+    "livery",
+    "tender"
   ],
   "proc-vehicle-lner-a4": [
     "unit",
