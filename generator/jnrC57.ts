@@ -17,7 +17,7 @@ import { C57_BOARD, C57_ENGINE, C57_GEAR_ENGINE, C57_HALF, C57_NUMBERS, C57_RB, 
 type P3 = readonly [number, number, number];
 
 /** The slim boiler: its smokebox front, the ring behind the smokebox, axis and cladding radius. */
-const BOILER = { x0: 1.42, sb: 3.35, y: 2.47, r: 0.8 };
+export const BOILER = { x0: 1.42, sb: 3.35, y: 2.47, r: 0.8 };
 const TOP = BOILER.y + BOILER.r;
 const CHIMNEY = 2.22;
 const CAB = { x0: 11.5, x1: 12.8, foot: 1.76, windows: [[11.8, 12.2], [12.23, 12.6]] as Array<[number, number]> };
@@ -37,9 +37,9 @@ const casing: NonNullable<LocoSpec["volumes"]>[number] = {
 };
 
 /** The point on the cladding `a` degrees above the horizontal, `off` out: y and |z|. */
-const skin = (a: number, off: number): readonly [number, number] => [BOILER.y + (BOILER.r + off) * Math.sin((a * Math.PI) / 180), (BOILER.r + off) * Math.cos((a * Math.PI) / 180)];
+export const skin = (a: number, off: number): readonly [number, number] => [BOILER.y + (BOILER.r + off) * Math.sin((a * Math.PI) / 180), (BOILER.r + off) * Math.cos((a * Math.PI) / 180)];
 /** A pipe hugging the boiler at `off`, from angle a at xa to b at xb, on side s. */
-function hoop(t: Steam, mt: string, s: number, xa: number, xb: number, a: number, b: number, off: number, r: number, k = 5): void {
+export function hoop(t: Steam, mt: string, s: number, xa: number, xb: number, a: number, b: number, off: number, r: number, k = 5): void {
   pipe(t, mt, Array.from({ length: k + 1 }, (_, i): P3 => { const [y, z] = skin(a + ((b - a) * i) / k, off); return [xa + ((xb - xa) * i) / k, y, s * z]; }), r, 5);
 }
 
@@ -357,7 +357,7 @@ export function c57Spec(v: C57Variant): LocoSpec {
     frame: { x0: 1.5, x1: 12.6, top: 1.6 },
     cab: cabSpec(true),
     bogies: [{ x0: 0.62, x1: 3.68, y: 0.55 }, { x0: 10.5, x1: 11.6, y: 0.6 }],
-    ownTruckFrames: true, drawOnTruckFrame: c57Truck,
+    ownTruckFrames: true, drawOnTruckFrame: (t, b) => c57Truck(t, b),
     gear: c57Gear(),
     extras: (t) => { boiler(t, v); boilerFittings(t, v); front(t, v); below(t); cab(t, v); },
   };

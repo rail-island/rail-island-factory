@@ -1,6 +1,6 @@
 # Recognisable steam locomotives
 
-**Covers** - what makes each redrawn Czechoslovak, British and New York Central J-1 / J-3a steam locomotive, Taiwan's DT650 and the Alishan Shay recognisable: the features of its front, sides, rear and roof taken from its photographs, the measurements behind them, and what is simplified.
+**Covers** - what makes each redrawn Czechoslovak, British and New York Central J-1 / J-3a steam locomotive, Taiwan's DT650 and CT270 and the Alishan Shay recognisable: the features of its front, sides, rear and roof taken from its photographs, the measurements behind them, and what is simplified.
 **Code** - `generator/steamLocos.ts`, `generator/worldSteamLocos.ts`, `generator/alishanShay*.ts`, `test/face-*.test.ts`, each design's own module (named in its section)
 **See also** - [recognisable-trains.md](recognisable-trains.md) (the other rail vehicles and the form of a section), [steam-locomotives.md](steam-locomotives.md), [world-steam.md](world-steam.md)
 
@@ -251,6 +251,12 @@ photograph exists: measured on a side drawing and three photographs that are nam
 - **Assumed**: the tender's rear fittings (no photograph), shades of the colours (text and vlakosimdb only), red wheels
   (sisters of class 387.0). **Simplified**: 3.05 m wide and 4.66 m high for the game's gauge (really about 3.3 and
   4.75 m); rivets are left out; the inside cylinder is not drawn.
+
+## proc-vehicle-tra-ct270
+
+Taiwan's C57 as CT273 (`generator/traCt270*.ts`, `test/face-tra-ct270.test.ts`; "The CT270" in [jnr-locos.md](jnr-locos.md)): a red "CT273" plate
+over a door in six uneven clamps, a small hooded lamp before a slim chimney, black deflectors folded in at the top, a barred pilot, cooler pipes
+folded down both flanks, one wide cab window, tall lights over louvres, and a tender whose sides drop to a low back.
 
 ## proc-vehicle-tra-dt650
 

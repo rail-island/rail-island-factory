@@ -424,6 +424,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     formations: [formation("with tender", {}, { unit: "tender" }), formation("Namekuji with tender", { variant: "namekuji" }, { unit: "tender", variant: "namekuji" })],
   }),
   "proc-vehicle-tra-dt650": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
+  "proc-vehicle-tra-ct270": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-alishan-shay": loco(RAIL), // 762 mm gauge drawn on the game's one track
   "proc-vehicle-jnr-c57": loco(RAIL, {
     presets: presets({ unit: "tender" }, { engine: "c1" }),
