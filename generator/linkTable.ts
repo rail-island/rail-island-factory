@@ -219,6 +219,13 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: 700 Series Shinkansen", url: "https://en.wikipedia.org/wiki/700_Series_Shinkansen" },
     { title: "Wikipedia: Doctor Yellow", url: "https://en.wikipedia.org/wiki/Doctor_Yellow" },
   ],
+  "proc-vehicle-thsr-700t": [
+    { title: "Wikipedia: THSR 700T", url: "https://en.wikipedia.org/wiki/THSR_700T" },
+    { title: "Wikimedia Commons: THSR 700T 126-12 20130807.jpg", url: "https://commons.wikimedia.org/wiki/File:THSR_700T_126-12_20130807.jpg" },
+    { title: "Wikimedia Commons: THSR 700T frontnose 20130807.jpg", url: "https://commons.wikimedia.org/wiki/File:THSR_700T_frontnose_20130807.jpg" },
+    { title: "Wikimedia Commons: Taiwan High Speed 700T train 2021-08-28.jpg", url: "https://commons.wikimedia.org/wiki/File:Taiwan_High_Speed_700T_train_2021-08-28.jpg" },
+    { title: "Wikimedia Commons: THSR 700T 126-09 20130807.jpg", url: "https://commons.wikimedia.org/wiki/File:THSR_700T_126-09_20130807.jpg" },
+  ],
   "proc-vehicle-shinkansen-e4": [
     { title: "Wikipedia: E4 Series Shinkansen", url: "https://en.wikipedia.org/wiki/E4_Series_Shinkansen" },
     { title: "Wikimedia Commons: Series-E4-P13.jpg", url: "https://commons.wikimedia.org/wiki/File:Series-E4-P13.jpg" },

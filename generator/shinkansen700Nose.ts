@@ -225,8 +225,8 @@ function bay(m: MeshBuilder, X: At): void {
   });
 }
 
-/** The rounded grey housing standing off each side over a bogie's centre, `at` the place of [d, y] on side s so far off the paint. */
-export function sidePod(m: MeshBuilder, d: number, at: (d: number, y: number, s: number, proud: number) => Vec3): void {
+/** The rounded grey housing standing off each side over a bogie's centre, `at` the place of [d, y] on side s so far off the paint, `mat` its paint. */
+export function sidePod(m: MeshBuilder, d: number, at: (d: number, y: number, s: number, proud: number) => Vec3, mat = "pod"): void {
   const ring = (k: number): Pt[] => Array.from({ length: 12 }, (_, i): Pt => { const a = ((i + 0.5) / 12) * 2 * Math.PI, c = Math.cos(a); return [d + Math.sign(c) * (0.185 + Math.abs(c) * 0.085 * k), 0.932 + Math.sin(a) * 0.078 * k]; });
   m.scope("side pods", () => {
     for (const s of [1, -1]) {
@@ -234,7 +234,7 @@ export function sidePod(m: MeshBuilder, d: number, at: (d: number, y: number, s:
       const mid = at(d, 0.932, s, 0.0), put = (t: Vec3[]): void => {
         const n = cross(sub(t[1]!, t[0]!), sub(t[2]!, t[0]!)), c: Vec3 = [(t[0]![0] + t[1]![0] + t[2]![0]) / 3, (t[0]![1] + t[1]![1] + t[2]![1]) / 3, (t[0]![2] + t[1]![2] + t[2]![2]) / 3];
         const w = dot(n, sub(c, mid)) < 0 ? -1 : 1;
-        m.facets("pod", t, [n[0] * w, n[1] * w, n[2] * w]);
+        m.facets(mat, t, [n[0] * w, n[1] * w, n[2] * w]);
       };
       for (let r = 0; r < 2; r++) for (let i = 0; i < 12; i++) { const j = (i + 1) % 12, [a, b, c, e] = [rows[r]![i]!, rows[r]![j]!, rows[r + 1]![j]!, rows[r + 1]![i]!]; put([a, b, c]); put([a, c, e]); }
       const last = rows[2]!;

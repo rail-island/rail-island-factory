@@ -2348,6 +2348,10 @@
     "cars",
     "livery"
   ],
+  "proc-vehicle-thsr-700t": [
+    "unit",
+    "cars"
+  ],
   "proc-vehicle-tokyu-300": [
     "livery"
   ],

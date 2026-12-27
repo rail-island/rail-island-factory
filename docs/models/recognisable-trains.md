@@ -603,3 +603,17 @@ low grey fairings on the hood's rim; sides folding at 2.4 m, door leaves with on
 ## DJJ1 Blue Arrow (`cr-blue-arrow`)
 
 Held by `test/face-cr-blue-arrow.test.ts`; listed in [china-units-3.md](china-units-3.md#the-djj1-blue-arrows-body).
+
+## THSR 700T (`proc-vehicle-thsr-700t`)
+
+`generator/thsr700t.ts`, `thsr700tNose.ts`, `thsr700tCar.ts`; photographs in `assets/thsr-700t/`; held by
+`test/face-thsr-700t.test.ts`. Metres behind the tip (d) and over the rail (y).
+
+- **Front**: one black canopy, d 1.5 - 4.9, holding the centre glass, a lens-shaped side pane each side and, at its foot,
+  two lamp panes: two square headlamps outside a narrow red tail lamp. A white bill in an orange rim over a grey chin.
+- **Side**: the orange climbs from the tip to the band's top (y 1.85, d about 4) and fills the side to the skirt; behind the
+  front door (centre d 8.08, no crew door) it narrows over a black wedge (d 8.7 - 12.2) to the band, y 1.495 - 1.845, under a
+  dark line to 2.01 that starts in a point at d 10.9. Fourteen windows in car 12, thirteen in car 1.
+- **Cars**: twenty windows in car 10, eighteen in car 9, seventeen farther apart and one door a side in car 6.
+- **Roof**: two dark walkways; on cars 4 and 9 a single-arm pantograph between tall shields, long covers before and behind.
+- **Differs**: 3.25 m wide, not 3.38 (the gauge); car 6's side is inferred from its published seat pitch.

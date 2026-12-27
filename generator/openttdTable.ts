@@ -351,6 +351,11 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     presets: presets({ unit: "middleCar" }, { livery: "doctorYellow" }),
     formations: [formation("8 cars", {}, { unit: "middleCar" }, { unit: "middleCar" }, { unit: "middleCar" }, { unit: "middleCar" }, { unit: "middleCar" }, { unit: "middleCar" }, [{}, "turned"])],
   }),
+  "proc-vehicle-thsr-700t": pax(68, ELRL, {
+    variants: [at({ unit: "middleCar" }, { capacity: 96 }), at({ unit: "pantographCar" }, { capacity: 88 }), at({ unit: "businessClass" }, { capacity: 66 })],
+    presets: presets(...each("unit", "middleCar", "pantographCar", "businessClass")),
+    formations: [formation("8 cars", {}, { unit: "middleCar" }, { unit: "pantographCar" }, { unit: "middleCar" }, { unit: "businessClass" }, { unit: "middleCar" }, { unit: "middleCar" }, [{}, "turned"])],
+  }),
   "proc-vehicle-shinkansen-e6": pax(22, ELRL, {
     variants: [at({ unit: "middleCar" }, { capacity: 60 })],
     presets: presets({ unit: "middleCar" }, { livery: "akita" }),

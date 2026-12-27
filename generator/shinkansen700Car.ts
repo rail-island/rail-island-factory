@@ -18,9 +18,9 @@ import { BODY, COVER_Y, HEM, JOIN, sidePod } from "./shinkansen700Nose.ts";
 type At = (d: number) => number;
 
 /** The roof's arc, k eighths of a quarter turn up from the shoulder: [y, half width]. */
-const arcAt = (k: number): Pt => { const a = (k / BODY.arc) * (Math.PI / 2), q = 2 / BODY.roofPower; return [BODY.S + (BODY.C - BODY.S) * Math.sin(a) ** q, BODY.W * BODY.lean * Math.max(0, Math.cos(a)) ** q]; };
+export const arcAt = (k: number): Pt => { const a = (k / BODY.arc) * (Math.PI / 2), q = 2 / BODY.roofPower; return [BODY.S + (BODY.C - BODY.S) * Math.sin(a) ** q, BODY.W * BODY.lean * Math.max(0, Math.cos(a)) ** q]; };
 /** The side by height: the skirt from its edge to its top, the body over it, the roof's first facets. */
-const SIDE: readonly Pt[] = [HEM[2]!, HEM[1]!, HEM[0]!, [BODY.A, BODY.W * BODY.wa], [BODY.Y, BODY.W], [BODY.S, BODY.W * BODY.lean], arcAt(1), arcAt(2), arcAt(3), arcAt(4), arcAt(5)];
+export const SIDE: readonly Pt[] = [HEM[2]!, HEM[1]!, HEM[0]!, [BODY.A, BODY.W * BODY.wa], [BODY.Y, BODY.W], [BODY.S, BODY.W * BODY.lean], arcAt(1), arcAt(2), arcAt(3), arcAt(4), arcAt(5)];
 
 /** The outward normal [y, z] of the side's facet i, and at fold i the offset that keeps paint on both its facets joined. */
 const facing = (i: number): Pt => { const [[y0, z0], [y1, z1]] = [SIDE[i]!, SIDE[i + 1]!], l = Math.hypot(y1 - y0, z1 - z0); return [(z0 - z1) / l, (y1 - y0) / l]; };
@@ -30,7 +30,7 @@ const foldAt = (i: number): Pt => {
 };
 
 /** A convex polygon [d, y] painted on side s, `proud` off it, cut where the side folds; `inward` seen from inside the skirt. */
-function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud = 0.004, inward = false): void {
+export function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud = 0.004, inward = false): void {
   for (let i = 0; i + 1 < SIDE.length; i++) {
     const [[y0, z0], [y1, z1]] = [SIDE[i]!, SIDE[i + 1]!];
     let p: Pt[] = [...poly];
@@ -54,16 +54,16 @@ function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[
     if (pts.length) m.facets(mat, pts, inward ? [0, -ny, -s * nz] : [0, ny, s * nz]);
   }
 }
-const rect = (d0: number, d1: number, y0: number, y1: number): Pt[] => [[d0, y0], [d1, y0], [d1, y1], [d0, y1]];
-const zAt = (y: number): number => edgeAt(SIDE, y);
+export const rect = (d0: number, d1: number, y0: number, y1: number): Pt[] => [[d0, y0], [d1, y0], [d1, y1], [d0, y1]];
+export const zAt = (y: number): number => edgeAt(SIDE, y);
 const r4 = (v: number): number => Math.round(v * 1e4) / 1e4;
 
 // ---------------------------------------------------------------------------
 // layout (body d)
 
 /** A span by its middle and width; on the end car measured from the tip. */
-const span = (c: number, w: number, from = 0): Pt => [r4(c - w / 2 - from), r4(c + w / 2 - from)];
-const row = (first: number, pitch: number, n: number, from = 0): Pt[] => Array.from({ length: n }, (_, i) => span(first + i * pitch, 0.68, from));
+export const span = (c: number, w: number, from = 0): Pt => [r4(c - w / 2 - from), r4(c + w / 2 - from)];
+export const row = (first: number, pitch: number, n: number, from = 0): Pt[] => Array.from({ length: n }, (_, i) => span(first + i * pitch, 0.68, from));
 export const DOOR_Y: Pt = [1.317, 3.235];
 export const WINDOW_Y: Pt = [2.075, 2.667];
 /** One car: its doors, its windows on the two sides (+Z, -Z), its signs and skirt. */
@@ -77,7 +77,7 @@ export interface Car700 {
 /** The white trains' and the 923's differing measures: the passenger door's window, the handrails' heights, the crew door's paint. */
 export interface Kind700 { doctor: boolean; end: Car700; rear: Car700; middle: Car700; handrail: Pt }
 
-const pairs = (a: number, b: number): Pt[] => { const m = (a + b) / 2; return [[r4(a), r4(m - 0.05)], [r4(m + 0.05), r4(b)]]; };
+export const pairs = (a: number, b: number): Pt[] => { const m = (a + b) / 2; return [[r4(a), r4(m - 0.05)], [r4(m + 0.05), r4(b)]]; };
 const same = (w: readonly Pt[]): { right: readonly Pt[]; left: readonly Pt[] } => ({ right: w, left: w });
 const FRONT_DOOR = span(8.67, 0.77, JOIN);
 const END_LOUVRES = [...pairs(9.92 - JOIN, 11.87 - JOIN), ...pairs(18.62 - JOIN, 20.44 - JOIN)];
@@ -103,10 +103,10 @@ export const layoutOf = (c: Car700): SeriesLayout => ({ doors: c.doors.map((d): 
 /** The opening over a bogie each way from its centre, at the skirt's top and at its foot. */
 const OPEN_TOP = 2.17, OPEN_FOOT = 2.4;
 const FOOT = HEM[2]![0], TOP = HEM[0]![0];
-const zIn = (y: number): number => edgeAt([HEM[2]!, HEM[1]!, HEM[0]!], y);
+export const zIn = (y: number): number => edgeAt([HEM[2]!, HEM[1]!, HEM[0]!], y);
 
 /** A closed length of skirt between two ends, [d at its top, d at its foot]. */
-function skirt(m: MeshBuilder, X: At, front: Pt, back: Pt): void {
+export function skirt(m: MeshBuilder, X: At, front: Pt, back: Pt): void {
   const e = Math.sign(X(0) - X(1));
   const dAt = (p: Pt, y: number): number => p[1] + ((p[0] - p[1]) * (y - FOOT)) / (TOP - FOOT);
   for (const s of [1, -1]) paint(m, X, s, "cover", [[front[1], FOOT], [back[1], FOOT], [back[0], TOP], [front[0], TOP]], 0);
@@ -156,7 +156,7 @@ function skirts(m: MeshBuilder, X: At, length: number, bogies: readonly number[]
 }
 
 /** Horizontal slats over a dark opening between two places. */
-function louvre(m: MeshBuilder, X: At, s: number, [a, b]: Pt): void {
+export function louvre(m: MeshBuilder, X: At, s: number, [a, b]: Pt): void {
   paint(m, X, s, "louvreFrame", rect(a, b, 0.415, 0.84), 0.003);
   const n = 7, h = (0.815 - 0.44) / n;
   for (let i = 0; i < n; i++) paint(m, X, s, "louvre", rect(a + 0.03, b - 0.03, 0.44 + i * h, 0.44 + (i + 0.62) * h), 0.006);
@@ -180,7 +180,7 @@ function skirtMarks(m: MeshBuilder, X: At, s: number, length: number, bogies: re
 // the sides' fittings
 
 /** A line of lettering, its left end (as read) at d. */
-function text(m: MeshBuilder, X: At, s: number, mat: string, what: string, d: number, y: number, h: number, w: number, stroke: number): void {
+export function text(m: MeshBuilder, X: At, s: number, mat: string, what: string, d: number, y: number, h: number, w: number, stroke: number): void {
   const e = Math.sign(X(0) - X(1)), t = strokeText(what, 0, y, h, w, w * 0.32, false, stroke);
   m.facets(mat, t.map(([u, v]): Vec3 => [X(d - e * s * u), v, s * (zAt(v) + 0.007)]), [0, 0, s]);
 }
@@ -253,7 +253,7 @@ function sideFittings(m: MeshBuilder, X: At, s: number, end: boolean, length: nu
 // roof and joints
 
 /** A low cover on the roof: its foot sunk in the crown, sloping sides and ends; `ends` the slopes' lengths at the front and the rear. */
-function cover(m: MeshBuilder, X: At, mat: string, d0: number, d1: number, hw: number, y: number, ends: Pt, topHw: number): void {
+export function cover(m: MeshBuilder, X: At, mat: string, d0: number, d1: number, hw: number, y: number, ends: Pt, topHw: number): void {
   const at = (d: number, yy: number, z: number): Vec3 => [X(d), yy, z], e = Math.sign(X(0) - X(1)), crown = (z: number): number => BODY.S + (BODY.C - BODY.S) * (1 - (z / (BODY.W * BODY.lean)) ** BODY.roofPower) ** (1 / BODY.roofPower) - 0.03;
   const f = [at(d0, crown(hw), -hw), at(d0, crown(hw), hw), at(d1, crown(hw), hw), at(d1, crown(hw), -hw)] as const, t = [at(d0 + ends[0], y, -topHw), at(d0 + ends[0], y, topHw), at(d1 - ends[1], y, topHw), at(d1 - ends[1], y, -topHw)] as const;
   const q = (a: Vec3, b: Vec3, c: Vec3, d: Vec3, n: Vec3): void => m.facets(mat, [a, b, c, a, c, d], n);

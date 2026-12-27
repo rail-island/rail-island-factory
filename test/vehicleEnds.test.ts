@@ -66,10 +66,10 @@ function holes(tris: readonly Tri[], e: number): string[] {
   return out;
 }
 
-/** The windscreens' glasses (the 700's crew door windows, out at the car's sides, share its own). */
-const SCREENS = ["cabGlass", "s700Glass"];
+/** The windscreens' glasses (the 700's crew door windows, out at the car's sides, share its own; the 700T's centre and side panes). */
+const SCREENS = ["cabGlass", "s700Glass", "screen", "sidePane"];
 /** What may lie over a windscreen: its glass and rubber, the wiper, the set number and the lit destination (the ICNG's) on it. */
-const ON_SCREEN = [...SCREENS, "rubber", "wiperArm", "mark", "displayLit"];
+const ON_SCREEN = [...SCREENS, "rubber", "wiperArm", "mark", "displayLit", "canopy", "paneEdge"];
 
 /** The +X windscreen's glass triangles whose middle the body hides from straight ahead. */
 function coveredGlass(tris: readonly Tri[]): number {
@@ -88,7 +88,7 @@ function coveredGlass(tris: readonly Tri[]): number {
 }
 
 const CLOSED = [
-  "proc-vehicle-ns-icng", "proc-vehicle-ns-flirt", "proc-vehicle-shinkansen-700", "proc-vehicle-sbb-giruno",
+  "proc-vehicle-ns-icng", "proc-vehicle-ns-flirt", "proc-vehicle-shinkansen-700", "proc-vehicle-thsr-700t", "proc-vehicle-sbb-giruno",
   "proc-vehicle-amtrak-acela", "proc-vehicle-budd-rdc",
   "proc-vehicle-db-111", "proc-vehicle-br-class-37", "proc-vehicle-sncf-bb22200",
   "proc-vehicle-cd-130", "proc-vehicle-cd-140", "proc-vehicle-cd-169", "proc-vehicle-db-212", "proc-vehicle-cd-704", "proc-vehicle-cd-714",
@@ -102,7 +102,7 @@ describe("rail vehicle ends", () => {
       for (const e of [1, -1]) expect(holes(tris, e).length, `${id} ${e > 0 ? "front" : "rear"}: ${holes(tris, e).slice(0, 3).join(", ")}`).toBeLessThanOrEqual(4);
     });
 
-  for (const id of ["proc-vehicle-ns-icng", "proc-vehicle-ns-flirt", "proc-vehicle-shinkansen-700"])
+  for (const id of ["proc-vehicle-ns-icng", "proc-vehicle-ns-flirt", "proc-vehicle-shinkansen-700", "proc-vehicle-thsr-700t"])
     it(`${id}'s windscreen lies on its nose, not under it`, () => {
       expect(coveredGlass(readTriangles(designGlb(id)))).toBe(0);
     });

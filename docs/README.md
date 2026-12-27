@@ -63,7 +63,7 @@
 | [models/us-transit.md](models/us-transit.md) | the Budd RDC, the NYC R160 and the Chicago 'L' 5000-series: the car builder with doors and cabins, variants and tests |
 | [models/pioneer-zephyr.md](models/pioneer-zephyr.md) | the Burlington's Pioneer Zephyr: the power car's shovel-nose hull (waterlines, windscreen, grilles, belt), the coach, the observation car's lounge end, the articulated train on Jacobs bogies, measures and tests |
 | [models/us-freight.md](models/us-freight.md) | the cupola caboose, the 50 ft boxcar, the double-stack well car and the San Francisco cable car: measures, parameters, the double-stack gauge and tests |
-| [models/shinkansen.md](models/shinkansen.md) | the later Shinkansen N700S, E5 / H5, 500, 700 / 923 Doctor Yellow, E6, 100 and E4 Max: series specs, cars and trains, liveries and tests |
+| [models/shinkansen.md](models/shinkansen.md) | the later Shinkansen N700S, E5 / H5, 500, 700 / 923 Doctor Yellow, E6, 100 and E4 Max, and the THSR 700T: series specs, cars and trains, liveries and tests |
 | [models/jp-emus.md](models/jp-emus.md) | the Japanese conventional-line units E235, 103, Romancecar GSE, Hinotori, E259, 485 and Hankyu 9000 on the series kit: commuter doors, flat cabs, liveries and tests |
 | [models/jnr-locos.md](models/jnr-locos.md) | the JNR C62 and D51 steam engines, the EF66 electric, the DD51 diesel and the Blue Train 24-series coach: kits, variants and tests |
 | [models/germany-trains.md](models/germany-trains.md) | the German designs of the eight-country plan: ICE 3, 4, T and 2, the S-Bahn 423, Desiro 642, RegioShuttle, railbus and Fliegender Hamburger, the 103, 101, 120, E 18, E 94, V 200 and 218, the 01, 52 and P 8, the Intercity coaches |

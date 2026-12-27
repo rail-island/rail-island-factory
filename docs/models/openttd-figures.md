@@ -163,6 +163,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `shinkansen-e5` | Shinkansen E5 / H5 | train ELRL | 2011 | 29 PASS | 121 / 39 | 3 | 8 cars |
 | `shinkansen-500` | Shinkansen 500 series | train ELRL | 1997 | 53 PASS | 122 / 42 | 3 | 8 cars |
 | `shinkansen-700` | Shinkansen 700 / 923 | train ELRL | 1999 | 65 PASS | 121 / 43 | 3 | 8 cars |
+| `thsr-700t` | THSR 700T | train ELRL | 2007 | 68 PASS | 118 / 38 | 4 | 8 cars |
 | `shinkansen-e6` | Shinkansen E6 | train ELRL | 2013 | 22 PASS | 120 / 38 | 3 | 8 cars |
 | `shinkansen-100` | Shinkansen 100 series | train ELRL | 1985 | 65 PASS | 105 / 39 | 3 | 8 cars |
 | `shinkansen-e4` | Shinkansen E4 Max | train ELRL | 1997 | 75 PASS | 108 / 39 | 3 | 8 cars |

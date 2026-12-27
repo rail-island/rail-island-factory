@@ -1,7 +1,7 @@
 # The later Shinkansen series
 
-**Covers** - the seven later Shinkansen designs (`proc-vehicle-shinkansen-n700s`, `-e5`, `-500`, `-700`, `-e6`, `-100`, `-e4`): the series specs, their cars and trains, liveries, the gauge, deviations and tests.
-**Code** - `generator/seriesCab.ts`, `generator/seriesHelpers.ts`, `generator/shinkansenE4.ts`, `generator/shinkansenE4Nose.ts`, `generator/shinkansenE4Car.ts`, `generator/shinkansenE5.ts`, `generator/shinkansenE5Nose.ts`, `generator/shinkansenE5Car.ts`, `generator/shinkansenE6.ts`, `generator/shinkansenE6Nose.ts`, `generator/shinkansenE6Car.ts`, `generator/shinkansen700.ts`, `generator/shinkansen700Nose.ts`, `generator/shinkansen700Car.ts`, `generator/shinkansen.ts` (`SHINKANSEN_DESIGNS`, `SHINKANSEN_SERIES`, `shinkansenTrain`), `generator/usTransit.ts` (`drawCar`), `generator/carbodyKit.ts`, `test/shinkansen.test.ts`, `test/face-shinkansen-e5.test.ts`, `test/face-shinkansen-e4.test.ts`, `test/face-shinkansen-e6.test.ts`, `test/face-shinkansen-700.test.ts`, `test/loneJacobsCars.test.ts`, `test/bogieGaps.test.ts`, `assets/shinkansen-*/`
+**Covers** - the THSR 700T (`proc-vehicle-thsr-700t`) and the seven later Shinkansen designs (`proc-vehicle-shinkansen-n700s`, `-e5`, `-500`, `-700`, `-e6`, `-100`, `-e4`): the series specs, their cars and trains, liveries, the gauge, deviations and tests.
+**Code** - `generator/thsr700t.ts`, `generator/thsr700tNose.ts`, `generator/thsr700tCar.ts`, `generator/seriesCab.ts`, `generator/seriesHelpers.ts`, `generator/shinkansenE4.ts`, `generator/shinkansenE4Nose.ts`, `generator/shinkansenE4Car.ts`, `generator/shinkansenE5.ts`, `generator/shinkansenE5Nose.ts`, `generator/shinkansenE5Car.ts`, `generator/shinkansenE6.ts`, `generator/shinkansenE6Nose.ts`, `generator/shinkansenE6Car.ts`, `generator/shinkansen700.ts`, `generator/shinkansen700Nose.ts`, `generator/shinkansen700Car.ts`, `generator/shinkansen.ts` (`SHINKANSEN_DESIGNS`, `SHINKANSEN_SERIES`, `shinkansenTrain`), `generator/usTransit.ts` (`drawCar`), `generator/carbodyKit.ts`, `test/shinkansen.test.ts`, `test/face-shinkansen-e5.test.ts`, `test/face-shinkansen-e4.test.ts`, `test/face-shinkansen-e6.test.ts`, `test/face-shinkansen-700.test.ts`, `test/loneJacobsCars.test.ts`, `test/bogieGaps.test.ts`, `assets/shinkansen-*/`
 **See also** - [shinkansen-0.md](shinkansen-0.md), [us-transit.md](us-transit.md), [us-carbodies.md](us-carbodies.md), [loading-gauge.md](loading-gauge.md)
 
 ## The designs
@@ -15,6 +15,7 @@
 | `proc-vehicle-shinkansen-e6` | Shinkansen E6 | `komachi`, `akita` | 23.075 / 20.5 m | 13 m nose ([The E6](#the-e6)), a mini-shinkansen 2.945 m wide |
 | `proc-vehicle-shinkansen-100` | Shinkansen 100 series | `jnr`, `jrWest` | 26.05 / 25.0 m | the "shark" cab face, 5.9 m to the join |
 | `proc-vehicle-shinkansen-e4` | Shinkansen E4 Max | `max`, `toki` | 25.7 / 25.0 m | 11.5 m own skin: round snout, canopy, double-deck wall, 4.485 m high |
+| `proc-vehicle-thsr-700t` | THSR 700T | none | 27.0 / 25.0 m | 7.3 m, a chart of its own ([The THSR 700T](#the-thsr-700t)) |
 
 Each design's `unit` is the end car (the default: the car with the nose, a motor car),
 `middleCar` (raising its single-arm pantograph to the game's wire) or `train` with `cars`
@@ -370,6 +371,23 @@ roof and bogies `shinkansen700Car.ts`, paints and series `shinkansen700.ts`; tes
 A broad rounded bill flares under flanks pinched beside the cab; a centre glass with two side panes swept up and back;
 glazed lamps (on the 923 the tail lamps stand in its camera hatch). The blue bands end on the nose, and the skirts cover
 the leading bogie. The 923 has its own windows on each side, wide equipment doors and longer pantograph shields.
+
+## The THSR 700T
+
+Taiwan's train from the 700: nose `generator/thsr700tNose.ts`, cars `thsr700tCar.ts`, paints, formations and units
+`thsr700t.ts`; it borrows the 700's drawing helpers and nothing of its shape. Measured with six cameras fitted
+together to the photographs in `assets/thsr-700t/`; tested in `test/face-thsr-700t.test.ts`; the features and
+measurements are in [recognisable-trains.md](recognisable-trains.md#thsr-700t-proc-vehicle-thsr-700t).
+
+- **Units**: `endCar` (car 12), `middleCar` (car 10), `pantographCar` (car 9), `businessClass` (car 6), `train` with `cars`
+  3 - 8 (default 4). Unlike the kit's designs the middle car raises no pantograph. A train is cars 12 and 1 with, between
+  them, 9; 9-6; 10-9-6; 10-9-6-4; 10-9-8-6-4; 11-10-9-6-4-2 of the real twelve, each with its own windows and doors.
+- **Gauge**: the real 3.38 m is narrowed to 3.25 m (3.295 m over the fittings) for the 3.3 m Shinkansen gauge, like the
+  700; heights and lengths are true.
+- **Power**: the real end cars are trailers. Each unit states a twelfth of the set's 10,260 kW, so a train of any length
+  accelerates like the real one.
+- **Guessed**: where car 6's door and windows stand along it (no photograph of its outside was found); the pantograph's
+  details between its shields.
 
 ## The E6
 

@@ -541,6 +541,21 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "8" }, seats: 586 },
     ],
   },
+  "proc-vehicle-thsr-700t": {
+    seats: 68,
+    source: "Wikipedia (zh): THSR 700T seats by car, 989 in twelve cars: car 12 68, car 1 63, cars 2, 4, 8 and 10 96, cars 9 and 11 88, business car 6 66",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 96 },
+      { params: { unit: "pantographCar" }, seats: 88 },
+      { params: { unit: "businessClass" }, seats: 66 },
+      { params: { unit: "train" }, seats: 285 },
+      { params: { unit: "train", cars: "3" }, seats: 219 },
+      { params: { unit: "train", cars: "5" }, seats: 381 },
+      { params: { unit: "train", cars: "6" }, seats: 477 },
+      { params: { unit: "train", cars: "7" }, seats: 573 },
+      { params: { unit: "train", cars: "8" }, seats: 661 },
+    ],
+  },
   "proc-vehicle-shinkansen-700": {
     seats: 65,
     source: "Wikipedia: 700 series 16-car 1,323 seats (end 65, standard cars 100); the 923 Doctor Yellow test train carries no passengers",
