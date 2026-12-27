@@ -669,6 +669,11 @@ Held by `test/face-tra-temu2000.test.ts`; listed in [tra-temu2000.md](tra-temu20
 A yellow gangway door framed proud of an orange and yellow front with stripes falling to it, twin lamps in a hood, a slotted yellow
 plough; cream over caramel, beige sweeps at the ends. Detail in [tra-emu100.md](tra-emu100.md), held by `test/face-tra-emu100.test.ts`.
 
+## TRA EMU500 (`tra-emu500`)
+
+A flat blue front behind a brown gangway frame standing on its bellows, white bands turned down at it, twin lamps on the roof, a striped plough;
+bare steel with a blue belt and yellow door heads. Detail in [tra-emu500.md](tra-emu500.md), held by `test/face-tra-emu500.test.ts`.
+
 ## TRA EMU3000 (`tra-emu3000`)
 
 `generator/traEmu3000Nose.ts` and `traEmu3000Car.ts`, measured on nine photographs in `assets/tra-emu3000` (set 3011

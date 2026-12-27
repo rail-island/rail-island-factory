@@ -2408,6 +2408,10 @@
   "proc-vehicle-tra-dt650": [
     "unit"
   ],
+  "proc-vehicle-tra-emu500": [
+    "unit",
+    "cars"
+  ],
   "proc-vehicle-tra-emu100": [
     "unit",
     "cars"
