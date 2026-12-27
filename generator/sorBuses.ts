@@ -1,5 +1,5 @@
-// The SOR CN 12 and the SOR NS 12 / NS 18 in their own shapes (docs/models/recognisable-buses.md),
-// measured on the photographs in assets/sor-cn12/ and assets/sor-ns/. The CN 12: a flat face raked
+// The SOR CN 12, its short sister the CN 8.5 and the SOR NS 12 / NS 18 in their own shapes (docs/models/recognisable-buses.md),
+// measured on the photographs in assets/sor-cn12/, assets/sor-cn85/ and assets/sor-ns/. The CN 12: a flat face raked
 // far back under a sloping brow, the bonnet's U-shaped lid between clear corner lamps, a driver's
 // window and a front door cut on a slope, and the roof and the windows climbing over the middle door
 // to the raised rear. The NS (Patrik Kotas's design): an upright wrapped windscreen under a black visor, a
@@ -18,6 +18,7 @@ import type { CityCtx } from "./cityBuses.ts";
 import { disc, letter, patch, toU, wipers } from "./facePatch.ts";
 import { edgeAt } from "./seriesCab.ts";
 import { block } from "./vehicleParts.ts";
+import { sideText } from "./busSideText.ts";
 import type { WorldBusSpec } from "./worldBusKit.ts";
 
 // --- drawing on the sides and the roof ---------------------------------------------------
@@ -97,7 +98,25 @@ function roundLamp(n: CabNose, lens: string, lat: number, y: number, r: number, 
   n.plate(lens, lat, y, disc(r * 0.76, 8), proud + 0.004, 0.02);
 }
 
-// --- the CN 12 ------------------------------------------------------------------------------
+// --- the CN 12 and the CN 8.5 ---------------------------------------------------------------
+
+/** What another length of the CN family draws in the CN 12's place. */
+export interface CnDress {
+  /** The type's name on the engine flap. */
+  name: string;
+  /** The front display's line and destination, and the number in the rear window. */
+  route: readonly [line: string, to: string, tail: string];
+  /** Lettering across the bonnet's lid, over the slot. */
+  bonnet?: { mat: string; text: string };
+  /** The low part's panes, front to back. */
+  low: ReadonlyArray<readonly [from: number, to: number, vent: boolean]>;
+  /** The raised part's panes behind the middle door, on the left and on the right. */
+  high: { left: ReadonlyArray<readonly [number, number, boolean]>; right: ReadonlyArray<readonly [number, number, boolean]> };
+  /** Vents, hatches and boxes on the roof. */
+  roof: (c: CityCtx) => void;
+  /** Lettering and signs on the sides. */
+  sides?: (c: CityCtx) => void;
+}
 
 /** Heights: the floor's edge, the rubbing line, the sills and the heads of the low and the raised part, the raised roof's foot. */
 const CN = { floor: 0.28, rub: [0.98, 1.02], sill: 1.64, high: 1.76, head: 2.6, top: 2.71, crown: 3.12, tail: 3.06, eave: 2.77 } as const;
@@ -115,7 +134,7 @@ const LID: Pt[][] = [
   [[-0.875, 1.0], [-0.75, 0.87], [-0.6, 0.73], [-0.43, 0.67], [0, 0.64], [0.43, 0.67], [0.6, 0.73], [0.75, 0.87], [0.875, 1.0]],
 ];
 
-const cnFront: BusFace = {
+const cnFront = (dress?: CnDress): BusFace => ({
   bands: [[CN.floor, 0.76, "nose"], [0.76, 1.2, "flap"], [1.2, CN.head + 0.01, "band"]],
   roof: "front",
   face: {
@@ -158,11 +177,12 @@ const cnFront: BusFace = {
         n.plate("plate", 0, 0.485, [[-0.26, -0.055], [0.26, -0.055], [0.26, 0.055], [-0.26, 0.055]], 0.018, 0.02);
       });
       m.scope("markers", () => { for (const s of [-1, 1]) { n.plate("frame", s * 1.0, 2.7, [[-0.06, -0.022], [0.06, -0.022], [0.06, 0.022], [-0.06, 0.022]], 0.012, 0.05); n.plate("marker", s * 1.0, 2.7, [[-0.035, -0.01], [0.035, -0.01], [0.035, 0.01], [-0.035, 0.01]], 0.018, 0.03); } });
-      m.scope("display", () => display(m, n, "136", "PRAHA", [-0.66, 0.2], 2.33, 0.17));
+      m.scope("display", () => display(m, n, dress?.route[0] ?? "136", dress?.route[1] ?? "PRAHA", [-0.66, 0.2], 2.33, 0.17));
+      if (dress?.bonnet) m.scope("bonnet lettering", () => letter(m, n, dress.bonnet!.mat, dress.bonnet!.text, 0, 0.965, 0.09, 0.017));
       wipers(m, n, [[[-0.9, 1.09], [-0.5, 1.33]], [[-0.8, 1.36], [0.12, 1.335]], [[0.9, 1.09], [0.5, 1.29]], [[0.75, 1.29], [-0.1, 1.27]]]);
     },
   },
-};
+});
 
 /** The raised roof's cross-section over the shell at crown height `top`, feet first: [z, y] on the right. */
 const raised = (top: number): Pt[] => {
@@ -172,7 +192,7 @@ const raised = (top: number): Pt[] => {
 };
 const cnTailSection: Pt[] = [[1.2625, CN.floor], [1.2625, CN.sill], ...raised(CN.tail)];
 
-const cnRear: BusFace = {
+const cnRear = (dress?: CnDress): BusFace => ({
   bands: [[CN.floor, 3.0, "body"]],
   roof: "body",
   section: [...cnTailSection, ...cnTailSection.slice(0, -1).reverse().map(([z, y]): Pt => [-z, y])],
@@ -196,7 +216,7 @@ const cnRear: BusFace = {
         for (const s of [-1, 1]) patch(m, n, "seam", toU(n, [[s * w - 0.005, 1.064], [s * w + 0.005, 1.064], [s * w + 0.005, 1.87], [s * w - 0.005, 1.87]]), 0.003);
         n.plate("grille", 0.02, 1.2, [[-0.03, -0.09], [0.03, -0.09], [0.03, 0.09], [-0.03, 0.09]], 0.012, 0.04);
         sorBadge(n, 1.965, 0.16, 0.014);
-        letter(m, n, "emblem", "SOR CN 12", 0.68, 1.72, 0.05);
+        letter(m, n, "emblem", dress?.name ?? "SOR CN 12", 0.68, 1.72, 0.05);
         n.plate("plate", -0.72, 1.7, disc(0.1, 12), 0.008, 0.03);
         n.plate("lampRedRing", -0.72, 1.7, disc(0.088, 12), 0.011, 0.02);
         n.plate("plate", -0.72, 1.7, disc(0.066, 12), 0.014, 0.02);
@@ -217,10 +237,10 @@ const cnRear: BusFace = {
         n.plate("frame", 0.05, 0.86, [[-0.28, -0.07], [0.28, -0.07], [0.28, 0.07], [-0.28, 0.07]], 0.01, 0.04);
         n.plate("plate", 0.05, 0.86, [[-0.26, -0.055], [0.26, -0.055], [0.26, 0.055], [-0.26, 0.055]], 0.016, 0.03);
       });
-      m.scope("route number", () => letter(m, n, "signText", "D87", 0.72, 2.34, 0.17, 0.006));
+      m.scope("route number", () => letter(m, n, "signText", dress?.route[2] ?? "D87", 0.72, 2.34, 0.17, 0.006));
     },
   },
-};
+});
 
 const CN_PANE: PaneStyle = { glass: [CN.sill + 0.05, CN.head - 0.05], inset: 0.02 };
 const CN_VENT: PaneStyle = { ...CN_PANE, vent: 2.3, surroundMat: "frame" };
@@ -241,8 +261,9 @@ function boxMirrors(c: CityCtx): void {
   });
 }
 
-/** What the CN 12's body stands on: the kit's low floor, the livery and the plan of the doors. */
-export function sorCn12(base: WorldBusSpec, o: { cng: boolean; length: number; doors: ReadonlyArray<readonly [number, number]> }): WorldBusSpec {
+/** What the CN 12's body stands on: the kit's low floor, the livery and the plan of the doors; `dress` for another length of the family. */
+export function sorCn12(base: WorldBusSpec, o: { cng: boolean; length: number; doors: ReadonlyArray<readonly [number, number]>; dress?: CnDress }): WorldBusSpec {
+  const dress = o.dress;
   const L = o.length;
   const mid = o.doors[1]!;
   const [step, crown] = [mid[0], mid[1]];
@@ -266,7 +287,7 @@ export function sorCn12(base: WorldBusSpec, o: { cng: boolean; length: number; d
     windows: [], doors: [], displays: false, mirrors: "none",
     door: cnDoor(),
     screen: { y0: 1.24, y1: CN.head, half: 1.12 }, back: { window: [2.12, 2.7, 1.1], lamps: 1.1 },
-    detail: true, faces: { front: cnFront, rear: cnRear },
+    detail: true, faces: { front: cnFront(dress), rear: cnRear(dress) },
     extras: (c) => {
       const { x, d } = c;
       // the front door's light is cut on a slope over a coloured panel, a dark light at its foot; the middle one's leaves are glazed to the floor
@@ -280,9 +301,14 @@ export function sorCn12(base: WorldBusSpec, o: { cng: boolean; length: number; d
         const n = Math.max(1, Math.round((b - a) / 1.3));
         return Array.from({ length: n }, (_, i) => [a + ((b - a) * i) / n + 0.01, a + ((b - a) * (i + 1)) / n - 0.01, i === 1 ? { ...CN_HIGH, vent: 2.43, surroundMat: "frame" } : CN_HIGH]);
       };
-      panes(1, low); panes(-1, low);
-      panes(-1, high(crown + 0.06, rearEnd - 0.04));
-      if (third) { panes(1, high(crown + 0.1, third[0] - 0.06)); panes(1, high(third[1] + 0.06, rearEnd - 0.04)); }
+      if (dress) {
+        const of = (list: CnDress["low"], plain: PaneStyle, vent: PaneStyle): Array<readonly [number, number, PaneStyle]> => list.map(([a, b, v]) => [a, b, v ? vent : plain] as const);
+        const vent: PaneStyle = { ...CN_HIGH, vent: 2.43, surroundMat: "frame" };
+        for (const s of [-1, 1]) panes(s, of(dress.low, CN_PANE, CN_VENT));
+        panes(-1, of(dress.high.left, CN_HIGH, vent)); panes(1, of(dress.high.right, CN_HIGH, vent));
+      } else { panes(1, low); panes(-1, low); panes(-1, high(crown + 0.06, rearEnd - 0.04)); }
+      if (dress) { /* its own panes, above */ }
+      else if (third) { panes(1, high(crown + 0.1, third[0] - 0.06)); panes(1, high(third[1] + 0.06, rearEnd - 0.04)); }
       else panes(1, high(crown + 0.1, rearEnd - 0.04));
       // over the middle door the sill (on the left) and the head climb to the raised rear
       sidePaint(c, -1, "body", [[step + 0.1, CN.sill], [crown, CN.sill], [crown, CN.high]], 0.005);
@@ -319,10 +345,12 @@ export function sorCn12(base: WorldBusSpec, o: { cng: boolean; length: number; d
         const foot = row(step - 0.02, 2.88).map(([a, y, z]): Vec3 => [a, y, z]);
         loft(c.m(), () => "body", [foot, row(crown, CN.crown), row(rearEnd, CN.tail)]);
       });
-      if (o.cng) {
+      if (dress) dress.roof(c);
+      else if (o.cng) {
         fairing(c, "gas tanks", "pod", 2.3, step + 0.55, { half: 1.12, base: 2.86, top: 3.5, r: 0.24, ramp: [0.5, 0.6] });
       } else hatches(c, [[2.7, 0.9, 0.5, 2.84, 2.96, "grille"], [4.0, 0.7, 0.4, 2.84, 2.96, "vent"], [5.5, 0.7, 0.4, 2.84, 2.96, "vent"]]);
-      hatches(c, [[crown + 0.45, 0.7, 0.4, 3.05, 3.17, "vent"], [L - 2.6, 1.2, 0.55, 3.04, 3.16, "grille"]]);
+      if (!dress) hatches(c, [[crown + 0.45, 0.7, 0.4, 3.05, 3.17, "vent"], [L - 2.6, 1.2, 0.55, 3.04, 3.16, "grille"]]);
+      dress?.sides?.(c);
       boxMirrors(c);
     },
   };
@@ -330,6 +358,88 @@ export function sorCn12(base: WorldBusSpec, o: { cng: boolean; length: number; d
 
 /** The colours the CN 12's own fittings add to a livery. */
 export const CN_TRIM = { band: "#15181c", rub: "#26282b", seam: "#4c5054", slot: "#33312d", lampGlass: "#c9d2d8", lampRedRing: "#c8202c", emblem: "#c9ced2" };
+
+// the CN 8.5: the CN 12's ends on a short body
+
+/** A sign on side `s` in its own axes: a to the reader's right of `mid`, b up from y; convex pieces in `mat`. */
+function sign(c: CityCtx, s: number, mat: string, mid: number, y: number, pieces: readonly Pt[][], proud: number): void {
+  const at = (p: Pt): Vec3 => [c.x(mid) + s * p[0], y + p[1], s * (halfWidth(c.frame.section, y + p[1]) + proud)];
+  c.m().facets(mat, pieces.flatMap((p) => p.slice(2).flatMap((q, i) => [at(p[0]!), at(p[i + 1]!), at(q)])), [0, 0, s]);
+}
+
+/** The strip between two radii about a centre, from angle a0 to a1 (degrees) in k steps. */
+function arc([cx, cy]: Pt, r0: number, r1: number, a0: number, a1: number, k: number): Pt[][] {
+  const p = (r: number, i: number): Pt => { const a = ((a0 + ((a1 - a0) * i) / k) * Math.PI) / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+  return Array.from({ length: k }, (_, i) => [p(r0, i), p(r1, i), p(r1, i + 1), p(r0, i + 1)]);
+}
+
+const SIGN = 0.014;
+
+/** The IDOL sign: three quarters of a ring, a hollow square in the open one, the name beside it; 1.1 m long. */
+function idolSign(c: CityCtx, s: number, mid: number): void {
+  c.d.fit("idol sign", c.x(mid), () => {
+    const r = 0.21;
+    const at: Pt = [-0.4, r];
+    sign(c, s, "sign", mid, 1.14, arc(at, r * 0.46, r, 90, 360, 9), SIGN);
+    const [a, b, t] = [at[0] + 0.035, at[0] + r, 0.022];
+    const [e, f] = [at[1] + 0.035, at[1] + r];
+    sign(c, s, "sign", mid, 1.14, [[[a, e], [b, e], [b, e + t], [a, e + t]], [[a, f - t], [b, f - t], [b, f], [a, f]], [[a, e + t], [a + t, e + t], [a + t, f - t], [a, f - t]], [[b - t, e + t], [b, e + t], [b, f - t], [b - t, f - t]]], SIGN);
+    sideText(c, s, "sign", "idol", mid - s * 0.22, 1.15, 0.26, 0.13, SIGN, 0.12);
+  });
+}
+
+/** The region's sign beside it: three sweeping lines and its name on two rows; 1.1 m long. */
+function regionSign(c: CityCtx, s: number, mid: number): void {
+  c.d.fit("region sign", c.x(mid), () => {
+    const lines = [0, 1, 2].flatMap((i) => arc([-0.05, 0.56 - i * 0.012], 0.52 - i * 0.06, 0.54 - i * 0.06, 188, 250 - i * 6, 5));
+    sign(c, s, "sign", mid, 1.08, lines.map((p) => p.map(([a, b]): Pt => [a, b])), SIGN);
+    // the font has no accented y: its accent is a stroke of its own
+    sideText(c, s, "sign", "Liberecky", mid - s * 0.15, 1.4, 0.15, 0.085, SIGN, 0.12);
+    sign(c, s, "sign", mid, 1.08, [[[0.578, 0.436], [0.598, 0.43], [0.628, 0.472], [0.602, 0.476]]], SIGN);
+    sideText(c, s, "sign", "kraj", mid - s * 0.33, 1.2, 0.15, 0.085, SIGN, 0.12);
+  });
+}
+
+export type Cn85Livery = "idol" | "arriva" | "kad";
+
+/** The CN 8.5's sizes (the maker's leaflet and its floor plan): length, axles and doors in metres from the nose. */
+export const CN85 = { length: 8.4, axles: [2.35, 5.95], doors: [[0.71, 1.56], [3.57, 4.81]] } as const;
+
+const CN85_SIDES: Record<Cn85Livery, (c: CityCtx) => void> = {
+  idol: (c) => {
+    // on the left both between the wheels; on the door side one ahead of the middle door and one behind it
+    idolSign(c, -1, 3.45); regionSign(c, -1, 4.75);
+    idolSign(c, 1, 2.8); regionSign(c, 1, 5.6);
+  },
+  arriva: (c) => { for (const s of [-1, 1]) c.d.fit("arriva lettering", c.x(2.7), () => sideText(c, s, "white", "arriva", 2.75, 1.2, 0.27, 0.15, SIGN, 0.115)); },
+  kad: (c) => {
+    for (const s of [-1, 1]) c.d.fit("kad lettering", c.x(2.7), () => {
+      sideText(c, s, "sign", "KAD", 2.75, 1.22, 0.3, 0.24, SIGN, 0.2);
+      sign(c, s, "sign", 2.75, 1.1, [[[-0.42, 0], [0.42, 0], [0.42, 0.045], [-0.42, 0.045]]], SIGN);
+    });
+  },
+};
+
+const CN85_BONNET: Partial<Record<Cn85Livery, CnDress["bonnet"]>> = { idol: { mat: "white", text: "\u010cSAD Liberec a.s." } };
+
+export function sorCn85(base: WorldBusSpec, livery: Cn85Livery): WorldBusSpec {
+  const end = CN85.length - CN_TAIL - 0.04;
+  return sorCn12(base, {
+    cng: false, length: CN85.length, doors: CN85.doors,
+    dress: {
+      name: "SOR CN 8.5",
+      route: livery === "arriva" ? ["60", "H. BROD", "60"] : livery === "kad" ? ["", "JILEMNICE", ""] : ["81", "LIBEREC", "81"],
+      ...(CN85_BONNET[livery] ? { bonnet: CN85_BONNET[livery]! } : {}),
+      low: [[1.66, 2.22, false], [2.24, 3.51, true]],
+      high: { left: [[4.87, 6.08, true], [6.1, 7.31, true], [7.33, end, false]], right: [[4.91, 5.72, false], [5.74, 7.01, true], [7.03, end, false]] },
+      roof: (c) => {
+        hatches(c, [[2.35, 1.1, 0.5, 2.84, 2.96, "grille"], [7.35, 0.6, 0.4, 3.04, 3.14, "vent"]]);
+        fairing(c, "air conditioning", "pod", 5.2, 6.75, { half: 0.85, base: 3.07, top: 3.27, r: 0.12, ramp: [0.3, 0.15] });
+      },
+      sides: CN85_SIDES[livery],
+    },
+  });
+}
 
 // --- the NS --------------------------------------------------------------------------------
 

@@ -142,8 +142,9 @@ function rodEnd(m: MeshBuilder, s: number, p: P2, r: number, z0: number, z1: num
   m.facets("steel", face, [0, 0, s]);
 }
 
-/** The motion: broad fluted rods between round ends, the crosshead's bolted block astride its bar, a slotted link. */
-function rodShape(m: MeshBuilder, s: number, name: RodName, at: ReadonlyArray<P2>, z0: number, z1: number): void {
+/** The motion: broad fluted rods between round ends, the crosshead's bolted block astride its bar, a slotted link; `main` is the driver the main rod works, counted among the coupled ones. The C57 (jnrC57.ts) shares it. */
+export const castRods = (main: number): NonNullable<RunningGearSpec["rodShape"]> => (m, s, name, at, z0, z1) => rodShape(main, m, s, name, at, z0, z1);
+function rodShape(main: number, m: MeshBuilder, s: number, name: RodName, at: ReadonlyArray<P2>, z0: number, z1: number): void {
   const [a, b] = [at[0]!, at[at.length - 1]!];
   const fluted = (p: P2, q: P2, wa: number, wb: number, inset: number): void => {
     bar(m, "rod", s, [p[0], p[1]], [q[0], q[1]], wa, wb, z0, z1, false, true);
@@ -155,7 +156,7 @@ function rodShape(m: MeshBuilder, s: number, name: RodName, at: ReadonlyArray<P2
   const block = (mt: string, x0: number, x1: number, y0: number, y1: number, za: number, zb: number): void => m.slab(mt, [[x0, y0, s * zb], [x1, y0, s * zb], [x1, y1, s * zb], [x0, y1, s * zb]], [0, 0, -s * (zb - za)]);
   if (name === "coupling-rod") {
     for (let i = 0; i + 1 < at.length; i++) fluted(at[i]!, at[i + 1]!, 0.06, 0.06, 0.17);
-    at.forEach((p, i) => rodEnd(m, s, p, i === 0 || i === 3 ? 0.135 : 0.115, z0 - 0.004, z1 + 0.006, 10, i !== 2));
+    at.forEach((p, i) => rodEnd(m, s, p, i === 0 || i === at.length - 1 ? 0.135 : 0.115, z0 - 0.004, z1 + 0.006, 10, i !== main));
   } else if (name === "main-rod") {
     fluted(a, b, 0.07, 0.095, 0.2);
     rodEnd(m, s, a, 0.1, z0 - 0.002, z1 + 0.004);
@@ -189,7 +190,7 @@ function rodShape(m: MeshBuilder, s: number, name: RodName, at: ReadonlyArray<P2
 export const d51Gear = (): RunningGearSpec => ({
   wheels: D51_WHEELS, engines: [D51_ENGINE], cylinderZ: CYL_Z, reference: 3, wheelMaterial: "wheel",
   outerFacesOnly: true, treadMat: "tread", hubCap: "hub", hubCapShare: 1.2, ownCylinders: true, ownSlideBars: true,
-  cylinderDressing: (m, s) => dressing(m, s), rodShape,
+  cylinderDressing: (m, s) => dressing(m, s), rodShape: castRods(2),
 });
 
 // --- the trucks ---
@@ -213,7 +214,7 @@ function wheelBack(t: Steam, s: number, x: number, r: number): void {
 }
 
 /** The trailing truck: outside plates sweeping down from the frames over the axle box, the long equalising lever across. */
-function trailing(t: Steam): void {
+export function trailing(t: Steam): void {
   for (const s of [-1, 1]) {
     wheelBack(t, s, TRAIL, 0.43);
     const P = (o: readonly Pt[], z0 = 0.96, z1 = 1.02, mt = "fitting") => sidePlate(t, mt, s, o, z0, z1);
@@ -242,6 +243,9 @@ export function engineTruck(t: Steam, b: { x0: number }): void {
   if (b.x0 < 5) pony(t);
   else trailing(t);
 }
+
+/** The same engine seen from `d` metres further back: what is drawn at the D51's x lands at x + d (the C57 sets the D51's trailing truck and tender end at its own places). */
+export const shifted = (t: Steam, d: number): Steam => Object.create(t, { X: { value: (x: number) => t.X(x + d) } }) as Steam;
 
 // --- fittings the engine and the tender share ---
 

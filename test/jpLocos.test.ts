@@ -10,9 +10,9 @@ import { coverageCombinations } from "../generator/design";
 const design = (id: string) => JNR_LOCOS.find((d) => d.id === id)!;
 
 describe("the JNR locomotives and the Blue Train", () => {
-  it("are five designs on the UIC gauge with their groups", () => {
-    expect(JNR_LOCOS.map((d) => d.id)).toEqual(["proc-vehicle-jnr-c62", "proc-vehicle-jnr-d51", "proc-vehicle-jnr-ef66", "proc-vehicle-jnr-dd51", "proc-vehicle-blue-train-24"]);
-    expect(JNR_LOCOS.map((d) => d.catalog?.traction)).toEqual(["steam", "steam", "electric", "diesel", undefined]);
+  it("are six designs on the UIC gauge with their groups", () => {
+    expect(JNR_LOCOS.map((d) => d.id)).toEqual(["proc-vehicle-jnr-c62", "proc-vehicle-jnr-d51", "proc-vehicle-jnr-c57", "proc-vehicle-jnr-ef66", "proc-vehicle-jnr-dd51", "proc-vehicle-blue-train-24"]);
+    expect(JNR_LOCOS.map((d) => d.catalog?.traction)).toEqual(["steam", "steam", "steam", "electric", "diesel", undefined]);
     for (const d of JNR_LOCOS) for (const p of d.params ?? []) for (const v of p.values) expect(v.title.length, `${d.id} ${v.value}`).toBeLessThanOrEqual(16);
   });
 

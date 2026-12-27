@@ -356,6 +356,20 @@ The 14Tr made articulated (`generator/skodaTr.ts`), in Plzen 465's cream and red
 - **Differs**: car 542 wears an advertisement, so the tail's paint follows the sides' bands; the light hoop in the middle of
   the bellows is left out (a joint has one material).
 
+## skoda-24tr
+
+`generator/skoda24tr.ts` on the Citybus 12M's body (`citybus.ts`). Front head-on from Zlin No. 203 (98 px/m), the roof's
+layout by a projective fit over the axles of Marianske Lazne No. 52.
+
+- **Front**: the Citybus's, with the Skoda badge on a bumper without a registration plate (its bare recess stays), fog
+  lamps under the black corner bars, the operator's mark and number.
+- **Roof**: a white air conditioner behind the display; the traction container's bevelled hood, 1.3-6.0 m from the nose, with
+  a raised lid; the poles in the well at its end, silver below and yellow above; side boards over the rear half with the
+  brake resistors open between them.
+- **Side**: louvres down both rear corners, short under the roof and slanted below; Plzen's green roof rail.
+- **Differs**: no free photograph of the tail was found, so it is the Citybus's, and No. 52's white is carried across it;
+  the advertisements on the side boards and the small lettering are left out.
+
 ## solaris-urbino-15
 
 `generator/solarisUrbino15.ts`; the third generation (2005 on) as PMDP Plzen No. 501. Front fitted at about
@@ -371,6 +385,24 @@ The 14Tr made articulated (`generator/skodaTr.ts`), in Plzen 465's cream and red
 - **Differs**: Plzen's own tail was photographed only in an advertisement, so its red frame is Sosnowiec's; the lamps'
   reflectors and the glass cover of the cluster are flat lenses.
 
+## solaris-urbino-iv
+
+`generator/solarisUrbinoIv.ts`; the fourth generation (2014 on) as the Urbino 12 and the articulated Urbino 18, with three
+drives. Front, side and plan from Solaris's dimensioned views (333 px/m), the 12's right side at 145 px/m (Czestochowa), the
+tail from Creteil's 9532.
+
+- **Front**: a creased panel whose head climbs from 0.95 m by the kerb to 1.15 m at the driver's side; angular lamp housings
+  with a blade of the body's colour through each; black corner pillars to the floor; the display in a black cap under the
+  faceted roof.
+- **Side**: angular surrounds over the window line round every wheel, black inside; a black cove leaning in over the windows,
+  with a slanted colour field in Ostrava's and Czestochowa's paint; the black dropping under the driver's window. Doors at 0.42,
+  4.76 and 9.64 m; the 18's at 0.42, 6.17, 12.18 and 15.6 m, the joint from 9.55 to 11.18 m.
+- **Roof**: tells the drives apart. Diesel: raised behind the nose, a step down, up again at the tail. CNG: a hump over the tanks to
+  3.33 m. Electric: a tall fairing with the batteries standing in it, and no louvres in the left rear corner.
+- **Tail**: black, a coloured lid with cut upper corners, a black strip of four round lamps a side, the bumper rising between them.
+- **Differs**: the lid's colour is estimated on all three liveries (the photographed tail is Ile-de-France's, its lid behind an advertisement's frame); the
+  diesel and electric buses wear liveries some of these cities run with another drive; pantograph rails are left out.
+
 ## sor-cn12
 
 `generator/sorBuses.ts`; the CN 12 in Arriva's teal and cream. Side at 38 px/m, front at 86 px/m, tail at 114 px/m.
@@ -384,6 +416,21 @@ The 14Tr made articulated (`generator/skodaTr.ts`), in Plzen 465's cream and red
   a plain flap, red markers in the roof's corners.
 - **Differs**: the front door stays upright and 0.17 m further back (its real edge follows the pillar); the
   Semily livery has no photograph.
+
+## sor-cn85
+
+`generator/sorBuses.ts` (`sorCn85`); the CN 12's body and ends through its optional `dress` (`CnDress`: type name, routes,
+bonnet lettering, panes, roof, side signs), on the maker's 8.4 m plan. Without a dress the CN 12 is unchanged.
+
+- **Front**: the CN 12's raked face; in the IDOL livery the bonnet's U-shaped lid is black under the windscreen, with
+  the operator's name in white over the slot.
+- **Side**: only two panes between the doors; the windows climb over the middle door, which stands midway between the
+  close axles; three panes behind it, two vented on the left and one on the right.
+- **Tail**: the CN 12's, with its own type name.
+- **Liveries**: IDOL (white, the red ring-and-square sign and "Liberecky kraj"), Arriva (red over grey), KAD (white, blue
+  lettering).
+- **Differs**: the raised rear is 3.12 m high like the CN 12's (published 2.95 m, 3.15 m over the air conditioning); the
+  IDOL signs are placed after a Crossway in the same paint, no photograph of a CN 8.5 carrying them was found.
 
 ## sor-ns
 
@@ -426,6 +473,22 @@ at 120 px/m, sides from Alba Iulia and Bratislava.
 - **Differs**: No. 512's tail shows only at its corner, so its green is carried across; no photograph of a C 12 D was found:
   its short conditioner hood is inferred; advertisements are left out.
 
+## tedom-kronos-123
+
+`generator/tedomKronos.ts`; the Kronos 123 G, DPMLJ No. 610 by default. Tail head-on from the Pardubice demonstrator (298 px/m),
+front from the same bus and the Autotec pair, the door side from BusLine's (131 px/m).
+
+- **Front**: all in the body's colour: the display in a black trapezoid box over a windscreen of its own with round lower
+  corners; a smiling seam under it, a seam curving down each side of the lamps; three small round lamps rising outwards and
+  a fog lamp under them; a black wedge under each corner.
+- **Side**: the C 12's doors and windows; the yellow gas hood with a white upper step starts at the face, a slot in its slope;
+  the "cng" swirl round the last windows, dark below the sill; the engine's louvres and vents, left rear. The diesel's
+  roof is bare up to the cooler's hood.
+- **Tail**: a grey panel with the display, the louvred door on the left and the window beside it; a lid under a shadow line;
+  three round lamps a side in dark housings; a dark bumper; a black mesh across the cooler's hood.
+- **Differs**: the slogans over the windows and the advertisements are left out, and on the door side the swirl stops at the
+  third door; No. 506 was photographed at night, so its sides' orange is estimated; no photograph of the Lucenec buses was found.
+
 ## van-hool-exquicity
 
 `generator/exquiCity.ts`; the hybrid Exqui.City 18 as Belfast's Glider, purple, black and silver. Rear measured at
@@ -440,3 +503,20 @@ at 120 px/m, sides from Alba Iulia and Bratislava.
 - **Tail**: a tall window narrowing downward between purple and silver stripes, G2 in its head, GLIDER over a
   yellow plate and a red bar, four round lamps a corner.
 - **Differs**: the doors are on the right as the kit has them (Belfast's are on the left); no fleet numbers.
+
+## yutong-u10
+
+`generator/yutongU10.ts`; the 10.57 m low-floor battery bus on the maker's three-door plan (4.4 m wheelbase), in the colours of
+MobiCascais, Carris and Monbus. Photographs of Barreiro's and Salzburg's U10s, `assets/yutong-u10/`.
+
+- **Front**: one black mask from the panel under the windscreen to the roof, its upper corners round, in a hoop of the
+  body's colour; its foot a shallow boat with a bright lip under the spaced YUTONG; an upright pod at each corner, two round
+  lamps in a lit rim that is the indicator too.
+- **Side**: black from the waist to 2.84 m; the coloured roof edge above it comes down in a slant at both ends; the driver's
+  window reaches lower than the others; camera pods in place of mirrors. Carris's yellow line rides over the wheel arches.
+- **Tail**: a black mask with round upper corners, dipping in the middle over the maker's name; tall wedge lamps narrowing
+  upwards at the corners.
+- **Roof**: three covers, five fans in the middle one.
+- **Differs**: Carris and Monbus run the 12 m U12, whose paint is laid on the U10 here. No photograph of MobiCascais's U10
+  was found: its paint follows the network's Scania buses. Monbus's door side is not in the photograph found. The roof's
+  open wells between the covers are drawn shut.

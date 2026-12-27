@@ -29,6 +29,14 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "3" }, seats: 158 },
     ],
   },
+  "proc-vehicle-cp-2240": {
+    seats: 84,
+    source: "pt.wikipedia (Serie 2240 da CP, ficha tecnica): 264 seats a three-car unit; split here as 84 a driving trailer and 96 the motor car, an estimate",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 96 },
+      { params: { unit: "train" }, seats: 264 },
+    ],
+  },
   "proc-vehicle-cp-3400": {
     seats: 145,
     source: "CP (As automotoras da serie CP 3400): 615 places a four-car unit, 180 seated and 435 standing; split here as 145 an end car and 162.5 an intermediate car, rounded",

@@ -122,6 +122,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `emd-f7` | EMD F7 | train RAIL | 1949 | 0 PASS | 72 / 32 | 4 | A-B, A-B-B-A |
 | `ge-p42dc` | GE P42DC Genesis | train RAIL | 1996 | 0 PASS | 135 / 73 | 3 | - |
 | `siemens-alc42` | Siemens ALC-42 Charger | train RAIL | 2022 | 0 PASS | 139 / 73 | 2 | - |
+| `ge-v8` | GE 2-C+C-2 V8 | train ELRL | 1940 | 0 PASS | 120 / 67 | 2 | - |
 | `prr-gg1` | PRR GG1 | train ELRL | 1935 | 0 PASS | 138 / 79 | 3 | - |
 | `amtrak-superliner` | Amtrak Superliner | train RAIL | 1979 | 74 PASS | 51 / 14 | 2 | - |
 | `amtrak-acela` | Acela Express | train ELRL | 2000 | 0 PASS | 183 / 102 | 4 | 8 cars |
@@ -135,6 +136,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `sf-cable-car` | San Francisco cable car | road | 1888* | 60 PASS | 48 / 24 | 2 | - |
 | `up-big-boy` | UP Big Boy | train RAIL | 1941 | 0 PASS | 163 / 104 | 2 | with tender |
 | `prr-k4s` | PRR K4s | train RAIL | 1914 | 0 PASS | 112 / 58 | 2 | with tender |
+| `nyc-hudson-j1` | NYC J-1 / J-3a Hudson | train RAIL | 1927 | 0 PASS | 156 / 118 | 2 | with tender, Commodore Vanderbilt with tender, J-1c with long tender, J-1e with long tender, J-3a with tender, J-3a with long tender |
 | `nyc-hudson` | NYC J-3a Hudson | train RAIL | 1938 | 0 PASS | 140 / 80 | 2 | with tender |
 | `american-440` | Golden Spike 4-4-0 | train RAIL | 1868 | 0 PASS | 45 / 17 | 4 | with tender, No. 119 with tender |
 | `tatra-t3` | Tatra T3 | road | 1962 | 110 PASS | 92 / 46 | 3 | - |
@@ -175,6 +177,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `hankyu-9000` | Hankyu 9000 series | train ELRL | 2006 | 120 PASS | 88 / 42 | 3 | 6 cars |
 | `jnr-c62` | JNR C62 | train RAIL | 1948 | 0 PASS | 70 / 34 | 2 | with tender |
 | `jnr-d51` | JNR D51 | train RAIL | 1936 | 0 PASS | 61 / 29 | 3 | with tender, Namekuji with tender |
+| `jnr-c57` | JNR C57 | train RAIL | 1937 | 0 PASS | 64 / 29 | 3 | with tender, C57 1 with tender |
 | `jnr-ef66` | JNR EF66 | train ELRL | 1968 | 0 PASS | 140 / 88 | 2 | - |
 | `jnr-dd51` | JNR DD51 | train RAIL | 1962 | 0 PASS | 80 / 43 | 2 | - |
 | `blue-train-24` | Blue Train 24 series | train RAIL | 1973 | 34 PASS | 32 / 9 | 2 | - |
@@ -198,6 +201,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `dr-52` | DR 52 | train RAIL | 1942 | 0 PASS | 66 / 34 | 2 | with tender |
 | `kpev-p8` | Prussian P 8 | train RAIL | 1906 | 0 PASS | 62 / 27 | 3 | with tender |
 | `db-ic-coach` | DB Intercity coach | train RAIL | 1971 | 54 PASS | 48 / 12 | 4 | - |
+| `db-silberling` | DB Silberling coach | train RAIL | 1959 | 96 PASS | 56 / 17 | 4 | - |
 | `sncf-tgv-m` | TGV M | train ELRL | 2025 | 0 PASS | 181 / 88 | 3 | 8 cars |
 | `sncf-z20500` | SNCF Z 20500 | train ELRL | 1988 | 140 PASS | 101 / 47 | 3 | 4 cars |
 | `ratp-mi09` | RER MI 09 | train ELRL | 2011 | 87 PASS | 85 / 40 | 2 | 5 cars |
@@ -293,9 +297,10 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `br-class-66` | Class 66 | train RAIL | 1998 | 0 PASS | 104 / 58 | 3 | - |
 | `br-class-86` | Class 86 | train ELRL | 1965 | 0 PASS | 127 / 70 | 2 | - |
 | `lner-a4` | LNER A4 | train RAIL | 1935 | 0 PASS | 86 / 37 | 3 | with tender |
-| `lner-a3` | LNER A3 | train RAIL | 1923 | 0 PASS | 85 / 36 | 3 | with tender |
+| `lner-a3` | LNER A3 | train RAIL | 1923 | 0 PASS | 85 / 36 | 6 | with tender, US tour |
 | `gwr-castle` | GWR Castle | train RAIL | 1923 | 0 PASS | 77 / 32 | 2 | with tender |
 | `lms-black-five` | LMS Black Five | train RAIL | 1934 | 0 PASS | 71 / 30 | 2 | with tender |
+| `lms-coronation` | LMS Coronation | train RAIL | 1937 | 0 PASS | 99 / 47 | 3 | with tender |
 | `br-9f` | BR 9F | train RAIL | 1954 | 0 PASS | 87 / 40 | 3 | with tender |
 | `rocket` | Stephenson's Rocket | train RAIL | 1829 | 0 PASS | 30 / 10 | 2 | with tender |
 | `br-mk1-coach` | BR Mk1 coach | train RAIL | 1951 | 64 PASS | 46 / 13 | 4 | - |

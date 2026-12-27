@@ -105,6 +105,15 @@ seen only from the side. Simplified: the doors open on the right alone, with dar
   side's window count is read off Toronto 4500; the interurban cars' roof lamp is left out. Toronto and
   Philadelphia are colours on this body.
 
+## lisbon-articulado
+
+`generator/tramLisbonArticulado.ts`, `test/face-lisbon-articulado.test.ts`; Carris 502 on route 15E, in yellow, white and grey.
+
+- **Front and tail** (one shape): a tall, nearly flat screen (0.83-2.62 m, leaning back 0.4 m) in a yellow frame, two framed lamp units (white inside, red outside) in the black panel at its foot; Carris's white and blue rings and "502" on the yellow under it; a jutting grey bumper in three parts; the pale roof rolled down over the yellow brow, two aerials in a V. The front adds "15 ALGES", two crossed-in wipers and one mirror on a yellow arm, on the doors' side only; the tail shows "15".
+- **Side**: a cab window with a raked front edge and a foot falling toward the front; white cornice over the windows, starting behind the yellow cab; four yellow two-leaf doors with narrow lights on the right, five panes an end section on the blind left; a small side display in the cornice of the short middle section; the grey skirt covers the wheels.
+- **Measured** on a true side view (0323) by a projective fit to the published 24.02 m, on 502 head-on (108 px/m), 509 and 501 for the doors.
+- **Differs**: standard-gauge wheelsets under the real car's 900 mm gauge; the height (3.2 m) follows Valencia's sister class; the roof boxes are plain; the middle bogie turns, the real one hardly does; the certification marks are plain rings, and the maker's plate, the accent of Alges and all advertising are left out.
+
 ## porto-eurotram
 
 `generator/tramPortoEurotram.ts`, `test/face-porto-eurotram.test.ts`; MP 006 in Metro do Porto's yellow, silver and black.
@@ -201,6 +210,16 @@ and its own rounder lamp units and curved white band are not drawn. Simplified: 
 - **Liveries**: `redWhite` Ostrava's cream and red 1512 of 1992, `modern` Prague's grey window band (9009), `red` after its drawing only.
 - **Measured** on 9048, 9009, 9003, 9090 and 1512.
 - **Differs**: opaque dark glass, no advertising or crests, the door lights' corners are square.
+
+## tatra-t2r
+
+`generator/tatraT2r.ts`, `test/face-tatra-t2r.test.ts`; Liberec's 18 as rebuilt in 2001-2006 (`liberec`), 21 of the late 1990s (`liberec90`), Brno's 4122 (`brno`).
+
+- **Front**: a screen of two panes (1.66-2.35 m) leaning back under a brow that stands out over it; a rounded, leaning quarter window round each corner behind a painted post; two round lamps 1.44 m apart; the bumper over a skirt open in the middle. 18 has the LED box, the corner lamps and the great mirror on an ochre arm; 21 the belt's green running down the dash to a point and a white blind.
+- **Side**: a four-leaf front door 1.56 m wide, two-leaf doors amidships and at the tail, three windows and two between them; eight windows on the blind side. Green round the glass, white below and above, an ochre stripe over the green skirt; 21's ochre runs up over its doors.
+- **Tail**: upright, a wide pane, a narrow one and a corner window each side, reflectors on the skirt.
+- **Measured** on 18 (235 px/m at the front), on 21's set by a projective fit along the side, and on the T2 681 for the tail.
+- **Differs**: standard-gauge wheelsets under Liberec's metre-gauge cars; the tail's lamps and number are inferred; opaque dark glass; no advertising.
 
 ## tatra-t3
 

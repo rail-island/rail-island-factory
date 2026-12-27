@@ -136,14 +136,14 @@ function split(tris: readonly Tri[], axis: number, h: number): Tri[] {
 }
 
 /** A flat polygon as a fan of triangles facing `n`. */
-function fan(m: MeshBuilder, mat: string, pts: readonly Vec3[], n: Vec3): void {
+export function fan(m: MeshBuilder, mat: string, pts: readonly Vec3[], n: Vec3): void {
   const out: Vec3[] = [];
   for (let k = 1; k + 1 < pts.length; k++) out.push(pts[0]!, pts[k]!, pts[k + 1]!);
   m.facets(mat, out, n);
 }
 
 /** A flat ring between two outlines of as many points. */
-function ringFace(m: MeshBuilder, mat: string, outer: readonly Vec3[], inner: readonly Vec3[], n: Vec3): void {
+export function ringFace(m: MeshBuilder, mat: string, outer: readonly Vec3[], inner: readonly Vec3[], n: Vec3): void {
   const pts: Vec3[] = [];
   for (let k = 0; k < outer.length; k++) {
     const j = (k + 1) % outer.length;
@@ -153,7 +153,7 @@ function ringFace(m: MeshBuilder, mat: string, outer: readonly Vec3[], inner: re
 }
 
 /** A disc standing out of another part along x or z: its rim and the face at `a1`. */
-function plug(m: MeshBuilder, mat: string, axis: "x" | "z", n: number, r: number, u: number, y: number, a0: number, a1: number): void {
+export function plug(m: MeshBuilder, mat: string, axis: "x" | "z", n: number, r: number, u: number, y: number, a0: number, a1: number): void {
   const ring = ngon(n, r, Math.PI / n, u, y);
   m.sweep(mat, axis, ring, a0, ring, a1, false);
   const out = Math.sign(a1 - a0);
@@ -162,7 +162,7 @@ function plug(m: MeshBuilder, mat: string, axis: "x" | "z", n: number, r: number
 }
 
 /** A box with its corners rounded by `r` in `n` steps, counter-clockwise. */
-function rounded(b: Box, r: number, n = 2): Pt[] {
+export function rounded(b: Box, r: number, n = 2): Pt[] {
   const corners: ReadonlyArray<readonly [number, number, number]> = [[b.x1 - r, b.y0 + r, -0.5], [b.x1 - r, b.y1 - r, 0], [b.x0 + r, b.y1 - r, 0.5], [b.x0 + r, b.y0 + r, 1]];
   return corners.flatMap(([cx, cy, a0]) => Array.from({ length: n + 1 }, (_, k): Pt => {
     const a = Math.PI * (a0 + k / (2 * n));
@@ -170,13 +170,13 @@ function rounded(b: Box, r: number, n = 2): Pt[] {
   }));
 }
 
-const inset = (b: Box, e: number): Box => ({ x0: b.x0 + e, x1: b.x1 - e, y0: b.y0 + e, y1: b.y1 - e });
+export const inset = (b: Box, e: number): Box => ({ x0: b.x0 + e, x1: b.x1 - e, y0: b.y0 + e, y1: b.y1 - e });
 
 /** A box between two distances from the reader's left end, whichever way they run. */
-const across = (m: MeshBuilder, mat: string, a: number, b: number, y0: number, y1: number, z0: number, z1: number): void => block(m, mat, Math.min(a, b), Math.max(a, b), y0, y1, z0, z1);
+export const across = (m: MeshBuilder, mat: string, a: number, b: number, y0: number, y1: number, z0: number, z1: number): void => block(m, mat, Math.min(a, b), Math.max(a, b), y0, y1, z0, z1);
 
 /** A pipe through `pts`. */
-function pipe(m: MeshBuilder, mat: string, r: number, pts: readonly Vec3[], n = 5): void {
+export function pipe(m: MeshBuilder, mat: string, r: number, pts: readonly Vec3[], n = 5): void {
   for (let k = 0; k + 1 < pts.length; k++) m.rod(mat, pts[k]!, pts[k + 1]!, r, n, k === 0 || k + 2 === pts.length);
 }
 
@@ -206,18 +206,18 @@ function endRing(full: number, base: number, a: number): { d: number; ring: Pt[]
 }
 
 /** A point on the rounded corner of the right side, a along it (0 the side, 1 the wall), `proud` off it. */
-function cornerPoint(full: number, a: number, y: number, proud: number): Vec3 {
+export function cornerPoint(full: number, a: number, y: number, proud: number): Vec3 {
   const t = (a * Math.PI) / 2;
   return [X(full - (full - WALL) * Math.sin(t) - proud * Math.sin(t)), y, HALF - (HALF - FLAT) * (1 - Math.cos(t)) + proud * Math.cos(t)];
 }
 
 /** The doorway in the end wall: half width, sill and head. */
-const RECESS = { half: 0.5, y0: 1.26, y1: 3.06 } as const;
+export const RECESS = { half: 0.5, y0: 1.26, y1: 3.06 } as const;
 
 const bandAt = (p: IcPaint, y: number): string => p.bands.find(([a, b]) => y >= a && y < b)?.[2] ?? p.roof;
 
 /** The rounded shell of the end: the wall round its doorway, the corners, the roof's hood. */
-function endShell(m: MeshBuilder, full: number, p: IcPaint): void {
+export function endShell(m: MeshBuilder, full: number, p: IcPaint): void {
   const strips: Tri[] = [];
   const base = p.bands[p.bands.length - 1]![0];
   const rings = Array.from({ length: END_STEPS + 1 }, (_, k) => endRing(full, base, k / END_STEPS));
@@ -278,7 +278,7 @@ function endShell(m: MeshBuilder, full: number, p: IcPaint): void {
 }
 
 /** The end door in its recess (before the straight body's closed end) and the bridge plate raised before it. */
-function endDoor(m: MeshBuilder, full: number, p: IcPaint): void {
+export function endDoor(m: MeshBuilder, full: number, p: IcPaint): void {
   const { half, y0, y1 } = RECESS;
   const back = Math.min(0.38, full - 0.012);
   const [xa, xb] = [X(WALL), X(back)];
@@ -311,7 +311,7 @@ function endDoor(m: MeshBuilder, full: number, p: IcPaint): void {
 }
 
 /** The gangway's rubber, close to the wall: two upright tubes under the roller, the frame's lip behind them. */
-function gangway(m: MeshBuilder): void {
+export function gangway(m: MeshBuilder): void {
   const n = 14;
   const on = (a: number, rx: number, rz: number): Pt => [rx * Math.cos((a / n) * 2 * Math.PI), rz * Math.sin((a / n) * 2 * Math.PI)];
   for (const s of [-1, 1])
@@ -343,6 +343,13 @@ function gangway(m: MeshBuilder): void {
 
 /** Lamps, buffers, draw gear, hoses and the train line's cable. */
 function endGear(m: MeshBuilder, full: number, p: IcPaint): void {
+  tailLamps(m);
+  drawGear(m);
+  cornerMarks(m, full, p);
+}
+
+/** The two tail lamps on the end wall. */
+export function tailLamps(m: MeshBuilder): void {
   m.scope("tail lamps", () => {
     for (const [i, z] of [-0.99, 0.99].entries())
       m.scope(`lamp ${i + 1}`, () => {
@@ -352,6 +359,10 @@ function endGear(m: MeshBuilder, full: number, p: IcPaint): void {
       });
     for (const z of [-1.05, 1.05]) across(m, "lampRing", X(WALL - 0.05), X(WALL + 0.01), 1.73, 1.79, z - 0.035, z + 0.035);
   });
+}
+
+/** The headstock, the buffers, the screw coupling, the hoses and the train line's cable. */
+export function drawGear(m: MeshBuilder): void {
   m.scope("headstock", () => {
     across(m, "underframe", X(0.32), X(0.62), 0.76, WALL_FOOT + 0.02, -1.2, 1.2);
     across(m, "dark", X(0.22), X(0.325), 0.86, 1.17, -0.5, 0.5);
@@ -395,6 +406,10 @@ function endGear(m: MeshBuilder, full: number, p: IcPaint): void {
     m.rod("dark", [X(0.24), 1.43, 1.34], [X(0.22), 1.24, 1.335], 0.05, 8);
     pipe(m, "rubber", 0.027, [[X(0.22), 1.26, 1.335], [X(0.18), 0.98, 1.33], [X(0.17), 0.7, 1.26], [X(0.2), 0.53, 1.12], [X(0.25), 0.56, 0.98], [X(0.33), 0.78, 0.92]]);
   });
+}
+
+/** The high voltage sign on the rounded corner and the bay under it. */
+export function cornerMarks(m: MeshBuilder, full: number, p: Pick<IcPaint, "modern">): void {
   m.scope("corner marks", () => {
     // the high voltage sign, and the bay the cable comes out of (Intercity: open under the red band)
     const y = p.modern ? 1.5 : 1.52;
@@ -414,7 +429,7 @@ function endGear(m: MeshBuilder, full: number, p: IcPaint): void {
 // --- the side -----------------------------------------------------------------------------
 
 /** A flat rectangle on the right side, `proud` metres off the skin (no walls). */
-function patch(m: MeshBuilder, mat: string, d0: number, d1: number, y0: number, y1: number, proud: number): void {
+export function patch(m: MeshBuilder, mat: string, d0: number, d1: number, y0: number, y1: number, proud: number): void {
   const z = HALF + proud;
   fan(m, mat, [[X(d0), y0, z], [X(d1), y0, z], [X(d1), y1, z], [X(d0), y1, z]], [0, 0, 1]);
 }
@@ -426,7 +441,7 @@ function outlineOf(m: MeshBuilder, mat: string, b: Box, r: number, t: number, pr
 }
 
 /** Text on the right side: its left edge at d, baseline y, cap height h. */
-function text(m: MeshBuilder, mat: string, str: string, d: number, y: number, h: number, width = 0.6, weight = 0.14, proud = 0.005): void {
+export function text(m: MeshBuilder, mat: string, str: string, d: number, y: number, h: number, width = 0.6, weight = 0.14, proud = 0.005): void {
   m.facets(mat, letters(str, X(d), y, h, false, { width, weight, gap: 0.16 }).map(([u, v]): Vec3 => [u, v, HALF + proud]), [0, 0, 1]);
 }
 
@@ -434,7 +449,7 @@ function text(m: MeshBuilder, mat: string, str: string, d: number, y: number, h:
  * A pane flush with side s: the rubber rim, the frame's ring and the glass, a few millimetres off the
  * skin without walls; `bar` the lower edge of a drop light's rail across it.
  */
-function pane(m: MeshBuilder, s: number, b: Box, r: number, p: { rim: string; frame: string }, glass: string, proud: number, bar?: number): void {
+export function pane(m: MeshBuilder, s: number, b: Box, r: number, p: { rim: string; frame: string }, glass: string, proud: number, bar?: number): void {
   const at = (q: Pt): Vec3 => [X(q[0]), q[1], s * (HALF + proud)];
   const n: Vec3 = [0, 0, s];
   const [o, f, g] = [rounded(b, r), rounded(inset(b, 0.018), r - 0.012), rounded(inset(b, 0.052), r - 0.036)];
@@ -447,7 +462,7 @@ function pane(m: MeshBuilder, s: number, b: Box, r: number, p: { rim: string; fr
 }
 
 /** The DB logo: letters in a frame, `h` high about (d, y); the older one with a thinner frame. */
-function dbLogo(m: MeshBuilder, mat: string, ground: string | null, d: number, y: number, h: number): void {
+export function dbLogo(m: MeshBuilder, mat: string, ground: string | null, d: number, y: number, h: number): void {
   const w = h * 1.22;
   const b: Box = { x0: d - w / 2, x1: d + w / 2, y0: y - h / 2, y1: y + h / 2 };
   if (ground) { const z = HALF + 0.004; fan(m, ground, rounded(b, h * 0.14).map(([x, v]): Vec3 => [X(x), v, z]), [0, 0, 1]); }
@@ -675,7 +690,7 @@ function skirt(m: MeshBuilder, unit: IcUnit): void {
 // --- the running gear -----------------------------------------------------------------------------
 
 /** A coil spring: its turns seen from outside (five of eight facets, bulging), a dark plate closing the back. */
-function coil(m: MeshBuilder, x: number, z: number, r: number, y0: number, y1: number, turns: number): void {
+export function coil(m: MeshBuilder, x: number, z: number, r: number, y0: number, y1: number, turns: number): void {
   const step = (y1 - y0) / turns;
   const at = (k: number, q: number, y: number): Vec3 => { const a = Math.PI * (-0.125 + k / 4); return [x + q * Math.cos(a), y, z + q * Math.sin(a)]; };
   const thin = r * 0.7;
@@ -755,7 +770,7 @@ function bogieSide(m: MeshBuilder, x: number, outer: number): void {
   });
 }
 
-function wheelset(m: MeshBuilder, x: number): void {
+export function wheelset(m: MeshBuilder, x: number): void {
   const y = R * Math.cos(Math.PI / 20);
   const axle = ngon(8, 0.085, 0, x, y);
   m.sweep("steelDark", "z", axle, -1.0, axle, 1.0, false);
@@ -938,7 +953,7 @@ export function icCoach(unit: IcUnit, p: IcPaint, palette: Record<string, Materi
 const paint = (color: string, roughness = 0.5, metallic?: number): MaterialSpec => ({ color, ...(metallic === undefined ? {} : { metallic }), roughness });
 
 /** The paints every livery shares. */
-const IC_PALETTE: Record<string, MaterialSpec> = {
+export const IC_PALETTE: Record<string, MaterialSpec> = {
   dark: paint("#1d1f21", 0.85), rubber: paint("#17181a", 0.8), bellows: paint("#32363c", 0.55), seam: paint("#5c6062", 0.8),
   underframe: paint("#2a2c2e", 0.85), bogie: paint("#3a3b3c", 0.75), axleLid: paint("#4a4a48", 0.7), blade: paint("#44464a", 0.6), spring: paint("#4a4d50", 0.55), damper: paint("#525457", 0.5),
   steel: paint("#9aa0a5", 0.45, 0.3), steelDark: paint("#5a5d60", 0.55, 0.2), wheel: paint("#4a4644", 0.7), tread: paint("#a3a7a8", 0.6), riser: paint("#54585b", 0.6), louvre: paint("#8d9192", 0.6), slat: paint("#4c4a45", 0.7),

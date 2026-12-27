@@ -1,6 +1,6 @@
 # Recognisable steam locomotives
 
-**Covers** - what makes each redrawn Czechoslovak and British steam locomotive recognisable: the features of its front, sides, rear and roof taken from its photographs, the measurements behind them, and what is simplified.
+**Covers** - what makes each redrawn Czechoslovak, British and New York Central J-1 / J-3a steam locomotive recognisable: the features of its front, sides, rear and roof taken from its photographs, the measurements behind them, and what is simplified.
 **Code** - `generator/steamLocos.ts`, `generator/worldSteamLocos.ts`, `test/face-*.test.ts`, each design's own module (named in its section)
 **See also** - [recognisable-trains.md](recognisable-trains.md) (the other rail vehicles and the form of a section), [steam-locomotives.md](steam-locomotives.md), [world-steam.md](world-steam.md)
 
@@ -224,3 +224,50 @@ photograph exists: measured on a side drawing and three photographs that are nam
 - **Assumed**: the tender's rear fittings (no photograph), shades of the colours (text and vlakosimdb only), red wheels
   (sisters of class 387.0). **Simplified**: 3.05 m wide and 4.66 m high for the game's gauge (really about 3.3 and
   4.75 m); rivets are left out; the inside cylinder is not drawn.
+
+## lms-coronation
+
+`generator/lmsCoronation.ts`; photographs of 6229 at York (the cameras of four solved together from the axles, the buffers
+and the 4.04 m height) and of 6220 in 1937, one of them from above.
+
+- **Front**: a bulbous nose upright to 2 m, then rounding back to the crown at 2.5 m behind the buffers, a handle on the
+  seam between its two doors; the wide lower body and the narrower boiler casing meet in a shoulder at 2.1 - 2.4 m that
+  fades out toward the centre line.
+- **Paint**: four bands, broad, fine, fine, broad, fan out from a point at 1.55 m on the centre line and run level along
+  the engine and its tender (2.74 - 2.86, 2.57 - 2.6, 2.39 - 2.42 and 2.08 - 2.23 m); the fine ones stop at the number and at L M S.
+- **Below**: large oval buffer heads (0.6 m wide) out of tapered fairings, a winged lamp on each, a dark recess for the hook.
+- **Side**: one deep skirt cut open over the drivers only (4.1 - 12 m), edged with polished beading; long handrails high on
+  the casing; the nameplate in the upper band; the casing spreads into the cab with a slanting roof over a small peaked window.
+- **Tender**: the turned-in tops line up with the cab's roof; the side sheets run on 0.45 m past the tank, their rear edge
+  swept forward below the bands; the tank's rear plate cut down between them, a ladder, a red buffer beam.
+- **Differs**: rivets, the tender's rear steps and the bands' thin black edging are left out; the engine's length behind the
+  drivers is known to about 0.1 m; 6220 is drawn on 6229's casing.
+- **Without the casing** (`generator/lmsDuchess.ts`; photographs of 6233, two of them in green, and of 6229 in 2006): a smokebox
+  wider than the barrel, its broad ring round a shallow door; smoke deflectors rounded back at the top; a low oblong double
+  chimney; the top feed's pipes over the barrel and a flat long dome; a barrel rising to a square-shouldered firebox. The
+  board drops in a curve to the front platform, a curved apron with bright edges between them; large oval buffers. The
+  cab's lower front corner is swept into the board. The tender's side falls in a hollow curve to a low rear, two vent pipes over it.
+- **Liveries, without the casing**: the maroon engine wears the crest of 1956 (a ring between two bars of name) and the yellow
+  stripe across the cab; the lined black has a broad maroon line between two straw ones.
+- **Differs, without the casing**: rivets and the inside cylinders are left out; lengths are known to about 0.15 m.
+
+## nyc-hudson-j1
+
+`generator/nycHudsonJ1.ts`, `generator/nycPtTender.ts`; photographs of 5249 (side elevation), 5271 (head-on), 5296, 5350, 5332 and 5211, and one of 5344.
+
+- **Front**: a wide smokebox with a rivet ring, a dished door ringed with dogs, the headlight in its middle over the number
+  board, two marker lamps on top; a broad beam over a slatted pilot; handrails bent down from the boiler to the deck.
+- **Side**: a long level boiler of one height, a short stack, a straight board with slanted stairs down to the deck; the
+  upright cylinder block; a wider jacket ahead of a short cab; the four-wheel trailing truck in one long cast frame.
+- **Versions**: `j1b` has two flat mushroom domes and white lining; `j1d` one long sloping sand dome, the board stepped up
+  over a reservoir, shields on the deck. `commodore` is a smooth upright half-round front with the headlight over the oval
+  herald, a dark seam over a flared apron, an open recess behind the front, a skirt with bright edges arched over the drivers.
+- **Tender**: a riveted tank low at the rear, the bunker's sides curled in over the coal, two six-wheel trucks.
+- **Long tender** (`j1c`): fourteen wheels, a four-wheel truck and five close axles in one rigid bed; a tall tank tucked in
+  over the wheels; a rounded cap behind the coal that drops to a low water deck; looped ladders at the rear corners.
+- **Differs**: the piping is thinned out; the front has no coupler on `commodore`, whose cab and tender are guessed; `j1c` is 5296's engine renumbered.
+- **5344 unstreamlined** (`j1e`): disc drivers with a ring of round holes, a plain straight stack, the running board stepped up
+  only behind the middle of the boiler, the long tender. `commodore` carries its name on the skirt over the drivers.
+- **J-3a** (`j3a`, `j3late`): two low wide domes with rounded shoulders, cast drivers with a ring of oval openings, the
+  lead truck longer. `j3a` has a second small stack ahead of the first, an unbroken bright board, white tyres and a tall
+  smooth tender on six-wheel trucks; `j3late` the feedwater heater's box ahead of the stack, the raised board, the long tender.

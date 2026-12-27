@@ -36,13 +36,13 @@ const stripFoot = (lat: number): number => edgeAt(STRIP_FOOT, Math.abs(lat));
 const stripHead = (lat: number): number => edgeAt(STRIP_HEAD, Math.abs(lat));
 
 /** The maker's sign: an S lying in an ellipse, each arm run into the middle. */
-function makersSign(n: CabNose, mat: string, lat: number, y: number, w: number, h: number): void {
+export function makersSign(n: CabNose, mat: string, lat: number, y: number, w: number, h: number, proud = 0.006): void {
   const half: Pt[] = [[0.42, 0.2], [0.22, 0.44], [-0.14, 0.5], [-0.42, 0.3], [-0.46, 0.06], [-0.3, -0.1], [0.12, -0.1]];
   for (const s of [1, -1]) for (let i = 0; i + 1 < half.length; i++) {
     const [a, b] = [half[i]!, half[i + 1]!].map(([p, q]): Pt => [lat + s * p * w, y + s * q * h]) as [Pt, Pt];
     const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const [ox, oy] = [(-(b[1] - a[1]) / l) * 0.011, ((b[0] - a[0]) / l) * 0.011];
-    n.decal(mat, [[a[0] + ox, a[1] + oy], [a[0] - ox, a[1] - oy], [b[0] - ox, b[1] - oy], [a[0] + ox, a[1] + oy], [b[0] - ox, b[1] - oy], [b[0] + ox, b[1] + oy]], 0.006);
+    n.decal(mat, [[a[0] + ox, a[1] + oy], [a[0] - ox, a[1] - oy], [b[0] - ox, b[1] - oy], [a[0] + ox, a[1] + oy], [b[0] - ox, b[1] - oy], [b[0] + ox, b[1] + oy]], proud);
   }
 }
 

@@ -238,9 +238,11 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-emd-f40ph": loco(RAIL, { presets: presets({ livery: "phaseII" }) }),
   "proc-vehicle-ge-p42dc": loco(RAIL, { presets: presets(...each("livery", "phaseIII", "via")) }),
   "proc-vehicle-siemens-alc42": loco(RAIL, { presets: presets({ livery: "midwest" }) }),
+  "proc-vehicle-ge-v8": loco(ELRL, { presets: presets(...each("livery", "fepasa", "olive", "fepasaBlue", "fepasaWhite", "papoAmarelo", "rffsa")) }),
   "proc-vehicle-prr-gg1": loco(ELRL, { presets: presets(...each("livery", "tuscan", "pennCentral")) }),
   "proc-vehicle-up-big-boy": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-prr-k4s": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
+  "proc-vehicle-nyc-hudson-j1": loco(RAIL, { presets: presets({ unit: "tender" }, ...each("version", "j1d", "commodore", "j1c", "j1e", "j3a", "j3late"), { version: "j1c", unit: "tender" }, { version: "j3a", unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" }), formation("Commodore Vanderbilt with tender", { version: "commodore" }, { version: "commodore", unit: "tender" }), formation("J-1c with long tender", { version: "j1c" }, { version: "j1c", unit: "tender" }), formation("J-1e with long tender", { version: "j1e" }, { version: "j1e", unit: "tender" }), formation("J-3a with tender", { version: "j3a" }, { version: "j3a", unit: "tender" }), formation("J-3a with long tender", { version: "j3late" }, { version: "j3late", unit: "tender" })] }),
   "proc-vehicle-nyc-hudson": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-american-440": loco(RAIL, {
     presets: presets({ unit: "tender" }, { livery: "no119" }, { unit: "tender", livery: "no119" }),
@@ -406,11 +408,16 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     presets: presets({ unit: "tender" }, { variant: "namekuji" }),
     formations: [formation("with tender", {}, { unit: "tender" }), formation("Namekuji with tender", { variant: "namekuji" }, { unit: "tender", variant: "namekuji" })],
   }),
+  "proc-vehicle-jnr-c57": loco(RAIL, {
+    presets: presets({ unit: "tender" }, { engine: "c1" }),
+    formations: [formation("with tender", {}, { unit: "tender" }), formation("C57 1 with tender", { engine: "c1" }, { unit: "tender", engine: "c1" })],
+  }),
   "proc-vehicle-jnr-ef66": loco(ELRL, { presets: presets({ livery: "jrFreight" }) }),
   "proc-vehicle-jnr-dd51": loco(RAIL, { presets: presets({ livery: "hokutosei" }) }),
   "proc-vehicle-blue-train-24": pax(34, RAIL, { variants: [at({ unit: "dining" }, { capacity: 24 })], presets: presets({ unit: "dining" }) }),
   "proc-vehicle-lisbon-metro-ml95": series(162, 178, ELRL, { cars: 3 }),
   "proc-vehicle-cp-2300": series(70, 84, ELRL, { cars: 4, liveries: ["usgl"] }),
+  "proc-vehicle-cp-2240": series(84, 96, ELRL, { cars: 3, liveries: ["original"] }), // 264 seats a unit (pt.wikipedia), split estimated
   "proc-vehicle-cp-3400": series(42, 48, ELRL, { cars: 4 }),
   "proc-vehicle-cp-3500": series(88, 150, ELRL, { cars: 4 }),
   "proc-vehicle-mtr-airport-express": series(60, 64, ELRL, { cars: 8 }),
@@ -497,6 +504,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   // the world trams (worldTramsEurope.ts, worldTramsWorld.ts, docs/models/world-trams.md): seats and standing room
   "proc-vehicle-tatra-t1": pax(95, null, { presets: presets() }),
   "proc-vehicle-tatra-t2": pax(100, null, { presets: presets() }),
+  "proc-vehicle-tatra-t2r": pax(100, null, { presets: presets(...each("livery", "liberec90", "brno")) }),
   "proc-vehicle-tatra-t4": pax(105, null, { variants: [at({ unit: "trailer" }, { capacity: 110 })], presets: presets(...each("unit", "trailer")) }),
   "proc-vehicle-tatra-k2": pax(157, null, { presets: presets(...each("livery", "modern")) }),
   "proc-vehicle-tatra-t5c5": pax(116, null, { presets: presets() }),
@@ -598,6 +606,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-gmunden-vario": pax(170, null, { presets: presets() }), // approx.
   "proc-vehicle-sarajevo-k2yu": pax(157, null, { presets: presets() }),
   "proc-vehicle-turin-2800": pax(150, null, { presets: presets() }), // approx.
+  "proc-vehicle-lisbon-articulado": pax(155, null, { presets: presets() }),
   "proc-vehicle-porto-eurotram": pax(216, null, { presets: presets() }),
   "proc-vehicle-dubai-citadis": pax(300, null, { presets: presets() }),
   // (end of the world trams)
@@ -671,9 +680,13 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-irizar-i8": pax(55, null, { presets: presets(...each("livery", "alsa")) }), // approx.
   "proc-vehicle-solaris-urbino-12e": pax(90, null, { presets: presets(...each("livery", "bvg")) }), // approx.
   "proc-vehicle-karosa-sm11": pax(100, null, { presets: presets(...each("livery", "csad")) }), // approx.
+  "proc-vehicle-sor-cn85": pax(57, null, { presets: presets(...each("livery", "arriva", "kad")) }),
   "proc-vehicle-sor-cn12": pax(90, null, { presets: presets(...each("version", "bn"), ...each("length", "123"), ...each("fuel", "cng"), ...each("livery", "arrivaMorava", "transdev", "csadSemily")) }), // approx.
+  "proc-vehicle-skoda-24tr": pax(99, null, { presets: presets(...each("livery", "plzen", "marienbad", "prototype")) }),
   "proc-vehicle-tedom-c12": pax(100, null, { presets: presets(...each("livery", "jablonec", "bratislava"), ...each("fuel", "diesel")) }), // approx.
+  "proc-vehicle-tedom-kronos-123": pax(116, null, { presets: presets(...each("livery", "dpmljOrange", "busline", "mielec", "bardejov", "praha"), ...each("fuel", "diesel")) }),
   "proc-vehicle-irisbus-crossway-le": pax(95, null, { presets: presets(...each("version", "city"), ...each("livery", "dpmb", "dpp", "veolia")) }), // approx.
+  "proc-vehicle-solaris-urbino-iv": pax(95, null, { variants: [at({ length: "18" }, { capacity: 145 })], presets: presets(...each("length", "18"), ...each("drive", "cng", "electric"), ...each("livery", "dpo", "mpk")) }), // approx.
   "proc-vehicle-sor-ns": pax(95, null, { variants: [at({ length: "18" }, { capacity: 150 })], presets: presets(...each("length", "18"), ...each("fuel", "cng"), ...each("livery", "dpb", "dpmk", "pmdp")) }), // approx.
   "proc-vehicle-sor-nb12": pax(100, null, { presets: presets(...each("livery", "dpmb")) }), // approx.
   "proc-vehicle-ikarus-55": pax(41, null, { presets: presets() }), // approx.
@@ -721,6 +734,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-fuso-aero-queen": pax(55, null, { presets: presets(...each("livery", "nishitetsu")) }), // approx.
   "proc-vehicle-hyundai-elec-city": pax(70, null, { presets: presets(...each("colour", "green")) }), // approx.
   "proc-vehicle-daewoo-bs106": pax(70, null, { presets: presets(...each("colour", "green")) }), // approx.
+  "proc-vehicle-yutong-u10": pax(81, null, { presets: presets(...each("livery", "carris", "monbus")) }), // Yutong
   "proc-vehicle-yutong-e12": pax(80, null, { presets: presets(...each("colour", "green")) }), // approx.
   "proc-vehicle-king-long-coach": pax(53, null, { presets: presets(...each("colour", "red")) }), // approx.
   "proc-vehicle-dennis-trident-hk": pax(130, null, { presets: presets(...each("livery", "citybus")) }), // approx.
@@ -1004,6 +1018,10 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     presets: presets({ unit: "coach" }, { unit: "drivingTrailer" }),
     formations: [formation("7 cars", {}, { unit: "coach" }, { unit: "coach" }, { unit: "coach" }, { unit: "coach" }, { unit: "coach" }, [{ unit: "drivingTrailer" }, "turned"])],
   }),
+  "proc-vehicle-db-silberling": pax(96, RAIL, {
+    variants: [at({ unit: "abn" }, { capacity: 78 }), at({ unit: "hasenkasten" }, { capacity: 64 }), at({ unit: "karlsruher" }, { capacity: 64 })],
+    presets: presets({ unit: "abn" }, { unit: "hasenkasten" }, { unit: "karlsruher", livery: "oceanBlue" }),
+  }),
   "proc-vehicle-db-ic-coach": pax(54, RAIL, { variants: [at({ unit: "bpmz" }, { capacity: 72 })], presets: presets({ unit: "bpmz" }, ...each("livery", "oceanBlue", "intercity")) }),
   // France (docs/models/france-trains.md)
   "proc-vehicle-sncf-tgv-m": series(0, 82, ELRL, { cars: 8, liveries: ["ouigo"] }),
@@ -1123,9 +1141,13 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-br-class-66": loco(RAIL, { presets: presets(...each("livery", "freightliner", "gbrf")) }),
   "proc-vehicle-br-class-86": loco(ELRL, { presets: presets(...each("livery", "intercity")) }),
   "proc-vehicle-lner-a4": loco(RAIL, { presets: presets({ unit: "tender" }, { livery: "brGreen" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
-  "proc-vehicle-lner-a3": loco(RAIL, { presets: presets({ unit: "tender" }, { livery: "brGreen" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
+  "proc-vehicle-lner-a3": loco(RAIL, {
+    presets: presets({ unit: "tender" }, ...each("livery", "brGreen", "usTour", "preserved", "wartimeBlack")),
+    formations: [formation("with tender", {}, { unit: "tender" }), formation("US tour", { livery: "usTour" }, { unit: "tender", livery: "usTour" }, { unit: "tender", livery: "usTour", tender: "water" })],
+  }),
   "proc-vehicle-gwr-castle": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-lms-black-five": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
+  "proc-vehicle-lms-coronation": loco(RAIL, { presets: presets({ unit: "tender" }, ...each("livery", "blue", "black", "duchess", "brBlue", "brGreen", "brMaroon", "lmsBlack", "blueGrey", "grey")), formations: [formation("with tender", {}, { unit: "tender" }), formation("6233 with tender", { livery: "duchess" }, { livery: "duchess", unit: "tender" })] }),
   "proc-vehicle-br-9f": loco(RAIL, { presets: presets({ unit: "tender" }, { livery: "eveningStar" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-rocket": loco(RAIL, { presets: presets({ unit: "tender" }, { version: "rebuilt" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-br-mk1-coach": pax(64, RAIL, { variants: [at({ unit: "bsk" }, { capacity: 24 })], presets: presets({ unit: "bsk" }, ...each("livery", "maroon", "southernGreen")) }),

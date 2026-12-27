@@ -158,23 +158,23 @@ const mix = (a: Ring, b: Ring, k: number): Ring => a.map(([z, y], i) => [z + k *
 // --- drawing helpers ------------------------------------------------------------------------------
 
 /** A ring at source x lofted to one at x2 (both (z, y)). */
-function hoop(t: Steam, mt: string, x0: number, s0: Ring, x1: number, s1: Ring, caps = false): void {
+export function hoop(t: Steam, mt: string, x0: number, s0: Ring, x1: number, s1: Ring, caps = false): void {
   t.m.sweep(mt, "x", s0, t.X(x0), s1, t.X(x1), caps);
 }
 
 /** The convex (x, y) outline as a panel on side s, its face at |z| = z, `depth` thick. */
-function panel(t: Steam, mt: string, s: number, outline: readonly Pt[], z: number, depth = 0.015): void {
+export function panel(t: Steam, mt: string, s: number, outline: readonly Pt[], z: number, depth = 0.015): void {
   t.m.slab(mt, outline.map(([x, y]): Vec3 => [t.X(x), y, s * z]), [0, 0, -s * depth]);
 }
 
 /** The convex (x, y) outline as one painted face on side s at |z| = z. */
-function sheet(t: Steam, mt: string, s: number, outline: readonly Pt[], z: number): void {
+export function sheet(t: Steam, mt: string, s: number, outline: readonly Pt[], z: number): void {
   const p = outline.map(([x, y]): Vec3 => [t.X(x), y, s * z]);
   t.m.facets(mt, p.slice(2).flatMap((q, i) => [p[0]!, p[i + 1]!, q]), [0, 0, s]);
 }
 
 /** A painted line along (x, y) points on side s, `w` wide, `shift` to the left of the way it runs; mitred. */
-function line(t: Steam, mt: string, s: number, pts: readonly Pt[], z: number, w: number, o: { closed?: boolean; shift?: number } = {}): void {
+export function line(t: Steam, mt: string, s: number, pts: readonly Pt[], z: number, w: number, o: { closed?: boolean; shift?: number } = {}): void {
   const n = pts.length;
   const { closed = false, shift = 0 } = o;
   const dir = (a: Pt, b: Pt): Pt => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
@@ -196,7 +196,7 @@ function line(t: Steam, mt: string, s: number, pts: readonly Pt[], z: number, w:
 }
 
 /** A rectangle in (x, y) with its corners rounded to r, counter-clockwise. */
-function rounded(x0: number, x1: number, y0: number, y1: number, r: number, k = 2): Pt[] {
+export function rounded(x0: number, x1: number, y0: number, y1: number, r: number, k = 2): Pt[] {
   const out: Pt[] = [];
   for (const [cx, cy, a0] of [[x1 - r, y0 + r, -90], [x1 - r, y1 - r, 0], [x0 + r, y1 - r, 90], [x0 + r, y0 + r, 180]] as const) {
     for (let i = 0; i <= k; i++) { const a = ((a0 + (90 * i) / k) * Math.PI) / 180; out.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
@@ -205,18 +205,18 @@ function rounded(x0: number, x1: number, y0: number, y1: number, r: number, k = 
 }
 
 /** Lettering on side s centred at source x, its foot at y. */
-function sideText(t: Steam, mt: string, s: number, text: string, x: number, y: number, h: number, w: number, gap: number, z: number, stroke: number): void {
+export function sideText(t: Steam, mt: string, s: number, text: string, x: number, y: number, h: number, w: number, gap: number, z: number, stroke: number): void {
   const u0 = t.X(x) - (s * strokeWidth(text, w, gap)) / 2;
   t.m.facets(mt, strokeText(text, u0, y, h, w, gap, s < 0, stroke).map(([u, v]): Vec3 => [u, v, s * z]), [0, 0, s]);
 }
 
 /** Lettering on an end face looking along e, centred at z, its foot at y. */
-function endText(t: Steam, mt: string, e: number, text: string, x: number, zc: number, y: number, h: number, w: number, gap: number, stroke: number): void {
+export function endText(t: Steam, mt: string, e: number, text: string, x: number, zc: number, y: number, h: number, w: number, gap: number, stroke: number): void {
   t.m.facets(mt, strokeText(text, zc + (e * strokeWidth(text, w, gap)) / 2, y, h, w, gap, e > 0, stroke).map(([u, v]): Vec3 => [t.X(x), v, u]), [e, 0, 0]);
 }
 
 /** A round pipe through model points, its rings carried along the bends; `r` one radius or one a point. */
-function pipe(m: MeshBuilder, mt: string, pts: readonly Vec3[], r: number | readonly number[], n = 8): void {
+export function pipe(m: MeshBuilder, mt: string, pts: readonly Vec3[], r: number | readonly number[], n = 8): void {
   const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   const unit = (a: Vec3): Vec3 => { const l = Math.hypot(a[0], a[1], a[2]); return [a[0] / l, a[1] / l, a[2] / l]; };
   const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -249,7 +249,7 @@ function pipe(m: MeshBuilder, mt: string, pts: readonly Vec3[], r: number | read
 }
 
 /** A turned shape standing at source x, z: rings (radius, height) from the foot up, `len` longer along x, closed on top. */
-function turned(t: Steam, mt: string, x: number, z: number, rows: ReadonlyArray<Pt>, n = 16, len = 0): void {
+export function turned(t: Steam, mt: string, x: number, z: number, rows: ReadonlyArray<Pt>, n = 16, len = 0): void {
   const ring = (r: number): Ring => ngon(n, r, Math.PI / n, 0, 0).map(([a, b]): [number, number] => [t.X(x) + a + (Math.sign(a) * len) / 2, z + b]);
   for (let i = 0; i + 1 < rows.length; i++) t.m.loft(mt, ring(rows[i]![0]), rows[i]![1], ring(rows[i + 1]![0]), rows[i + 1]![1], i + 2 === rows.length);
 }
@@ -305,7 +305,7 @@ function beam(t: Steam, e: number, face: number, head: number): void {
 }
 
 /** The vacuum brake's standpipe beside the hook and its ribbed hose bent over and down to the beam. */
-function vacuumHose(t: Steam, e: number, face: number, z: number): void {
+export function vacuumHose(t: Steam, e: number, face: number, z: number): void {
   const X = (d: number) => t.X(face - e * d);
   t.m.scope("vacuum hose", () => {
     const s = Math.sign(z);
@@ -316,7 +316,7 @@ function vacuumHose(t: Steam, e: number, face: number, z: number): void {
 }
 
 /** An oil-pattern lamp in its white case on a lamp iron, its lens facing end e. */
-function lamp(t: Steam, e: number, x: number, y: number, z: number): void {
+export function lamp(t: Steam, e: number, x: number, y: number, z: number): void {
   const m = t.m;
   m.scope("lamp", () => {
     t.box("lampCase", x, x + e * 0.16, y, y + 0.22, z - 0.085, z + 0.085);
@@ -818,7 +818,7 @@ const ARCH: Pt[] = [[1.28, T_LOW - 0.02], [1.27, 3.27], [1.18, 3.39], [1.02, 3.4
 const COAL = { x0: 0.6, x1: 5.2, y: 3.2, half: 1.1, rise: 0.4 };
 
 /** The British Railways crest of 1950: the lion over the wheel, the lettered band across it. */
-function crest(t: Steam, s: number, x: number, z: number): void {
+export function crest(t: Steam, s: number, x: number, z: number): void {
   // drawn facing forward: u forward from the wheel's centre, v up
   const Y = 2.14;
   const at = (o: readonly Pt[]): Pt[] => o.map(([u, v]) => [x - u, Y + v]);
