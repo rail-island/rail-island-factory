@@ -141,6 +141,7 @@ import { US_FREIGHT } from "./usFreight.ts";
 import { SHINKANSEN_DESIGNS } from "./shinkansen.ts";
 import { THSR_DESIGNS } from "./thsr700t.ts";
 import { JP_EMUS } from "./jpEmus.ts";
+import { TRA_TEMU1000_DESIGNS } from "./traTemu1000.ts";
 import { TRA_TEMU2000_DESIGNS } from "./traTemu2000.ts";
 import { TRA_DR2700_DESIGNS } from "./traDr2700.ts";
 import { TRA_EMU3000 } from "./traEmu3000.ts";
@@ -334,6 +335,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: SHINKANSEN_DESIGNS, source: "shinkansen.ts", meta: "vehicles" },
   { designs: THSR_DESIGNS, source: "thsr700t.ts", meta: "vehicles" },
   { designs: JP_EMUS, source: "jpEmus.ts", meta: "vehicles" },
+  { designs: TRA_TEMU1000_DESIGNS, source: "traTemu1000.ts", meta: "vehicles" },
   { designs: TRA_TEMU2000_DESIGNS, source: "traTemu2000.ts", meta: "vehicles" },
   { designs: TRA_DR2700_DESIGNS, source: "traDr2700.ts", meta: "vehicles" },
   { designs: TRA_EMU3000, source: "traEmu3000.ts", meta: "vehicles" },

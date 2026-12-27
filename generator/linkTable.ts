@@ -173,6 +173,15 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: DR2700 series", url: "https://en.wikipedia.org/wiki/DR2700_series" },
     { title: "Wikipedia (zh): Taiwan Railway DR2700", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B5DR2700%E5%9E%8B%E6%9F%B4%E8%81%AF%E8%BB%8A" },
   ],
+  "proc-vehicle-tra-temu1000": [
+    { title: "Wikipedia: Taroko Express", url: "https://en.wikipedia.org/wiki/Taroko_Express" },
+    { title: "Wikipedia (zh): Taiwan Railway TEMU1000", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B5TEMU1000%E5%9E%8B%E9%9B%BB%E8%81%AF%E8%BB%8A" },
+    { title: "Wikimedia Commons: TRA TEMU1000 40TED1012.jpg", url: "https://commons.wikimedia.org/wiki/File:TRA_TEMU1000_40TED1012.jpg" },
+    { title: "Wikimedia Commons: TRA TEMU1000 40TEM1023.jpg", url: "https://commons.wikimedia.org/wiki/File:TRA_TEMU1000_40TEM1023.jpg" },
+    { title: "Wikimedia Commons: TRA TEMU1000 45TEP1011.jpg", url: "https://commons.wikimedia.org/wiki/File:TRA_TEMU1000_45TEP1011.jpg" },
+    { title: "Wikimedia Commons: TRA TEMU1000 TED1007 Xizhi 20130807.jpg", url: "https://commons.wikimedia.org/wiki/File:TRA_TEMU1000_TED1007_Xizhi_20130807.jpg" },
+    { title: "Wikimedia Commons: TRA TEMU1011, TEMU1012 in Qidu, Keelung 2022-11-18.jpg", url: "https://commons.wikimedia.org/wiki/File:TRA_TEMU1011,_TEMU1012_in_Qidu,_Keelung_2022-11-18.jpg" },
+  ],
   "proc-vehicle-tra-temu2000": [
     { title: "Wikipedia: Puyuma Express", url: "https://en.wikipedia.org/wiki/Puyuma_Express" },
   ],

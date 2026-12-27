@@ -660,6 +660,10 @@ Held by `test/face-cr-blue-arrow.test.ts`; listed in [china-units-3.md](china-un
 - **Roof**: two dark walkways; on cars 4 and 9 a single-arm pantograph between tall shields, long covers before and behind.
 - **Differs**: 3.25 m wide, not 3.38 (the gauge); car 6's side is inferred from its published seat pitch.
 
+## TRA TEMU1000 Taroko (`tra-temu1000`)
+
+Held by `test/face-tra-temu1000.test.ts`; listed in [tra-temu1000.md](tra-temu1000.md#the-nose).
+
 ## TRA TEMU2000 Puyuma (`tra-temu2000`)
 
 Held by `test/face-tra-temu2000.test.ts`; listed in [tra-temu2000.md](tra-temu2000.md#the-nose).
