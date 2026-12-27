@@ -685,6 +685,11 @@ Held by `test/face-tra-dr2700.test.ts`; listed in [tra-dr2700.md](tra-dr2700.md#
 
 Held by `test/face-tra-r20.test.ts` and `test/face-tra-r100.test.ts`; listed in [tra-emd.md](tra-emd.md#what-tells-them-apart).
 
+## TRA EMU500 (`tra-emu500`)
+
+A flat blue front behind a brown gangway frame standing on its bellows, white bands turned down at it, twin lamps on the roof, a striped plough;
+bare steel with a blue belt and yellow door heads. Detail in [tra-emu500.md](tra-emu500.md), held by `test/face-tra-emu500.test.ts`.
+
 ## TRA EMU3000 (`tra-emu3000`)
 
 `generator/traEmu3000Nose.ts` and `traEmu3000Car.ts`, measured on nine photographs in `assets/tra-emu3000` (set 3011

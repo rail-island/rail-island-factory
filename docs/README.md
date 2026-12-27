@@ -65,6 +65,7 @@
 | [models/us-freight.md](models/us-freight.md) | the cupola caboose, the 50 ft boxcar, the double-stack well car and the San Francisco cable car: measures, parameters, the double-stack gauge and tests |
 | [models/shinkansen.md](models/shinkansen.md) | the later Shinkansen N700S, E5 / H5, 500, 700 / 923 Doctor Yellow, E6, 100 and E4 Max, and the THSR 700T: series specs, cars and trains, liveries and tests |
 | [models/tra-emu100.md](models/tra-emu100.md) | Taiwan Railway's EMU100, the first Tzu-Chiang: the gangwayed front, the four kinds of car with their two different sides, the lowered pantograph deck, the short trains and tests |
+| [models/tra-emu500.md](models/tra-emu500.md) | Taiwan Railway's EMU500, the stainless commuter train of 1995: the front with its standing gangway frame, the four kinds of car, the two-leaf doors, roofs, figures and tests |
 | [models/tra-emu3000.md](models/tra-emu3000.md) | Taiwan Railway's EMU3000: the nose on two grids, the five kinds of car, the two strip colours, the short trains and tests |
 | [models/jp-emus.md](models/jp-emus.md) | the Japanese conventional-line units E235, 103, Romancecar GSE, Hinotori, E259, 485 and Hankyu 9000 on the series kit: commuter doors, flat cabs, liveries and tests |
 | [models/jnr-locos.md](models/jnr-locos.md) | the JNR C62 and D51 steam engines, the EF66 electric, the DD51 diesel, the Blue Train 24-series coach and Taiwan's DT650: kits, variants and tests |
