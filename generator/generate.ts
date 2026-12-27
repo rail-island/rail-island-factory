@@ -144,6 +144,7 @@ import { JP_EMUS } from "./jpEmus.ts";
 import { TRA_TEMU2000_DESIGNS } from "./traTemu2000.ts";
 import { TRA_EMU3000 } from "./traEmu3000.ts";
 import { TRA_EMU100 } from "./traEmu100.ts";
+import { TRA_E1000_DESIGNS } from "./traE1000.ts";
 import { JNR_LOCOS } from "./jpLocos.ts";
 import { TRA_STEAM } from "./traDt650.ts";
 import { ALISHAN_LOCOS } from "./alishanShay.ts";
@@ -335,6 +336,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: TRA_TEMU2000_DESIGNS, source: "traTemu2000.ts", meta: "vehicles" },
   { designs: TRA_EMU3000, source: "traEmu3000.ts", meta: "vehicles" },
   { designs: TRA_EMU100, source: "traEmu100.ts", meta: "vehicles" },
+  { designs: TRA_E1000_DESIGNS, source: "traE1000.ts", meta: "vehicles" },
   { designs: JNR_LOCOS, source: "jpLocos.ts", meta: "vehicles" },
   { designs: TRA_STEAM, source: "traDt650.ts", meta: "vehicles" },
   { designs: ALISHAN_LOCOS, source: "alishanShay.ts", meta: "vehicles" },

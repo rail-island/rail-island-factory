@@ -69,6 +69,7 @@
 | [models/jp-emus.md](models/jp-emus.md) | the Japanese conventional-line units E235, 103, Romancecar GSE, Hinotori, E259, 485 and Hankyu 9000 on the series kit: commuter doors, flat cabs, liveries and tests |
 | [models/jnr-locos.md](models/jnr-locos.md) | the JNR C62 and D51 steam engines, the EF66 electric, the DD51 diesel, the Blue Train 24-series coach and Taiwan's DT650: kits, variants and tests |
 | [models/tra-temu2000.md](models/tra-temu2000.md) | Taiwan Railway's TEMU2000 Puyuma: cars and trains, the measured nose, the script and stripes, roof, bogies, what differs |
+| [models/tra-e1000.md](models/tra-e1000.md) | Taiwan Railway's push-pull Tze-Chiang: the E1000 power car and its coach, trains, the measured nose, paint, roof, bogies, what differs |
 | [models/germany-trains.md](models/germany-trains.md) | the German designs of the eight-country plan: ICE 3, 4, T and 2, the S-Bahn 423, Desiro 642, RegioShuttle, railbus and Fliegender Hamburger, the 103, 101, 120, E 18, E 94, V 200 and 218, the 01, 52 and P 8, the Intercity coaches |
 | [models/austria-trains.md](models/austria-trains.md) | the Austrian designs: Railjet, Talent, Cityjet, 4020, Transalpin, 5047, Desiro, WESTbahn KISS, Himmelstreppe, CityShuttle double-deck coach, Nightjet; the 1116, 1144, 1142, 1110, 1189, 2016, 2043, 1099 and BBO 214 |
 | [models/austria-units.md](models/austria-units.md) | the Austrian units and coaches: Railjet, Talent 4024, Cityjet 4744, 4020, Transalpin 4010, 5047, Desiro 5022, WESTbahn KISS, Himmelstreppe, CityShuttle double-deck coach, Nightjet |

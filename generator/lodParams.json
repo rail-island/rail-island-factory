@@ -1493,6 +1493,10 @@
     "cars",
     "livery"
   ],
+  "proc-vehicle-tra-e1000": [
+    "unit",
+    "cars"
+  ],
   "proc-vehicle-tra-temu2000": [
     "unit",
     "cars"
