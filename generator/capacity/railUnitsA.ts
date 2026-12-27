@@ -575,6 +575,13 @@ export const RAIL_UNITS_A: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "3" }, seats: 402 },
     ],
   },
+  "proc-vehicle-hha-dt2": {
+    seats: 129,
+    source: "Wikipedia (en: Hamburg U-Bahn Type DT2): a two-car unit 258 places (82 seated), two like cars",
+    variants: [
+      { params: { unit: "train" }, seats: 258 },
+    ],
+  },
   "proc-vehicle-hha-dt3": {
     seats: 131,
     source: "Wikipedia (en: Hamburg U-Bahn Type DT3): a three-car unit 364 places (92 seated); split by length as 131 an end car (14.25 m) and 102 the middle car (11.02 m)",
