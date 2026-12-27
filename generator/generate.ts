@@ -139,6 +139,7 @@ import { US_FREIGHT } from "./usFreight.ts";
 import { SHINKANSEN_DESIGNS } from "./shinkansen.ts";
 import { JP_EMUS } from "./jpEmus.ts";
 import { JNR_LOCOS } from "./jpLocos.ts";
+import { ALISHAN_LOCOS } from "./alishanShay.ts";
 import { DE_UNITS } from "./deUnits.ts";
 import { DE_LOCOS } from "./deLocos.ts";
 import { WORLD_STEAM_DESIGNS } from "./worldSteamLocos.ts";
@@ -323,6 +324,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: SHINKANSEN_DESIGNS, source: "shinkansen.ts", meta: "vehicles" },
   { designs: JP_EMUS, source: "jpEmus.ts", meta: "vehicles" },
   { designs: JNR_LOCOS, source: "jpLocos.ts", meta: "vehicles" },
+  { designs: ALISHAN_LOCOS, source: "alishanShay.ts", meta: "vehicles" },
   { designs: DE_UNITS, source: "deUnits.ts", meta: "vehicles" },
   { designs: DE_LOCOS, source: "deLocos.ts", meta: "vehicles" },
   { designs: WORLD_STEAM_DESIGNS, source: "worldSteamLocos.ts", meta: "vehicles" },

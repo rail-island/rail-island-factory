@@ -36,6 +36,11 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Aero A-10.jpg", url: "https://commons.wikimedia.org/wiki/File:Aero_A-10.jpg" },
     { title: "Wikimedia Commons: Aero A.10.jpg", url: "https://commons.wikimedia.org/wiki/File:Aero_A.10.jpg" },
   ],
+  "proc-vehicle-alishan-shay": [
+    { title: "Wikipedia: Alishan Forest Railway", url: "https://en.wikipedia.org/wiki/Alishan_Forest_Railway" },
+    { title: "Wikipedia: Shay locomotive", url: "https://en.wikipedia.org/wiki/Shay_locomotive" },
+    { title: "Alishan Forest Railway: the Shay locomotives", url: "https://afrch.forest.gov.tw/EN/0000107" },
+  ],
   "proc-vehicle-american-440": [
     { title: "Wikipedia: Jupiter (locomotive)", url: "https://en.wikipedia.org/wiki/Jupiter_(locomotive)" },
     { title: "Wikipedia: Union Pacific No. 119", url: "https://en.wikipedia.org/wiki/Union_Pacific_No._119" },
