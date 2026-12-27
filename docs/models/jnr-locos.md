@@ -119,7 +119,9 @@ the DT650 are unchanged. Measured in five cameras solved together (`assets/tra-c
 - **Boiler** - a longer casing (5.4 - 7.68 m) with a steep rear; a brass-bodied valve ahead of it feeding a steam pipe down each flank; three sand
   valves, two handrails and a cooler pipe folded to and fro on either side; brass safety valves in line, the generator on the ridge behind them.
 - **Sides** - right: a tall can up through the board's gap and a thick pipe from it over the reservoir; left: the slimmer compressor, copper
-  pipes with red cocks, the reach rod and a brass valve. No white below the board; red flutes in dark rods.
+  pipes with red cocks, the reach rod and a brass valve. No white below the board; brick-red flutes in dark rods.
+- **Paint** - neutral blacks in steps, sampled from the photographs: frame, smokebox, boiler and cab, deflectors, the tender's side the greyest; the
+  board's edge is a weathered line 64 mm deep, narrower on the slope.
 - **Cab** - one wide window, the plate under it, a round light and a tall one under an arched hood over three louvres in front.
 - **Tender** (`traCt270Tender.ts`) - flat sides falling in an S to a 2.5 m back, a flat locker at each front corner, a deep black sill.
 - **Deviations** - the tender's back is assumed (no photograph), its lamp and plate after DT668's; the headboard and flags of the special trains, the

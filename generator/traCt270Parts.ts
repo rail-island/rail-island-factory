@@ -20,16 +20,22 @@ import { closedRail, dtPalette, pilot } from "./traDt650Parts.ts";
 const mat = (color: string, roughness: number): MaterialSpec => ({ color, roughness });
 const metal = (color: string, roughness: number, metallic: number): MaterialSpec => ({ color, roughness, metallic });
 
-/** CT273 as it runs: near-neutral black down to the tyres, only the board and the cab's foot white, red flutes in dark rods. */
+/**
+ * CT273 as it runs, sampled from its photographs: one neutral black in steps - frame and pits, smokebox and door,
+ * the clad boiler and cab, the deflectors, then the pipes and fittings that catch the light - with a weathered
+ * off-white edge, brick-red flutes and the deeper red of the plates.
+ */
 export const ctPalette = (): Record<string, MaterialSpec> => ({
   ...dtPalette(),
-  paint: mat("#2d2e30", 0.4), sheet: mat("#2e2f31", 0.42), smokebox: mat("#252627", 0.52), door: mat("#2d2e30", 0.4), roof: mat("#272829", 0.55),
-  tyre: mat("#454442", 0.55), hub: mat("#3a3a39", 0.55), wheel: mat("#2e2f30", 0.55), rod: metal("#4d4b47", 0.45, 0.35), flute: mat("#cf2f2c", 0.45),
-  steel: metal("#504e4a", 0.45, 0.35), copper: metal("#6f4a3a", 0.5, 0.35), valve: metal("#8f6f40", 0.45, 0.4), bronze: metal("#6a573a", 0.5, 0.35), tread: metal("#494744", 0.5, 0.35), knuckle: mat("#393a3c", 0.6),
-  plate: mat("#c43427", 0.5), plateText: metal("#e6cf9a", 0.45, 0.15), rim: mat("#5d5f61", 0.45), lining: mat("#eeede8", 0.55), rust: mat("#231f1d", 0.85),
+  black: mat("#1d1d1d", 0.6), frame: mat("#1b1b1b", 0.6), beam: mat("#2e2e2e", 0.5), smokebox: mat("#282828", 0.52), door: mat("#2e2e2e", 0.42), roof: mat("#303030", 0.55),
+  paint: mat("#3a3a3a", 0.42), sheet: mat("#434343", 0.45), brass: mat("#373737", 0.5), fitting: mat("#454545", 0.5), pipe: mat("#4e4e4e", 0.48), seam: mat("#565656", 0.5), edge: mat("#626262", 0.5),
+  handrail: mat("#4e4e4e", 0.45), plateTread: mat("#454545", 0.6), rail: metal("#777777", 0.45, 0.3), rim: mat("#5c5c5c", 0.45), knuckle: mat("#424242", 0.6),
+  tyre: mat("#454442", 0.55), hub: mat("#3a3a39", 0.55), wheel: mat("#2e2e2d", 0.55), rod: metal("#4d4b47", 0.45, 0.35), flute: mat("#82372e", 0.55), hoseRed: mat("#a92f29", 0.5),
+  steel: metal("#504e4a", 0.45, 0.35), copper: metal("#6f4a3a", 0.5, 0.35), valve: metal("#8f6f40", 0.45, 0.4), bronze: metal("#6a573a", 0.5, 0.35), tread: metal("#494744", 0.5, 0.35),
+  plate: mat("#a32a24", 0.5), plateText: mat("#e6d8b6", 0.5), lining: mat("#c3c2bc", 0.65), rust: mat("#231f1d", 0.85),
 });
 
-/** The plates: 0.63 x 0.23 m, the letters and figures evenly set in a raised cream-gold frame. */
+/** The plates: 0.63 x 0.23 m, the letters and figures evenly set in a raised cream frame. */
 const PLATE = { half: 0.317, tall: 0.115, h: 0.142, w: 0.08, gap: 0.031 };
 function plateOn(t: Steam, at: (u: number, v: number, d: number) => Vec3, n: Vec3): void {
   const back: Vec3 = [-n[0] * 0.012, -n[1] * 0.012, -n[2] * 0.012];
@@ -115,6 +121,8 @@ export const CT_DECK = 1.165, CT_HALF = 1.325;
 export const CT_GAP = [GAP[0] + 0.05, 8.35] as const;
 export const CT_BOARD: Pt[] = [[0.29, CT_DECK], [0.87, CT_DECK], [1.61, C57_RB], [CT_GAP[0], C57_RB]];
 
+/** The white edge: 64 mm deep on the level, narrower square across on the slope. */
+const EDGE = 0.06, SLANT = 0.082;
 /** The board and its white edges: the front length over the apron, the short one to the cab. */
 export function runningBoard(t: Steam, cab: number): void {
   const rear: Pt[] = [[CT_GAP[1], C57_RB], [cab - 0.004, C57_RB]];
@@ -122,9 +130,12 @@ export function runningBoard(t: Steam, cab: number): void {
     t.runningBoard(CT_BOARD, CT_HALF - 0.012, "plateTread", 0);
     t.runningBoard(rear, CT_HALF - 0.012, "plateTread", 0);
     for (const s of [-1, 1]) {
-      const edge = (p: Pt, q: Pt) => sidePlate(t, "lining", s, [[p[0], p[1] - 0.07], [q[0], q[1] - 0.07], [q[0], q[1] + 0.004], [p[0], p[1] + 0.004]], CT_HALF - 0.03, CT_HALF);
-      for (let i = 1; i + 1 < CT_BOARD.length; i++) edge(CT_BOARD[i]!, CT_BOARD[i + 1]!);
-      edge([0.31, CT_DECK], CT_BOARD[1]!);
+      const edge = (p: Pt, q: Pt, a = 0, b = 0) => sidePlate(t, "lining", s, [[p[0] + a, p[1] - EDGE], [q[0] + b, q[1] - EDGE], [q[0], q[1] + 0.004], [p[0], p[1] + 0.004]], CT_HALF - 0.03, CT_HALF);
+      const [, b, c, e] = CT_BOARD as [Pt, Pt, Pt, Pt];
+      const shift = ((SLANT - EDGE) * (c[0] - b[0])) / (c[1] - b[1]);
+      edge([0.31, CT_DECK], b, 0, shift);
+      edge(b, c, shift, shift);
+      edge(c, e, shift, 0);
       edge(rear[0]!, rear[1]!);
       // the round lid on the board beside the smokebox, the two pockets to climb the apron by
       t.cylY("fitting", 1.78, s * 1.06, C57_RB, C57_RB + 0.09, 0.13, 10);
@@ -174,7 +185,7 @@ export function heater(t: Steam): void {
   m.scope("feedwater heater", () => {
     const ring = (q: number) => ngon(16, q, 0, t.X(x), y);
     const st: Pt[] = [[-0.86, 0.1], [-0.82, 0.19], [-0.73, r], [0.78, r], [0.83, r - 0.04]];
-    for (let i = 0; i + 1 < st.length; i++) m.sweep("door", "z", ring(st[i]![1]), st[i]![0], ring(st[i + 1]![1]), st[i + 1]![0], i === 0 || i + 2 === st.length);
+    for (let i = 0; i + 1 < st.length; i++) m.sweep("paint", "z", ring(st[i]![1]), st[i]![0], ring(st[i + 1]![1]), st[i + 1]![0], i === 0 || i + 2 === st.length);
     for (const z of [-0.3, 0.31]) m.sweep("seam", "z", ring(r + 0.006), z - 0.02, ring(r + 0.006), z + 0.02, false);
     for (let i = 0; i < 9; i++) {
       const [q, a] = i ? [0.14, ((i - 1) * Math.PI) / 4] : [0, 0];

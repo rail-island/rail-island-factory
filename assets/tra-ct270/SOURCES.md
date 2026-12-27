@@ -29,6 +29,13 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 All but three show CT273; the class photograph and the two of CT278 (Hitachi, 1953) only fill in the running gear and the order of the
 fittings along the boiler. The JNR C57's photographs and measures (`assets/jnr-c57/SOURCES.md`) give the frame, motion and barrel.
 
+## Not stored
+
+- [A Taiwan Railway press photograph of CT273](https://commons.wikimedia.org/wiki/File:%E8%87%BA%E9%90%B5%E6%96%B0%E8%BB%8A%E4%BA%A4%E8%BB%8A%E9%80%B2%E5%BA%A6%E8%B6%85%E5%89%8D_%E8%BB%8A%E8%BC%9B%E6%B1%B0%E6%8F%9B%E9%81%8E%E7%A8%8B%E9%A0%86%E5%88%A9_%E6%96%87%E8%B3%87%E4%BF%9D%E5%AD%98%E8%BB%8A%E8%BC%9B%E9%99%B8%E7%BA%8C%E5%87%BA%E5%BB%A0_%E6%96%B0%E8%81%9E%E7%A8%BF%E7%85%A7%E7%89%87_%E9%A0%81%E9%9D%A2_2_%E5%BD%B1%E5%83%8F_0001(TRA_CT273).jpg),
+  author Taiwan Railway Corporation, licence read as "Attribution" (Wikimedia Commons) - which `pnpm refs:fetch` does not accept. Its right side was
+  examined on a pixel grid (the can, the thick pipe over the reservoir, the cooler) and its greys were sampled.
+- The three-quarter photographs of 2014, of the charter train and of the bridge (`photo-summer-formosa-20240810-53922424636.jpg`) were measured in larger copies (1,920 - 3,840 px) of the stored files.
+
 ## Measured
 
 Five photographs of CT273 were solved together (one set of points, five cameras) with only the driver centres, the rail and the boiler
@@ -45,6 +52,12 @@ photograph. Metres from the coupler face and above the rail:
 - **Cab** - 11.42 - 12.92, foot 1.75, eaves 3.35, half width 1.40; window 12.08 - 12.82, 2.53 - 3.13 high.
 - **Tender** - tank foot 1.08, sides 3.1, back 2.5; the sides' S over the last 0.6 m. Points beyond the cab spread by some tenths of a metre
   along the length, so the axles follow the published 5.3 m wheelbase and the tank the published overall length.
+
+- **White edge** - in the solved cameras 0.05 - 0.06 (2014), 0.06 - 0.07 (2024 and the charter train) on the level, about 0.055 square across the slope
+  (2014), 0.07 - 0.08 at the cab's foot; Chishang, without a camera, gives about 0.08 with its sharpening. Drawn 0.064, 0.052 and 0.072.
+- **Paint** - medians in sRGB of the 2014 / 2024 bridge / charter / Chishang photographs, as a multiple of the boiler barrel's: tender side 1.4 / 1.4 / 1.6 / 1.4,
+  deflector 1.1 / 0.8 / 1.5 / 1.4, smokebox door 0.6 / 0.5 / 0.35 / 0.9, frame under the firebox 0.45 / 1.1 / 0.1 / 0.6. The edge reads 150 - 235 of 255. The rods'
+  flutes read (124,72,65) at Chishang and (65,38,42) in the shade of 2014, but a bright (213,87,86) on the wet 2024 bridge.
 
 ## Published figures
 

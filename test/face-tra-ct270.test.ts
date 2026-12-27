@@ -57,6 +57,31 @@ describe("the TRA CT270 as CT273", () => {
     expect(bounds(c57.filter((t) => t.mat === "lining" && mid(t)[0]! < 11), 2)[1]).toBeGreaterThan(1.4);
   });
 
+  it("draws the edge as a weathered line, 64 mm on the level and no thicker on the slope, over a black engine in neutral steps", () => {
+    const edge = engine.filter((t) => t.mat === "lining");
+    for (const s of [-1, 1]) {
+      const level = edge.filter((t) => t.p.every((p) => p[0] > 1.6 && p[0] < 7.5 && p[2] * s > 1.29));
+      const [a, b] = bounds(level, 1);
+      expect(b - a).toBeCloseTo(0.064, 3);
+      // square across the slope, between the two bends' corners
+      const at = (x: number, y: number) => edge.flatMap((t) => t.p).filter((p) => p[2] * s > 1.32 && Math.hypot(p[0] - x, p[1] - y) < 0.09 && p[1] < y - 0.02);
+      const [top, low] = [[0.87, 1.169], at(0.87, 1.169)[0]!] as const;
+      const n = Math.hypot(0.74, 0.905);
+      const across = Math.abs((low[0] - top[0]!) * 0.905 - (low[1] - top[1]!) * 0.74) / n;
+      expect(across).toBeGreaterThan(0.045);
+      expect(across).toBeLessThan(0.064);
+    }
+    const c = (unit: string, k: string): number[] => [1, 3, 5].map((i) => parseInt(ct270Spec({ unit }).palette![k]!.color!.slice(i, i + 2), 16));
+    const steps = [c("locomotive", "frame"), c("locomotive", "smokebox"), c("locomotive", "paint"), c("locomotive", "sheet"), c("tender", "paint")];
+    for (const [r, g, b] of steps) expect(Math.max(r!, g!, b!) - Math.min(r!, g!, b!)).toBeLessThanOrEqual(2);
+    for (let i = 1; i < steps.length; i++) expect(steps[i]![0]!).toBeGreaterThan(steps[i - 1]![0]!);
+    expect(steps.at(-1)![0]!).toBeLessThan(0x50);
+    expect(Math.max(...c("locomotive", "lining"))).toBeLessThan(0xd0);
+    const [r, g] = c("locomotive", "flute");
+    expect(r!).toBeLessThan(0x90);
+    expect(r! / g!).toBeLessThan(2.6);
+  });
+
   it("folds a cooler pipe down both flanks behind the steam pipes", () => {
     for (const s of [-1, 1]) {
       const n = (ts: Tri[]) => [2.7, 2.62, 2.5, 2.42, 2.29, 2.21].filter((y) => within(ts, [6.1, 7.8], [y - 0.04, y + 0.04], side(s, 0.75, 0.95), "rail").length > 0).length;

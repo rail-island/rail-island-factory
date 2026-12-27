@@ -21,6 +21,8 @@ const FOOT = 1.08, LOW = 2.5, TOP = 3.1, HALF = 1.4;
 /** The coal side's rear end, from its top down to the tank's back. */
 const FALL: Pt[] = [[6.08, TOP], [6.25, TOP - 0.04], [6.36, TOP - 0.14], [6.46, LOW + 0.24], [6.55, LOW + 0.1], [TANK[1] - 0.01, LOW + 0.03], [TANK[1], LOW]];
 const COAL_END = 5.95;
+/** The tank's broad plates are the greyest of the whole engine, its lockers darker. */
+const palette = () => ({ ...ctPalette(), paint: { color: "#484848", roughness: 0.5 }, fitting: { color: "#323232", roughness: 0.5 } });
 
 function body(t: Steam): void {
   const m = t.m;
@@ -95,7 +97,7 @@ const GEAR: LocoSpec["gear"] = { wheels: AXLES.map((x) => ({ x, d: 0.86, spokes:
 
 export function ct273Tender(): LocoSpec {
   return {
-    title: "TRA CT270 tender", palette: ctPalette(), heads: [0, L],
+    title: "TRA CT270 tender", palette: palette(), heads: [0, L],
     beams: { front: false, rear: false },
     bogies: [{ x0: 0.35, x1: 3.19, y: 0.55 }, { x0: 3.95, x1: 6.72, y: 0.55 }],
     ownTruckFrames: true, drawOnTruckFrame: running, gear: GEAR,
@@ -106,7 +108,7 @@ export function ct273Tender(): LocoSpec {
 /** The tender as the distant model's adapter (lodSteam.ts) reads it. */
 export function ct273TenderLod(): LocoSpec {
   return {
-    title: "TRA CT270 tender", palette: ctPalette(), heads: [0, L],
+    title: "TRA CT270 tender", palette: palette(), heads: [0, L],
     beams: { front: false, rear: false },
     frame: { x0: 0.1, x1: 6.74, top: FOOT },
     prisms: [
