@@ -702,6 +702,10 @@ Held by `test/face-tra-e200.test.ts`; listed in [tra-e200.md](tra-e200.md#the-fr
 
 Held by `test/face-tra-dr1000.test.ts`; listed in [tra-dr1000.md](tra-dr1000.md#the-ends).
 
+## TRA EMU900 (`tra-emu900`)
+
+Held by `test/face-tra-emu900.test.ts`; listed in [tra-emu900.md](tra-emu900.md#the-nose).
+
 ## TRA EMU3000 (`tra-emu3000`)
 
 `generator/traEmu3000Nose.ts` and `traEmu3000Car.ts`, measured on nine photographs in `assets/tra-emu3000` (set 3011
