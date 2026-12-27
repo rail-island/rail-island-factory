@@ -156,6 +156,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `csd-m296` | CSD M 296.1 / CD 853 / 854 | train RAIL | 1968 | 64 PASS | 75 / 33 | 4 | - |
 | `db-628` | DB 628 | train RAIL | 1986 | 64 PASS | 67 / 29 | 5 | with n-coaches |
 | `jr-kiha40` | JR KiHa 40 | train RAIL | 1977 | 66 PASS | 62 / 26 | 3 | - |
+| `tra-dr2700` | TRA DR2700 | train RAIL | 1966 | 60 PASS | 63 / 25 | 2 | 3 cars |
 | `dr-vt1816` | DR VT 18.16 Delfin | train RAIL | 1964 | 48 PASS | 82 / 33 | 4 | 4 cars |
 | `mav-mdmot` | MAV MDmot | train RAIL | 1970 | 40 PASS | 65 / 28 | 4 | 4 cars |
 | `ice-1` | ICE 1 | train ELRL | 1991 | 0 PASS | 255 / 202 | 3 | power cars, 6 coaches |

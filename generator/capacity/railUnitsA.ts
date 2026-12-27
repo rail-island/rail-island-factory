@@ -908,6 +908,15 @@ export const RAIL_UNITS_A: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "8" }, seats: 330 },
     ],
   },
+  "proc-vehicle-tra-dr2700": {
+    seats: 60,
+    source: "Wikipedia (zh, ja): DR2700 60 seats, DR2750 trailer 64",
+    variants: [
+      { params: { unit: "trailer" }, seats: 64 },
+      { params: { unit: "train" }, seats: 184 },
+      { params: { unit: "train", cars: "2" }, seats: 120 },
+    ],
+  },
   "proc-vehicle-jr-kiha40": {
     seats: 96,
     source: "JNR capacity: KiHa 40 96 (~66 seats + standing)",
