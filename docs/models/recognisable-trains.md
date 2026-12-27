@@ -664,6 +664,10 @@ Held by `test/face-cr-blue-arrow.test.ts`; listed in [china-units-3.md](china-un
 
 Held by `test/face-tra-temu2000.test.ts`; listed in [tra-temu2000.md](tra-temu2000.md#the-nose).
 
+## TRA E1000 (`tra-e1000`)
+
+Held by `test/face-tra-e1000.test.ts`; listed in [tra-e1000.md](tra-e1000.md#the-nose).
+
 ## TRA EMU3000 (`tra-emu3000`)
 
 `generator/traEmu3000Nose.ts` and `traEmu3000Car.ts`, measured on nine photographs in `assets/tra-emu3000` (set 3011

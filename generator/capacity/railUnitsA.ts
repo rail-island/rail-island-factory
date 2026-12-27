@@ -893,6 +893,19 @@ export const RAIL_UNITS_A: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "8" }, seats: 372 },
     ],
   },
+  "proc-vehicle-tra-e1000": {
+    seats: 0,
+    source: "Wikipedia (zh): coach 35PPT1000 52 seats; the end car is the E1000 locomotive and carries nothing",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 52 },
+      { params: { unit: "train" }, seats: 104 },
+      { params: { unit: "train", cars: "3" }, seats: 52 },
+      { params: { unit: "train", cars: "5" }, seats: 156 },
+      { params: { unit: "train", cars: "6" }, seats: 208 },
+      { params: { unit: "train", cars: "7" }, seats: 260 },
+      { params: { unit: "train", cars: "8" }, seats: 312 },
+    ],
+  },
   "proc-vehicle-tra-emu3000": {
     seats: 40,
     source: "Wikipedia (zh): seats by car, end car 40, motor and plain trailer cars 52, pantograph cars 38 (car 3) and 26 (car 7), business car 30; 538 in twelve cars; seats only",
