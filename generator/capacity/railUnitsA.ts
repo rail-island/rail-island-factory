@@ -893,6 +893,17 @@ export const RAIL_UNITS_A: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "8" }, seats: 372 },
     ],
   },
+  "proc-vehicle-tra-emu100": {
+    seats: 40,
+    source: "Wikipedia (zh): seats by car, the driving cars EP and ED 40, the motor car and the trailers 48; 224 in the five-car set; seats only",
+    variants: [
+      { params: { unit: "motorCar" }, seats: 48 },
+      { params: { unit: "middleCar" }, seats: 48 },
+      { params: { unit: "train" }, seats: 176 },
+      { params: { unit: "train", cars: "3" }, seats: 128 },
+      { params: { unit: "train", cars: "5" }, seats: 224 },
+    ],
+  },
   "proc-vehicle-tra-emu3000": {
     seats: 40,
     source: "Wikipedia (zh): seats by car, end car 40, motor and plain trailer cars 52, pantograph cars 38 (car 3) and 26 (car 7), business car 30; 538 in twelve cars; seats only",

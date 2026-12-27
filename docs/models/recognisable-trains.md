@@ -664,6 +664,11 @@ Held by `test/face-cr-blue-arrow.test.ts`; listed in [china-units-3.md](china-un
 
 Held by `test/face-tra-temu2000.test.ts`; listed in [tra-temu2000.md](tra-temu2000.md#the-nose).
 
+## TRA EMU100 (`tra-emu100`)
+
+A yellow gangway door framed proud of an orange and yellow front with stripes falling to it, twin lamps in a hood, a slotted yellow
+plough; cream over caramel, beige sweeps at the ends. Detail in [tra-emu100.md](tra-emu100.md), held by `test/face-tra-emu100.test.ts`.
+
 ## TRA EMU3000 (`tra-emu3000`)
 
 `generator/traEmu3000Nose.ts` and `traEmu3000Car.ts`, measured on nine photographs in `assets/tra-emu3000` (set 3011
