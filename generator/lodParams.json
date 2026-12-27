@@ -2368,6 +2368,11 @@
   "proc-vehicle-tra-dt650": [
     "unit"
   ],
+  "proc-vehicle-tra-emu3000": [
+    "unit",
+    "cars",
+    "livery"
+  ],
   "proc-vehicle-tupolev-tu104": [
     "livery"
   ],

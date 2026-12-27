@@ -172,6 +172,18 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-jr-e259": [
     { title: "Wikipedia: E259 series", url: "https://en.wikipedia.org/wiki/E259_series" },
   ],
+  "proc-vehicle-tra-emu3000": [
+    { title: "Wikipedia: EMU3000 series", url: "https://en.wikipedia.org/wiki/EMU3000_series" },
+    { title: "Wikipedia (zh): Taiwan Railway EMU3000", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B5EMU3000%E5%9E%8B%E9%9B%BB%E8%81%AF%E8%BB%8A" },
+    { title: "Wikimedia Commons: A picture of EMU3000 train at Taichung station, 20220628.png", url: "https://commons.wikimedia.org/wiki/File:A_picture_of_EMU3000_train_at_Taichung_station,_20220628.png" },
+    { title: "Wikimedia Commons: TRA EMU3011 trial run between Shanjia-Yingge 20210819.jpg", url: "https://commons.wikimedia.org/wiki/File:TRA_EMU3011_trial_run_between_Shanjia-Yingge_20210819.jpg" },
+    { title: "Wikimedia Commons: 45ED3011 in South Shulin.jpg", url: "https://commons.wikimedia.org/wiki/File:45ED3011_in_South_Shulin.jpg" },
+    { title: "Wikimedia Commons: 45EP3011 in South Shulin.jpg", url: "https://commons.wikimedia.org/wiki/File:45EP3011_in_South_Shulin.jpg" },
+    { title: "Wikimedia Commons: 45EM3011 in South Shulin.jpg", url: "https://commons.wikimedia.org/wiki/File:45EM3011_in_South_Shulin.jpg" },
+    { title: "Wikimedia Commons: 45EM3013 in South Shulin.jpg", url: "https://commons.wikimedia.org/wiki/File:45EM3013_in_South_Shulin.jpg" },
+    { title: "Wikimedia Commons: 50EP3012 in Shulin.jpg", url: "https://commons.wikimedia.org/wiki/File:50EP3012_in_Shulin.jpg" },
+    { title: "Wikimedia Commons: 45ED3012 in Shulin.jpg", url: "https://commons.wikimedia.org/wiki/File:45ED3012_in_Shulin.jpg" },
+  ],
   "proc-vehicle-kintetsu-hinotori": [
     { title: "Wikipedia: Kintetsu 80000 series", url: "https://en.wikipedia.org/wiki/Kintetsu_80000_series" },
   ],

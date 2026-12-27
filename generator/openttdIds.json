@@ -21,6 +21,7 @@
     "proc-vehicle-airbus-beluga-xl": 612,
     "proc-vehicle-airbus-h145": 617,
     "proc-vehicle-alexandria-double-deck": 809,
+    "proc-vehicle-alishan-shay": 916,
     "proc-vehicle-alstom-citadis": 755,
     "proc-vehicle-alstom-citadis-x05": 756,
     "proc-vehicle-alstom-tfs": 757,
@@ -852,12 +853,16 @@
     "proc-vehicle-tgv": 111,
     "proc-vehicle-tgv-duplex": 114,
     "proc-vehicle-thomas-saf-t-liner": 484,
+    "proc-vehicle-thsr-700t": 912,
     "proc-vehicle-toei-9000": 803,
     "proc-vehicle-tokyu-300": 805,
     "proc-vehicle-toronto-clrv": 790,
     "proc-vehicle-toronto-flexity": 791,
     "proc-vehicle-toyama-portram": 804,
     "proc-vehicle-toyota-coaster": 486,
+    "proc-vehicle-tra-dt650": 915,
+    "proc-vehicle-tra-emu3000": 914,
+    "proc-vehicle-tra-temu2000": 913,
     "proc-vehicle-translohr": 758,
     "proc-vehicle-transmilenio": 502,
     "proc-vehicle-trieste-opicina": 781,
@@ -913,6 +918,11 @@
   },
   "vehicles": {
     "train": {
+      "proc-vehicle-alishan-shay?": {
+        "id": 519,
+        "size": 4,
+        "page": 2
+      },
       "proc-vehicle-american-440?": {
         "id": 4910,
         "size": 4
@@ -5008,6 +5018,96 @@
       "proc-vehicle-tgv?unit=set": {
         "id": 3728,
         "size": 16
+      },
+      "proc-vehicle-thsr-700t?": {
+        "id": 385,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-thsr-700t?formation=8 cars": {
+        "id": 401,
+        "size": 32,
+        "page": 2
+      },
+      "proc-vehicle-thsr-700t?unit=businessClass": {
+        "id": 397,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-thsr-700t?unit=middleCar": {
+        "id": 389,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-thsr-700t?unit=pantographCar": {
+        "id": 393,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-dt650?": {
+        "id": 507,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-dt650?formation=with tender": {
+        "id": 515,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-dt650?unit=tender": {
+        "id": 511,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu3000?": {
+        "id": 469,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu3000?formation=6 cars": {
+        "id": 489,
+        "size": 18,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu3000?livery=blue": {
+        "id": 485,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu3000?unit=businessClass": {
+        "id": 481,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu3000?unit=middleCar": {
+        "id": 473,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-emu3000?unit=pantographCar": {
+        "id": 477,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-temu2000?": {
+        "id": 433,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-temu2000?formation=8 cars": {
+        "id": 445,
+        "size": 24,
+        "page": 2
+      },
+      "proc-vehicle-tra-temu2000?unit=middleCar": {
+        "id": 437,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-tra-temu2000?unit=pantographCar": {
+        "id": 441,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-ua-open-wagon?": {
         "id": 960,

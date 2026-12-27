@@ -621,3 +621,19 @@ Held by `test/face-cr-blue-arrow.test.ts`; listed in [china-units-3.md](china-un
 ## TRA TEMU2000 Puyuma (`tra-temu2000`)
 
 Held by `test/face-tra-temu2000.test.ts`; listed in [tra-temu2000.md](tra-temu2000.md#the-nose).
+
+## TRA EMU3000 (`tra-emu3000`)
+
+`generator/traEmu3000Nose.ts` and `traEmu3000Car.ts`, measured on nine photographs in `assets/tra-emu3000` (set 3011
+square on, cameras fitted to three three-quarter views); the document is [tra-emu3000.md](tra-emu3000.md).
+
+- **Front**: a gloss black canopy pulled down over a white bumper, its foot a shallow U at 1.26 m, its edge climbing to the
+  roof 4.3 m behind the tip; a raked windscreen wider at its head (1.75 m) than at its foot (1.2 m); a window with twin
+  lamps in the dome above it; slanted lamp units with a big lamp over a small one; the TR monogram on the apron; the
+  number in the screen's corner; a cut round the bumper 0.53 m behind the tip; a black plough under a rising hem.
+- **Side**: a fin-shaped cab window under the canopy's edge; the crew door between long grips; doors with a tall rounded
+  window; separate windows 0.76 by 0.67 m (10, 13 or 12 a car); red and white displays above the first and last of them.
+- **Roof**: dark, a coloured strip under its edge toward the car joints alone (red, blue, green or yellow by set); two
+  long pale air conditioners a car, sloped ahead; the dome 0.26 m above the roof, sinking into it.
+- **Rear**: pale shields beside the gangway, louvred at their feet; a small toilet window and the round TRA emblem.
+- **Differs**: the bogie is the E259's with lighter paint; the roof gear and the underfloor equipment are simplified.
