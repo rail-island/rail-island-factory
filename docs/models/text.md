@@ -1,6 +1,6 @@
 # Exported text
 
-**Covers** - the text the game shows from the factory in its 14 languages: which strings are
+**Covers** - the text the game shows from the factory in its 15 languages: which strings are
 exported and under which keys, the phrasebooks in `text/` keyed by the English, verbatim
 proper-noun titles, overrides, the export files, the gap check and who fixes gaps.
 **Code** - `generator/text.ts`, `generator/textGaps.ts`, `text/<code>.json`, `text/verbatim.json`,
@@ -34,7 +34,7 @@ The site UI itself stays English, as do OpenTTD names and the GLB ZIP.
 
 ## Phrasebooks
 
-`text/<code>.json` (13 files, every language but English) holds
+`text/<code>.json` (14 files, every language but English) holds
 `{ "phrases": { "<English>": "<translation>" }, "overrides": { "<key>": "<translation>" } }`.
 A phrase translates every key with that English; an override translates one key differently
 (a value whose grammar follows its parameter). Keying by the English is the fingerprint: a
@@ -47,7 +47,7 @@ translated.
 
 ## Export and checks
 
-A whole export writes `export/text/<code>.json` for all 14 languages: every key, sorted, with
+A whole export writes `export/text/<code>.json` for all 15 languages: every key, sorted, with
 English where a translation is missing. The model build never waits for translations.
 
 `test/text.test.ts` fails on a missing translation, a stale phrase, an unused override or a
