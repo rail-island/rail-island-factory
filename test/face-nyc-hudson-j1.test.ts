@@ -1,4 +1,4 @@
-// What makes the J-1 Hudson and its streamlined 5344 recognisable (docs/models/recognisable-trains.md, "nyc-hudson-j1"),
+// What makes the J-1 Hudson and its streamlined 5344 recognisable (docs/models/recognisable-steam.md, "nyc-hudson-j1"),
 // each held where the photographs in assets/nyc-hudson-j1 show it.
 import { describe, expect, it } from "vitest";
 import { COMMODORE_ARCH, COMMODORE_PROFILE, HUDSON_J1_AXLES, HUDSON_J1_STEP, HUDSON_J3_AXLES } from "../generator/nycHudsonJ1";

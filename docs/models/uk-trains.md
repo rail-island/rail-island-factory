@@ -60,7 +60,7 @@ The catalog had no British train before; the archived webapp Eurostar is now the
   at 3.99 m where the real one is 4.04 m (the `uk` gauge's 4.0 m). The two inside cylinders are not drawn; the outside
   pair drives the middle axle. 6220's blue is not measured: its photographs are black and white. Power is the 2,511 hp
   at the drawbar recorded in 1939 with 6234, an engine without the casing. Its features are in
-  [recognisable-trains.md](recognisable-trains.md#lms-coronation), its tests in `test/face-lms-coronation.test.ts`.
+  [recognisable-steam.md](recognisable-steam.md#lms-coronation), its tests in `test/face-lms-coronation.test.ts`.
   The livery also chooses the body: every livery of `DUCHESS_LIVERIES` is the engine without the casing
   (`generator/lmsDuchess.ts`), on the same running gear, tank and tender frames, measured on the side photograph of 6233.
   Its chimney and dome are held to 3.99 m too. The blue, the wartime black, the blue-grey and the works grey are estimates

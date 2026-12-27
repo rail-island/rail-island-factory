@@ -103,7 +103,7 @@ measurements on four photographs whose cameras were solved together (`assets/nyc
 ## The J-1 Hudson's shape
 
 Its own module, `generator/nycHudsonJ1.ts`; every length is read from the side elevation of 5249 through a map fitted
-to its axles (`assets/nyc-hudson-j1/SOURCES.md`, "Measurements"). Features: [recognisable-trains.md](recognisable-trains.md), "nyc-hudson-j1".
+to its axles (`assets/nyc-hudson-j1/SOURCES.md`, "Measurements"). Features: [recognisable-steam.md](recognisable-steam.md), "nyc-hudson-j1".
 
 - **One chassis** - wheels, cylinders, cab and trucks are the same in all versions: twenty-spoked drivers, the cylinder
   and valve in one jacket (`cylinderBlock`), the trailing truck's long cast frame (`truckFrame`).

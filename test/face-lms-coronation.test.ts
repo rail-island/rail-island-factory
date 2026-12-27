@@ -1,4 +1,4 @@
-// What makes the LMS Coronation recognisable (docs/models/recognisable-trains.md, "lms-coronation"): the bulbous nose
+// What makes the LMS Coronation recognisable (docs/models/recognisable-steam.md, "lms-coronation"): the bulbous nose
 // with the bands fanning out from one point, the shoulder, the skirt open over the drivers only, and the tender whose
 // sheets run on toward the coach, each held where the photographs in assets/lms-coronation show it.
 import { describe, expect, it } from "vitest";
