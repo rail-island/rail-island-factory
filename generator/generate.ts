@@ -144,6 +144,7 @@ import { JP_EMUS } from "./jpEmus.ts";
 import { TRA_TEMU1000_DESIGNS } from "./traTemu1000.ts";
 import { TRA_TEMU2000_DESIGNS } from "./traTemu2000.ts";
 import { TRA_DR2700_DESIGNS } from "./traDr2700.ts";
+import { TRA_BLUE_DESIGNS } from "./traBlueCoach.ts";
 import { TRA_EMU3000 } from "./traEmu3000.ts";
 import { TRA_EMU100 } from "./traEmu100.ts";
 import { TRA_E1000_DESIGNS } from "./traE1000.ts";
@@ -342,6 +343,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: TRA_TEMU1000_DESIGNS, source: "traTemu1000.ts", meta: "vehicles" },
   { designs: TRA_TEMU2000_DESIGNS, source: "traTemu2000.ts", meta: "vehicles" },
   { designs: TRA_DR2700_DESIGNS, source: "traDr2700.ts", meta: "vehicles" },
+  { designs: TRA_BLUE_DESIGNS, source: "traBlueCoach.ts", meta: "vehicles" },
   { designs: TRA_EMU3000, source: "traEmu3000.ts", meta: "vehicles" },
   { designs: TRA_EMU100, source: "traEmu100.ts", meta: "vehicles" },
   { designs: TRA_E1000_DESIGNS, source: "traE1000.ts", meta: "vehicles" },

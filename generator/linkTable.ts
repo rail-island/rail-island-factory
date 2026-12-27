@@ -191,6 +191,10 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: DR2700 series", url: "https://en.wikipedia.org/wiki/DR2700_series" },
     { title: "Wikipedia (zh): Taiwan Railway DR2700", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B5DR2700%E5%9E%8B%E6%9F%B4%E8%81%AF%E8%BB%8A" },
   ],
+  "proc-vehicle-tra-blue-coach": [
+    { title: "Wikipedia (zh): Breezy Blue train", url: "https://zh.wikipedia.org/wiki/%E8%97%8D%E7%9A%AE%E8%A7%A3%E6%86%82%E8%99%9F" },
+    { title: "Wikipedia (zh): Taiwan Railway coach type 32200", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B532200%E5%9E%8B%E9%80%9A%E5%8B%A4%E5%AE%A2%E8%BB%8A" },
+  ],
   "proc-vehicle-tra-temu1000": [
     { title: "Wikipedia: Taroko Express", url: "https://en.wikipedia.org/wiki/Taroko_Express" },
     { title: "Wikipedia (zh): Taiwan Railway TEMU1000", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B5TEMU1000%E5%9E%8B%E9%9B%BB%E8%81%AF%E8%BB%8A" },

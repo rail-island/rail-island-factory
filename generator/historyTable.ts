@@ -780,6 +780,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-tra-e200": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the orange and cream GE electric locomotives E200, E300 and E400, each with a photographed engine's number and details." },
   ],
+  "proc-vehicle-tra-blue-coach": [
+    { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the blue ordinary coaches with opening windows, as repainted for the Breezy Blue tourist train, in two kinds of car." },
+  ],
   "proc-vehicle-tra-ct270": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the preserved steam locomotive CT273 with its red plates, white-edged running board and tender." },
   ],
