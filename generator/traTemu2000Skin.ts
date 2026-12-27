@@ -93,7 +93,8 @@ export function paints(m: MeshBuilder, X: At, s: number, mat: string, polys: Rea
 // ---------------------------------------------------------------------------
 // a skin of triangles and paint laid on it
 
-export interface Tri { mat: string; p: Vec3[]; n: Vec3 }
+/** A triangle, its normal, and the skin's normal at each corner: paint stands off along those, so it stays joined over the folds. */
+export interface Tri { mat: string; p: Vec3[]; n: Vec3; at: Vec3[] }
 const minus = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const cross = (u: Vec3, v: Vec3): Vec3 => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
 const length = (u: Vec3): number => Math.hypot(u[0], u[1], u[2]);
@@ -106,7 +107,7 @@ function outward(mat: string, a: Vec3, b: Vec3, c: Vec3, out: Tri[]): void {
   // away from the axis inside: level with the side, 2.4 m behind the tip at the front
   const w: Vec3 = [mid[0] - Math.max(2.4, mid[0]), mid[1] - Math.min(1.9, Math.max(mid[1], 1.0)), mid[2]];
   const k = q[0] * w[0] + q[1] * w[1] + q[2] * w[2] < 0 ? -1 / l : 1 / l;
-  out.push({ mat, p: [a, b, c], n: [q[0] * k, q[1] * k, q[2] * k] });
+  out.push({ mat, p: [a, b, c], n: [q[0] * k, q[1] * k, q[2] * k], at: [] });
 }
 /** A grid's cells, each split along its shorter diagonal; `mat` names the cell's colour ("" leaves it open). */
 export function cells(g: ReadonlyArray<ReadonlyArray<Vec3>>, mat: (i: number, j: number) => string): Tri[] {
@@ -118,6 +119,11 @@ export function cells(g: ReadonlyArray<ReadonlyArray<Vec3>>, mat: (i: number, j:
     if (length(minus(p, r)) <= length(minus(q, t))) { outward(c, p, q, r, out); outward(c, p, r, t, out); }
     else { outward(c, p, q, t, out); outward(c, q, r, t, out); }
   }
+  // the corners' normals: the mean of the faces that meet there, straight ahead on the middle line
+  const key = (v: Vec3): string => v.map((x) => Math.round(x * 1e5)).join(",");
+  const sums = new Map<string, Vec3>();
+  for (const t of out) for (const v of t.p) { const a = sums.get(key(v)) ?? [0, 0, 0]; sums.set(key(v), [a[0] + t.n[0], a[1] + t.n[1], a[2] + (v[2] < 1e-6 ? 0 : t.n[2])]); }
+  for (const t of out) t.at = t.p.map((v): Vec3 => { const a = sums.get(key(v))!, l = length(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; });
   return out;
 }
 /** Triangles drawn on side s of a nose facing e. */
@@ -143,11 +149,11 @@ export function lay(m: MeshBuilder, X: At, e: number, skin: readonly Tri[], s: n
       if (!solid(q)) continue;
       const up = q.map((p): Vec3 => {
         const k1 = areaOf([flat[0]!, p, flat[2]!]) / whole, k2 = areaOf([flat[0]!, flat[1]!, p]) / whole, k0 = 1 - k1 - k2;
-        const a = t.p[0]!, b = t.p[1]!, c = t.p[2]!;
+        const a = t.p[0]!, b = t.p[1]!, c = t.p[2]!, [na, nb, nc] = [t.at[0]!, t.at[1]!, t.at[2]!];
         return [
-          X(a[0] * k0 + b[0] * k1 + c[0] * k2 + t.n[0] * proud),
-          a[1] * k0 + b[1] * k1 + c[1] * k2 + t.n[1] * proud,
-          s * half * (a[2] * k0 + b[2] * k1 + c[2] * k2 + t.n[2] * proud),
+          X(a[0] * k0 + b[0] * k1 + c[0] * k2 + (na[0] * k0 + nb[0] * k1 + nc[0] * k2) * proud),
+          a[1] * k0 + b[1] * k1 + c[1] * k2 + (na[1] * k0 + nb[1] * k1 + nc[1] * k2) * proud,
+          s * half * (a[2] * k0 + b[2] * k1 + c[2] * k2 + (na[2] * k0 + nb[2] * k1 + nc[2] * k2) * proud),
         ];
       });
       const pts: Vec3[] = [];

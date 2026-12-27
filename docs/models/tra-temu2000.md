@@ -26,10 +26,11 @@ Metres behind the tip and above the rail. Cameras fitted to five photographs gav
 face, nearly flat, round the white corner to the coach's side.
 
 - **Red face**: 2.6 m wide at the windscreen, 1.0 m on the coupler's cover, from y 0.70 over the crown to d 3.0.
-- **Coupler cover**: outline top y 1.78, lower edge y 0.41, a seam down its middle; the tip at y 1.04, under it a grey chin.
+- **Coupler cover** (closed): head d 0.43 at y 1.78, fullest at y 1.0 (the tip), the red's lower end d 0.03 at y 0.70;
+  the grey underside rolls back from there to the lower edge, d 0.39 at y 0.42. A smooth outline seam and one down the middle.
 - **Windscreen**: y 2.55 - 3.26, its lower corners cut; the white number at the viewer's left, two wipers.
 - **Lamps**: upper units y 3.33 - 3.64 beside the amber display; lower ones y 1.82 - 2.27, the red lamp toward the middle.
-- **Skirt**: a raked rear edge (d 1.6 at the foot, 2.2 at the hem), six slots each longer than the one above.
+- **Skirt**: its lip d 0.45, flared forward under the cover; a raked rear edge (d 1.6 at the foot, 2.2 at the hem), six slots each longer than the one above.
 - **Cab window**: d 1.47 - 2.84, a slanted front edge.
 
 ## Paint

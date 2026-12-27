@@ -117,6 +117,8 @@ const seriesIn = (lone: "tep" | "tema"): ShinkansenSeries => ({
   traction: lone === "tep" ? "electric" : "none",
   lodMiddleRoofBlocks: [{ d: [1.6, 5.8], hw: 0.9, y: [3.6, 4.02], mat: "coolerLid" }, { d: [14.4, 18.6], hw: 0.9, y: [3.6, 4.02], mat: "coolerLid" }],
   lodRoof: { d: [7.1, 11.3], hw: 0.9, y: [3.6, 4.02], mat: "coolerLid" },
+  // the skirt under the coupler cover, its lip behind the tip
+  lodEndPatches: [{ d: [0.45, 1.9], hw: 1.1, y: [0.28, B], mat: "white" }],
   ...middle(lone, lone === "tep" ? P37[1] : A37[1], false),
   // the end car's own fittings and the intermediate cars' share one field
   fittings: (m, b, X, o) => {
@@ -129,6 +131,8 @@ const seriesIn = (lone: "tep" | "tema"): ShinkansenSeries => ({
 /** The train (and the end car), a lone motor car and a lone pantograph car. */
 export const TEMU2000: ShinkansenSeries = seriesIn("tep");
 const MOTOR_ALONE = seriesIn("tema");
+/** A long train's distant model keeps its windscreens and gives up the end cars' air conditioners too. */
+const LONG_LOD: ShinkansenSeries = { ...TEMU2000, lodRoof: false };
 
 const SERIES_PARAMS: ParamSpec[] = [
   enumParam("unit", "Car", { endCar: "End car", middleCar: "Middle car", train: "Full train" }),
@@ -146,7 +150,7 @@ function resolved(v?: ParamValues): { s: ShinkansenSeries; p: ParamSpec[]; v: Pa
   return { s: TEMU2000, p: SERIES_PARAMS, v: { unit: "endCar" } };
 }
 export function traTemu2000(v?: ParamValues): MeshBuilder { const r = resolved(v); return buildSeries(r.s, r.p, r.v); }
-export function traTemu2000Lod(v?: ParamValues): MeshBuilder { const r = resolved(v); return buildSeriesLod(r.s, r.p, r.v); }
+export function traTemu2000Lod(v?: ParamValues): MeshBuilder { const r = resolved(v); return buildSeriesLod(r.v.unit === "train" && Number(r.v.cars) > 6 ? LONG_LOD : r.s, r.p, r.v); }
 
 const round = (x: number): number => Math.round(x * 100) / 100;
 const WEIGHT: Record<PuyumaCar, number> = { ted: 38.9, tema: 39.09, temb: 39.31, tep: 41.16 };

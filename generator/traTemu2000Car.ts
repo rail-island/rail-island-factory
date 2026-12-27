@@ -219,6 +219,9 @@ function sidePaint(m: MeshBuilder, X: At, e: number, s: number, car: PuyumaCar, 
   m.scope("signs", () => signs(m, X, e, s, car));
   m.scope("doors", () => {
     for (const d of c.doors) {
+      // the seal behind the leaf's edge, which closes the slit round it
+      const [y0, y1, w] = [DOOR_Y[0] - 0.01, DOOR_Y[1] + 0.01, 0.05];
+      paints(m, X, s, "seamPale", [box(d[0] - 0.01, d[0] + w, y0, y1), box(d[1] - w, d[1] + 0.01, y0, y1), box(d[0] + w, d[1] - w, y0, y0 + w), box(d[0] + w, d[1] - w, y1 - w, y1)], -0.012);
       // the rain strip over the leaf, the gold threshold under it
       paint(m, X, s, "seamPale", box(d[0] - 0.08, d[1] + 0.08, 3.215, 3.232), 0.004);
       block(m, "gold", Math.min(X(d[0] + 0.08), X(d[1] - 0.08)), Math.max(X(d[0] + 0.08), X(d[1] - 0.08)), 1.168, 1.196, ...side(s, 1.4, 1.474));
@@ -246,7 +249,8 @@ function sidePaint(m: MeshBuilder, X: At, e: number, s: number, car: PuyumaCar, 
       paints(m, X, s, "scriptDark", k.glass, 0.0175);
     });
     // a sleeve behind the joint of nose and body
-    paint(m, X, s, "white", box(JOIN - 0.06, JOIN + 0.06, BODY.B + 0.01, BODY.C - 0.012), -0.007);
+    paint(m, X, s, "white", box(JOIN - 0.06, JOIN + 0.06, BODY.B + 0.01, 3.4), -0.007);
+    paint(m, X, s, "white", box(JOIN - 0.008, JOIN + 0.06, 3.4, BODY.C - 0.012), -0.004);
   }
 }
 
@@ -425,7 +429,7 @@ function underfloor(m: MeshBuilder, X: At, car: PuyumaCar, length: number): void
   }
   c.cases.forEach((k) => equipment(m, X, k[0], k[1], k[2], k[3]));
   for (const t of c.tanks) {
-    const x = X(t[0]), r = t[1], y = HEM - r - 0.1, o = ngon(14, r, 0, x, y), i = ngon(14, r * 0.7, 0, x, y);
+    const x = X(t[0]), r = t[1], y = HEM - r - 0.1, o = ngon(10, r, 0, x, y), i = ngon(10, r * 0.7, 0, x, y);
     for (const s of [1, -1]) {
       extrude(m, "caseGrey", "z", o, side(s, 0.6, 1.2));
       if (s > 0) m.sweep("caseLid", "z", o, 1.2, i, 1.27); else m.sweep("caseLid", "z", i, -1.27, o, -1.2);
@@ -470,8 +474,7 @@ export function drawBogie(m: MeshBuilder, xc: number): void {
     m.sweep("steel", "z", axle, -0.9, axle, 0.9);
     for (const s of [-1, 1]) {
       extrude(m, "tread", "z", ngon(N, r, 0, x, ay), side(s, 0.505, 0.635));
-      extrude(m, "wheelPlate", "z", ngon(16, r * 0.84, 0, x, ay), side(s, 0.635, 0.652));
-      extrude(m, "bogieFrame", "z", ngon(10, 0.17, 0, x, ay), side(s, 0.652, 0.7));
+      m.facets("wheelPlate", tri(disc(x, ay, r * 0.84, r * 0.84, 16)).map((p): Vec3 => [p[0], p[1], s * 0.639]), [0, 0, s]);
     }
   });
   m.scope("frame", () => {
@@ -518,7 +521,7 @@ export function drawBogie(m: MeshBuilder, xc: number): void {
     }
     for (const x of [-0.28, 0.28]) block(m, "bogieFrame", xc + x - 0.11, xc + x + 0.11, 0.42, 0.68, -0.79, 0.79);
   });
-  m.scope("drive", () => { for (const e of [-1, 1]) { const c = ngon(10, 0.21, 0, xc + e * (half - 0.36), 0.44); m.sweep("caseDark", "z", c, -0.45, c, 0.45); } });
+  m.scope("drive", () => { for (const e of [-1, 1]) { const c = ngon(6, 0.21, 0, xc + e * (half - 0.36), 0.44); m.sweep("caseDark", "z", c, -0.45, c, 0.45); } });
 }
 
 /** The brackets from the body down to the yaw dampers, on the body. */
