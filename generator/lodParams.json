@@ -1457,6 +1457,10 @@
     "cars",
     "livery"
   ],
+  "proc-vehicle-jnr-c57": [
+    "unit",
+    "engine"
+  ],
   "proc-vehicle-jnr-c62": [
     "unit"
   ],

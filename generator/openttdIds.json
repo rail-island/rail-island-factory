@@ -418,6 +418,7 @@
     "proc-vehicle-jingle-bus": 489,
     "proc-vehicle-jnr-103": 150,
     "proc-vehicle-jnr-485": 154,
+    "proc-vehicle-jnr-c57": 912,
     "proc-vehicle-jnr-c62": 156,
     "proc-vehicle-jnr-d51": 157,
     "proc-vehicle-jnr-dd51": 159,
@@ -3265,6 +3266,31 @@
       "proc-vehicle-jnr-485?unit=middleCar": {
         "id": 5696,
         "size": 6
+      },
+      "proc-vehicle-jnr-c57?": {
+        "id": 385,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-jnr-c57?engine=c1": {
+        "id": 393,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-jnr-c57?formation=C57 1 with tender": {
+        "id": 401,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-jnr-c57?formation=with tender": {
+        "id": 397,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-jnr-c57?unit=tender": {
+        "id": 389,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-jnr-c62?": {
         "id": 5790,
