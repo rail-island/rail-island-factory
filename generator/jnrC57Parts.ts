@@ -59,7 +59,7 @@ export const C57_WHEELS: RunningGearSpec["wheels"] = [
 const X = (x: number): number => XC - x;
 
 /** The clad block, covers and pistons of side s, the crosshead's bar, the link's bracket and the brakes. */
-function dressing(m: MeshBuilder, s: number): void {
+function dressing(m: MeshBuilder, s: number, wide: number): void {
   const box = (mt: string, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): void =>
     m.slab(mt, [[X(x0), y0, s * z1], [X(x1), y0, s * z1], [X(x1), y1, s * z1], [X(x0), y1, s * z1]], [0, 0, -s * (z1 - z0)]);
   const plate = (mt: string, o: readonly Pt[], z0: number, z1: number): void => m.slab(mt, o.map(([x, y]): Vec3 => [X(x), y, s * z1]), [0, 0, -s * (z1 - z0)]);
@@ -67,19 +67,19 @@ function dressing(m: MeshBuilder, s: number): void {
     for (let i = 0; i + 1 < st.length; i++) m.sweep(mt, "x", ngon(n, st[i]![1], Math.PI / n, s * CYL_Z, y), X(st[i]![0]), ngon(n, st[i + 1]![1], Math.PI / n, s * CYL_Z, y), X(st[i + 1]![0]), i === 0 || i + 2 === st.length);
   };
   // the block: flat outside from the board down, tucked in round the cylinder's belly
-  const half: Pt[] = [[0.7, C57_RB - 0.07], [C57_HALF, C57_RB - 0.07], [C57_HALF, 0.82], [1.35, 0.62], [1.22, 0.51], [1.05, 0.47], [0.85, 0.51], [0.7, 0.63]];
+  const half: Pt[] = [[0.7, C57_RB - 0.07], [wide, C57_RB - 0.07], [wide, 0.82], [Math.min(1.35, wide - 0.045), 0.62], [1.22, 0.51], [1.05, 0.47], [0.85, 0.51], [0.7, 0.63]];
   const sec: Ring = half.map(([z, y]) => [s * z, y]);
   m.sweep("sheet", "x", sec, X(1.7), sec, X(CYL.x1 - 0.02));
   // the sheet carried forward under the board's slope, its foot cut back
-  plate("sheet", [[1.64, C57_RB - 0.075], [1.43, 1.72], [1.36, 1.3], [1.45, 0.95], [1.7, 0.82], [1.7, C57_RB - 0.075]], C57_HALF - 0.03, C57_HALF);
-  for (const x of [1.72, 2.54]) box("seam", x, x + 0.014, 0.86, C57_RB - 0.09, C57_HALF - 0.01, C57_HALF + 0.005);
-  box("seam", 1.74, 2.53, 1.78, 1.792, C57_HALF - 0.01, C57_HALF + 0.005);
+  plate("sheet", [[1.64, C57_RB - 0.075], [1.43, 1.72], [1.36, 1.3], [1.45, 0.95], [1.7, 0.82], [1.7, C57_RB - 0.075]], wide - 0.03, wide);
+  for (const x of [1.72, 2.54]) box("seam", x, x + 0.014, 0.86, C57_RB - 0.09, wide - 0.01, wide + 0.005);
+  box("seam", 1.74, 2.53, 1.78, 1.792, wide - 0.01, wide + 0.005);
   // the valve chest's brass hand wheel and the two caps beside it
-  const wheel = (r: number, k: number): Vec3 => { const a = (k * Math.PI) / 6; return [X(2.12) + r * Math.cos(a), CHEST_Y + r * Math.sin(a), s * (C57_HALF + 0.05)]; };
-  m.tube("brass", "z", X(2.12), CHEST_Y, 0.135, 0.105, s * (C57_HALF - 0.01), s * (C57_HALF + 0.06), 12);
+  const wheel = (r: number, k: number): Vec3 => { const a = (k * Math.PI) / 6; return [X(2.12) + r * Math.cos(a), CHEST_Y + r * Math.sin(a), s * (wide + 0.05)]; };
+  m.tube("brass", "z", X(2.12), CHEST_Y, 0.135, 0.105, s * (wide - 0.01), s * (wide + 0.06), 12);
   for (let k = 0; k < 6; k++) m.rod("brass", wheel(0, 2 * k), wheel(0.11, 2 * k), 0.014, 4, false);
-  plate("dark", ngon(10, 0.106, 0, 2.12, CHEST_Y) as Pt[], C57_HALF - 0.01, C57_HALF + 0.006);
-  for (const x of [1.8, 2.44]) plate("brass", ngon(8, 0.065, Math.PI / 8, x, CHEST_Y) as Pt[], C57_HALF - 0.01, C57_HALF + 0.045);
+  plate("dark", ngon(10, 0.106, 0, 2.12, CHEST_Y) as Pt[], wide - 0.01, wide + 0.006);
+  for (const x of [1.8, 2.44]) plate("brass", ngon(8, 0.065, Math.PI / 8, x, CHEST_Y) as Pt[], wide - 0.01, wide + 0.045);
   // the front covers with the tail rod's tube, the covers behind
   round("black", [[1.71, 0.37], [1.6, 0.37], [1.53, 0.32], [1.5, 0.18]], CYL.y, 14);
   round("fitting", [[1.52, 0.1], [1.3, 0.1], [1.27, 0.07]], CYL.y, 8);
@@ -110,25 +110,27 @@ function dressing(m: MeshBuilder, s: number): void {
   m.rod("fitting", [X(3.75), 0.3, s * 0.66], [X(9.4), 0.3, s * 0.66], 0.025, 4, false);
 }
 
-export const c57Gear = (): RunningGearSpec => ({
+/** The running gear; `wide` is the half width of the clad cylinder blocks, which follow the board (the TRA CT270's is narrower). */
+export const c57Gear = (wide: number = C57_HALF): RunningGearSpec => ({
   wheels: C57_WHEELS, engines: [C57_GEAR_ENGINE], cylinderZ: CYL_Z, reference: 3, wheelMaterial: "wheel",
   outerFacesOnly: true, treadMat: "tread", hubCap: "hub", hubCapShare: 1.2, ownCylinders: true, ownSlideBars: true,
-  cylinderDressing: (m, s) => dressing(m, s), rodShape: castRods(1),
+  cylinderDressing: (m, s) => dressing(m, s, wide), rodShape: castRods(1),
 });
 
-/** The leading truck: inside plate frames between its two wheelsets, the rail guards hung ahead. */
-function leading(t: Steam): void {
+/** The leading truck: inside plate frames between its two wheelsets, the rail guards hung ahead (none behind a pilot: `guards` false). */
+function leading(t: Steam, guards: boolean): void {
   const [a, b] = [C57_LEAD[0]!, C57_LEAD[1]!];
   t.box("frame", 0.62, 3.6, 0.4, 0.62, -0.5, 0.5);
   t.box("frame", (a + b) / 2 - 0.25, (a + b) / 2 + 0.25, 0.62, 1.0, -0.45, 0.45);
   for (const s of [-1, 1]) {
     sidePlate(t, "fitting", s, [[a + 0.5, 0.36], [b - 0.5, 0.36], [b - 0.62, 0.26], [a + 0.62, 0.26]], 0.5, 0.58);
+    if (!guards) continue;
     sidePlate(t, "fitting", s, [[0.5, 0.9], [0.58, 0.9], [0.57, 0.2], [0.51, 0.2]], 0.66, 0.74);
     t.sideBox("fitting", s, 0.47, 0.6, 0.1, 0.21, 0.63, 0.79);
   }
 }
 
-export function c57Truck(t: Steam, b: { x0: number }): void {
-  if (b.x0 < 5) leading(t);
+export function c57Truck(t: Steam, b: { x0: number }, guards = true): void {
+  if (b.x0 < 5) leading(t, guards);
   else trailing(shifted(t, C57_TRAIL - 10.07));
 }

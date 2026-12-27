@@ -84,7 +84,11 @@ function frame(t: Steam): void {
   });
 }
 
-function rear(t: Steam): void {
+/** The tender's length, for a tender that ends in the same beam (the CT270's). */
+export const DT_TENDER = L;
+
+/** The rear beam with its steps and guard plate, the shunter's rail, the brake hose and the coupler; `brackets` false where the truck's springs reach under the beam. */
+export function rearBeam(t: Steam, brackets = true): void {
   const m = t.m;
   const X1 = TANK[1];
   m.scope("rear beam", () => {
@@ -103,7 +107,7 @@ function rear(t: Steam): void {
       const e = ngon(10, 1, 0, 0, 0).map(([a, b]): Vec3 => [t.X(L - 0.394), 0.36 + b! * 0.062, z + a! * 0.13]);
       m.facets("dark", e.slice(1, -1).flatMap((p, i): Vec3[] => [e[0]!, p, e[i + 2]!]), [-1, 0, 0]);
     }
-    for (const s of [-1, 1]) t.sideBox("frame", s, L - 0.45, L - 0.36, 0.45, 0.95, 0.98, 1.08);
+    if (brackets) for (const s of [-1, 1]) t.sideBox("frame", s, L - 0.45, L - 0.36, 0.45, 0.95, 0.98, 1.08);
   });
   endRail(t, L - 0.2, 1.46, 1.2, 1.06);
   m.scope("brake hose", () => {
@@ -112,6 +116,12 @@ function rear(t: Steam): void {
     pipe(t, "hoseRed", [[L - 0.14, 0.58, -0.06], [L - 0.14, 0.57, -0.18]], 0.04, 7);
   });
   coupler(t, -1, L, L - 0.33, false);
+}
+
+function rear(t: Steam): void {
+  const m = t.m;
+  const X1 = TANK[1];
+  rearBeam(t);
   m.scope("rear lamp", () => {
     // standing on the white edge under its hood, the cable running down the plate
     const [y, r] = [2.93, 0.15];
@@ -137,9 +147,9 @@ function rear(t: Steam): void {
 }
 
 /** A truck: a deep plate frame arched between its axles, bolted horns round each box, and a long leaf spring over it. */
-function truck(t: Steam, b: { x0: number; x1: number }): void {
+export function truck(t: Steam, b: { x0: number; x1: number }, all: readonly number[] = AXLES): void {
   const mid = (b.x0 + b.x1) / 2;
-  const axles = AXLES.filter((x) => x > b.x0 && x < b.x1);
+  const axles = all.filter((x) => x > b.x0 && x < b.x1);
   for (const s of [-1, 1]) {
     const P = (o: readonly Pt[], mt = "fitting", a = 0.92, c = 0.98) => sidePlate(t, mt, s, o, a, c);
     P([[b.x0, 0.5], [b.x1, 0.5], [b.x1, 0.8], [b.x0, 0.8]]);
@@ -171,7 +181,7 @@ export function dt668Tender(): LocoSpec {
     title: "TRA DT650 tender", palette: palette(), heads: [0, L],
     beams: { front: false, rear: false },
     bogies: [{ x0: 0.66, x1: 3.34, y: 0.55 }, { x0: 4.06, x1: 6.74, y: 0.55 }],
-    ownTruckFrames: true, drawOnTruckFrame: truck, gear: GEAR,
+    ownTruckFrames: true, drawOnTruckFrame: (t, b) => truck(t, b), gear: GEAR,
     extras: (t) => { body(t); frame(t); rear(t); },
   };
 }

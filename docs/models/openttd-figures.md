@@ -184,6 +184,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `tra-emu3000` | TRA EMU3000 | train ELRL | 2021 | 40 PASS | 66 / 24 | 5 | 6 cars |
 | `jnr-c62` | JNR C62 | train RAIL | 1948 | 0 PASS | 70 / 34 | 2 | with tender |
 | `jnr-d51` | JNR D51 | train RAIL | 1936 | 0 PASS | 61 / 29 | 3 | with tender, Namekuji with tender |
+| `tra-ct270` | TRA CT270 | train RAIL | 1942 | 0 PASS | 64 / 29 | 2 | with tender |
 | `tra-dt650` | TRA DT650 | train RAIL | 1939 | 0 PASS | 61 / 29 | 2 | with tender |
 | `tra-r20` | TRA R20 | train RAIL | 1960 | 0 PASS | 67 / 31 | 1 | - |
 | `tra-r100` | TRA R100 | train RAIL | 1970 | 0 PASS | 71 / 35 | 1 | - |

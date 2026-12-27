@@ -1,7 +1,7 @@
-# JNR locomotives, the Blue Train and the DT650
+# JNR locomotives, the Blue Train, the DT650 and the CT270
 
-**Covers** - the JNR C62, D51 and C57 steam locomotives (`proc-vehicle-jnr-c62`, `proc-vehicle-jnr-d51`, `proc-vehicle-jnr-c57`), the EF66 electric (`proc-vehicle-jnr-ef66`), the DD51 diesel (`proc-vehicle-jnr-dd51`) and the 24-series Blue Train coach (`proc-vehicle-blue-train-24`), and Taiwan's D51, the TRA DT650 (`proc-vehicle-tra-dt650`): their kits, variants, deviations and tests.
-**Code** - `generator/jpLocos.ts` (`JNR_LOCOS`), `generator/jnrD51.ts`, `generator/jnrD51Parts.ts`, `generator/jnrD51Tender.ts` (the D51), `generator/traDt650*.ts` (`TRA_STEAM`, the DT650), `generator/jnrC62*.ts` (the C62), `generator/jnrC57*.ts` (the C57), `generator/jnrDd51.ts` (the DD51), `generator/steamLoco.ts`, `generator/carbodyKit.ts`, `generator/seriesCab.ts`, `generator/usHoodKit.ts`, `generator/usTransit.ts`, `test/jpLocos.test.ts`, `test/face-jnr-d51.test.ts`, `test/face-tra-dt650.test.ts`, `test/face-jnr-c62.test.ts`, `test/face-jnr-c57.test.ts`, `assets/jnr-c62/`, `assets/jnr-c57/`, `assets/jnr-d51/`, `assets/tra-dt650/`, `assets/jnr-ef66/`, `assets/jnr-dd51/`, `assets/blue-train-24/`
+**Covers** - the JNR C62, D51 and C57 steam locomotives (`proc-vehicle-jnr-c62`, `proc-vehicle-jnr-d51`, `proc-vehicle-jnr-c57`), the EF66 electric (`proc-vehicle-jnr-ef66`), the DD51 diesel (`proc-vehicle-jnr-dd51`) and the 24-series Blue Train coach (`proc-vehicle-blue-train-24`), and Taiwan's D51 and C57, the TRA DT650 (`proc-vehicle-tra-dt650`) and CT270 (`proc-vehicle-tra-ct270`): their kits, variants, deviations and tests.
+**Code** - `generator/jpLocos.ts` (`JNR_LOCOS`), `generator/jnrD51.ts`, `generator/jnrD51Parts.ts`, `generator/jnrD51Tender.ts` (the D51), `generator/traDt650*.ts` (`TRA_STEAM`, the DT650), `generator/traCt270*.ts` (`TRA_CT270`, the CT270), `generator/jnrC62*.ts` (the C62), `generator/jnrC57*.ts` (the C57), `generator/jnrDd51.ts` (the DD51), `generator/steamLoco.ts`, `generator/carbodyKit.ts`, `generator/seriesCab.ts`, `generator/usHoodKit.ts`, `generator/usTransit.ts`, `test/jpLocos.test.ts`, `test/face-jnr-d51.test.ts`, `test/face-tra-dt650.test.ts`, `test/face-tra-ct270.test.ts`, `test/face-jnr-c62.test.ts`, `test/face-jnr-c57.test.ts`, `assets/jnr-c62/`, `assets/jnr-c57/`, `assets/jnr-d51/`, `assets/tra-dt650/`, `assets/tra-ct270/`, `assets/jnr-ef66/`, `assets/jnr-dd51/`, `assets/blue-train-24/`
 **See also** - [jp-emus.md](jp-emus.md), [us-steam.md](us-steam.md), [us-diesels.md](us-diesels.md), [steam-locomotives.md](steam-locomotives.md)
 
 ## The designs
@@ -12,6 +12,7 @@
 | `proc-vehicle-jnr-d51` | JNR D51 | `unit`, `variant` (`standard`, `namekuji`) | 12.4 m + tender 7.33 m | 2-8-2, four 1,400 mm Boxpok drivers; the standard's feedwater heater and dome casing, the namekuji's long casing |
 | `proc-vehicle-jnr-c57` | JNR C57 | `unit`, `engine` (`c180`, `c1`) | 13.1 m + tender 7.18 m | 4-6-2, three 1,750 mm Boxpok drivers, the slim boiler, the 12-17 tender |
 | `proc-vehicle-tra-dt650` | TRA DT650 | `unit` | 12.4 m + tender 7.33 m | DT668 of Changhua, Taiwan: the D51's frame and boiler with its own front, deflectors, cab and tender |
+| `proc-vehicle-tra-ct270` | TRA CT270 | `unit` | 13.1 m + tender 7.18 m | CT273 of Changhua, Taiwan: the C57's frame, motion and barrel with its own front, casing, pipes, cab and tender |
 | `proc-vehicle-jnr-ef66` | JNR EF66 | `livery` (`jnr`, `jrFreight`) | 18.2 m | Bo-Bo-Bo, the visored cab face at both ends, two diamond pantographs (the rear raised) |
 | `proc-vehicle-jnr-dd51` | JNR DD51 | `livery` (`jnr`, `hokutosei`) | 18.0 m | the centre cab taller than the hoods, B-2-B: three bogies; DD51 842 / DD51 1093 |
 | `proc-vehicle-blue-train-24` | Blue Train 24 series | `unit` (`sleeper`, `dining`) | 20.8 m | the OHaNe 25 sleeper (berth and corridor sides differ) or OShi 24 diner, two stainless lines |
@@ -105,6 +106,27 @@ solved cameras (`assets/tra-dt650/SOURCES.md`). What tells it from D51 200:
 - **Deviations** - the engine keeps 12.4 m, so the cab roof ends there (the real one reaches about 13.1 m, over the
   tender); no crew or cab fittings beyond the back plate; the distant model has the D51's 120-triangle budget.
 
+## The CT270
+
+Taiwan's C57: CT273 (Kawasaki, 1943), back in steam since 2014. It shares `jnrC57Parts.ts`'s wheels, motion, cylinder blocks and trucks (the
+blocks' half width and the rail guards are parameters), DT668's pilot and tender trucks, and the C57's boiler barrel; the outputs of the C57 and
+the DT650 are unchanged. Measured in five cameras solved together (`assets/tra-ct270/SOURCES.md`). What tells it from C57 180:
+
+- **Front** - a flat-faced door in six short clamps at uneven places, two short hinge straps, a black handwheel, the red plate "CT273" in a pale
+  frame; a small headlamp deep in a hooded case close before a slim chimney with a hollow flare; a plain black heater, domed on one end and studded
+  on the other; step pockets on the apron; a barred pilot; a brake hose with red ends.
+- **Deflectors** - plain black, 2.6 m over both and inside the white edge, their upper 0.15 m folded inward, a hole in each top corner, a yellow label inside.
+- **Boiler** - a longer casing (5.4 - 7.68 m) with a steep rear; a brass-bodied valve ahead of it feeding a steam pipe down each flank; three sand
+  valves, two handrails and a cooler pipe folded to and fro on either side; brass safety valves in line, the generator on the ridge behind them.
+- **Sides** - right: a tall can up through the board's gap and a thick pipe from it over the reservoir; left: the slimmer compressor, copper
+  pipes with red cocks, the reach rod and a brass valve. No white below the board; brick-red flutes in dark rods.
+- **Paint** - neutral blacks in steps, sampled from the photographs: frame, smokebox, boiler and cab, deflectors, the tender's side the greyest; the
+  board's edge is a weathered line 64 mm deep, narrower on the slope.
+- **Cab** - one wide window, the plate under it, a round light and a tall one under an arched hood over three louvres in front.
+- **Tender** (`traCt270Tender.ts`) - flat sides falling in an S to a 2.5 m back, a flat locker at each front corner, a deep black sill.
+- **Deviations** - the tender's back is assumed (no photograph), its lamp and plate after DT668's; the headboard and flags of the special trains, the
+  tread pattern and the rivets are left out; weight and power are the C57's.
+
 ## The EF66
 
 Measured from EF66 11, 27, 35 and 20 (assets/jnr-ef66/SOURCES.md: the photographs, scales and
@@ -166,6 +188,6 @@ measurements) and the published figures: body 17.1 m (18.2 m over couplers), 2.8
 
 ## Checking
 
-`test/face-jnr-d51.test.ts`, `test/face-jnr-c57.test.ts` and `test/face-tra-dt650.test.ts` hold the D51's, the C57's and the DT650's features to their photographs. `pnpm exec vitest run test/jpLocos.test.ts` (ids and tractions; every combination inside the
+`test/face-jnr-d51.test.ts`, `test/face-jnr-c57.test.ts`, `test/face-tra-dt650.test.ts` and `test/face-tra-ct270.test.ts` hold the D51's, the C57's, the DT650's and the CT270's features to their photographs. `pnpm exec vitest run test/jpLocos.test.ts` (ids and tractions; every combination inside the
 UIC gauge, in budget, without coplanar faces; the steam engines' drivers, the D51's driver pitch, 19.73 m length and its casing per type; the C62's Boxpok drivers, six-axle tender and 21.475 m;
 the EF66 and DD51 on three bogies, the EF66's raised pantograph, bogie centres and body length; the Blue Train's cars).

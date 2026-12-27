@@ -180,13 +180,17 @@ export function frontDeck(t: Steam): void {
   });
 }
 
+/** What the CT270's front beam has of its own (traCt270Parts.ts): the face's outline, the tread's level and half width, the pilot's middle bar and bar radius, how far the brake hose hangs higher, the shunter's rail. */
+export interface PilotShape { beam: Array<[number, number]>; tread: number; half: number; mid: number; bar: number; hose: number; rail(t: Steam): void }
+
 /** The beam, its steps and rail, the coupler, and the pilot of upright bars leaning out to a shallow point. */
-export function pilot(t: Steam): void {
+export function pilot(t: Steam, own?: PilotShape): void {
   const m = t.m;
   m.scope("front beam", () => {
-    const o: Array<[number, number]> = [[-1.37, 1.1], [-1.37, 0.84], [-0.9, 0.8], [-0.46, 0.72], [-0.34, 0.64], [0.34, 0.64], [0.46, 0.72], [0.9, 0.8], [1.37, 0.84], [1.37, 1.1]];
+    const o: Array<[number, number]> = own ? own.beam : [[-1.37, 1.1], [-1.37, 0.84], [-0.9, 0.8], [-0.46, 0.72], [-0.34, 0.64], [0.34, 0.64], [0.46, 0.72], [0.9, 0.8], [1.37, 0.84], [1.37, 1.1]];
     m.slab("beam", o.map(([z, y]): Vec3 => [t.X(0.31), y, z]), [-0.09, 0, 0]);
-    t.box("plateTread", 0.29, FOOT.x + 0.02, 1.1, 1.135, -1.375, 1.375);
+    if (own) t.box("plateTread", 0.29, 0.95, own.tread - 0.035, own.tread, -own.half, own.half);
+    else t.box("plateTread", 0.29, FOOT.x + 0.02, 1.1, 1.135, -1.375, 1.375);
     for (const s of [-1, 1]) {
       t.sideBox("frame", s, 0.32, 0.98, 0.72, 1.094, 0.5, 0.6);
       for (const x of [0.42, 0.64]) t.sideBox("fitting", s, x, x + 0.03, 0.34, 1.0, 1.2, 1.23);
@@ -195,7 +199,7 @@ export function pilot(t: Steam): void {
   });
   m.scope("pilot", () => {
     // where the bars stand on the foot: a shallow point under the coupler
-    const W = 0.82, low = 0.14;
+    const W = 0.82, low = 0.14, mid = own ? own.mid : 0.42, r = own ? own.bar : 0.02;
     const foot = (z: number): number => 0.06 + (Math.abs(z) / W) * 0.17;
     const at = (z: number, y: number): Vec3 => { const f = Math.min(1, (0.78 - y) / (0.78 - low)); return [t.X(0.25 + (foot(z) - 0.25) * f), y, z]; };
     for (const s of [-1, 1]) {
@@ -204,19 +208,21 @@ export function pilot(t: Steam): void {
       t.sideBox("fitting", s, 0.195, 0.215, low, 1.1, W + 0.03, W + 0.12);
       m.slab("fitting", [[0, low + 0.045], [W, low + 0.045], [W, low - 0.01], [0, low - 0.01]].map(([z, y]): Vec3 => [t.X(foot(z!) - 0.018), y!, s * z!]), [-0.04, 0, 0]);
       t.sideBox("fitting", s, 0.21, 0.29, 0.745, 0.775, 0.46, W);
-      for (const z of [0.48, 0.6, 0.72]) m.rod("fitting", [...at(s * z, 0.75)], [...at(s * z, low + 0.02)], 0.02, 5);
-      m.rod("fitting", [...at(0, 0.42)], [...at(s * 0.48, 0.42)], 0.02, 6);
+      for (const z of [0.48, 0.6, 0.72]) m.rod("fitting", [...at(s * z, 0.75)], [...at(s * z, low + 0.02)], r, 5);
+      m.rod("fitting", [...at(0, mid)], [...at(s * 0.48, mid)], r, 6);
     }
-    for (const z of [-0.34, -0.17, 0, 0.17, 0.34]) m.rod("fitting", [...at(z, 0.42)], [...at(z, low + 0.02)], 0.02, 5);
+    for (const z of [-0.34, -0.17, 0, 0.17, 0.34]) m.rod("fitting", [...at(z, mid)], [...at(z, low + 0.02)], r, 5);
   });
   m.scope("brake hose", () => {
     // red at both ends: from its cock on the engine's left down to the chain at the middle
     pipe(t, "hoseRed", [[0.2, 0.94, -0.52], [0.12, 0.96, -0.52], [0.07, 0.86, -0.5]], 0.042, 5);
-    pipe(t, "black", [[0.07, 0.86, -0.5], [0.045, 0.66, -0.42], [0.04, 0.46, -0.26], [0.04, 0.34, -0.06]], 0.034, 5);
-    pipe(t, "hoseRed", [[0.04, 0.34, -0.06], [0.045, 0.3, 0.04], [0.05, 0.3, 0.12]], 0.042, 5);
-    pipe(t, "fitting", [[0.2, 0.7, 0.26], [0.12, 0.5, 0.18], [0.05, 0.33, 0.05]], 0.012, 4);
+    const up = own ? own.hose : 0;
+    pipe(t, "black", [[0.07, 0.86, -0.5], [0.045, 0.66 + up / 2, -0.42], [0.04, 0.46 + up * 0.8, -0.26], [0.04, 0.34 + up, -0.06]], 0.034, 5);
+    pipe(t, "hoseRed", [[0.04, 0.34 + up, -0.06], [0.045, 0.3 + up, 0.04], [0.05, 0.3 + up, 0.12]], 0.042, 5);
+    pipe(t, "fitting", [[0.2, 0.7, 0.26], [0.12, 0.5 + up / 2, 0.18], [0.05, 0.33 + up, 0.05]], 0.012, 4);
   });
-  endRail(t, 0.19, 1.34, 1.24, 0.98);
+  if (own) own.rail(t);
+  else endRail(t, 0.19, 1.34, 1.24, 0.98);
   m.scope("uncoupling lever", () => {
     for (const z of [-0.24, 0.24]) t.box("fitting", 0.17, 0.205, 1.0, 1.3, z - 0.025, z + 0.025);
     pipe(t, "rail", [[0.15, 1.28, 0.02], [0.1, 1.2, 0], [0.1, 1.04, 0]], 0.014, 5);
