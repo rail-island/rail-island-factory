@@ -160,6 +160,12 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: TRA class DT650 (Chinese)", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B5DT650%E5%9E%8B%E8%92%B8%E6%B1%BD%E6%A9%9F%E8%BB%8A" },
     { title: "Wikipedia: JNR Class D51", url: "https://en.wikipedia.org/wiki/JNR_Class_D51" },
   ],
+  "proc-vehicle-tra-e200": [
+    { title: "Wikipedia: TRA class E200, E300 and E400 (Chinese)", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B5E200%E2%80%94E400%E5%9E%8B%E9%9B%BB%E5%8A%9B%E6%A9%9F%E8%BB%8A" },
+    { title: "Wikimedia Commons: TRA E200", url: "https://commons.wikimedia.org/wiki/Category:TRA_E200" },
+    { title: "Wikimedia Commons: TRA E300", url: "https://commons.wikimedia.org/wiki/Category:TRA_E300" },
+    { title: "Wikimedia Commons: TRA E400", url: "https://commons.wikimedia.org/wiki/Category:TRA_E400" },
+  ],
   "proc-vehicle-jnr-dd51": [
     { title: "Wikipedia: JNR Class DD51", url: "https://en.wikipedia.org/wiki/JNR_Class_DD51" },
   ],
