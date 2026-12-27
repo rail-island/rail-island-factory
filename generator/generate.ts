@@ -102,6 +102,7 @@ import { DT3_DESIGNS } from "./hhaDt3.ts";
 import { CP2300_DESIGNS } from "./cp2300.ts";
 import { CP2500_DESIGNS } from "./cp2500.ts";
 import { CP3500_DESIGNS } from "./cp3500.ts";
+import { CP2240_DESIGNS } from "./cp2240.ts";
 import { CP3400_DESIGNS } from "./cp3400.ts";
 import { GE_V8_DESIGNS } from "./geV8.ts";
 import { ML95_DESIGNS } from "./lisbonMetroMl95.ts";
@@ -375,6 +376,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: CP3500_DESIGNS, source: "cp3500.ts", meta: "vehicles" },
   { designs: CP3400_DESIGNS, source: "cp3400.ts", meta: "vehicles" },
   { designs: GE_V8_DESIGNS, source: "geV8.ts", meta: "vehicles" },
+  { designs: CP2240_DESIGNS, source: "cp2240.ts", meta: "vehicles" },
   { designs: ML95_DESIGNS, source: "lisbonMetroMl95.ts", meta: "vehicles" },
   { designs: DB472_DESIGNS, source: "db472.ts", meta: "vehicles" },
   { designs: DT4_DESIGNS, source: "hhaDt4.ts", meta: "vehicles" },

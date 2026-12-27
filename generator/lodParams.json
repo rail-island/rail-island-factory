@@ -828,6 +828,10 @@
   "proc-vehicle-convair-880": [
     "livery"
   ],
+  "proc-vehicle-cp-2240": [
+    "unit",
+    "livery"
+  ],
   "proc-vehicle-cp-2300": [
     "unit",
     "cars",
