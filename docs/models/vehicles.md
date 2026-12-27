@@ -58,6 +58,7 @@ how to add one.
 | `proc-vehicle-tra-e1000` | TRA E1000 | Taiwan's push-pull express (`traE1000.ts`): the E1000 power car, a 35PPT1000 coach, train of 3 - 8 cars with a power car at each end. See [tra-e1000.md](tra-e1000.md) |
 | `proc-vehicle-tra-dr2700` | TRA DR2700 | Taiwan's stainless diesel railcar of 1966 (`traDr2700.ts`): motor car, trailer, train of 2 or 3 cars. See [tra-dr2700.md](tra-dr2700.md) |
 | `proc-vehicle-tra-emu3000` | TRA EMU3000 | Taiwan Railway's limited express on the series kit (`traEmu3000.ts`): end, middle, pantograph and business car and a train of 3 - 8 cars, two strip colours. See [tra-emu3000.md](tra-emu3000.md) |
+| `proc-vehicle-tra-emu800` | TRA EMU800 | Taiwan Railway's smiling commuter unit on the series kit (`traEmu800.ts`): end, motor and pantograph car, train of 3 - 8 cars. See [tra-emu800.md](tra-emu800.md) |
 | `proc-vehicle-jnr-c62`, `-jnr-d51`, `-jnr-ef66`, `-jnr-dd51`, `-blue-train-24` | JNR C62, D51, EF66, DD51, Blue Train 24 series | JNR locomotives and the Blue Train coach (`jpLocos.ts`). See [jnr-locos.md](jnr-locos.md) |
 | `proc-vehicle-tra-dt650` | TRA DT650 | Taiwan's D51, DT668 of Changhua: `unit` locomotive or tender; barred pilot, six door clamps, white-edged deflectors, high coal sides. See [jnr-locos.md](jnr-locos.md) |
 | `proc-vehicle-alishan-shay` | Alishan Shay | The Alishan Forest Railway's 28-ton geared Shay No. 25 (`alishanShay.ts`): boiler left of the middle, three vertical cylinders and a line shaft on the right, two turning trucks. See [recognisable-steam.md](recognisable-steam.md) |

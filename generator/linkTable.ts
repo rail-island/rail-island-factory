@@ -187,6 +187,10 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia (zh): Taiwan Railway E1000", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B5E1000%E5%9E%8B%E9%9B%BB%E5%8A%9B%E6%A9%9F%E8%BB%8A" },
     { title: "Wikipedia (zh): push-pull Tze-Chiang", url: "https://zh.wikipedia.org/wiki/%E6%8E%A8%E6%8B%89%E5%BC%8F%E8%87%AA%E5%BC%B7%E8%99%9F" },
   ],
+  "proc-vehicle-tra-emu800": [
+    { title: "Wikipedia: EMU800 series", url: "https://en.wikipedia.org/wiki/EMU800_series" },
+    { title: "Wikipedia (zh): Taiwan Railway EMU800", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B5EMU800%E5%9E%8B%E9%9B%BB%E8%81%AF%E8%BB%8A" },
+  ],
   "proc-vehicle-tra-emu3000": [
     { title: "Wikipedia: EMU3000 series", url: "https://en.wikipedia.org/wiki/EMU3000_series" },
     { title: "Wikipedia (zh): Taiwan Railway EMU3000", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B5EMU3000%E5%9E%8B%E9%9B%BB%E8%81%AF%E8%BB%8A" },

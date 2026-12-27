@@ -66,6 +66,7 @@
 | [models/shinkansen.md](models/shinkansen.md) | the later Shinkansen N700S, E5 / H5, 500, 700 / 923 Doctor Yellow, E6, 100 and E4 Max, and the THSR 700T: series specs, cars and trains, liveries and tests |
 | [models/tra-emu100.md](models/tra-emu100.md) | Taiwan Railway's EMU100, the first Tzu-Chiang: the gangwayed front, the four kinds of car with their two different sides, the lowered pantograph deck, the short trains and tests |
 | [models/tra-emu3000.md](models/tra-emu3000.md) | Taiwan Railway's EMU3000: the nose on two grids, the five kinds of car, the two strip colours, the short trains and tests |
+| [models/tra-emu800.md](models/tra-emu800.md) | Taiwan Railway's EMU800 commuter unit: cars and trains, the smiling nose, stripes, bogies, what differs |
 | [models/jp-emus.md](models/jp-emus.md) | the Japanese conventional-line units E235, 103, Romancecar GSE, Hinotori, E259, 485 and Hankyu 9000 on the series kit: commuter doors, flat cabs, liveries and tests |
 | [models/jnr-locos.md](models/jnr-locos.md) | the JNR C62 and D51 steam engines, the EF66 electric, the DD51 diesel, the Blue Train 24-series coach and Taiwan's DT650: kits, variants and tests |
 | [models/tra-temu2000.md](models/tra-temu2000.md) | Taiwan Railway's TEMU2000 Puyuma: cars and trains, the measured nose, the script and stripes, roof, bogies, what differs |
