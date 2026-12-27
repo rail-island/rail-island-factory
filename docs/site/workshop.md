@@ -91,6 +91,10 @@ The history below speaks of drafts in the old sense: models not confirmed.
   the Lisbon Articulado, the GE V8 and the CP 2240; the Tatra T2R went to the drafts.
   The first Taiwanese trains (2026-12-27): the THSR 700T, the TRA EMU3000, TEMU2000 and DT650 and
   the Alishan Shay.
+  The second inbox of 2026-12-27: fifteen more Taiwanese vehicles (docs/models/tra-*.md, docs/models/taipei-c301.md) -
+  the TRA TEMU1000 Taroko, EMU100, EMU500, EMU800, EMU900, DR1000 and DR2700, the E200, E1000,
+  R20, R100 and CT270, the blue and the Chu-Kuang coaches and the Taipei Metro C301 - and the
+  Hamburg U-Bahn DT2 (docs/models/hha-dt2.md).
 The lists are kept apart from the designs, like `factTable.ts`: a design module is
 bundled into each of its models' JS files, so a flag stated there would rewrite them.
 
