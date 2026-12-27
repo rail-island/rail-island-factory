@@ -32,7 +32,7 @@ design is filed under Germany (`generator/factTable.ts`).
 | `proc-vehicle-dr-52` | DR 52 | steam, own spec (`deSteam52.ts`) | `unit` | 1'E, 1.4 m drivers, the 52.80 rebuild with the T 30 tub tender, 22.975 m; 1,192 kW, 80 km/h |
 | `proc-vehicle-kpev-p8` | Prussian P 8 | steam, own spec (`deSteamP8.ts`) | `unit`, `livery` (`kpev`, `drBlack`) | 2'C, 1.75 m drivers, T 21.5 tender, 18.585 m; 868 kW, 100 km/h |
 | `proc-vehicle-db-ic-coach` | DB Intercity coach | own module (`deIcCoach.ts`, `deIcCoachBody.ts`) | `unit` (`avmz`, `bpmz`), `livery` (`tee`, `oceanBlue`, `intercity`) | 26.4 m over buffers, bogies 19.0 m, 200 km/h |
-| `proc-vehicle-db-silberling` | DB Silberling coach | own module (`deSilberling.ts`) on the Intercity coach's end and section | `unit` (`bn`, `abn`, `hasenkasten`, `karlsruher`), `livery` (`silver`, `oceanBlue`) | 26.4 m over buffers, bogies 19.0 m, 140 km/h (the Hasenkasten 120) |
+| `proc-vehicle-db-silberling` | DB Silberling coach | own module (`deSilberling.ts`) on the Intercity coach's end and section | `unit` (`bn`, `abn`, `hasenkasten`, `karlsruher`), `livery` (`silver`, `oceanBlue`, `mint`, `trafficRed`) | 26.4 m over buffers, bogies 19.0 m, 140 km/h (the Hasenkasten 120) |
 
 The figures are the published ones (each `assets/<name>/SOURCES.md`): Wikipedia's
 articles on each class, cited there, and the works drawings where one was found.
@@ -186,9 +186,13 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
   five first-class compartments and the yellow line, `hasenkasten` the driving trailer BDnf 738 (an upright end,
   door between rubber posts under a visor, a small window each side), `karlsruher` the BDnrzf 740 (`drawFaceOn`).
   `silver` has black solebars, and orange wedges on the Karlsruhe cab; `oceanBlue` ocean blue solebars and that cab
-  ocean blue and ivory. The end shell, gangway, buffers and draw gear are the Intercity coach's (exported by
+  ocean blue and ivory. `mint` (light grey, the mint window band over a pastel line, a light front with a mint band
+  under the screens) and `trafficRed` (light strips, light grey doors, the red up on the roof's shoulder, a grey
+  cab front over red) paint the steel over, so they carry no brushing; their Karlsruhe cab car has a one-piece window
+  where the luggage door was (`silberlingLayout`), as the photographs in `assets/db-n-wagen` show. The end shell, gangway, buffers and draw gear are the Intercity coach's (exported by
   `deIcCoachBody.ts`), the bogie its own MD 42. Its distant model takes up to 200 triangles, for the cab's paint.
-  Guessed: what stands under the floor, the second-class coach's and the Hasenkasten's numbers.
+  Guessed: what stands under the floor, the second-class coach's and the Hasenkasten's numbers,
+  and the Hasenkasten's end in mint and red (no photograph of either was found).
 
 ## Deviations
 

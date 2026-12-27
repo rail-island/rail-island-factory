@@ -4,12 +4,12 @@
 
 import { describe, expect, it } from "vitest";
 import { findCoplanarOverlaps } from "../generator/coplanar";
-import { DB_SILBERLING, SILBERLING_LAYOUT, SILBERLING_NUMBERS, silberling, silberlingFar } from "../generator/deSilberling";
+import { DB_SILBERLING, SILBERLING_LAYOUT, SILBERLING_NUMBERS, SILBERLING_REPAINTED, silberling, silberlingFar, silberlingLayout } from "../generator/deSilberling";
 import { toGlb } from "../generator/generate";
 import { isLeaf, type LeafNode, type TreeNode } from "../generator/sourceTree";
 
 const UNITS = ["bn", "abn", "hasenkasten", "karlsruher"] as const;
-const LIVERIES = ["silver", "oceanBlue"] as const;
+const LIVERIES = ["silver", "oceanBlue", "mint", "trafficRed"] as const;
 const walk = (n: TreeNode): LeafNode[] => (isLeaf(n) ? [n] : n.children.flatMap(walk));
 const leavesOf = (unit: (typeof UNITS)[number], livery: (typeof LIVERIES)[number]) => walk(silberling(unit, livery).sourceTree(DB_SILBERLING.id, DB_SILBERLING.title).root);
 
@@ -54,8 +54,31 @@ describe("DB Silberling", () => {
     expect(mats("silver").has("ivory")).toBe(false);
   });
 
+  it("repaints the steel in mint or traffic red, up on the roof's shoulder, with light grey doors on the red car alone", () => {
+    for (const unit of UNITS)
+      for (const [livery, paint] of [["mint", "mint"], ["trafficRed", "red"]] as const) {
+        const leaves = leavesOf(unit, livery);
+        expect(leaves.some((l) => /peacock-eyes/.test(l.id) || l.material === "brushed" || l.material === "silver")).toBe(false);
+        expect(leaves.some((l) => l.material === paint)).toBe(true);
+        const top = Math.max(...leaves.filter((l) => l.max && l.material === (livery === "mint" ? "light" : "red") && /^body\//.test(l.id)).map((l) => l.max![1]!));
+        expect(top).toBeCloseTo(livery === "mint" ? 3.36 : 3.43, 2);
+        expect(leaves.some((l) => l.material === "doorGrey")).toBe(livery === "trafficRed");
+      }
+  });
+
+  it("gives the repainted Karlsruhe cab car a window where the luggage door was, clear of its neighbours", () => {
+    for (const livery of ["mint", "trafficRed"] as const) {
+      const y = silberlingLayout("karlsruher", livery);
+      expect(y.doors.some((d) => d.luggage)).toBe(false);
+      expect(y.fixed).toHaveLength(1);
+      const [a, b] = y.fixed![0]!;
+      for (const [p, q] of [...y.windows, ...y.doors.map((d) => d.at)]) expect(q < a - 0.05 || p > b + 0.05).toBe(true);
+    }
+    expect(silberlingLayout("karlsruher", "silver").doors.some((d) => d.luggage)).toBe(true);
+  });
+
   it("carries valid UIC numbers", () => {
-    for (const number of Object.values(SILBERLING_NUMBERS)) {
+    for (const number of [...Object.values(SILBERLING_NUMBERS), ...Object.values(SILBERLING_REPAINTED)]) {
       const digits = [...number.replace(/\D/g, "")].map(Number);
       expect(digits).toHaveLength(12);
       const sum = digits.slice(0, 11).reverse().reduce((s, d, i) => { const p = d * (i % 2 ? 1 : 2); return s + Math.floor(p / 10) + (p % 10); }, 0);
