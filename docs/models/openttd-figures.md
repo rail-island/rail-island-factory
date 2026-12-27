@@ -181,6 +181,8 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `jnr-c62` | JNR C62 | train RAIL | 1948 | 0 PASS | 70 / 34 | 2 | with tender |
 | `jnr-d51` | JNR D51 | train RAIL | 1936 | 0 PASS | 61 / 29 | 3 | with tender, Namekuji with tender |
 | `tra-dt650` | TRA DT650 | train RAIL | 1939 | 0 PASS | 61 / 29 | 2 | with tender |
+| `tra-r20` | TRA R20 | train RAIL | 1960 | 0 PASS | 67 / 31 | 1 | - |
+| `tra-r100` | TRA R100 | train RAIL | 1970 | 0 PASS | 71 / 35 | 1 | - |
 | `alishan-shay` | Alishan Shay | train RAIL | 1912 | 0 PASS | 27 / 12 | 1 | - |
 | `jnr-c57` | JNR C57 | train RAIL | 1937 | 0 PASS | 64 / 29 | 3 | with tender, C57 1 with tender |
 | `jnr-ef66` | JNR EF66 | train ELRL | 1968 | 0 PASS | 140 / 88 | 2 | - |
