@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { DESIGNS, toGlb } from "../generator/generate";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
-import { cn12Spec, WORLD_BUS_SPECS_2 } from "../generator/worldBuses2";
+import { cn12Spec, cn85Spec, WORLD_BUS_SPECS_2 } from "../generator/worldBuses2";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 const load = (id: string, params: Record<string, string>) => {
@@ -23,6 +23,7 @@ const low = (p: V3[]) => Math.min(...p.map((v) => v[1]));
 describe("SOR faces", () => {
   const cn = load("proc-vehicle-sor-cn12", {});
   const bn = load("proc-vehicle-sor-cn12", { version: "bn", fuel: "cng", livery: "transdev" });
+  const midi = load("proc-vehicle-sor-cn85", {});
   const ns = load("proc-vehicle-sor-ns", {});
   const long = load("proc-vehicle-sor-ns", { length: "18", fuel: "cng", livery: "dpb" });
 
@@ -54,6 +55,22 @@ describe("SOR faces", () => {
     expect(variants).toContainEqual({ params: { version: "bn", fuel: "cng" }, weight: 9.6, power: 213 });
   });
 
+  it("builds the CN 8.5 on the maker's plan with the CN 12's step in the roof", () => {
+    const s = cn85Spec();
+    expect(s).toMatchObject({ length: 8.4, width: 2.525 });
+    expect(s.axles[1]!.at - s.axles[0]!.at).toBeCloseTo(3.6, 3);
+    const roof = (x0: number, x1: number) => top(midi.at("body").filter((p) => p[0] >= x0 && p[0] <= x1));
+    expect(roof(midi.nose - 8.1, midi.nose - 4.7)).toBeGreaterThan(3.05);
+    expect(roof(midi.nose - 3.5, midi.nose - 2.5)).toBeLessThan(2.95);
+  });
+
+  it("paints the IDOL signs on both sides of the CN 8.5, and not on Arriva's", () => {
+    const signs = midi.at("sign");
+    for (const side of [-1, 1]) expect(signs.filter((p) => p[2] * side > 1.2).length).toBeGreaterThan(0);
+    expect(load("proc-vehicle-sor-cn85", { livery: "arriva" }).at("sign")).toHaveLength(0);
+    expect(cn.at("sign")).toHaveLength(0);
+  });
+
   it("rakes the CN 12's windscreen, not the NS's", () => {
     const lean = (b: typeof cn, y0: number, y1: number) => {
       const glass = b.at("glass").filter((p) => p[0] > b.nose - 1 && Math.abs(p[2]) < 0.5);
@@ -72,7 +89,7 @@ describe("SOR faces", () => {
     expect(cn.at("hood").length).toBeGreaterThan(0);
   });
 
-  it.each([["CN 12", cn, 10000], ["BNC 12", bn, 10000], ["NS 12", ns, 10000], ["NSG 18", long, 15000]] as Array<[string, typeof cn, number]>)("keeps the %s closed, in budget and free of overlaps", (_, b, budget) => {
+  it.each([["CN 12", cn, 10000], ["BNC 12", bn, 10000], ["CN 8.5", midi, 10000], ["NS 12", ns, 10000], ["NSG 18", long, 15000]] as Array<[string, typeof cn, number]>)("keeps the %s closed, in budget and free of overlaps", (_, b, budget) => {
     expect(b.exterior).toBeLessThanOrEqual(budget);
     expect(findCoplanarOverlaps(b.glb)).toEqual([]);
     const tris = b.tris.map((t): Tri => t.p as Tri);

@@ -385,6 +385,21 @@ The 14Tr made articulated (`generator/skodaTr.ts`), in Plzen 465's cream and red
 - **Differs**: the front door stays upright and 0.17 m further back (its real edge follows the pillar); the
   Semily livery has no photograph.
 
+## sor-cn85
+
+`generator/sorBuses.ts` (`sorCn85`); the CN 12's body and ends through its optional `dress` (`CnDress`: type name, routes,
+bonnet lettering, panes, roof, side signs), on the maker's 8.4 m plan. Without a dress the CN 12 is unchanged.
+
+- **Front**: the CN 12's raked face; in the IDOL livery the bonnet's U-shaped lid is black under the windscreen, with
+  the operator's name in white over the slot.
+- **Side**: only two panes between the doors; the windows climb over the middle door, which stands midway between the
+  close axles; three panes behind it, two vented on the left and one on the right.
+- **Tail**: the CN 12's, with its own type name.
+- **Liveries**: IDOL (white, the red ring-and-square sign and "Liberecky kraj"), Arriva (red over grey), KAD (white, blue
+  lettering).
+- **Differs**: the raised rear is 3.12 m high like the CN 12's (published 2.95 m, 3.15 m over the air conditioning); the
+  IDOL signs are placed after a Crossway in the same paint, no photograph of a CN 8.5 carrying them was found.
+
 ## sor-ns
 
 `generator/sorBuses.ts`; the NS 12 in Liberec's colours (approx.; Plzen's follow the photographs). Front and tail
