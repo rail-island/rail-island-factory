@@ -89,6 +89,16 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "8" }, seats: 504 },
     ],
   },
+  "proc-vehicle-taipei-c301": {
+    seats: 319,
+    source: "Wikipedia (C301 (Taipei Metro)): 1,914 passengers a six-car train, seated and standing; 319 a car on average",
+    variants: [
+      { params: { unit: "train" }, seats: 957 },
+      { params: { unit: "train", cars: "4" }, seats: 1276 },
+      { params: { unit: "train", cars: "5" }, seats: 1595 },
+      { params: { unit: "train", cars: "6" }, seats: 1914 },
+    ],
+  },
   "proc-vehicle-mtr-m-train": {
     seats: 290,
     source: "MTR: about 2,500 passengers per 8-car train (seats + standing at 6/m2); cab car A ~290, B/C/D ~315",

@@ -422,6 +422,13 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     presets: presets(...each("unit", "motorCar", "middleCar", "drivingTrailer")),
     formations: [formation("5 cars", {}, { unit: "motorCar" }, { unit: "middleCar" }, { unit: "middleCar" }, [{ unit: "drivingTrailer" }, "turned"])],
   }),
+  "proc-vehicle-taipei-c301": pax(250, ELRL, {
+    presets: presets(...each("unit", "motorCar", "middleCar")),
+    formations: [
+      formation("3 cars", {}, { unit: "middleCar" }, [{ unit: "motorCar" }, "turned"]),
+      formation("6 cars", {}, { unit: "middleCar" }, [{ unit: "motorCar" }, "turned"], { unit: "motorCar" }, [{ unit: "middleCar" }, "turned"], [{}, "turned"]),
+    ],
+  }),
   "proc-vehicle-tra-e1000": series(0, 52, ELRL, { cars: 8 }),
   "proc-vehicle-tra-dr1000": pax(52, RAIL, { presets: presets() }),
   "proc-vehicle-tra-emu900": pax(30, ELRL, {

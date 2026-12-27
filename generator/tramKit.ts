@@ -508,9 +508,10 @@ export interface TramSection {
  * pivot the hinge with the section ahead, at `hingeY` in the middle of the gap
  * unless `hinges` gives each hinge's x -- a Jacobs bogie's centre),
  * then every bellows a part of its own (none when `bellows` is null: cars with no
- * gangway between them), and sets the rig. See vehicle-rig.md.
+ * gangway between them; `others`: the joints of another cross-section, as the hoses
+ * between two sets coupled without a gangway), and sets the rig. See vehicle-rig.md.
  */
-export function articulate(t: { m: MeshBuilder }, sections: TramSection[], hingeY: number, bellows: { profile: Array<[number, number]>; folds: number; depth: number } | null, maxBendDeg: number, hinges?: number[]): VehicleRig {
+export function articulate(t: { m: MeshBuilder }, sections: TramSection[], hingeY: number, bellows: { profile: Array<[number, number]>; folds: number; depth: number; others?: ReadonlyArray<{ joint: number; profile: Array<[number, number]> }> } | null, maxBendDeg: number, hinges?: number[]): VehicleRig {
   const m = t.m;
   const rigSections: SectionRig[] = sections.map((s, i) => ({
     node: `section${i}`,
@@ -525,7 +526,7 @@ export function articulate(t: { m: MeshBuilder }, sections: TramSection[], hinge
       sections: [i, i + 1],
       front: sections[i]!.x0,
       rear: sections[i + 1]!.x1,
-      profile: bellows.profile,
+      profile: bellows.others?.find((o) => o.joint === i)?.profile ?? bellows.profile,
       folds: bellows.folds,
       depth: bellows.depth,
       material: "bellows",

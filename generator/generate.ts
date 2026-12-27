@@ -150,6 +150,7 @@ import { TRA_BLUE_DESIGNS } from "./traBlueCoach.ts";
 import { TRA_EMU3000 } from "./traEmu3000.ts";
 import { TRA_EMU900 } from "./traEmu900.ts";
 import { TRA_EMU100 } from "./traEmu100.ts";
+import { TAIPEI_C301 } from "./taipeiC301.ts";
 import { TRA_E1000_DESIGNS } from "./traE1000.ts";
 import { TRA_EMU500 } from "./traEmu500.ts";
 import { TRA_DR1000_DESIGNS } from "./traDr1000.ts";
@@ -353,6 +354,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: TRA_EMU3000, source: "traEmu3000.ts", meta: "vehicles" },
   { designs: TRA_EMU900, source: "traEmu900.ts", meta: "vehicles" },
   { designs: TRA_EMU100, source: "traEmu100.ts", meta: "vehicles" },
+  { designs: TAIPEI_C301, source: "taipeiC301.ts", meta: "vehicles" },
   { designs: TRA_E1000_DESIGNS, source: "traE1000.ts", meta: "vehicles" },
   { designs: TRA_EMU500, source: "traEmu500.ts", meta: "vehicles" },
   { designs: TRA_DR1000_DESIGNS, source: "traDr1000.ts", meta: "vehicles" },

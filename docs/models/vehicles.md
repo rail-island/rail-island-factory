@@ -55,6 +55,7 @@ how to add one.
 | `proc-vehicle-jr-e235`, `-jnr-103`, `-odakyu-gse`, `-kintetsu-hinotori`, `-jr-e259`, `-jnr-485`, `-hankyu-9000` | Japanese conventional-line units | on the series kit (`jpEmus.ts`). See [jp-emus.md](jp-emus.md) |
 | `proc-vehicle-tra-temu1000` | TRA TEMU1000 Taroko | Taiwan's first tilting express on the series kit (`traTemu1000.ts`): end, motor and pantograph car, train of 3 - 8 cars. See [tra-temu1000.md](tra-temu1000.md) |
 | `proc-vehicle-tra-temu2000` | TRA TEMU2000 Puyuma | Taiwan's tilting express on the series kit (`traTemu2000.ts`): end, motor and pantograph car, train of 3 - 8 cars. See [tra-temu2000.md](tra-temu2000.md) |
+| `proc-vehicle-taipei-c301` | Taipei Metro C301 | The first third-rail metro of Taipei (`taipeiC301.ts`): end car, motor car with its flat set end, middle car (trailer), articulated train of 3 - 6 cars. See [taipei-c301.md](taipei-c301.md) |
 | `proc-vehicle-tra-emu100` | TRA EMU100 | The British-built first Tzu-Chiang express on the series kit (`traEmu100.ts`): end car with the pantograph, motor, middle and driving trailer car and a train of 3 - 5 cars. See [tra-emu100.md](tra-emu100.md) |
 | `proc-vehicle-tra-e1000` | TRA E1000 | Taiwan's push-pull express (`traE1000.ts`): the E1000 power car, a 35PPT1000 coach, train of 3 - 8 cars with a power car at each end. See [tra-e1000.md](tra-e1000.md) |
 | `proc-vehicle-tra-dr2700` | TRA DR2700 | Taiwan's stainless diesel railcar of 1966 (`traDr2700.ts`): motor car, trailer, train of 2 or 3 cars. See [tra-dr2700.md](tra-dr2700.md) |

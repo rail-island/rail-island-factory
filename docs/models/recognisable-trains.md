@@ -668,6 +668,11 @@ Held by `test/face-tra-temu1000.test.ts`; listed in [tra-temu1000.md](tra-temu10
 
 Held by `test/face-tra-temu2000.test.ts`; listed in [tra-temu2000.md](tra-temu2000.md#the-nose).
 
+## Taipei Metro C301 (`taipei-c301`)
+
+A dark arched mask with a blank door in a silver front, the blue band falling behind the cab door, doors standing off the stainless side;
+the motor car's flat end with lamps in tubes. Detail in [taipei-c301.md](taipei-c301.md), held by `test/face-taipei-c301.test.ts`.
+
 ## TRA EMU100 (`tra-emu100`)
 
 A yellow gangway door framed proud of an orange and yellow front with stripes falling to it, twin lamps in a hood, a slotted yellow
