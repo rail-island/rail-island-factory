@@ -5,7 +5,8 @@
 // curved rear window in the roof's edge and a lamp band across the corners. Measured on the
 // photographs in assets/karosa-renault-citybus-12m/ and -18m/. Heights are metres above the road,
 // u metres from the nose, d metres back from an end's tip, lat metres off the centre line.
-// The side's helpers also serve its successor, the Citelis (irisbusCitelis.ts).
+// The side's helpers also serve its successor, the Citelis (irisbusCitelis.ts), and the whole body the
+// Skoda 24Tr trolleybus (skoda24tr.ts), which draws its own marks through `Citybus.own`.
 
 import type { MeshBuilder, Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
@@ -104,15 +105,22 @@ export function roofHood(c: CityCtx, group: string, mat: string, foot: number, s
 
 // --- the ends --------------------------------------------------------------------------
 
-const FLOOR = 0.28;
-const RED = 0.84;
-const SILL = 1.26;
-const BAND = 2.76;
-const EAVE = 2.8;
-const ROOF = 2.924;
+export const FLOOR = 0.28;
+export const RED = 0.84;
+export const SILL = 1.26;
+export const BAND = 2.76;
+export const EAVE = 2.8;
+export const ROOF = 2.924;
 
 /** What tells the two apart: the 12M as Renault-badged No. 3223, the 18M as Irisbus No. 6519. */
-interface Citybus { long: boolean; route: string; number: string; plate: string }
+export interface Citybus { long: boolean; route: string; number: string; plate: string; own?: CitybusDress }
+
+/** What another vehicle on this body draws in place of the bus's operator marks, maker's names, badge, plates and side display. */
+export interface CitybusDress {
+  front: (m: MeshBuilder, n: CabNose) => void;
+  rear: (m: MeshBuilder, n: CabNose) => void;
+  side: (c: CityCtx, sd: number) => void;
+}
 
 /** The operator's red mark: two hollow leaves on a ring broken beside them. The pieces of its upper half, [paint, outline], each over the last. */
 const HALF_MARK: ReadonlyArray<readonly [string, Pt[]]> = [
@@ -129,30 +137,31 @@ function frontFittings(m: MeshBuilder, n: CabNose, v: Citybus): void {
   // the black sill under the screen dips between the wipers
   m.scope("screen sill", () => {
     patch(m, n, "band", toU(n, [[-0.84, 1.135], [0.84, 1.135], [0.92, 1.25], [-0.92, 1.25]]), 0.006);
-    for (let i = 0; i < 3; i++) panel(m, n, "grille", -0.76, 0.76, 1.152 + i * 0.028, 1.166 + i * 0.028, 0.012);
+    for (let i = 0; i < (v.own ? 1 : 3); i++) panel(m, n, "grille", -0.76, 0.76, 1.152 + i * 0.028, 1.166 + i * 0.028, 0.012);
   });
   m.scope("destination hood", () => {
     patch(m, n, "frame", rounded(toU(n, [[-1.06, 0], [1.06, 0]]).map(([u]) => u) as [number, number], [2.5, 2.835], 0.06, 0.05, 2), 0.006);
     panel(m, n, "sign", -0.95, 0.95, 2.545, 2.79, 0.011);
     letter(m, n, "signText", v.route, 0, 2.6, 0.135, 0.014);
   });
-  m.scope("mark", () => MARK.forEach(([mat, pts], i) => n.plate(mat, -0.04, 0.995, pts, 0.006 + (i >> 1) * 0.003 + (i ? 0 : -0.002), 0.02)));
+  if (!v.own) m.scope("mark", () => MARK.forEach(([mat, pts], i) => n.plate(mat, -0.04, 0.995, pts, 0.006 + (i >> 1) * 0.003 + (i ? 0 : -0.002), 0.02)));
   m.scope("wheelchair sign", () => {
+    const figure = v.own ? "white" : "body";
     panel(m, n, "signBlue", -0.93, -0.77, 0.94, 1.1, 0.006);
     // the figure in its wheelchair
-    n.plate("body", -0.86, 0.995, disc(0.043, 10), 0.01, 0.01);
+    n.plate(figure, -0.86, 0.995, disc(0.043, 10), 0.01, 0.01);
     n.plate("signBlue", -0.857, 0.998, disc(0.029, 8), 0.014, 0.01);
-    n.plate("body", -0.868, 1.045, [[-0.008, -0.045], [0.052, -0.045], [0.052, -0.033], [0.008, -0.033], [0.008, 0.02], [-0.008, 0.02]], 0.018, 0.01);
-    n.plate("body", -0.868, 1.078, disc(0.013, 6), 0.012, 0.01);
+    n.plate(figure, -0.868, 1.045, [[-0.008, -0.045], [0.052, -0.045], [0.052, -0.033], [0.008, -0.033], [0.008, 0.02], [-0.008, 0.02]], 0.018, 0.01);
+    n.plate(figure, -0.868, 1.078, disc(0.013, 6), 0.012, 0.01);
   });
-  if (!v.long) m.scope("maker's name", () => letter(m, n, "nameGrey", "KAROSA", 0.6, 0.905, 0.06, 0.006));
-  m.scope("number", () => letter(m, n, "body", v.number, 0.5, 0.7, 0.085, 0.022));
+  if (!v.long && !v.own) m.scope("maker's name", () => letter(m, n, "nameGrey", "KAROSA", 0.6, 0.905, 0.06, 0.006));
+  if (!v.own) m.scope("number", () => letter(m, n, "body", v.number, 0.5, 0.7, 0.085, 0.022));
   // the bumper's middle part, standing a little proud between its two corners
   m.scope("bumper", () => {
     patch(m, n, "red", toU(n, [[-0.6, 0.31], [0.6, 0.31], [0.665, 0.55], [0.7, 0.825], [-0.7, 0.825], [-0.665, 0.55]]), 0.016);
     for (const s of [-1, 1]) patch(m, n, "redDark", toU(n, s > 0 ? [[0.6, 0.3], [0.615, 0.3], [0.716, 0.835], [0.7, 0.835]] : [[-0.615, 0.3], [-0.6, 0.3], [-0.7, 0.835], [-0.716, 0.835]]), 0.006);
   });
-  m.scope("badge", () => {
+  if (!v.own) m.scope("badge", () => {
     if (v.long) {
       n.plate("chrome", 0, 0.735, disc(0.07, 14), 0.032, 0.03);
       n.plate("red", 0.008, 0.733, disc(0.044, 10), 0.037, 0.02);
@@ -162,7 +171,7 @@ function frontFittings(m: MeshBuilder, n: CabNose, v: Citybus): void {
       n.plate("red", 0, 0.73, [[0, -0.043], [0.03, 0], [0, 0.043], [-0.03, 0]], 0.037, 0.02);
     }
   });
-  m.scope("plate", () => {
+  if (!v.own) m.scope("plate", () => {
     n.plate("frame", 0, 0.47, rectangle(0.55, 0.14), 0.03, 0.04);
     n.plate(v.plate, 0, 0.47, rectangle(0.52, 0.11), 0.037, 0.02);
   });
@@ -193,9 +202,10 @@ function frontFittings(m: MeshBuilder, n: CabNose, v: Citybus): void {
     [[-0.88, 1.19], [-0.32, 1.47]], [[-0.62, 1.36], [0.28, 1.6]],
     [[0.88, 1.19], [0.4, 1.37]], [[0.62, 1.31], [-0.28, 1.43]],
   ]);
+  v.own?.front(m, n);
 }
 
-const front = (v: Citybus): BusFace => ({
+export const front = (v: Citybus): BusFace => ({
   bands: [[FLOOR, RED, "red"], [RED, 1.235, "body"], [1.235, 2.9, "band"]], roof: "band",
   face: {
     dJoin: 0.66, dSide: 0.3, joinBack: [[FLOOR, 0.385], [2.56, 0.385], [EAVE, 0.42], [ROOF - 0.03, 0.5], [ROOF, 0.66]],
@@ -223,19 +233,19 @@ function rearFittings(m: MeshBuilder, n: CabNose, v: Citybus): void {
     const bars = strokeText(text, -strokeWidth(text, h * 0.6, h * 0.18) / 2, -h / 2, h, h * 0.6, h * 0.18, false, h * 0.18);
     for (let i = 0; i < bars.length; i += 6) n.plate("signText", 0.61, 2.6, [bars[i]!, bars[i + 1]!, bars[i + 2]!, bars[i + 5]!], 0.022, 0.012);
   });
-  m.scope("names", () => {
+  if (!v.own) m.scope("names", () => {
     if (v.long) letter(m, n, "body", "IRISBUS", -0.66, 2.33, 0.075, 0.014);
     else letter(m, n, "nameGrey", "RENAULT", -0.66, 2.1, 0.085, 0.006);
     letter(m, n, "nameGrey", "KAROSA", 0.68, 2.1, 0.06, 0.006);
   });
   // two grooves round the tail, the flap's foot and its latches, three louvres on the door side
   m.scope("engine flap", () => {
-    for (const y of [1.45, 1.78]) for (const [a, b] of [[v.long ? -1.95 : -2.9, 0.2], [1.04, 1.95]] as const) patch(m, n, "seam", [[a, y - 0.008], [b, y - 0.008], [b, y + 0.008], [a, y + 0.008]], 0.004);
+    for (const y of [1.45, 1.78]) for (const [a, b] of [[v.long || v.own ? -1.95 : -2.9, 0.2], [1.04, 1.95]] as const) patch(m, n, "seam", [[a, y - 0.008], [b, y - 0.008], [b, y + 0.008], [a, y + 0.008]], 0.004);
     panel(m, n, "seam", -0.93, 1.02, 1.05, 1.064, 0.004);
     for (const lat of [-0.4, 0.42]) n.plate("rubber", lat, 1.075, rectangle(0.17, 0.06), 0.035, 0.05);
-    for (const [y0, k] of [[1.84, 5], [1.53, 4], [1.19, 4]] as const) for (let i = 0; i < k; i++) panel(m, n, "grille", 0.3, 0.96, y0 + i * 0.05, y0 + 0.028 + i * 0.05, 0.006);
+    for (const [y0, k] of v.own ? [[1.84, 4], [1.19, 3]] as const : [[1.84, 5], [1.53, 4], [1.19, 4]] as const) for (let i = 0; i < k; i++) panel(m, n, "grille", 0.3, 0.96, y0 + i * 0.05, y0 + 0.028 + i * 0.05, 0.006);
   });
-  m.scope("plate", () => n.plate(v.plate, -0.04, 0.775, rectangle(0.52, 0.12), 0.02, 0.04));
+  if (!v.own) m.scope("plate", () => n.plate(v.plate, -0.04, 0.775, rectangle(0.52, 0.12), 0.02, 0.04));
   for (const s of [-1, 1]) m.scope(s > 0 ? "right" : "left", () => {
     const at = (mat: string, a: number, b: number): void => { const [p, q] = s > 0 ? [a, b] : [-b, -a]; panel(m, n, mat, p, q, 0.7, 0.85, 0.01); };
     at("lampHead", 0.5, 0.57);
@@ -244,9 +254,10 @@ function rearFittings(m: MeshBuilder, n: CabNose, v: Citybus): void {
     n.plate("reflector", s * 0.93, 0.56, rectangle(0.11, 0.05), 0.012, 0.03);
   });
   m.scope("tow cover", () => n.plate("redDark", 0.08, 0.41, rectangle(0.24, 0.13), 0.006, 0.03));
+  v.own?.rear(m, n);
 }
 
-const rear = (v: Citybus): BusFace => ({
+export const rear = (v: Citybus): BusFace => ({
   bands: [[FLOOR, 0.66, "red"], [0.66, 0.89, "band"], [0.89, 2.9, "body"]], roof: "body",
   face: {
     dJoin: 0.72, dSide: 0.3, joinBack: [[FLOOR, 0.36], [2.2, 0.36], [EAVE, 0.46], [ROOF - 0.03, 0.56], [ROOF, 0.72]],
@@ -268,10 +279,10 @@ function drawEnd(c: CityCtx, f: BusFace, end: 1 | -1): void {
 
 // --- the sides -------------------------------------------------------------------------
 
-const PANE: PaneStyle = { glass: [1.33, 2.5], inset: 0.02 };
+export const PANE: PaneStyle = { glass: [1.33, 2.5], inset: 0.02 };
 /** With a top-hung vent. */
 const VENT: PaneStyle = { ...PANE, vent: 2.27, surroundMat: "ventBar" };
-const DOOR_TOP = 2.5;
+export const DOOR_TOP = 2.5;
 
 /** The windows of one side: the plain panes and those with a vent; the driver's is apart. */
 export interface AgoraSide { plain: { left: Runs; right: Runs }; vent: { left: Runs; right: Runs } }
@@ -291,9 +302,9 @@ export const DOORS_18: Runs = [[0.42, 1.87], [4.94, 6.43], [11.64, 13.14], [15.5
 export const BODIES_18: Runs = [[0, 8.95], [10.72, 17.8]];
 
 /** The start of the white corner module over the engine, metres ahead of the tail. */
-const MODULE = 0.8;
+export const MODULE = 0.8;
 
-function sides(c: CityCtx, b: SideBus, v: Citybus): void {
+export function sides(c: CityCtx, b: SideBus, v: Citybus): void {
   const L = b.length;
   const side = v.long ? AGORA_18 : AGORA_12;
   const rearFace = rear(v);
@@ -307,9 +318,9 @@ function sides(c: CityCtx, b: SideBus, v: Citybus): void {
       onSide(c, "window rails", "ventBar", sd, DRIVER[0] + 0.03, DRIVER[1] - 0.03, 1.62, 1.66, 0.03);
     }
     // the white rail along the roof's edge, the black joint and the white line in the red
-    for (const [p, q] of clearRuns(b, sd, 0.52, L - MODULE - 0.03, BAND, DOOR_TOP)) onSide(c, "roof rail", "body", sd, p, q, BAND + 0.01, 2.85, 0.022);
+    for (const [p, q] of clearRuns(b, sd, 0.52, L - MODULE - 0.03, BAND, DOOR_TOP)) onSide(c, "roof rail", v.own ? "rail" : "body", sd, p, q, BAND + 0.01, 2.85, 0.022);
     for (const [p, q] of clearRuns(b, sd, 0.4, L - MODULE, RED, DOOR_TOP)) onSide(c, "belt joint", "band", sd, p, q, RED - 0.012, RED + 0.014, 0.008);
-    for (const [p, q] of clearRuns(b, sd, 0.4, L - 0.42, 0.66, DOOR_TOP)) onSide(c, "skirt line", "body", sd, p, q, 0.655, 0.667, 0.008);
+    for (const [p, q] of clearRuns(b, sd, 0.4, L - 0.42, 0.66, DOOR_TOP)) onSide(c, "skirt line", v.own ? "line" : "body", sd, p, q, 0.655, 0.667, 0.008);
     // the corner module: the crease running up to the tail and its louvres under the roof
     const u = (back: number): number => L - back;
     const slats = (y0: number, count: number, from: number): void => {
@@ -318,7 +329,7 @@ function sides(c: CityCtx, b: SideBus, v: Citybus): void {
         onSide(c, "louvres", "grille", sd, u(from), u(Math.max(0.3, joinAt(rearFace, y + 0.03) + 0.015)), y, y + 0.03, 0.01);
       }
     };
-    slats(2.33, 8, 0.7);
+    if (!v.own) slats(2.33, 8, 0.7);
     c.d.fit("module crease", c.x(L - 0.6), () => {
       const f = c.frame;
       const z = (y: number): number => sd * (halfAt(f.section, y) + 0.006);
@@ -326,14 +337,15 @@ function sides(c: CityCtx, b: SideBus, v: Citybus): void {
       c.m().slab("seam", line.map(([a, y]): Vec3 => [c.x(a), y, z(y)]), [0, 0, -sd * 0.03]);
     });
     onSide(c, "module joint", "seam", sd, u(MODULE + 0.006), u(MODULE - 0.006), 0.9, 2.74, 0.005);
-    if (v.long && sd < 0) {
+    if (v.own) v.own.side(c, sd);
+    else if (v.long && sd < 0) {
       // the 18M's driver's side has louvres right down the corner
       for (const [y0, count] of [[1.86, 5], [1.5, 5], [1.14, 5]] as const) slats(y0, count, 0.62);
     } else for (const y of [1.45, 1.78]) onSide(c, "module joint", "seam", sd, u(MODULE - 0.02), u(0.365), y - 0.008, y + 0.008, 0.004);
     onSide(c, "module joint", "band", sd, u(MODULE + 0.002), u(0.365), 0.66, 0.89, 0.01);
     // the operator's mark amidships
     const at = v.long ? 5.6 : 4.2;
-    if (sd < 0) c.d.fit("side mark", c.x(at), () => MARK.forEach(([mat, pts], i) =>
+    if (sd < 0 && !v.own) c.d.fit("side mark", c.x(at), () => MARK.forEach(([mat, pts], i) =>
       c.m().slab(mat, pts.map(([a, y]): Vec3 => [c.x(at) - a, 1.08 + y, sd * (c.hw + 0.005 + i * 0.003)]), [0, 0, -sd * (0.02 + i * 0.006)])));
   }
   // the side display over the window ahead of the second door
