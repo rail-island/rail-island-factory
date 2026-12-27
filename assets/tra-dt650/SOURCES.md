@@ -31,7 +31,11 @@ share (driver centres at 1,550 mm, rail, board, boiler axis) and the model drawn
 Metres from the coupler face and above the rail:
 
 - **Front** - plate 0.70 x 0.25, its centre 0.44 over the boiler axis (2.5); door clamps at 30, 90, 150, 210, 270 and 330
-  degrees; red lamps at +-0.44, 1.45 high; headlamp's centre 3.585, its radius 0.165; deflectors 0.49 - 2.35, 3.2 high, unpierced.
+  degrees; red lamps at +-0.44, 1.45 high; headlamp's centre
+  3.545, its radius 0.155; heater's top 3.72, its half length 0.84; deflectors 0.49 - 2.35, 3.2 high, 2.6 over both, unpierced.
+- **Chimney** - solved again without the chimney among the known points, and with the head-on roundhouse photograph as a fourth
+  camera: rim at 4.06 - 4.18 (drawn 4.11, about 0.39 over the heater), its break from the flared foot at 3.57 - 3.65. The
+  published 3,980 mm is lower than any of the four gives.
 - **Boiler** - copper bands at 2.75, 4.52, 6.68 and 8.1; the sand pipes fan from 3.98 / 4.3 / 4.62 to 4.2 / 5.15 / 6.0; safety valves
   at 7.67 and 8.0 behind the whistle.
 - **Cab** - 10.76 - 12.26, window 10.98 - 11.98 and 2.72 - 3.24 high, plate at 11.38, 2.45 high.

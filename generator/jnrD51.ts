@@ -248,17 +248,17 @@ function boilerFittings(t: Steam, v: D51Variant, k: Look): void {
 }
 
 /** The board on its profile, its white edge running on round the foot to the beam and, with `drop`, down its corner. */
-export function runningBoard(t: Steam, k: Look, drop = true): void {
+export function runningBoard(t: Steam, k: Look, drop = true, half = HALF): void {
   const rb = board(k);
   t.m.scope("running board", () => {
-    t.runningBoard(rb, HALF - 0.012, "plateTread", 0);
+    t.runningBoard(rb, half - 0.012, "plateTread", 0);
     for (const s of [-1, 1]) for (let i = 0; i + 1 < rb.length; i++) {
       const [p, q] = [rb[i]!, rb[i + 1]!];
-      sidePlate(t, "lining", s, [[p[0], p[1] - 0.06], [q[0], q[1] - 0.06], [q[0], q[1] + 0.004], [p[0], p[1] + 0.004]], HALF - 0.03, HALF + 0.034);
+      sidePlate(t, "lining", s, [[p[0], p[1] - 0.06], [q[0], q[1] - 0.06], [q[0], q[1] + 0.004], [p[0], p[1] + 0.004]], half - 0.03, half + 0.034);
       if (i === 0) {
         // on round the foot: a short level and the drop down the beam's corner
-        sidePlate(t, "lining", s, [[0.3, FOOT.y - 0.06], [FOOT.x, FOOT.y - 0.06], [FOOT.x, FOOT.y + 0.004], [0.3, FOOT.y + 0.004]], HALF - 0.03, HALF + 0.034);
-        if (drop) sidePlate(t, "lining", s, [[0.3, 0.88], [0.37, 0.88], [0.37, FOOT.y - 0.06], [0.3, FOOT.y - 0.06]], HALF - 0.03, HALF + 0.034);
+        sidePlate(t, "lining", s, [[0.3, FOOT.y - 0.06], [FOOT.x, FOOT.y - 0.06], [FOOT.x, FOOT.y + 0.004], [0.3, FOOT.y + 0.004]], half - 0.03, half + 0.034);
+        if (drop) sidePlate(t, "lining", s, [[0.3, 0.88], [0.37, 0.88], [0.37, FOOT.y - 0.06], [0.3, FOOT.y - 0.06]], half - 0.03, half + 0.034);
       }
     }
     // the angle under the board along the pumps' recess

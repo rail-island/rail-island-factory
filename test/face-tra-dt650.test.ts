@@ -51,11 +51,20 @@ describe("the TRA DT650 as DT668", () => {
   it("wears unpierced deflectors with white upright edges, where the D51 200 has an opening", () => {
     for (const s of [-1, 1]) {
       const z = (a: number, b: number): [number, number] => (s > 0 ? [a, b] : [-b, -a]);
-      expect(within(engine, [2.3, 2.42], [2.0, 3.2], z(1.38, 1.44), "lining").length).toBeGreaterThan(5);
-      expect(within(engine, [0.4, 0.55], [1.2, 2.8], z(1.38, 1.44), "lining").length).toBeGreaterThan(5);
-      expect(within(engine, [1.4, 2.4], [2.0, 2.55], z(1.38, 1.44), "band").length).toBe(0);
-      expect(within(engine, [0.5, 0.75], [2.0, 2.4], z(1.4, 1.46), "warning").length).toBe(2);
+      expect(within(engine, [2.3, 2.42], [2.0, 3.2], z(1.26, 1.32), "lining").length).toBeGreaterThan(5);
+      expect(within(engine, [0.4, 0.55], [1.2, 2.8], z(1.26, 1.32), "lining").length).toBeGreaterThan(5);
+      expect(within(engine, [1.4, 2.4], [2.0, 2.55], z(1.26, 1.32), "band").length).toBe(0);
+      expect(within(engine, [0.5, 0.75], [2.0, 2.4], z(1.28, 1.34), "warning").length).toBe(2);
     }
+  });
+
+  it("stands its chimney well clear of the heater, the headlamp's middle under the heater's top", () => {
+    const top = (ts: Tri[]) => Math.max(...ts.flatMap((t) => t.p.map((p) => p[1])));
+    const heater = top(within(engine, [0.95, 1.45], [3.3, 3.95], [-0.7, 0.7], "paint"));
+    expect(heater).toBeCloseTo(3.72, 2);
+    expect(top(within(engine, [1.5, 2.2], [3.5, 4.2], [-0.4, 0.4], "smokebox")) - heater).toBeGreaterThan(0.36);
+    const lamp = engine.filter((t) => t.mat === "lampHead").flatMap((t) => t.p.map((p) => p[1]));
+    expect((Math.max(...lamp) + Math.min(...lamp)) / 2).toBeLessThan(heater - 0.15);
   });
 
   it("puts two red lamps on the box under the smokebox and a small glass in the headlamp", () => {

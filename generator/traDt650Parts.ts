@@ -10,7 +10,7 @@ import type { MaterialSpec } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { annulus, disc, pipe, sideField, sidePlate, turned } from "./deSteam01Parts.ts";
 import { BEND, BOILER, FOOT } from "./jnrD51.ts";
-import { HALF, RB, TRAIL, coupler, d51Palette, endRail, pony, wheelBack } from "./jnrD51Parts.ts";
+import { RB, TRAIL, coupler, d51Palette, endRail, pony, wheelBack } from "./jnrD51Parts.ts";
 import { strokeText } from "./strokeFont.ts";
 import { mirrored, type Pt, type Steam } from "./steamParts.ts";
 
@@ -37,13 +37,21 @@ const metal = (color: string, roughness: number, metallic: number): MaterialSpec
 /** DT668 as it runs: gloss black, white tyres, red flutes in oiled rods, copper bands, gold figures on red. */
 export const dtPalette = (): Record<string, MaterialSpec> => ({
   ...d51Palette("standard"),
-  paint: mat("#1f2023", 0.34), sheet: mat("#222326", 0.42), smokebox: mat("#232427", 0.5), door: mat("#28292d", 0.38), roof: mat("#26272a", 0.5),
+  paint: mat("#2a2c30", 0.32), sheet: mat("#222326", 0.42), smokebox: mat("#232427", 0.5), door: mat("#28292d", 0.38), roof: mat("#26272a", 0.5),
   tyre: mat("#dddad0", 0.55), hub: metal("#4d463c", 0.55, 0.25), rod: metal("#6b6253", 0.45, 0.35), flute: mat("#c4242a", 0.45),
   steel: metal("#625b50", 0.45, 0.35), rail: metal("#77797d", 0.45, 0.3), conduit: metal("#5e4337", 0.5, 0.3),
   brass: mat("#34363a", 0.5), valve: metal("#a5844c", 0.4, 0.45), band: metal("#95583b", 0.5, 0.3),
   plate: mat("#c02c2c", 0.45), plateText: metal("#dcc27c", 0.4, 0.2), lining: mat("#eceae3", 0.55),
   wood: mat("#7d4a2c", 0.6), marker: mat("#c01f26", 0.3), knuckle: metal("#6c6a66", 0.5, 0.3), hoseRed: mat("#d23c2c", 0.5), warning: mat("#e9bf22", 0.5),
 });
+
+/** A bent rail of closed rods: no open end shows at its corners. */
+export function closedRail(t: Steam, material: string, pts: ReadonlyArray<readonly [number, number, number]>, r: number, n: number): void {
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [p, q] = [pts[i]!, pts[i + 1]!];
+    t.m.rod(material, [t.X(p[0]), p[1], p[2]], [t.X(q[0]), q[1], q[2]], r, n);
+  }
+}
 
 /** A yellow warning label with its red bolt on side s: its middle (x, y) at |z| = z. */
 export function sideWarning(t: Steam, s: number, x: number, y: number, z: number): void {
@@ -112,25 +120,27 @@ export function smokeboxFront(t: Steam): void {
 export function hoodedLamp(t: Steam): void {
   t.m.scope("headlight", () => {
     // a broad black rim with the glass small in it
-    const [y, r] = [3.585, 0.165];
+    const [y, r] = [3.545, 0.155];
     turned(t, "black", [[0.56, r], [0.8, r], [0.86, r * 0.75]], 0, y, 14, [false, true]);
-    annulus(t, "black", 0.56, 0, y, r, 0.106, 14, 1);
-    disc(t, "lampHead", 0.56, 0, y, 0.106, 14, 1);
-    const arc = [12, 45, 75, 105, 135, 168].map((a): Pt => [0.142 * Math.cos((a * Math.PI) / 180), y + 0.142 * Math.sin((a * Math.PI) / 180)]);
+    annulus(t, "black", 0.56, 0, y, r, 0.095, 14, 1);
+    disc(t, "lampHead", 0.56, 0, y, 0.095, 14, 1);
+    const arc = [12, 45, 75, 105, 135, 168].map((a): Pt => [0.134 * Math.cos((a * Math.PI) / 180), y + 0.134 * Math.sin((a * Math.PI) / 180)]);
     // deepest at the crown
     const reach = [0.5, 0.43, 0.4, 0.4, 0.43, 0.5];
     for (let i = 0; i + 1 < arc.length; i++) {
       const [a, b] = [arc[i]!, arc[i + 1]!];
       t.m.slab("black", [[t.X(0.62), a[1], a[0]], [t.X(reach[i]!), a[1], a[0]], [t.X(reach[i + 1]!), b[1], b[0]], [t.X(0.62), b[1], b[0]]], [0, -0.016, 0]);
     }
-    t.box("fitting", 0.6, 0.98, 3.385, 3.41, -0.15, 0.15);
-    t.box("black", 0.66, 0.86, 3.4, 3.46, -0.08, 0.08);
+    t.box("fitting", 0.6, 0.98, 3.375, 3.4, -0.15, 0.15);
   });
 }
 
+/** The deflectors stand inside the edge of the board: 2.6 m over both, as head-on. */
+export const DEFLECTOR = 1.278;
+
 /** The deflectors: plain sheets with every edge lined white, their stays, grab hoops and labels. */
 export function deflectors(t: Steam): void {
-  const [a, b] = [HALF, HALF + 0.022];
+  const [a, b] = [DEFLECTOR, DEFLECTOR + 0.022];
   const R = 2.36, T = 3.2;
   const foot = FOOT.y + 0.006, board = RB + 0.006;
   t.m.scope("smoke deflectors", () => {

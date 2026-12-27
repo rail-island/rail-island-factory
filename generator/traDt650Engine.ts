@@ -11,8 +11,12 @@ import { pipe, sideField, sidePlate, turned } from "./deSteam01Parts.ts";
 import { BOILER, CAB_HALF, LOOKS, board, casing, d51Lod, feedwaterPump, firebox, hoop, ringedDrum, runningBoard, skin, underBoard, type Look } from "./jnrD51.ts";
 import { ENGINE, RB, d51Gear } from "./jnrD51Parts.ts";
 import type { Pt, Steam } from "./steamParts.ts";
-import { cabInner, deflectors, dtPalette, dtTruck, flankPlate, frontDeck, hoodedLamp, pilot, rearWarning, smokeboxFront } from "./traDt650Parts.ts";
+import { DEFLECTOR, cabInner, deflectors, dtPalette, dtTruck, flankPlate, frontDeck, hoodedLamp, pilot, rearWarning, smokeboxFront } from "./traDt650Parts.ts";
 
+/** The stack over its flared foot: four solved cameras put its rim at 4.06 - 4.18 m and its break at 3.6. */
+const CHIMNEY = { break: 3.6, top: 4.11 } as const;
+/** Half the width of the board, its white edge as wide as the beam. */
+const BOARD = 1.344;
 const CAB = { x0: 10.76, x1: 12.26 } as const;
 const LOOK: Look = { hump: LOOKS.standard.hump, humpY: LOOKS.standard.humpY, cab: { x0: CAB.x0, x1: CAB.x1, windows: [[10.98, 11.98]] } };
 const TOP = BOILER.y + BOILER.r;
@@ -45,15 +49,15 @@ function boiler(t: Steam): void {
 /** The feedwater heater across the smokebox: plain black, its ends rounded, the right one studded with bolts. */
 function heater(t: Steam): void {
   const m = t.m;
-  const [x, y, r] = [1.22, 3.49, 0.26];
+  const [x, y, r] = [1.22, 3.465, 0.255];
   m.scope("feedwater heater", () => {
     const ring = (q: number) => ngon(16, q, 0, t.X(x), y);
-    const st: Pt[] = [[-0.79, r - 0.07], [-0.76, r - 0.02], [-0.69, r], [0.69, r], [0.76, r - 0.02], [0.79, r - 0.07]];
+    const st: Pt[] = [[-0.84, r - 0.07], [-0.81, r - 0.02], [-0.74, r], [0.74, r], [0.81, r - 0.02], [0.84, r - 0.07]];
     for (let i = 0; i + 1 < st.length; i++) m.sweep("paint", "z", ring(st[i]![1]), st[i]![0], ring(st[i + 1]![1]), st[i + 1]![0], i === 0 || i + 2 === st.length);
     for (let i = 0; i < 9; i++) {
       const [q, a] = i ? [0.14, ((i - 1) * Math.PI) / 4] : [0, 0];
       const o = ngon(5, 0.024, 0, t.X(x) + q * Math.cos(a), y + q * Math.sin(a));
-      m.facets("edge", o.slice(1, -1).flatMap((p, k): Vec3[] => [o[0]!, p, o[k + 2]!].map(([u, v]): Vec3 => [u, v, 0.796])), [0, 0, 1]);
+      m.facets("edge", o.slice(1, -1).flatMap((p, k): Vec3[] => [o[0]!, p, o[k + 2]!].map(([u, v]): Vec3 => [u, v, 0.846])), [0, 0, 1]);
     }
     for (const s of [-1, 1]) {
       hoop(t, "pipe", s, x + 0.12, x + 0.35, 47, 8, 0.04, 0.045, 3);
@@ -71,8 +75,9 @@ function boilerFittings(t: Steam): void {
   m.scope("chimney flare", () => {
     const ring = (q: number) => ngon(16, q, 0, t.X(1.86), 0);
     m.loft("smokebox", ring(0.42), TOP - 0.18, ring(0.33), TOP + 0.06, false);
-    m.loft("smokebox", ring(0.33), TOP + 0.06, ring(0.268), TOP + 0.2, false);
-    m.loft("smokebox", ring(0.267), TOP + 0.2, ring(0.3), 3.93, false);
+    m.loft("smokebox", ring(0.33), TOP + 0.06, ring(0.262), CHIMNEY.break, false);
+    m.loft("smokebox", ring(0.252), CHIMNEY.break, ring(0.264), CHIMNEY.top - 0.1, false);
+    m.loft("smokebox", ring(0.264), CHIMNEY.top - 0.1, ring(0.287), CHIMNEY.top - 0.078, false);
   });
   m.scope("dome fittings", () => {
     // the lid's handle on the ridge, the joint across the casing, the sand and steam valves at its feet
@@ -256,7 +261,7 @@ export function dt668Spec(): LocoSpec {
   return {
     title: "TRA DT650", palette: dtPalette(), heads: [0, ENGINE],
     beams: { front: false, rear: false },
-    chimney: { x: 1.86, top: 3.98, r: 0.265, base: 3.3 },
+    chimney: { x: 1.86, top: CHIMNEY.top, r: 0.236, base: 3.3 },
     volumes: [casing("standard")],
     frame: { x0: 0.98, x1: 12.2, top: 1.6 },
     cab: { x0: CAB.x0, x1: CAB.x1, half: CAB_HALF, roofY: 3.6, windows: [] },
@@ -266,13 +271,17 @@ export function dt668Spec(): LocoSpec {
     extras: (t) => {
       boiler(t);
       boilerFittings(t);
-      runningBoard(t, LOOK, false);
+      runningBoard(t, LOOK, false, BOARD);
       deflectors(t);
       frontDeck(t);
       pilot(t);
       feedwaterPump(t, LOOK.hump[1] + 0.2, "edge");
       compressor(t);
-      for (const s of [-1, 1]) underBoard(t, s, "standard", CAB.x0, false);
+      for (const s of [-1, 1]) {
+        underBoard(t, s, "standard", CAB.x0, false);
+        // the drum behind the pumps shows its foot
+        t.m.cap("fitting", ngon(8, 0.1, 0, t.X(9.32), s * 1.12), 1.35, false);
+      }
       cab(t);
     },
   };
@@ -284,7 +293,9 @@ export function dt668Lod(): LocoSpec {
   return {
     ...far, title: "TRA DT650", palette: dtPalette(),
     boiler: { ...far.boiler!, x1: CAB.x0 },
-    runningBoard: { ...far.runningBoard!, profile: board(LOOK) },
+    runningBoard: { ...far.runningBoard!, profile: board(LOOK), half: BOARD },
+    chimney: { ...far.chimney!, top: CHIMNEY.top },
+    deflectors: { ...far.deflectors!, z: DEFLECTOR + 0.022 },
     cab: { x0: CAB.x0, x1: CAB.x1, half: CAB_HALF, roofY: 3.6, windows: [WIN] },
   };
 }

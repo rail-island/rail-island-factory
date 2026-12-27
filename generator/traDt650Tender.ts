@@ -10,7 +10,7 @@ import type { Vec3 } from "./meshCore.ts";
 import { ngon } from "./meshBuilder.ts";
 import { disc, pipe, sidePlate, turned } from "./deSteam01Parts.ts";
 import { ENGINE, coupler, endRail, headlamp } from "./jnrD51Parts.ts";
-import { dtPalette, endPlate, leaves, rearWarning } from "./traDt650Parts.ts";
+import { closedRail, dtPalette, endPlate, leaves, rearWarning } from "./traDt650Parts.ts";
 
 const L = 19.73 - ENGINE;
 const AXLES = [1.25, 2.75, 4.65, 6.15];
@@ -63,7 +63,7 @@ function body(t: Steam): void {
     t.box("black", 0.008, 0.6, 0.82, 0.98, -0.14, 0.14);
     for (const s of [-1, 1]) {
       // the tall hooked grab rail, the steps below the sill
-      pipe(t, "handrail", [[0.6, 2.9, s * 1.39], [0.54, 2.98, s * 1.41], [0.48, 2.9, s * 1.43], [0.48, 1.26, s * 1.43], [0.54, 1.2, s * 1.39]], 0.02, 6);
+      closedRail(t, "handrail", [[0.62, 2.74, s * 1.37], [0.62, 2.9, s * 1.4], [0.585, 2.965, s * 1.415], [0.515, 2.965, s * 1.42], [0.48, 2.9, s * 1.43], [0.48, 1.28, s * 1.43], [0.48, 1.12, s * 1.36]], 0.02, 6);
       for (const y of [0.4, 0.74]) t.sideBox("fitting", s, 0.46, 0.84, y, y + 0.03, 1.12, 1.38);
       t.sideBox("fitting", s, 0.6, 0.66, 0.42, 1.02, 1.18, 1.3);
     }
@@ -119,7 +119,7 @@ function rear(t: Steam): void {
     const arc = [10, 50, 90, 130, 170].map((a): Pt => [(r + 0.05) * Math.cos((a * Math.PI) / 180), y + (r + 0.05) * Math.sin((a * Math.PI) / 180)]);
     for (let i = 0; i + 1 < arc.length; i++) m.slab("black", [[t.X(X1 - 0.1), arc[i]![1], arc[i]![0]], [t.X(X1 + 0.27), arc[i]![1], arc[i]![0]], [t.X(X1 + 0.27), arc[i + 1]![1], arc[i + 1]![0]], [t.X(X1 - 0.1), arc[i + 1]![1], arc[i + 1]![0]]], [0, -0.018, 0]);
     t.box("black", X1 - 0.02, X1 + 0.24, 2.7, 2.735, -0.2, 0.2);
-    pipe(t, "handrail", [[X1 + 0.025, 2.66, -0.68], [X1 + 0.05, 2.62, -0.68], [X1 + 0.05, 1.75, -0.68], [X1, 1.72, -0.68]], 0.018, 5);
+    closedRail(t, "handrail", [[X1 + 0.025, 2.66, -0.68], [X1 + 0.05, 2.62, -0.68], [X1 + 0.05, 1.75, -0.68], [X1, 1.72, -0.68]], 0.018, 5);
   });
   endPlate(t, -1, X1, 2.24);
   rearWarning(t, X1 + 0.006, -0.85, 2.3);
@@ -127,12 +127,12 @@ function rear(t: Steam): void {
     for (const s of [-1, 1]) {
       t.box("fitting", X1 - 0.01, X1 + 0.05, 1.68, 1.76, s * 1.16 - 0.03, s * 1.16 + 0.03);
       turned(t, "fitting", [[X1 + 0.05, 0.13], [X1 + 0.075, 0.13]], s * 1.16, 1.72, 14, [true, false]);
-      disc(t, "marker", X1 + 0.078, s * 1.16, 1.72, 0.13, 14, -1);
+      disc(t, "marker", X1 + 0.0755, s * 1.16, 1.72, 0.13, 14, -1);
     }
   });
   m.scope("rear fittings", () => {
-    for (const s of [-1, 1]) pipe(t, "handrail", [[X1, 1.62, s * 0.98], [X1 + 0.07, 1.62, s * 0.98], [X1 + 0.07, 1.3, s * 0.98], [X1, 1.3, s * 0.98]], 0.018, 5);
-    for (const y of [1.98, 2.24, 2.5]) pipe(t, "handrail", [[X1 - 0.01, y, 0.96], [X1 + 0.07, y, 0.96], [X1 + 0.07, y, 1.22], [X1 - 0.01, y, 1.22]], 0.018, 4);
+    for (const s of [-1, 1]) closedRail(t, "handrail", [[X1, 1.62, s * 0.98], [X1 + 0.07, 1.62, s * 0.98], [X1 + 0.07, 1.3, s * 0.98], [X1, 1.3, s * 0.98]], 0.018, 5);
+    for (const y of [1.98, 2.24, 2.5]) closedRail(t, "handrail", [[X1 - 0.01, y, 0.96], [X1 + 0.07, y, 0.96], [X1 + 0.07, y, 1.22], [X1 - 0.01, y, 1.22]], 0.018, 4);
   });
 }
 

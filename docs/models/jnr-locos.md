@@ -74,9 +74,9 @@ board and pipes (their functions take the differences as parameters; the D51's o
 solved cameras (`assets/tra-dt650/SOURCES.md`). What tells it from D51 200:
 
 - **Front** - six clamps round the smokebox door, two long hinge straps on the engine's left, a black handwheel, the red
-  plate "DT 668"; a small headlamp in a broad black rim under a hood, before a plain black heater with rounded ends; two red
+  plate "DT 668"; a small headlamp in a broad black rim under a hood, before a plain black heater with rounded ends, the chimney standing 0.39 m clear of it (4.11 m); two red
   lamps on the box under the smokebox; a barred pilot leaning out to a point; a brake hose with red ends to the middle.
-- **Deflectors** - unpierced, edged white all round, each with a yellow warning label.
+- **Deflectors** - 2.6 m over both, inside the narrower board's edge; unpierced, edged white all round, each with a yellow warning label.
 - **Sides** - white tyres, red flutes in the rods, copper bands, three sand pipes fanning out from the dome casing each
   side; the lubricator on the right board, the two-stage compressor and the open reach rod on the left; the leaf spring
   of the trailing truck; brass whistle and safety valves.
