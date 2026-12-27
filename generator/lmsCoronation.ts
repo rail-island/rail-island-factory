@@ -13,7 +13,7 @@
 //
 // Every length is in metres along the locomotive from its front buffer heads
 // (the tender: from its own front buffer heads), y up from the rail top.
-// See docs/models/uk-trains.md and docs/models/recognisable-trains.md.
+// See docs/models/uk-trains.md and docs/models/recognisable-steam.md.
 
 import { ngon, type MaterialSpec, type MeshBuilder } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
