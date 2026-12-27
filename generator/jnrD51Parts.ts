@@ -194,11 +194,12 @@ export const d51Gear = (): RunningGearSpec => ({
 
 // --- the trucks ---
 
-/** The pony truck between its wheels, with the rail guards hung ahead of them. */
-function pony(t: Steam): void {
+/** The pony truck between its wheels, with the rail guards hung ahead of them (none behind a pilot: `guards` false). */
+export function pony(t: Steam, guards = true): void {
   t.box("frame", 0.5, 1.5, 0.36, 0.62, -0.56, 0.56);
   for (const s of [-1, 1]) {
     wheelBack(t, s, LEAD, 0.43);
+    if (!guards) continue;
     // the guard: a straight post down from the beam to its block over the rail
     sidePlate(t, "fitting", s, [[0.36, 0.9], [0.44, 0.9], [0.43, 0.2], [0.37, 0.2]], 0.66, 0.74);
     t.sideBox("fitting", s, 0.33, 0.45, 0.1, 0.21, 0.63, 0.79);
@@ -206,7 +207,7 @@ function pony(t: Steam): void {
 }
 
 /** A dark disc behind a spoked wheel on side s, standing in for the back the wheels leave out. */
-function wheelBack(t: Steam, s: number, x: number, r: number): void {
+export function wheelBack(t: Steam, s: number, x: number, r: number): void {
   const o = ngon(14, r - 0.02, Math.PI / 14, x, r - 0.01) as Pt[];
   sideField(t, "dark", -s, o, -0.69);
   tyreBack(t, s, x, r, 16);
@@ -245,8 +246,8 @@ export function engineTruck(t: Steam, b: { x0: number }): void {
 
 // --- fittings the engine and the tender share ---
 
-/** The automatic coupler at end e, its knuckle at `face`, on the beam at `beam`: housing, shank, guard arm, the lift bar and the brake hose. */
-export function coupler(t: Steam, e: number, face: number, beam: number): void {
+/** The automatic coupler at end e, its knuckle at `face`, on the beam at `beam`: housing, shank, guard arm, the lift bar and the brake hose (unless `hose` is false). */
+export function coupler(t: Steam, e: number, face: number, beam: number, hose = true): void {
   const at = (k: number): number => face + e * k;
   const back = Math.abs(beam - face);
   t.m.scope("coupler", () => {
@@ -258,7 +259,7 @@ export function coupler(t: Steam, e: number, face: number, beam: number): void {
     head("knuckle", [[0.12, -0.24], [0.2, -0.17], [0.1, -0.1], [0.0, -0.13], [0.0, -0.21]], 0.72, 1.02);
     head("fitting", [[0.07, 0.1], [0.07, 0.19], [0.01, 0.17], [0.01, 0.1]], 0.74, 1.0);
     // the brake hose looping down beside it
-    pipe(t, "black", [[at(back), 0.98, e * -0.42], [at(back - 0.14), 0.92, e * -0.42], [at(back - 0.2), 0.62, e * -0.36], [at(back - 0.16), 0.46, e * -0.22], [at(back - 0.14), 0.44, e * -0.05]], 0.032, 5);
+    if (hose) pipe(t, "black", [[at(back), 0.98, e * -0.42], [at(back - 0.14), 0.92, e * -0.42], [at(back - 0.2), 0.62, e * -0.36], [at(back - 0.16), 0.46, e * -0.22], [at(back - 0.14), 0.44, e * -0.05]], 0.032, 5);
   });
 }
 

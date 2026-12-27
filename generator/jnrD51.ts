@@ -16,27 +16,29 @@ import { D51_ENGINE, D51_WHEELS, ENGINE, HALF, NUMBERS, RB, coupler, d51Gear, d5
 
 type P3 = readonly [number, number, number];
 
-/** The boiler: its smokebox front, the ring behind the smokebox, the cab front; axis and cladding radius. */
-const BOILER = { x0: 0.82, sb: 2.62, y: 2.5, r: 0.9 };
-/** The front edge of the smoke deflectors and the foot of the board's slope. */
-const FOOT = { x: 0.49, y: 1.13 };
-const BEND = 1.4;
+/** What the D51 and its Taiwanese sister (traDt650.ts) share is exported from here. */
 
-interface Look {
+/** The boiler: its smokebox front, the ring behind the smokebox, the cab front; axis and cladding radius. */
+export const BOILER = { x0: 0.82, sb: 2.62, y: 2.5, r: 0.9 };
+/** The front edge of the smoke deflectors and the foot of the board's slope. */
+export const FOOT = { x: 0.49, y: 1.13 };
+export const BEND = 1.4;
+
+export interface Look {
   /** The board's rise over the pumps: foot, top, top, foot. */
   hump: [number, number, number, number];
   humpY: number;
   cab: { x0: number; x1: number; windows: Array<[number, number]> };
 }
-const LOOKS: Record<D51Variant, Look> = {
+export const LOOKS: Record<D51Variant, Look> = {
   standard: { hump: [7.15, 7.75, 8.6, 8.98], humpY: 2.42, cab: { x0: 10.88, x1: 12.26, windows: [[11.2, 11.58], [11.6, 11.98]] } },
   namekuji: { hump: [7.42, 7.73, 8.63, 8.95], humpY: 2.34, cab: { x0: 10.46, x1: 11.66, windows: [[10.72, 11.18], [11.24, 11.46]] } },
 };
 
-const board = (k: Look): Pt[] => [[FOOT.x, FOOT.y], [BEND, RB], [k.hump[0], RB], [k.hump[1], k.humpY], [k.hump[2], k.humpY], [k.hump[3], RB], [k.cab.x0 - 0.004, RB]];
+export const board = (k: Look): Pt[] => [[FOOT.x, FOOT.y], [BEND, RB], [k.hump[0], RB], [k.hump[1], k.humpY], [k.hump[2], k.humpY], [k.hump[3], RB], [k.cab.x0 - 0.004, RB]];
 
 /** The cab's half section: upright sides, an arched roof. */
-const CAB_HALF: Pt[] = [[1.38, 1.78], [1.38, 3.36], [1.2, 3.6], [0.86, 3.77], [0.45, 3.87], [0, 3.9]];
+export const CAB_HALF: Pt[] = [[1.38, 1.78], [1.38, 3.36], [1.2, 3.6], [0.86, 3.77], [0.45, 3.87], [0, 3.9]];
 
 /** The dome casing's section: upright sides from inside the boiler, a round crown. */
 const CASING: Pt[] = mirrored([[0.5, 3.12], [0.5, 3.42], [0.47, 3.57], [0.39, 3.71], [0.27, 3.8], [0.13, 3.845], [0, 3.86]]);
@@ -44,7 +46,7 @@ const CASING: Pt[] = mirrored([[0.5, 3.12], [0.5, 3.42], [0.47, 3.57], [0.39, 3.
 /** The standard's loaf: broader, a little higher and rounder. */
 const LOAF: Pt[] = mirrored([[0.55, 3.1], [0.55, 3.44], [0.515, 3.62], [0.43, 3.78], [0.31, 3.89], [0.16, 3.95], [0, 3.965]]);
 
-function casing(v: D51Variant): NonNullable<LocoSpec["volumes"]>[number] {
+export function casing(v: D51Variant): NonNullable<LocoSpec["volumes"]>[number] {
   if (v === "namekuji") return {
     name: "namekuji casing", sec: CASING,
     plan: [[1.62, 0.38], [1.85, 0.47], [2.2, 0.5], [6.1, 0.5], [6.7, 0.46], [7.15, 0.36], [7.42, 0.2]],
@@ -60,7 +62,7 @@ function casing(v: D51Variant): NonNullable<LocoSpec["volumes"]>[number] {
 }
 
 /** A pipe hugging the boiler at `off` from its cladding, from angle a (degrees above the horizontal) at xa to b at xb, on side s. */
-function hoop(t: Steam, mt: string, s: number, xa: number, xb: number, a: number, b: number, off: number, r: number, k = 4): void {
+export function hoop(t: Steam, mt: string, s: number, xa: number, xb: number, a: number, b: number, off: number, r: number, k = 4): void {
   const pts = Array.from({ length: k + 1 }, (_, i): P3 => {
     const f = ((a + ((b - a) * i) / k) * Math.PI) / 180;
     return [xa + ((xb - xa) * i) / k, BOILER.y + (BOILER.r + off) * Math.sin(f), s * (BOILER.r + off) * Math.cos(f)];
@@ -68,7 +70,7 @@ function hoop(t: Steam, mt: string, s: number, xa: number, xb: number, a: number
   pipe(t, mt, pts, r, 5);
 }
 /** The point on the cladding `a` degrees above the horizontal, `off` out. */
-const skin = (a: number, off: number): readonly [number, number] => [BOILER.y + (BOILER.r + off) * Math.sin((a * Math.PI) / 180), (BOILER.r + off) * Math.cos((a * Math.PI) / 180)];
+export const skin = (a: number, off: number): readonly [number, number] => [BOILER.y + (BOILER.r + off) * Math.sin((a * Math.PI) / 180), (BOILER.r + off) * Math.cos((a * Math.PI) / 180)];
 
 function boiler(t: Steam, v: D51Variant, k: Look): void {
   const m = t.m;
@@ -115,10 +117,15 @@ function boiler(t: Steam, v: D51Variant, k: Look): void {
       for (const p of [pts[0]!, pts[4]!]) pipe(t, "rail", [p, [x0 - 0.015, p[1], p[2]]], 0.02, 5);
     }
   });
-  // the firebox's lower half behind the drivers, the ash pan under it
-  m.scope("firebox", () => {
-    t.section("paint", 8.72, k.cab.x0, mirrored([[0.86, 1.72], [r - 0.006, 2.05], [r - 0.006, 2.5]]));
-    t.section("rust", 8.75, k.cab.x0 + 0.3, mirrored([[0.62, 1.1], [0.98, 1.36], [0.98, 1.72]]));
+  firebox(t, k.cab.x0);
+}
+
+/** The firebox's lower half behind the drivers, the ash pan under it, up to the cab's front at `end`. */
+export function firebox(t: Steam, end: number): void {
+  const r = BOILER.r;
+  t.m.scope("firebox", () => {
+    t.section("paint", 8.72, end, mirrored([[0.86, 1.72], [r - 0.006, 2.05], [r - 0.006, 2.5]]));
+    t.section("rust", 8.75, end + 0.3, mirrored([[0.62, 1.1], [0.98, 1.36], [0.98, 1.72]]));
   });
 }
 
@@ -240,25 +247,30 @@ function boilerFittings(t: Steam, v: D51Variant, k: Look): void {
   });
 }
 
-/** The running board with its white edge, the deflectors and the front end. */
-function front(t: Steam, v: D51Variant, k: Look): void {
-  const m = t.m;
-  const std = v === "standard";
+/** The board on its profile, its white edge running on round the foot to the beam and, with `drop`, down its corner. */
+export function runningBoard(t: Steam, k: Look, drop = true, half = HALF): void {
   const rb = board(k);
-  m.scope("running board", () => {
-    t.runningBoard(rb, HALF - 0.012, "plateTread", 0);
+  t.m.scope("running board", () => {
+    t.runningBoard(rb, half - 0.012, "plateTread", 0);
     for (const s of [-1, 1]) for (let i = 0; i + 1 < rb.length; i++) {
       const [p, q] = [rb[i]!, rb[i + 1]!];
-      sidePlate(t, "lining", s, [[p[0], p[1] - 0.06], [q[0], q[1] - 0.06], [q[0], q[1] + 0.004], [p[0], p[1] + 0.004]], HALF - 0.03, HALF + 0.034);
+      sidePlate(t, "lining", s, [[p[0], p[1] - 0.06], [q[0], q[1] - 0.06], [q[0], q[1] + 0.004], [p[0], p[1] + 0.004]], half - 0.03, half + 0.034);
       if (i === 0) {
         // on round the foot: a short level and the drop down the beam's corner
-        sidePlate(t, "lining", s, [[0.3, FOOT.y - 0.06], [FOOT.x, FOOT.y - 0.06], [FOOT.x, FOOT.y + 0.004], [0.3, FOOT.y + 0.004]], HALF - 0.03, HALF + 0.034);
-        sidePlate(t, "lining", s, [[0.3, 0.88], [0.37, 0.88], [0.37, FOOT.y - 0.06], [0.3, FOOT.y - 0.06]], HALF - 0.03, HALF + 0.034);
+        sidePlate(t, "lining", s, [[0.3, FOOT.y - 0.06], [FOOT.x, FOOT.y - 0.06], [FOOT.x, FOOT.y + 0.004], [0.3, FOOT.y + 0.004]], half - 0.03, half + 0.034);
+        if (drop) sidePlate(t, "lining", s, [[0.3, 0.88], [0.37, 0.88], [0.37, FOOT.y - 0.06], [0.3, FOOT.y - 0.06]], half - 0.03, half + 0.034);
       }
     }
     // the angle under the board along the pumps' recess
     for (const s of [-1, 1]) t.sideBox("black", s, 2.36, k.hump[0], RB - 0.16, RB - 0.045, 1.24, 1.28);
   });
+}
+
+/** The running board with its white edge, the deflectors and the front end. */
+function front(t: Steam, v: D51Variant, k: Look): void {
+  const m = t.m;
+  const std = v === "standard";
+  runningBoard(t, k);
   m.scope("smoke deflectors", () => {
     const [a, b] = [HALF, HALF + 0.022];
     const under = (x: number) => (x < BEND ? FOOT.y + ((x - FOOT.x) * (RB - FOOT.y)) / (BEND - FOOT.x) : RB) + 0.006;
@@ -320,18 +332,18 @@ function front(t: Steam, v: D51Variant, k: Look): void {
   coupler(t, 1, 0, 0.31);
 }
 
-/** The pumps, tanks, pipes and ash-pan gear under the board. */
-function below(t: Steam, v: D51Variant, k: Look): void {
-  const m = t.m;
-  const std = v === "standard";
-  const h = k.hump;
-  const drum = (mt: string, x: number, z: number, y0: number, y1: number, r: number, rings: readonly number[], n = 10): void => {
-    t.cylY(mt, x, z, y0, y1, r, n);
-    m.scope("bottom", () => m.cap(mt, ngon(n, r, 0, t.X(x), z), y0, false));
-    for (const y of rings) t.cylY(std ? "brass" : "seam", x, z, y, y + 0.022, r + 0.008, n, false);
-  };
-  m.scope("feedwater pump", () => {
-    const x = h[1] + 0.2, z = 1.2;
+/** An upright drum with its closed bottom and the rings round it. */
+export function ringedDrum(t: Steam, mt: string, ring: string, x: number, z: number, y0: number, y1: number, r: number, rings: readonly number[], n = 10): void {
+  t.cylY(mt, x, z, y0, y1, r, n);
+  t.m.scope("bottom", () => t.m.cap(mt, ngon(n, r, 0, t.X(x), z), y0, false));
+  for (const y of rings) t.cylY(ring, x, z, y, y + 0.022, r + 0.008, n, false);
+}
+
+/** The feedwater pump on the right under the board's rise, its axis at x. */
+export function feedwaterPump(t: Steam, x: number, ring: string): void {
+  const z = 1.2;
+  const drum = (mt: string, x: number, z: number, y0: number, y1: number, r: number, rings: readonly number[]): void => ringedDrum(t, mt, ring, x, z, y0, y1, r, rings);
+  t.m.scope("feedwater pump", () => {
     drum("fitting", x, z, 1.62, 2.2, 0.155, [1.66, 2.12]);
     drum("fitting", x, z, 1.36, 1.62, 0.07, []);
     drum("fitting", x, z, 0.86, 1.36, 0.17, [0.92, 1.27]);
@@ -339,6 +351,47 @@ function below(t: Steam, v: D51Variant, k: Look): void {
     pipe(t, "pipe", [[x + 0.3, 1.2, 1.2], [x + 0.55, 1.35, 1.2], [x + 0.7, 1.62, 1.18], [x + 1.6, 1.68, 1.15]], 0.06, 6);
     pipe(t, "pipe", [[x + 0.1, 2.2, 1.1], [x + 0.15, 2.36, 1.0], [x + 0.6, 2.5, 0.9]], 0.035, 5);
   });
+}
+
+/** Side s under the board: the reservoir, the cooler pipes, what hangs between the pump and the cab's front at `end`, and the boxes on the board unless `boxes` is false. */
+export function underBoard(t: Steam, s: number, v: D51Variant, end: number, boxes = true): void {
+  const m = t.m;
+  const std = v === "standard";
+  m.scope("air reservoirs", () => {
+    turned(t, "black", [[5.52, 0.1], [5.56, 0.19], [7.2, 0.19], [7.24, 0.1]], s * 1.06, 1.68, 10);
+  });
+  m.scope("cooler pipes", () => {
+    const z = s * 1.325;
+    const mt = std ? "rail" : "pipe";
+    const [a, b] = [2.5, 7.0];
+    for (const [i, y] of [1.82, 1.735, 1.65].entries()) pipe(t, i ? "pipe" : mt, [[a, y, z], [b, y, z]], 0.02, 5);
+    pipe(t, "pipe", [[a, 1.82, z], [a - 0.05, 1.78, z], [a, 1.735, z]], 0.02, 5);
+    pipe(t, "pipe", [[b, 1.735, z], [b + 0.05, 1.69, z], [b, 1.65, z]], 0.02, 5);
+    for (const x of [3.4, 6.2]) t.sideBox("fitting", s, x, x + 0.03, 1.62, RB - 0.05, 1.3, 1.345);
+  });
+  m.scope("firebox fittings", () => {
+    // what hangs between the pump and the cab: the ash pan's lever, tanks, the injector and its pipes
+    t.cylY("fitting", 9.32, s * 1.12, 1.35, 1.9, 0.1, 8);
+    t.sideBox("fitting", s, 9.55, 9.95, 1.62, 1.9, 1.0, 1.28);
+    turned(t, "fitting", [[10.05, 0.07], [10.1, 0.11], [10.45, 0.11], [10.5, 0.07]], s * 1.18, 1.42, 8);
+    pipe(t, "bright", [[9.1, 1.24, s * 1.1], [9.9, 1.32, s * 1.12], [10.15, 1.42, s * 1.16]], 0.035, 5);
+    pipe(t, "pipe", [[10.45, 1.42, s * 1.18], [10.75, 1.4, s * 1.2], [10.9, 1.2, s * 1.2], [11.0, 0.72, s * 1.15], [11.5, 0.6, s * 1.1]], 0.045, 5);
+    pipe(t, "pipe", [[9.32, 1.4, s * 1.12], [9.36, 1.16, s * 1.12], [9.75, 1.08, s * 1.12]], 0.03, 5);
+    pipe(t, "pipe", [[8.95, 1.78, s * 1.22], [end, 1.78, s * 1.22]], 0.03, 5);
+    // the boxes on the board ahead of the cab
+    if (!boxes) return;
+    if (std) { t.sideBox("black", s, 10.42, 10.8, RB, RB + 0.42, 1.02, 1.32); t.sideBox("fitting", s, 9.25, 9.6, RB, RB + 0.24, 0.98, 1.24); }
+    else t.sideBox("black", s, 9.95, 10.3, RB, RB + 0.2, 1.0, 1.26);
+  });
+}
+
+/** The pumps, tanks, pipes and ash-pan gear under the board. */
+function below(t: Steam, v: D51Variant, k: Look): void {
+  const m = t.m;
+  const h = k.hump;
+  const ring = v === "standard" ? "brass" : "seam";
+  const drum = (mt: string, x: number, z: number, y0: number, y1: number, r: number, rings: readonly number[], n = 10): void => ringedDrum(t, mt, ring, x, z, y0, y1, r, rings, n);
+  feedwaterPump(t, h[1] + 0.2, ring);
   m.scope("air compressor", () => {
     for (const x of [h[1] + 0.2, h[1] + 0.6]) {
       drum("fitting", x, -1.18, 1.68, 2.24, 0.175, [1.72, 2.15]);
@@ -348,33 +401,7 @@ function below(t: Steam, v: D51Variant, k: Look): void {
     t.box("fitting", h[1] + 0.05, h[1] + 0.75, 1.552, 1.604, -1.34, -1.0);
     pipe(t, "pipe", [[h[1] + 0.8, 1.3, -1.2], [h[1] + 1.0, 1.3, -1.2], [h[1] + 1.1, 1.0, -1.15], [h[1] + 1.1, 0.72, -1.1]], 0.04, 6);
   });
-  for (const s of [-1, 1]) {
-    m.scope("air reservoirs", () => {
-      turned(t, "black", [[5.52, 0.1], [5.56, 0.19], [7.2, 0.19], [7.24, 0.1]], s * 1.06, 1.68, 10);
-    });
-    m.scope("cooler pipes", () => {
-      const z = s * 1.325;
-      const mt = std ? "rail" : "pipe";
-      const [a, b] = [2.5, 7.0];
-      for (const [i, y] of [1.82, 1.735, 1.65].entries()) pipe(t, i ? "pipe" : mt, [[a, y, z], [b, y, z]], 0.02, 5);
-      pipe(t, "pipe", [[a, 1.82, z], [a - 0.05, 1.78, z], [a, 1.735, z]], 0.02, 5);
-      pipe(t, "pipe", [[b, 1.735, z], [b + 0.05, 1.69, z], [b, 1.65, z]], 0.02, 5);
-      for (const x of [3.4, 6.2]) t.sideBox("fitting", s, x, x + 0.03, 1.62, RB - 0.05, 1.3, 1.345);
-    });
-    m.scope("firebox fittings", () => {
-      // what hangs between the pump and the cab: the ash pan's lever, tanks, the injector and its pipes
-      t.cylY("fitting", 9.32, s * 1.12, 1.35, 1.9, 0.1, 8);
-      t.sideBox("fitting", s, 9.55, 9.95, 1.62, 1.9, 1.0, 1.28);
-      turned(t, "fitting", [[10.05, 0.07], [10.1, 0.11], [10.45, 0.11], [10.5, 0.07]], s * 1.18, 1.42, 8);
-      pipe(t, "bright", [[9.1, 1.24, s * 1.1], [9.9, 1.32, s * 1.12], [10.15, 1.42, s * 1.16]], 0.035, 5);
-      pipe(t, "pipe", [[10.45, 1.42, s * 1.18], [10.75, 1.4, s * 1.2], [10.9, 1.2, s * 1.2], [11.0, 0.72, s * 1.15], [11.5, 0.6, s * 1.1]], 0.045, 5);
-      pipe(t, "pipe", [[9.32, 1.4, s * 1.12], [9.36, 1.16, s * 1.12], [9.75, 1.08, s * 1.12]], 0.03, 5);
-      pipe(t, "pipe", [[8.95, 1.78, s * 1.22], [k.cab.x0, 1.78, s * 1.22]], 0.03, 5);
-      // the boxes on the board ahead of the cab
-      if (std) { t.sideBox("black", s, 10.42, 10.8, RB, RB + 0.42, 1.02, 1.32); t.sideBox("fitting", s, 9.25, 9.6, RB, RB + 0.24, 0.98, 1.24); }
-      else t.sideBox("black", s, 9.95, 10.3, RB, RB + 0.2, 1.0, 1.26);
-    });
-  }
+  for (const s of [-1, 1]) underBoard(t, s, v, k.cab.x0);
 }
 
 /** The cab's window frames, its round panes ahead, the open back, steps and white handrails. */

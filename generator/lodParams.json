@@ -2361,6 +2361,9 @@
   "proc-vehicle-toyota-coaster": [
     "colour"
   ],
+  "proc-vehicle-tra-dt650": [
+    "unit"
+  ],
   "proc-vehicle-tupolev-tu104": [
     "livery"
   ],
