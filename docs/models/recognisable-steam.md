@@ -1,10 +1,37 @@
 # Recognisable steam locomotives
 
-**Covers** - what makes each redrawn Czechoslovak and British steam locomotive, and Taiwan's DT650, recognisable: the features of its front, sides, rear and roof taken from its photographs, the measurements behind them, and what is simplified.
-**Code** - `generator/steamLocos.ts`, `generator/worldSteamLocos.ts`, `test/face-*.test.ts`, each design's own module (named in its section)
+**Covers** - what makes each redrawn Czechoslovak and British steam locomotive, Taiwan's DT650 and the Alishan Shay recognisable: the features of its front, sides, rear and roof taken from its photographs, the measurements behind them, and what is simplified.
+**Code** - `generator/steamLocos.ts`, `generator/worldSteamLocos.ts`, `generator/alishanShay*.ts`, `test/face-*.test.ts`, each design's own module (named in its section)
 **See also** - [recognisable-trains.md](recognisable-trains.md) (the other rail vehicles and the form of a section), [steam-locomotives.md](steam-locomotives.md), [world-steam.md](world-steam.md)
 
 One section a model, by id, at most about 25 lines each.
+
+## alishan-shay
+
+The Alishan Forest Railway's 28-ton Shay No. 25 (Lima, 1914) as it runs from Chiayi since 2006: `generator/alishanShay.ts`,
+`alishanShayGear.ts` (trucks, drive, clip), `alishanShayParts.ts` (measures, paints, plates). References in
+`assets/alishan-shay/`, tests in `test/face-alishan-shay.test.ts`.
+
+- **Measured** by solving the cameras of five photographs of No. 25 together over the Lima wheelbases (1.27 m a truck, 7.417 m
+  over all) and the 762 mm rails; most points agree to 5 px of 1,280, the worst to 15 px. Beam to beam 8.46 m, beam 2.0 m wide, chimney top 2.94 m.
+- **Front**: a flat riveted beam with a handrail bent over it, a link-and-pin pocket on a riveted plate, chains, a wooden footboard
+  low over the rails, the brake hose with a red cock. The smokebox stands 0.2 m left of the middle, with the round red number plate
+  in three white rings on its door and a small round lamp over it; a tall funnel chimney, behind it a drum across the boiler with
+  pipes down from both ends, then two domes. The air reservoir lies beside the boiler on the right.
+- **Right side**: air pump, three vertical cylinders under a sheet-iron shelter over a crankcase with three arches, red big ends
+  and levers, copper pipes and brass boxes; the line shaft with universal joints and square slip shafts, pinion covers and bevel
+  ring gears on the wheels. The cab side ends above the engine; the front windows' outer two are hinged up.
+- **Left side**: a riveted girder over outside-framed trucks with coil springs, the lubricator, no machinery at all.
+- **Rear**: a plain riveted tank with round corners and the bunker cut to a gable on its back. No photograph shows No. 25 from
+  behind: this end is drawn from its sister No. 31.
+- **Two trucks, one vehicle**: Lima's class B; the tank stands on the engine's own frame, so there is no `unit` parameter.
+- **Gauge**: 762 mm drawn on the game's one track, as the OBB 1099. The tyres stand at |z| 0.70 to 0.81, and ring gears, line shaft
+  and engine move out with them: the shaft to 0.97 m (0.69 on the real engine), the crankcase to 1.21 m.
+- **Clip**: one turn of the crankshaft, by distance ([animation.md](animation.md), "The Alishan Shay's geared drive").
+- **Derived or estimated**: the gearing 38 to 14 (2.71) comes from the Lima catalogue's tractive effort; power 110 kW and top speed
+  20 km/h are estimates, no source states them. The weight is 28 short tons.
+- **Simplified**: the link motion is still (its eccentrics turn), the pinion covers stand 0.1 m nearer their axles than measured, so that the
+  pinions mesh; in a curve the slip shafts stay with the body and part a little from the trucks' joints.
 
 ## br-9f
 
