@@ -1,6 +1,6 @@
 # Recognisable steam locomotives
 
-**Covers** - what makes each redrawn Czechoslovak and British steam locomotive recognisable: the features of its front, sides, rear and roof taken from its photographs, the measurements behind them, and what is simplified.
+**Covers** - what makes each redrawn Czechoslovak and British steam locomotive, and Taiwan's DT650, recognisable: the features of its front, sides, rear and roof taken from its photographs, the measurements behind them, and what is simplified.
 **Code** - `generator/steamLocos.ts`, `generator/worldSteamLocos.ts`, `test/face-*.test.ts`, each design's own module (named in its section)
 **See also** - [recognisable-trains.md](recognisable-trains.md) (the other rail vehicles and the form of a section), [steam-locomotives.md](steam-locomotives.md), [world-steam.md](world-steam.md)
 
@@ -224,3 +224,11 @@ photograph exists: measured on a side drawing and three photographs that are nam
 - **Assumed**: the tender's rear fittings (no photograph), shades of the colours (text and vlakosimdb only), red wheels
   (sisters of class 387.0). **Simplified**: 3.05 m wide and 4.66 m high for the game's gauge (really about 3.3 and
   4.75 m); rivets are left out; the inside cylinder is not drawn.
+
+## proc-vehicle-tra-dt650
+
+Taiwan's D51 as DT668, `generator/traDt650*.ts` (references in `assets/tra-dt650/`; tests in `test/face-tra-dt650.test.ts`);
+the whole description is "The DT650" in [jnr-locos.md](jnr-locos.md). At a glance beside the JNR D51: a red "DT 668" plate
+over a door held by six clamps, two red lamps under it, a barred pilot, unpierced deflectors edged white, white tyres,
+an open cab with a mesh gable, and coal sides standing high along nearly the whole tender. The
+cab roof is cut short at the 12.4 m unit's end.

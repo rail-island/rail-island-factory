@@ -1,7 +1,7 @@
-# JNR locomotives and the Blue Train
+# JNR locomotives, the Blue Train and the DT650
 
-**Covers** - the JNR C62 and D51 steam locomotives (`proc-vehicle-jnr-c62`, `proc-vehicle-jnr-d51`), the EF66 electric (`proc-vehicle-jnr-ef66`), the DD51 diesel (`proc-vehicle-jnr-dd51`) and the 24-series Blue Train coach (`proc-vehicle-blue-train-24`): their kits, variants, deviations and tests.
-**Code** - `generator/jpLocos.ts` (`JNR_LOCOS`), `generator/jnrD51.ts`, `generator/jnrD51Parts.ts`, `generator/jnrD51Tender.ts` (the D51), `generator/jnrC62*.ts` (the C62), `generator/jnrDd51.ts` (the DD51), `generator/steamLoco.ts`, `generator/carbodyKit.ts`, `generator/seriesCab.ts`, `generator/usHoodKit.ts`, `generator/usTransit.ts`, `test/jpLocos.test.ts`, `test/face-jnr-d51.test.ts`, `test/face-jnr-c62.test.ts`, `assets/jnr-c62/`, `assets/jnr-d51/`, `assets/jnr-ef66/`, `assets/jnr-dd51/`, `assets/blue-train-24/`
+**Covers** - the JNR C62 and D51 steam locomotives (`proc-vehicle-jnr-c62`, `proc-vehicle-jnr-d51`), the EF66 electric (`proc-vehicle-jnr-ef66`), the DD51 diesel (`proc-vehicle-jnr-dd51`) and the 24-series Blue Train coach (`proc-vehicle-blue-train-24`), and Taiwan's D51, the TRA DT650 (`proc-vehicle-tra-dt650`): their kits, variants, deviations and tests.
+**Code** - `generator/jpLocos.ts` (`JNR_LOCOS`), `generator/jnrD51.ts`, `generator/jnrD51Parts.ts`, `generator/jnrD51Tender.ts` (the D51), `generator/traDt650.ts` (`TRA_STEAM`), `generator/traDt650Engine.ts`, `generator/traDt650Parts.ts`, `generator/traDt650Tender.ts` (the DT650), `generator/jnrC62*.ts` (the C62), `generator/jnrDd51.ts` (the DD51), `generator/steamLoco.ts`, `generator/carbodyKit.ts`, `generator/seriesCab.ts`, `generator/usHoodKit.ts`, `generator/usTransit.ts`, `test/jpLocos.test.ts`, `test/face-jnr-d51.test.ts`, `test/face-tra-dt650.test.ts`, `test/face-jnr-c62.test.ts`, `assets/jnr-c62/`, `assets/jnr-d51/`, `assets/tra-dt650/`, `assets/jnr-ef66/`, `assets/jnr-dd51/`, `assets/blue-train-24/`
 **See also** - [jp-emus.md](jp-emus.md), [us-steam.md](us-steam.md), [us-diesels.md](us-diesels.md), [steam-locomotives.md](steam-locomotives.md)
 
 ## The designs
@@ -10,6 +10,7 @@
 |---|---|---|---|---|
 | `proc-vehicle-jnr-c62` | JNR C62 | `unit` | 13.1 m + tender 8.375 m | C62 2: 4-6-4 (2C2), three 1,750 mm Boxpok drivers, the swallow deflectors, the six-axle 10-22 tender |
 | `proc-vehicle-jnr-d51` | JNR D51 | `unit`, `variant` (`standard`, `namekuji`) | 12.4 m + tender 7.33 m | 2-8-2, four 1,400 mm Boxpok drivers; the standard's feedwater heater and dome casing, the namekuji's long casing |
+| `proc-vehicle-tra-dt650` | TRA DT650 | `unit` | 12.4 m + tender 7.33 m | DT668 of Changhua, Taiwan: the D51's frame and boiler with its own front, deflectors, cab and tender |
 | `proc-vehicle-jnr-ef66` | JNR EF66 | `livery` (`jnr`, `jrFreight`) | 18.2 m | Bo-Bo-Bo, the visored cab face at both ends, two diamond pantographs (the rear raised) |
 | `proc-vehicle-jnr-dd51` | JNR DD51 | `livery` (`jnr`, `hokutosei`) | 18.0 m | the centre cab taller than the hoods, B-2-B: three bogies; DD51 842 / DD51 1093 |
 | `proc-vehicle-blue-train-24` | Blue Train 24 series | `unit` (`sleeper`, `dining`) | 20.8 m | the OHaNe 25 sleeper (berth and corridor sides differ) or OShi 24 diner, two stainless lines |
@@ -65,6 +66,25 @@ measurements). `jnrD51.ts` holds the body, `jnrD51Parts.ts` the paints, motion a
   closed behind its panes; both types pull D51 200's tender, each with
   its own number and paint. The distant model has a 120-triangle budget
   (`lodTriangles: 200`) so that the casing, which tells the types apart, survives as a dome block (`d51Lod`).
+
+## The DT650
+
+Taiwan's D51: DT668, the engine Changhua roundhouse keeps in steam. It shares `jnrD51.ts`'s frame, motion, boiler barrel,
+board and pipes (their functions take the differences as parameters; the D51's own output is unchanged), measured in three
+solved cameras (`assets/tra-dt650/SOURCES.md`). What tells it from D51 200:
+
+- **Front** - six clamps round the smokebox door, two long hinge straps on the engine's left, a black handwheel, the red
+  plate "DT 668"; a small headlamp in a broad black rim under a hood, before a plain black heater with rounded ends; two red
+  lamps on the box under the smokebox; a barred pilot leaning out to a point; a brake hose with red ends to the middle.
+- **Deflectors** - unpierced, edged white all round, each with a yellow warning label.
+- **Sides** - white tyres, red flutes in the rods, copper bands, three sand pipes fanning out from the dome casing each
+  side; the lubricator on the right board, the two-stage compressor and the open reach rod on the left; the leaf spring
+  of the trailing truck; brass whistle and safety valves.
+- **Cab** - one window a side in a wooden sash, the plate under it; open behind: half-height sheets, a mesh gable with a label.
+- **Tender** (`traDt650Tender.ts`) - coal sides 0.6 m high running nearly to the rear, a rolled foot and rounded corners over
+  a deep channel sill, a ribbed cover at each front corner, long leaf springs, red tail discs, the lamp on the white line.
+- **Deviations** - the engine keeps 12.4 m, so the cab roof ends there (the real one reaches about 13.1 m, over the
+  tender); no crew or cab fittings beyond the back plate; the distant model has the D51's 120-triangle budget.
 
 ## The EF66
 
@@ -127,6 +147,6 @@ measurements) and the published figures: body 17.1 m (18.2 m over couplers), 2.8
 
 ## Checking
 
-`test/face-jnr-d51.test.ts` holds the D51's features to its photographs. `pnpm exec vitest run test/jpLocos.test.ts` (ids and tractions; every combination inside the
+`test/face-jnr-d51.test.ts` holds the D51's features to its photographs, `test/face-tra-dt650.test.ts` the DT650's. `pnpm exec vitest run test/jpLocos.test.ts` (ids and tractions; every combination inside the
 UIC gauge, in budget, without coplanar faces; the steam engines' drivers, the D51's driver pitch, 19.73 m length and its casing per type; the C62's Boxpok drivers, six-axle tender and 21.475 m;
 the EF66 and DD51 on three bogies, the EF66's raised pantograph, bogie centres and body length; the Blue Train's cars).
