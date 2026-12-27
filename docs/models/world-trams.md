@@ -1,7 +1,7 @@
 # World trams
 
 **Covers** - the 101 trams from around the world on the dimension-driven world tram kit: rigid cars on bogies or a single truck, two- and three-section articulated cars on Jacobs bogies, multi-articulated low-floor cars on floating modules, the ULF's portals, the rubber-tyred Translohr, double-deckers with a covered or open top deck, open cross-bench cars, the steam and cable trams; the kit's `WorldTramSpec`, its front library, shapes and extras, the collectors, the doors, the distant model, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/worldTramKit.ts`, `generator/worldTramShapes.ts`, `generator/worldTramsEurope.ts`, `generator/tramEurotram.ts`, `generator/tramPortoEurotram.ts`, `generator/tramLisbonArticulado.ts`, `generator/tramCobra.ts`, `generator/worldTramsWorld.ts`, `generator/worldTrams.ts`, `generator/tramKit.ts` (`Tram`, `articulate`, the pantographs), `generator/csdCoachParts.ts` (volumes, windows, doors), `generator/lodTrams.ts` (`volumeShell`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `test/worldTrams.test.ts`, `test/worldFleet.test.ts`, `test/doorsSuite.ts`, `test/pantographs.test.ts`
+**Code** - `generator/worldTramKit.ts`, `generator/worldTramShapes.ts`, `generator/worldTramsEurope.ts`, `generator/tatraT2r.ts`, `generator/tramEurotram.ts`, `generator/tramPortoEurotram.ts`, `generator/tramLisbonArticulado.ts`, `generator/tramCobra.ts`, `generator/worldTramsWorld.ts`, `generator/worldTrams.ts`, `generator/tramKit.ts` (`Tram`, `articulate`, the pantographs), `generator/csdCoachParts.ts` (volumes, windows, doors), `generator/lodTrams.ts` (`volumeShell`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `test/worldTrams.test.ts`, `test/worldFleet.test.ts`, `test/doorsSuite.ts`, `test/pantographs.test.ts`
 **See also** - [trams.md](trams.md) (the vlakosimdb trams the kit builds on), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [vehicle-rig.md](vehicle-rig.md), [doors.md](doors.md), [interiors.md](interiors.md), [loading-gauge.md](loading-gauge.md), [animation.md](animation.md) (liftable mechanisms, collector heights), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md)
 
 ## The designs
@@ -120,6 +120,7 @@ standing room); exterior triangles at the defaults.
 | `veh-dubai-citadis` | Dubai Tram | 7 | 44 x 2.65 x 3.3 | modern, 2 cabs | BBBB | none | 1435 | 2014 / 300 | 15,502 | - |
 | `veh-porto-eurotram` | Porto Eurotram | 7 | 35 x 2.65 x 3.42 | own, 2 cabs | BBBB | arm | 1435 | 2002 / 216 | 31,392 | - |
 | `veh-lisbon-articulado` | Lisbon Articulado | 3 | 24.02 x 2.4 x 3.2 | own | BBB | arm | 900 | 1995 / 155 | 13,144 | - |
+| `veh-tatra-t2r` | Tatra T2R | 1 | 14 x 2.5 x 3.05 | own | BB | diamond | 1000 | 1976 / 100 | 9,388 | livery: liberec, liberec90, brno |
 
 Every parameter value title is in the 14 languages (`text/`): the city liveries with their own
 names in other languages (Prague, Munich, The Hague, ...) are translated, the others and every
@@ -177,7 +178,7 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
     ahead of the raked screen, its corners leaning in, the lamps in a black band at its foot;
   - `veh-strasbourg-eurotram`, `veh-porto-eurotram` (its cabs are all face, windows and all: a faced
     section with no door or window of its own needs only 0.1 m of body behind the face), `veh-zurich-cobra`,
-    `veh-lisbon-articulado`, `veh-tatra-k2`, `veh-pcc-streamliner`, `veh-siemens-combino`, `veh-siemens-ulf`, `veh-blackpool-balloon` and
+    `veh-lisbon-articulado`, `veh-tatra-k2`, `veh-tatra-t2r`, `veh-pcc-streamliner`, `veh-siemens-combino`, `veh-siemens-ulf`, `veh-blackpool-balloon` and
     `veh-hong-kong-tram`: curved faces (below), the last two over both decks.
   Each carries its route and fleet number as photographed where the font allows (Combino "8" and 325, Citadis "1", Eurotram "C" and 1004, ULF "J" and 25, Cobra "3" and
   3082, K2 1123 in gold, PCC 1711, Balloon 717, Hong Kong 120).
