@@ -268,6 +268,7 @@
     "proc-vehicle-db-ice2": 176,
     "proc-vehicle-db-ice3": 161,
     "proc-vehicle-db-ice4": 162,
+    "proc-vehicle-db-silberling": 912,
     "proc-vehicle-db-v200": 174,
     "proc-vehicle-db-vt98": 167,
     "proc-vehicle-dekotora": 432,
@@ -2661,6 +2662,26 @@
       "proc-vehicle-db-ice4?unit=middleCar": {
         "id": 5930,
         "size": 8
+      },
+      "proc-vehicle-db-silberling?": {
+        "id": 385,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-db-silberling?livery=oceanBlue&unit=karlsruher": {
+        "id": 397,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-db-silberling?unit=abn": {
+        "id": 389,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-db-silberling?unit=hasenkasten": {
+        "id": 393,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-db-v200?": {
         "id": 6196,

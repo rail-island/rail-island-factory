@@ -143,6 +143,7 @@ import { DE_UNITS } from "./deUnits.ts";
 import { DE_LOCOS } from "./deLocos.ts";
 import { WORLD_STEAM_DESIGNS } from "./worldSteamLocos.ts";
 import { WORLD_COACHES } from "./worldCoaches.ts";
+import { DB_SILBERLING } from "./deSilberling.ts";
 import { FR_UNITS } from "./frUnits.ts";
 import { FR_LOCOS } from "./frLocos.ts";
 import { NL_UNITS } from "./nlUnits.ts";
@@ -327,6 +328,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: DE_LOCOS, source: "deLocos.ts", meta: "vehicles" },
   { designs: WORLD_STEAM_DESIGNS, source: "worldSteamLocos.ts", meta: "vehicles" },
   { designs: WORLD_COACHES, source: "worldCoaches.ts", meta: "vehicles" },
+  { designs: [DB_SILBERLING], source: "deSilberling.ts", meta: "vehicles" },
   { designs: FR_UNITS, source: "frUnits.ts", meta: "vehicles" },
   { designs: FR_LOCOS, source: "frLocos.ts", meta: "vehicles" },
   { designs: NL_UNITS, source: "nlUnits.ts", meta: "vehicles" },

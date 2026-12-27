@@ -94,6 +94,11 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
     source: "DB Avmz 54 seats, Bpmz about 72 seats (Wikipedia)",
     variants: [{ params: { unit: "bpmz" }, seats: 72 }],
   },
+  "proc-vehicle-db-silberling": {
+    seats: 96,
+    source: "n-Wagen: 96 seats second class, 2 x 24 second and 30 first in the mixed coach, 64 in the driving trailers (de.wikipedia, n-Wagen)",
+    variants: [{ params: { unit: "abn" }, seats: 78 }, { params: { unit: "hasenkasten" }, seats: 64 }, { params: { unit: "karlsruher" }, seats: 64 }],
+  },
   "proc-vehicle-dr-sbahn-berlin": {
     seats: 126,
     source: "DR double-deck coach: about 126 seats, driving trailer about 110 (approx.)",

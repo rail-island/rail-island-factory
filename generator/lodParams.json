@@ -1082,6 +1082,10 @@
     "cars",
     "livery"
   ],
+  "proc-vehicle-db-silberling": [
+    "unit",
+    "livery"
+  ],
   "proc-vehicle-db-v200": [
     "livery"
   ],

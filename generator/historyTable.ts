@@ -566,6 +566,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-db-e10": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the blunt front with rounded panes and three round lamps, slatted ventilators on both sides, and a real roof, foot and bogies." },
   ],
+  "proc-vehicle-db-silberling": [
+    { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Silberling, the silver commuter coach once seen all over Germany." },
+  ],
   "proc-vehicle-db-ic-coach": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with a dark grey end wall between white corners, rubber gangway tubes, square buffers, each type's own windows, doors and steps, and real MD 36 bogies." },
   ],

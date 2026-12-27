@@ -198,6 +198,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `dr-52` | DR 52 | train RAIL | 1942 | 0 PASS | 66 / 34 | 2 | with tender |
 | `kpev-p8` | Prussian P 8 | train RAIL | 1906 | 0 PASS | 62 / 27 | 3 | with tender |
 | `db-ic-coach` | DB Intercity coach | train RAIL | 1971 | 54 PASS | 48 / 12 | 4 | - |
+| `db-silberling` | DB Silberling coach | train RAIL | 1959 | 96 PASS | 56 / 17 | 4 | - |
 | `sncf-tgv-m` | TGV M | train ELRL | 2025 | 0 PASS | 181 / 88 | 3 | 8 cars |
 | `sncf-z20500` | SNCF Z 20500 | train ELRL | 1988 | 140 PASS | 101 / 47 | 3 | 4 cars |
 | `ratp-mi09` | RER MI 09 | train ELRL | 2011 | 87 PASS | 85 / 40 | 2 | 5 cars |
