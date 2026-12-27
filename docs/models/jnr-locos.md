@@ -1,7 +1,7 @@
 # JNR locomotives and the Blue Train
 
-**Covers** - the JNR C62 and D51 steam locomotives (`proc-vehicle-jnr-c62`, `proc-vehicle-jnr-d51`), the EF66 electric (`proc-vehicle-jnr-ef66`), the DD51 diesel (`proc-vehicle-jnr-dd51`) and the 24-series Blue Train coach (`proc-vehicle-blue-train-24`): their kits, variants, deviations and tests.
-**Code** - `generator/jpLocos.ts` (`JNR_LOCOS`), `generator/jnrD51.ts`, `generator/jnrD51Parts.ts`, `generator/jnrD51Tender.ts` (the D51), `generator/jnrC62*.ts` (the C62), `generator/jnrDd51.ts` (the DD51), `generator/steamLoco.ts`, `generator/carbodyKit.ts`, `generator/seriesCab.ts`, `generator/usHoodKit.ts`, `generator/usTransit.ts`, `test/jpLocos.test.ts`, `test/face-jnr-d51.test.ts`, `test/face-jnr-c62.test.ts`, `assets/jnr-c62/`, `assets/jnr-d51/`, `assets/jnr-ef66/`, `assets/jnr-dd51/`, `assets/blue-train-24/`
+**Covers** - the JNR C62, D51 and C57 steam locomotives (`proc-vehicle-jnr-c62`, `proc-vehicle-jnr-d51`, `proc-vehicle-jnr-c57`), the EF66 electric (`proc-vehicle-jnr-ef66`), the DD51 diesel (`proc-vehicle-jnr-dd51`) and the 24-series Blue Train coach (`proc-vehicle-blue-train-24`): their kits, variants, deviations and tests.
+**Code** - `generator/jpLocos.ts` (`JNR_LOCOS`), `generator/jnrD51.ts`, `generator/jnrD51Parts.ts`, `generator/jnrD51Tender.ts` (the D51), `generator/jnrC62*.ts` (the C62), `generator/jnrC57*.ts` (the C57), `generator/jnrDd51.ts` (the DD51), `generator/steamLoco.ts`, `generator/carbodyKit.ts`, `generator/seriesCab.ts`, `generator/usHoodKit.ts`, `generator/usTransit.ts`, `test/jpLocos.test.ts`, `test/face-jnr-d51.test.ts`, `test/face-jnr-c62.test.ts`, `test/face-jnr-c57.test.ts`, `assets/jnr-c62/`, `assets/jnr-c57/`, `assets/jnr-d51/`, `assets/jnr-ef66/`, `assets/jnr-dd51/`, `assets/blue-train-24/`
 **See also** - [jp-emus.md](jp-emus.md), [us-steam.md](us-steam.md), [us-diesels.md](us-diesels.md), [steam-locomotives.md](steam-locomotives.md)
 
 ## The designs
@@ -10,6 +10,7 @@
 |---|---|---|---|---|
 | `proc-vehicle-jnr-c62` | JNR C62 | `unit` | 13.1 m + tender 8.375 m | C62 2: 4-6-4 (2C2), three 1,750 mm Boxpok drivers, the swallow deflectors, the six-axle 10-22 tender |
 | `proc-vehicle-jnr-d51` | JNR D51 | `unit`, `variant` (`standard`, `namekuji`) | 12.4 m + tender 7.33 m | 2-8-2, four 1,400 mm Boxpok drivers; the standard's feedwater heater and dome casing, the namekuji's long casing |
+| `proc-vehicle-jnr-c57` | JNR C57 | `unit`, `engine` (`c180`, `c1`) | 13.1 m + tender 7.18 m | 4-6-2, three 1,750 mm Boxpok drivers, the slim boiler, the 12-17 tender |
 | `proc-vehicle-jnr-ef66` | JNR EF66 | `livery` (`jnr`, `jrFreight`) | 18.2 m | Bo-Bo-Bo, the visored cab face at both ends, two diamond pantographs (the rear raised) |
 | `proc-vehicle-jnr-dd51` | JNR DD51 | `livery` (`jnr`, `hokutosei`) | 18.0 m | the centre cab taller than the hoods, B-2-B: three bogies; DD51 842 / DD51 1093 |
 | `proc-vehicle-blue-train-24` | Blue Train 24 series | `unit` (`sleeper`, `dining`) | 20.8 m | the OHaNe 25 sleeper (berth and corridor sides differ) or OShi 24 diner, two stainless lines |
@@ -27,6 +28,7 @@ on the factory's standard-gauge wheelsets, inside the UIC gauge.
   axles where the model keeps its six.
 - **D51** - a `LocoSpec` on the steam kit with its tender (`unit`), its body drawn by its own modules;
   `variant` picks the standard engine or the early "namekuji" (slug) casing ("The D51" below).
+- **C57** - a `LocoSpec` like the D51, with its tender (`unit`); `engine` picks C57 180 or C57 1 ("The C57" below).
 - **EF66** - a square-ended carbody with a cab face (seriesCab.ts) at both ends; see "The EF66".
 - **DD51** - its own builder (`jnrDd51.ts`); see the DD51 entry below.
 - **Blue Train** - the car builder's shell, doors, bellows, couplers and TR217 bogies, with the
@@ -65,6 +67,23 @@ measurements). `jnrD51.ts` holds the body, `jnrD51Parts.ts` the paints, motion a
   closed behind its panes; both types pull D51 200's tender, each with
   its own number and paint. The distant model has a 120-triangle budget
   (`lodTriangles: 200`) so that the casing, which tells the types apart, survives as a dome block (`d51Lod`).
+
+## The C57
+
+Drawn from C57 180 through one solved camera, its right side and front after five other engines
+(`assets/jnr-c57/SOURCES.md`). `jnrC57.ts` holds the body, `jnrC57Parts.ts` the measures, paints, cylinder blocks and
+leading truck, `jnrC57Tender.ts` the 12-17 tender. It shares the D51's cast rods (`castRods`), trailing truck, lamps, plates
+and the tender's trucks and rear end; `shifted` sets those at the C57's own places.
+
+- **Body** - a slim boiler (1.6 m over the cladding) whose smokebox edge is rolled over, one casing over sand box and
+  steam dome sloping off at the rear, the tall lipped chimney, the feedwater heater's drum in brass straps on the
+  front deck under the apron, deflectors with a framed opening low at the rear, the roof carried back to the tender.
+- **Board** - white-edged from the beam up the slope to 2.07 m, broken off for the pump (feedwater on the right,
+  compressor on the left) that stands up through it.
+- **`c180`** (C57 180, the Ban'etsu line's) has black plates and copper pipes, **`c1`** (C57 1, the Yamaguchi line's)
+  red plates, white corner posts and dark pipes.
+- **Deviations** - no head mark, snow plough or second lamp; both engines share one body and tender; the drivers have
+  eight equal openings and no drawn counterweight difference; lengths along the engine are known to about 0.15 m.
 
 ## The EF66
 
@@ -127,6 +146,6 @@ measurements) and the published figures: body 17.1 m (18.2 m over couplers), 2.8
 
 ## Checking
 
-`test/face-jnr-d51.test.ts` holds the D51's features to its photographs. `pnpm exec vitest run test/jpLocos.test.ts` (ids and tractions; every combination inside the
+`test/face-jnr-d51.test.ts` and `test/face-jnr-c57.test.ts` hold the D51's and the C57's features to their photographs. `pnpm exec vitest run test/jpLocos.test.ts` (ids and tractions; every combination inside the
 UIC gauge, in budget, without coplanar faces; the steam engines' drivers, the D51's driver pitch, 19.73 m length and its casing per type; the C62's Boxpok drivers, six-axle tender and 21.475 m;
 the EF66 and DD51 on three bogies, the EF66's raised pantograph, bogie centres and body length; the Blue Train's cars).

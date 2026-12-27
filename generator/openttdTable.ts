@@ -406,6 +406,10 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     presets: presets({ unit: "tender" }, { variant: "namekuji" }),
     formations: [formation("with tender", {}, { unit: "tender" }), formation("Namekuji with tender", { variant: "namekuji" }, { unit: "tender", variant: "namekuji" })],
   }),
+  "proc-vehicle-jnr-c57": loco(RAIL, {
+    presets: presets({ unit: "tender" }, { engine: "c1" }),
+    formations: [formation("with tender", {}, { unit: "tender" }), formation("C57 1 with tender", { engine: "c1" }, { unit: "tender", engine: "c1" })],
+  }),
   "proc-vehicle-jnr-ef66": loco(ELRL, { presets: presets({ livery: "jrFreight" }) }),
   "proc-vehicle-jnr-dd51": loco(RAIL, { presets: presets({ livery: "hokutosei" }) }),
   "proc-vehicle-blue-train-24": pax(34, RAIL, { variants: [at({ unit: "dining" }, { capacity: 24 })], presets: presets({ unit: "dining" }) }),
