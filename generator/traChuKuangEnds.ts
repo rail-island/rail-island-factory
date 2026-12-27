@@ -77,8 +77,8 @@ export function carEnd(m: MeshBuilder, e: number, o: EndLook): void {
     for (const k of [-1, 1]) {
       // the wall runs down past the hem at both corners and either side of the gangway
       const slope: Vec3[] = [[X(0.003), 1.21, Z(k * 1.25)], [X(0.003), 1.21, Z(k * 1.452)], [X(0.003), o.post, Z(k * 1.452)], [X(0.003), o.post, Z(k * 1.33)]];
-      m.slab("orange", slope, [-e * 0.05, 0, 0]);
-      m.slab("orange", [[X(0.003), 1.2, Z(k * 0.4)], [X(0.003), 1.2, Z(k * 0.72)], [X(0.003), 1.06, Z(k * 0.6)], [X(0.003), 1.06, Z(k * 0.4)]], [-e * 0.05, 0, 0]);
+      m.slab("orange", slope, [-e * 0.04, 0, 0]);
+      m.slab("orange", [[X(0.003), 1.2, Z(k * 0.4)], [X(0.003), 1.2, Z(k * 0.72)], [X(0.003), 1.06, Z(k * 0.6)], [X(0.003), 1.06, Z(k * 0.4)]], [-e * 0.04, 0, 0]);
       blockX(m, "caseGrey", X(0.004), X(0.05), 1.27, 1.33, Z(k * 1.36) - 0.03, Z(k * 1.36) + 0.03);
     }
   });
