@@ -6,9 +6,9 @@ import { LOCALES, TRANSLATED_LOCALES, exportedText, localizedText, readVerbatim,
 const text = exportedText();
 
 describe("exported text", () => {
-  it("covers the game's 14 languages, English first", () => {
+  it("covers the game's 15 languages, English first", () => {
     expect(LOCALES[0]).toBe("en");
-    expect([...LOCALES].sort()).toEqual(["cs", "de", "en", "es", "fr", "hu", "it", "ja", "ko", "nl", "pl", "pt", "sk", "zh"]);
+    expect([...LOCALES].sort()).toEqual(["cs", "de", "en", "es", "fr", "hu", "it", "ja", "ko", "nl", "pl", "pt", "sk", "zh", "zh-TW"]);
   });
 
   it("gives every exported key a non-empty English text", () => {

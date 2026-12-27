@@ -122,7 +122,7 @@ standing room); exterior triangles at the defaults.
 | `veh-lisbon-articulado` | Lisbon Articulado | 3 | 24.02 x 2.4 x 3.2 | own | BBB | arm | 900 | 1995 / 155 | 13,144 | - |
 | `veh-tatra-t2r` | Tatra T2R | 1 | 14 x 2.5 x 3.05 | own | BB | diamond | 1000 | 1976 / 100 | 9,388 | livery: liberec, liberec90, brno |
 
-Every parameter value title is in the 14 languages (`text/`): the city liveries with their own
+Every parameter value title is in the 15 languages (`text/`): the city liveries with their own
 names in other languages (Prague, Munich, The Hague, ...) are translated, the others and every
 type designation are verbatim (`text/verbatim.json`); the generic titles (Steam
 Tram, Hong Kong Tram, ...) are translated.

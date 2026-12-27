@@ -30,6 +30,6 @@ contact sheet.
 ## Translations
 
 A new or renamed model, parameter title or value is exported text: finish with the
-`translate-text` skill (`.agents/skills/translate-text/`), so all 14 languages are complete
+`translate-text` skill (`.agents/skills/translate-text/`), so all 15 languages are complete
 and `pnpm test` (test/text.test.ts) passes. A proper-noun title (a class designation, a
 brand) goes to `text/verbatim.json` instead of being translated.
