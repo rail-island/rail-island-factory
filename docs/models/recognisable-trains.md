@@ -690,6 +690,10 @@ Held by `test/face-tra-r20.test.ts` and `test/face-tra-r100.test.ts`; listed in 
 A flat blue front behind a brown gangway frame standing on its bellows, white bands turned down at it, twin lamps on the roof, a striped plough;
 bare steel with a blue belt and yellow door heads. Detail in [tra-emu500.md](tra-emu500.md), held by `test/face-tra-emu500.test.ts`.
 
+## TRA E200, E300, E400 (`tra-e200`)
+
+Held by `test/face-tra-e200.test.ts`; listed in [tra-e200.md](tra-e200.md#the-front).
+
 ## TRA EMU3000 (`tra-emu3000`)
 
 `generator/traEmu3000Nose.ts` and `traEmu3000Car.ts`, measured on nine photographs in `assets/tra-emu3000` (set 3011

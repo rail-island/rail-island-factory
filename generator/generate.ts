@@ -152,6 +152,7 @@ import { JNR_LOCOS } from "./jpLocos.ts";
 import { TRA_STEAM } from "./traDt650.ts";
 import { TRA_EMD } from "./traEmdDesigns.ts";
 import { TRA_CT270 } from "./traCt270.ts";
+import { TRA_E200_DESIGNS } from "./traE200.ts";
 import { ALISHAN_LOCOS } from "./alishanShay.ts";
 import { DE_UNITS } from "./deUnits.ts";
 import { DE_LOCOS } from "./deLocos.ts";
@@ -349,6 +350,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: TRA_STEAM, source: "traDt650.ts", meta: "vehicles" },
   { designs: TRA_EMD, source: "traEmdDesigns.ts", meta: "vehicles" },
   { designs: TRA_CT270, source: "traCt270.ts", meta: "vehicles" },
+  { designs: TRA_E200_DESIGNS, source: "traE200.ts", meta: "vehicles" },
   { designs: ALISHAN_LOCOS, source: "alishanShay.ts", meta: "vehicles" },
   { designs: DE_UNITS, source: "deUnits.ts", meta: "vehicles" },
   { designs: DE_LOCOS, source: "deLocos.ts", meta: "vehicles" },

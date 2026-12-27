@@ -71,6 +71,7 @@
 | [models/jnr-locos.md](models/jnr-locos.md) | the JNR C62 and D51 steam engines, the EF66 electric, the DD51 diesel, the Blue Train 24-series coach and Taiwan's DT650: kits, variants and tests |
 | [models/tra-temu1000.md](models/tra-temu1000.md) | Taiwan Railway's TEMU1000 Taroko: cars and trains, the measured nose, the stripe, roof, tilting bogies, what differs |
 | [models/jnr-locos.md](models/jnr-locos.md) | the JNR C62 and D51 steam engines, the EF66 electric, the DD51 diesel, the Blue Train 24-series coach and Taiwan's DT650 and CT270: kits, variants and tests |
+| [models/tra-e200.md](models/tra-e200.md) | Taiwan Railway's General Electric E200, E300 and E400: the three classes, the measured front and V, sides, roof, bogies, what differs |
 | [models/tra-temu2000.md](models/tra-temu2000.md) | Taiwan Railway's TEMU2000 Puyuma: cars and trains, the measured nose, the script and stripes, roof, bogies, what differs |
 | [models/tra-e1000.md](models/tra-e1000.md) | Taiwan Railway's push-pull Tze-Chiang: the E1000 power car and its coach, trains, the measured nose, paint, roof, bogies, what differs |
 | [models/tra-dr2700.md](models/tra-dr2700.md) | Taiwan Railway's DR2700 Kuang Hua railcar: motor car, trailer and train, the measured front, fluted sides, hump, underfloor, what differs |
