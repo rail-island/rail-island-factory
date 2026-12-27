@@ -60,6 +60,7 @@ how to add one.
 | `proc-vehicle-tra-dr2700` | TRA DR2700 | Taiwan's stainless diesel railcar of 1966 (`traDr2700.ts`): motor car, trailer, train of 2 or 3 cars. See [tra-dr2700.md](tra-dr2700.md) |
 | `proc-vehicle-tra-emu500` | TRA EMU500 | Taiwan Railway's stainless commuter train on the series kit (`traEmu500.ts`): end car, pantograph and middle car and a train of 3 - 4 cars. See [tra-emu500.md](tra-emu500.md) |
 | `proc-vehicle-tra-blue-coach` | TRA blue coach | Taiwan's blue coaches with opening windows, the Breezy Blue train (`traBlueCoach.ts`): `unit` TPK32200 or SPK32700. See [tra-blue-coach.md](tra-blue-coach.md) |
+| `proc-vehicle-tra-dr1000` | TRA DR1000 | Taiwan's single diesel railcar of the branch lines (`traDr1000.ts`), a cab at each end, one with the gangway hood. See [tra-dr1000.md](tra-dr1000.md) |
 | `proc-vehicle-tra-emu3000` | TRA EMU3000 | Taiwan Railway's limited express on the series kit (`traEmu3000.ts`): end, middle, pantograph and business car and a train of 3 - 8 cars, two strip colours. See [tra-emu3000.md](tra-emu3000.md) |
 | `proc-vehicle-jnr-c62`, `-jnr-d51`, `-jnr-ef66`, `-jnr-dd51`, `-blue-train-24` | JNR C62, D51, EF66, DD51, Blue Train 24 series | JNR locomotives and the Blue Train coach (`jpLocos.ts`). See [jnr-locos.md](jnr-locos.md) |
 | `proc-vehicle-tra-ct270` | TRA CT270 | Taiwan's C57, CT273 of Changhua: `unit` locomotive or tender; barred pilot, six door clamps, folded deflector tops, cooler pipes on both flanks. See [jnr-locos.md](jnr-locos.md) |

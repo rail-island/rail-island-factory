@@ -698,6 +698,10 @@ bare steel with a blue belt and yellow door heads. Detail in [tra-emu500.md](tra
 
 Held by `test/face-tra-e200.test.ts`; listed in [tra-e200.md](tra-e200.md#the-front).
 
+## TRA DR1000 (`tra-dr1000`)
+
+Held by `test/face-tra-dr1000.test.ts`; listed in [tra-dr1000.md](tra-dr1000.md#the-ends).
+
 ## TRA EMU3000 (`tra-emu3000`)
 
 `generator/traEmu3000Nose.ts` and `traEmu3000Car.ts`, measured on nine photographs in `assets/tra-emu3000` (set 3011
