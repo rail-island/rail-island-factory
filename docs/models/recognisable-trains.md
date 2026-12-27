@@ -681,6 +681,10 @@ Held by `test/face-tra-e1000.test.ts`; listed in [tra-e1000.md](tra-e1000.md#the
 
 Held by `test/face-tra-dr2700.test.ts`; listed in [tra-dr2700.md](tra-dr2700.md#the-front).
 
+## TRA Blue Coach (`tra-blue-coach`)
+
+Held by `test/face-tra-blue-coach.test.ts`; listed in [tra-blue-coach.md](tra-blue-coach.md#what-makes-them-recognisable).
+
 ## TRA R20 and R100 (`tra-r20`, `tra-r100`)
 
 Held by `test/face-tra-r20.test.ts` and `test/face-tra-r100.test.ts`; listed in [tra-emd.md](tra-emd.md#what-tells-them-apart).

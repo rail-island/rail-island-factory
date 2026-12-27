@@ -64,6 +64,11 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
     source: "CR 25T soft sleeper 36 berths, 25B hard seat 118 seats (Wikipedia)",
     variants: [{ params: { unit: "hardSeat" }, seats: 118 }],
   },
+  "proc-vehicle-tra-blue-coach": {
+    seats: 68,
+    source: "TRA 40TPK32200 68 seats, 35SPK32700 62 seats (Wikipedia zh)",
+    variants: [{ params: { unit: "spk32700" }, seats: 62 }],
+  },
   "proc-vehicle-cr-c70-wagon": {
     tonnes: 70, commodities: ["grain", "coal", "iron-ore", "stone", "sand"],
     source: "CR C70 open and P70 covered wagon: payload 70 t (Wikipedia)",

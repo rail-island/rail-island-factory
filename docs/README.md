@@ -72,6 +72,7 @@
 | [models/tra-temu2000.md](models/tra-temu2000.md) | Taiwan Railway's TEMU2000 Puyuma: cars and trains, the measured nose, the script and stripes, roof, bogies, what differs |
 | [models/tra-e1000.md](models/tra-e1000.md) | Taiwan Railway's push-pull Tze-Chiang: the E1000 power car and its coach, trains, the measured nose, paint, roof, bogies, what differs |
 | [models/tra-dr2700.md](models/tra-dr2700.md) | Taiwan Railway's DR2700 Kuang Hua railcar: motor car, trailer and train, the measured front, fluted sides, hump, underfloor, what differs |
+| [models/tra-blue-coach.md](models/tra-blue-coach.md) | Taiwan Railway's blue opening-window coaches, the Breezy Blue train: types 32200 and 32700, measures, bogies, colours, what differs |
 | [models/tra-emd.md](models/tra-emd.md) | Taiwan Railway's EMD diesels R20 and R100: what tells them apart, the shared frame, trucks and hood shell, measures, livery, what differs and tests |
 | [models/germany-trains.md](models/germany-trains.md) | the German designs of the eight-country plan: ICE 3, 4, T and 2, the S-Bahn 423, Desiro 642, RegioShuttle, railbus and Fliegender Hamburger, the 103, 101, 120, E 18, E 94, V 200 and 218, the 01, 52 and P 8, the Intercity coaches |
 | [models/austria-trains.md](models/austria-trains.md) | the Austrian designs: Railjet, Talent, Cityjet, 4020, Transalpin, 5047, Desiro, WESTbahn KISS, Himmelstreppe, CityShuttle double-deck coach, Nightjet; the 1116, 1144, 1142, 1110, 1189, 2016, 2043, 1099 and BBO 214 |
