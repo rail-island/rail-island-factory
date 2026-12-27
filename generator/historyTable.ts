@@ -568,6 +568,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-db-silberling": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Silberling, the silver commuter coach once seen all over Germany." },
+    { date: "2026-12-27", kind: "changed", by: "Claude Opus 5.6", prompt: "Offer the Silberling in mint green and in traffic red too." },
   ],
   "proc-vehicle-db-ic-coach": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with a dark grey end wall between white corners, rubber gangway tubes, square buffers, each type's own windows, doors and steps, and real MD 36 bogies." },

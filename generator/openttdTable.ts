@@ -1006,7 +1006,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   }),
   "proc-vehicle-db-silberling": pax(96, RAIL, {
     variants: [at({ unit: "abn" }, { capacity: 78 }), at({ unit: "hasenkasten" }, { capacity: 64 }), at({ unit: "karlsruher" }, { capacity: 64 })],
-    presets: presets({ unit: "abn" }, { unit: "hasenkasten" }, { unit: "karlsruher", livery: "oceanBlue" }),
+    presets: presets({ unit: "abn" }, { unit: "hasenkasten" }, { unit: "karlsruher", livery: "oceanBlue" }, { livery: "mint" }, { unit: "karlsruher", livery: "mint" }, { livery: "trafficRed" }, { unit: "karlsruher", livery: "trafficRed" }),
   }),
   "proc-vehicle-db-ic-coach": pax(54, RAIL, { variants: [at({ unit: "bpmz" }, { capacity: 72 })], presets: presets({ unit: "bpmz" }, ...each("livery", "oceanBlue", "intercity")) }),
   // France (docs/models/france-trains.md)
