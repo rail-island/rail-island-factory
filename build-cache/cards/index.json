@@ -3,6 +3,7 @@
  "version": 1,
  "keys": {
   "proc-vehicle-adl-enviro400": "1:07c554eab1e635331853b32f7345cd07adcc9ccc3193b3f78596a312426cf115",
+  "proc-vehicle-alishan-shay": "1:68ff47efe46324fd20c291e57c3fcfac62dc17e523d55a67d4d161d0d7bb6c4b",
   "proc-vehicle-alstom-citadis": "1:393f456c8583f00590f6d4056eaa36342d6fb52faaff1b416b9062e7a3cc6f81",
   "proc-vehicle-american-440": "1:325f45f1d5dc8b279aac6d312591e1c31b0cc5f4c481f332be9f0d224239daf9",
   "proc-vehicle-american-truck": "1:3d0df6331f582cbdd7863844d8a7a05af0ce4d2bdef956124390ba6b94b36e36",
@@ -434,6 +435,10 @@
   "proc-vehicle-tedom-kronos-123": "1:3c3e57bb91c1706997e35f83fc1235ee25bcde2dbb4ab83feefbbd26f6f78b25",
   "proc-vehicle-tgv": "1:b2f90cf7845f3bbd7ca0f013b87d975011d9df5b65eddf0820d0df1b1fbdf1f1",
   "proc-vehicle-tgv-duplex": "1:b648cbd8c3f2395b0b3d410a636f15d34c6504261fb173ee623f6ce38e43e0eb",
+  "proc-vehicle-thsr-700t": "1:ab137c6faa5810f826425f828ad163e84e1c1ed7792ccf12a20616a9604f796e",
+  "proc-vehicle-tra-dt650": "1:6cc6082faabcfa0389161242407afbd322570256c663ccd7da94cbc4b326595d",
+  "proc-vehicle-tra-emu3000": "1:b09451ee84384147e893340a09f8ba092d62fab661a4ebdcf50d4d22e07c361c",
+  "proc-vehicle-tra-temu2000": "1:b702a73cac87418b06fb8e6ccd8f8d14f6df9ba84f9d974434bdb01bdca3a752",
   "proc-vehicle-ua-open-wagon": "1:09b29ba8f77cb77910201025860b62e98d6306f7c5fd6636748d84507e751990",
   "proc-vehicle-uic-z-coach": "1:26b674f23db5356deed07f646dcac8e54fcff0da241385c9ee9490b258b76c79",
   "proc-vehicle-up-big-boy": "1:d933067e72a08f0259b15fc403be4504b9a3429d7f96dc17fa77646d5d893262",
