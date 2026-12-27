@@ -80,7 +80,29 @@ describe("the EMU3000's cars", () => {
     expect(at.length).toBe(2);
     expect(at.reduce((l, s) => l + s[1] - s[0], 0)).toBeLessThan(10);
     const model = (livery: string): string => (DESIGNS.get(ID)!.build({ unit: "middleCar", livery }) as unknown as { palette: Record<string, MaterialSpec> }).palette.strip!.color;
-    expect(new Set(["red", "blue", "green", "yellow"].map(model)).size).toBe(4);
+    expect(new Set(["red", "blue"].map(model)).size).toBe(2);
+  });
+
+  it("keeps the short strip on the viewer's left from either side, and no strip near the cab", () => {
+    const strip = (unit: string, side: number): number[][] => { const xs = pointsOf(exterior({ unit }), "strip").filter((p) => p[2] * side > 0).map((p) => p[0]); return [xs.filter((x) => x > 0), xs.filter((x) => x < 0)]; };
+    const length = (xs: number[]): number => Math.max(...xs) - Math.min(...xs);
+    for (const unit of ["middleCar", "pantographCar", "businessClass"]) {
+      const [leftFront, leftRear] = strip(unit, -1), [rightFront, rightRear] = strip(unit, 1);
+      expect(length(leftRear!), unit).toBeGreaterThan(3 * length(leftFront!));
+      expect(length(rightFront!), unit).toBeGreaterThan(3 * length(rightRear!));
+    }
+    const [leftFront, leftRear] = strip("endCar", -1), [rightFront, rightRear] = strip("endCar", 1);
+    expect([leftFront!.length, rightFront!.length]).toEqual([0, 0]);
+    expect(length(leftRear!)).toBeGreaterThan(3 * length(rightRear!));
+  });
+
+  it("carries air conditioners 3.85 m long, two a car", () => {
+    for (const unit of ["endCar", "middleCar", "pantographCar", "businessClass"]) {
+      // the two units stand over 4.5 m apart, start to start
+      const xs = pointsOf(exterior({ unit }), "coolerSide").map((p) => p[0]).sort((a, b) => a - b);
+      const first = xs.filter((x) => x < xs[0]! + 4.5), second = xs.filter((x) => x >= xs[0]! + 4.5);
+      for (const u of [first, second]) expect(u[u.length - 1]! - u[0]!, unit).toBeCloseTo(3.85, 1);
+    }
   });
 
   it("carries a pantograph on the pantograph car alone, toward one end", () => {

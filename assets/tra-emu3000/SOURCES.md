@@ -19,6 +19,8 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-45em3013-in-south-shulin.jpg` | 45EM3013 in South Shulin.jpg | https://commons.wikimedia.org/wiki/File:45EM3013_in_South_Shulin.jpg | Kazehayashi | CC BY-SA 4.0 | car 6: twelve windows at a wider pitch, equipment |
 | `photo-50ep3012-in-shulin.jpg` | 50EP3012 in Shulin.jpg | https://commons.wikimedia.org/wiki/File:50EP3012_in_Shulin.jpg | Kazehayashi | CC BY-SA 4.0 | car 7: the other side of a pantograph car, lit displays |
 | `photo-45ed3012-in-shulin.jpg` | 45ED3012 in Shulin.jpg | https://commons.wikimedia.org/wiki/File:45ED3012_in_Shulin.jpg | Kazehayashi | CC BY-SA 4.0 | car 12: the other side of an end car, lit displays |
+| `photo-45em3351-at-xizhi.jpg` | TR EM3351 and Xizhi Junior High School one girl at Xizhi Station 20261005 T1735.jpg | https://commons.wikimedia.org/wiki/File:TR_EM3351_and_Xizhi_Junior_High_School_one_girl_at_Xizhi_Station_20261005_T1735.jpg | Solomon203 | CC BY-SA 4.0 | the right side almost square-on: the air conditioners' true length, the blue strip (changed: a bystander masked in grey) |
+| `photo-emu3000-series-emu.jpg` | EMU3000 Series EMU.jpg | https://commons.wikimedia.org/wiki/File:EMU3000_Series_EMU.jpg | Samson Ng . D201@EAL | CC BY-SA 4.0 | ED3031 by day: the face, the strips along a whole train |
 
 ## Published figures
 
@@ -27,5 +29,6 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
   6M6T, 24 motors of 190 kW, 130 km/h in service, 0.7 m/s2; pantographs on cars 3, 7 and 10; car 6 business class; seats
   40 / 52 / 38 / 52 / 52 / 30 / 26 / 52 / 52 / 52 / 52 / 40, 538 in all; car weights 36.7 to 40.3 t.
 - **History** - the same: Hitachi Kasado, 50 sets, 2021 to 2024, in service from 29 December 2021.
-- **Strip colours** - the zh article: red, blue, green and yellow; the green ones first seen on the 17th delivery (August 2022).
-  No photograph here shows the green or the yellow strip.
+- **Strip colours** - red and blue from the photographs. The zh article and the press also name green sets and four "special"
+  sets whose strip mixes four colours; no usable photograph of a wholly green set was found, so neither is drawn.
+- **Strip lengths** - from either side the short strip is on the viewer's left: 45EM3011 and 50EP3012, ED3101 and EM3351.

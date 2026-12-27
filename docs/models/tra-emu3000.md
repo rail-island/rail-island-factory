@@ -29,8 +29,8 @@ A short train keeps cars of the set in their order, with their own numbers: 3 ca
 1-2-3-6-12, 6 cars 1-2-3-5-6-12, 7 cars 1-2-3-4-5-6-12, 8 cars 1-2-3-4-5-6-7-12 (`MIDDLES`). The kit has one intermediate
 car, so each lone one is a series of its own with that car's layout (`seriesOf`, `inKit`).
 
-`livery` is the colour of the strips under the roof's edge: `red` (the first sets), `blue`, `green`, `yellow`. All keep the
-numbers of set 3011.
+`livery` is the colour of the strips under the roof's edge: `red` (the first sets) or `blue`. All keep the numbers
+of set 3011. From either side the short strip is on the viewer's left and the long one on the right (`strips`, `stripsRight`).
 
 ## The nose
 
@@ -48,10 +48,11 @@ published ones of each car.
 
 - The game's standard gauge in place of 1,067 mm; the bogie is the E259's (same wheelbase and axle boxes on arms).
 - Car 5 has no photograph: it is drawn as a motor car with less equipment. Car 7 is drawn as car 3.
-- Green and yellow strips follow the published description; blue and red are photographed. The other sets' numbers are not drawn.
+- The green sets and the four sets with a strip in four colours are not drawn: no usable photograph of a green set was found.
+- The distant model shows the left side's strips on both sides.
 - Both sides of a car carry the same fittings; the roof gear and underfloor equipment are simplified.
 
 ## Tests
 
 `test/face-tra-emu3000.test.ts`: the canopy and dome, the screen's taper, lamps, bumper, cab window, window counts, the cars'
-own equipment, strips by livery, and the trains' pantographs and order.
+own equipment, strips by livery and side, the air conditioners' length, and the trains' pantographs and order.

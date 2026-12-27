@@ -2,7 +2,7 @@
 // (shinkansen.ts): the nose of traEmu3000Nose.ts, the paint, roof and underfloor of traEmu3000Car.ts and the
 // bogie of jrE259Car.ts, measured on the photographs in assets/tra-emu3000/SOURCES.md. The set runs
 // 1 ED, 2 EM, 3 EP (pantograph), 4 EM, 5 ET, 6 EM business, 7 EP, 8 EM, 9 EM, 10 EP, 11 EM, 12 ED; its
-// strips under the roof's edge come in four colours. See docs/models/tra-emu3000.md.
+// strips under the roof's edge are red or blue. See docs/models/tra-emu3000.md.
 
 import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
@@ -13,7 +13,7 @@ import { c, NO_NOSE } from "./seriesHelpers.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
 import { BODY, drawEmu3000Nose, drawScreenNumber, JOIN } from "./traEmu3000Nose.ts";
 import { BOGIE, bogieBrackets, drawBogie } from "./jrE259Car.ts";
-import { CARS, carFittings, DOOR_Y, PANE_Y, PANTO, pantographGear, type Emu3000Car } from "./traEmu3000Car.ts";
+import { CARS, carFittings, DOOR_Y, drawPantograph, PANE_Y, PANTO, pantographGear, type Emu3000Car } from "./traEmu3000Car.ts";
 
 // Published figures (the Chinese Wikipedia article): 21.35 m end car and 20.30 m intermediate car, 2.91 m
 // wide, roof 3.49 m and the cab's dome 3.75 m above the rail, 24 motors of 190 kW in 12 cars.
@@ -35,16 +35,16 @@ const FACE: SeriesCabFace = {
 
 const pane = (color: string): MaterialSpec => ({ color, metallic: 0.3, roughness: 0.1, glass: true });
 const COMMON: Record<string, MaterialSpec> = {
-  white: c("#f1f2f2", 0.35), canopy: c("#242a34", 0.16), roofDark: c("#3b414d", 0.5), black: c("#14161a", 0.3),
-  glass: pane("#2b333e"), cabGlass: pane("#1f262e"), smallGlass: pane("#4a525d"), screenGlass: pane("#4d5f6d"), lampGlass: pane("#59636e"),
-  rim: c("#0d0e11", 0.35), gasket: c("#20242a", 0.5), well: c("#16191e", 0.45), groove: c("#4a4f58", 0.4), cut: c("#23262b", 0.6),
+  white: c("#fcfdfe", 0.35), canopy: c("#17181a", 0.16), roofDark: c("#3a3c40", 0.5), black: c("#14161a", 0.3),
+  glass: pane("#2a2f36"), cabGlass: pane("#2c3238"), smallGlass: pane("#4b5158"), screenGlass: pane("#6f7b82"), lampGlass: pane("#5d656c"),
+  rim: c("#0d0e11", 0.35), gasket: c("#20242a", 0.5), well: c("#0f1012", 0.45), groove: c("#4d4f53", 0.4), cut: c("#23262b", 0.6),
   seam: c("#3a3e44", 0.6), seamPale: c("#b4b8bb", 0.5), numberInk: c("#eceded", 0.4), emblem: c("#6b717b", 0.3),
   lampRing: c("#a4abb1", 0.25), lampHead: { color: "#f7f6ee", roughness: 0.2, lamp: { role: "head" } }, lampRed: { color: "#c4625f", roughness: 0.3, lamp: { role: "tail" } },
   wiperBlack: c("#0c0d0f", 0.6), grip: c("#83898d", 0.4), gripPale: c("#d5d8d9", 0.4), stepGrey: c("#84888b", 0.6),
   fairing: c("#1b1d20", 0.8), guardGrey: c("#787d81", 0.6), shield: c("#dcdcd4", 0.5),
   ink: c("#3a3d42", 0.5), inkPale: c("#8a8f94", 0.5), cockRed: c("#a03038", 0.5),
   display: c("#22262b", 0.3), displayRed: c("#ec4638", 0.4), displayWhite: c("#f3f1ea", 0.4),
-  coolerTop: c("#d3d6d8", 0.5), coolerSide: c("#dfe1e2", 0.45), coolerFoot: c("#6d737b", 0.6), grille: c("#50565d", 0.7), boxGrey: c("#a3aab1", 0.5),
+  coolerTop: c("#dfe2e4", 0.5), coolerSide: c("#e6e8ea", 0.45), coolerFoot: c("#6d737b", 0.6), grille: c("#50565d", 0.7), boxGrey: c("#a3aab1", 0.5),
   aerialGrey: c("#80868d", 0.55), breaker: c("#5e656e", 0.5), lead: c("#8e9399", 0.45), insulator: c("#a5a9ac", 0.4), pantograph: c("#5a6068", 0.5),
   under: c("#2b2e32", 0.85), caseDark: c("#3b3f45", 0.75), caseGrey: c("#858b91", 0.6), caseGreyLid: c("#949aa0", 0.55), casePale: c("#a0a7ae", 0.6), casePaleLid: c("#b1b7bd", 0.55),
   caseBar: c("#aab0b5", 0.55), slot: c("#24272b", 0.7), plateWhite: c("#dfe2e3", 0.5), plateYellow: c("#d9ad32", 0.5), tank: c("#a9afb3", 0.5),
@@ -60,7 +60,7 @@ const livery = (title: string, strip: string): ShinkansenLivery => ({
   lodSideFields: { end: CARS.ed.strips.map(farStrip), middle: CARS.em.strips.map(farStrip) },
 });
 const LIVERIES: Record<string, ShinkansenLivery> = {
-  red: livery("Red stripe", "#d4405a"), blue: livery("Blue stripe", "#86a9d6"), green: livery("Green stripe", "#3f9f74"), yellow: livery("Yellow stripe", "#e3b23c"),
+  red: livery("Red stripe", "#d4405a"), blue: livery("Blue stripe", "#85b4d0"),
 };
 
 type Span = [number, number];
@@ -106,7 +106,7 @@ const seriesOf = (lone: Place, wired: boolean): ShinkansenSeries => ({
   // the bogies 13.8 m apart
   endBogies: [4.3 - JOIN, 18.1 - JOIN], midBogies: [3.0, 16.8],
   bogieCentres: 13.8, wheelR: BOGIE.r, wheelbase: 2 * BOGIE.half, drawBogie, wholeSkirt: true,
-  pantographAt: PANTO, pantographSeat: C - 0.02, pantographCars: (n) => MIDDLES[n]!.map((p, i) => (p.car === "ep" ? i + 1 : 0)).filter((k) => k > 0), pantographFittings: pantographGear,
+  pantographAt: PANTO, pantographSeat: C - 0.02, pantographCars: (n) => MIDDLES[n]!.map((p, i) => (p.car === "ep" ? i + 1 : 0)).filter((k) => k > 0), pantographFittings: pantographGear, drawPantograph,
   traction: wired ? "electric" : "none",
   fittings: (m, b, X, at) => (at.end ? endFittings : fittingsOf(lone.car, lone.place, lone.digits))(m, b, X, at),
   liveries: LIVERIES,

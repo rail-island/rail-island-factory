@@ -146,11 +146,14 @@ function areaOf(p: readonly Pt[]): number {
 /** A convex polygon, counter-clockwise. */
 const wound = (p: readonly Pt[]): Pt[] => (areaOf(p) < 0 ? p.map((_, i) => p[p.length - 1 - i]!) : p.map((q) => q));
 
+/** Paint whose edges stay open: the thinnest lines, the emblem, the small lamps. */
+const THIN: ReadonlyArray<string> = ["cut", "groove", "lampRed", "emblem"];
 /**
  * Convex polygons laid `proud` on a skin, cut along its folds: measured from ahead as [z, y] (`ahead`,
- * z on side s; the other half's z negative) or from the side as [d, y].
+ * z on side s; the other half's z negative) or from the side as [d, y]. Their edges are closed down to the skin
+ * (but for THIN paint and lettering).
  */
-function lay(m: MeshBuilder, X: At, e: number, s: number, skin: readonly Tri[], mat: string, polys: ReadonlyArray<readonly Pt[]>, proud: number, ahead: boolean): void {
+function lay(m: MeshBuilder, X: At, e: number, s: number, skin: readonly Tri[], mat: string, polys: ReadonlyArray<readonly Pt[]>, proud: number, ahead: boolean, walls = !THIN.includes(mat)): void {
   for (const half of ahead ? [1, -1] : [1]) for (const t of skin) {
     const flat = t.p.map((p): Pt => (ahead ? [half * p[2], p[1]] : [p[0], p[1]]));
     const whole = areaOf(flat);
@@ -163,18 +166,30 @@ function lay(m: MeshBuilder, X: At, e: number, s: number, skin: readonly Tri[], 
       let q: Pt[] = wound(poly);
       for (let k = 0; k < 3 && q.length > 2; k++) q = clip(q, turned[k]!, turned[(k + 1) % 3]!);
       if (q.length < 3 || Math.abs(areaOf(q)) < 1e-6) continue;
-      const up = q.map((p): Vec3 => {
+      const at = (p: Pt, off: number): Vec3 => {
         const k1 = areaOf([flat[0]!, p, flat[2]!]) / whole, k2 = areaOf([flat[0]!, flat[1]!, p]) / whole, k0 = 1 - k1 - k2;
         const a = t.p[0]!, b = t.p[1]!, c = t.p[2]!;
         return [
-          X(a[0] * k0 + b[0] * k1 + c[0] * k2 + t.n[0] * proud),
-          a[1] * k0 + b[1] * k1 + c[1] * k2 + t.n[1] * proud,
-          s * half * (a[2] * k0 + b[2] * k1 + c[2] * k2 + t.n[2] * proud),
+          X(a[0] * k0 + b[0] * k1 + c[0] * k2 + t.n[0] * off),
+          a[1] * k0 + b[1] * k1 + c[1] * k2 + t.n[1] * off,
+          s * half * (a[2] * k0 + b[2] * k1 + c[2] * k2 + t.n[2] * off),
         ];
-      });
+      };
+      const up = q.map((p): Vec3 => at(p, proud));
       const pts: Vec3[] = [];
       for (let k = 1; k + 1 < up.length; k++) if (Math.abs(areaOf([q[0]!, q[k]!, q[k + 1]!])) > 1e-7) pts.push(up[0]!, up[k]!, up[k + 1]!);
       if (pts.length) m.facets(mat, pts, [-e * t.n[0], t.n[1], s * half * t.n[2]]);
+      if (!walls) continue;
+      for (let k = 0; k < q.length; k++) {
+        // an edge of the polygon itself, not one cut along the skin's folds
+        const a = q[k]!, b = q[(k + 1) % q.length]!;
+        if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 1e-5 || !poly.some((c, i) => { const f = poly[(i + 1) % poly.length]!, l = Math.hypot(f[0] - c[0], f[1] - c[1]) || 1; return Math.abs(areaOf([c, f, a])) < 1e-7 * l && Math.abs(areaOf([c, f, b])) < 1e-7 * l; })) continue;
+        const a1 = up[k]!, b1 = up[(k + 1) % q.length]!, a0 = at(a, 0), b0 = at(b, 0);
+        // outward: away from the polygon's middle
+        const sum = up.reduce((o: Vec3, v): Vec3 => [o[0] + v[0], o[1] + v[1], o[2] + v[2]], [0, 0, 0]), mid: Vec3 = [sum[0] / up.length, sum[1] / up.length, sum[2] / up.length];
+        const out: Vec3 = [(a1[0] + b1[0]) / 2 - mid[0], (a1[1] + b1[1]) / 2 - mid[1], (a1[2] + b1[2]) / 2 - mid[2]];
+        m.facets(mat, [a1, b1, b0, a1, b0, a0], out);
+      }
     }
   }
 }
@@ -251,7 +266,7 @@ function frontPaint(m: MeshBuilder, X: At, e: number): void {
   });
   m.scope("hood", () => {
     on("cut", strip(HOOD, 0.014), 0.005);
-    on("emblem", MONOGRAM.map((p) => p.map((q): Pt => [-q[0] * 0.135, 1.905 + q[1] * 0.105])), 0.005);
+    on("emblem", MONOGRAM.map((p) => p.map((q): Pt => [-q[0] * 0.135, 1.905 + q[1] * 0.105])), 0.004);
   });
   m.scope("wiper", () => {
     // on the canopy: the height and the place of a point [z, y] seen from ahead, z toward the viewer's left
@@ -360,7 +375,18 @@ function tail(m: MeshBuilder, X: At, e: number): void {
     const t = i / n, k = (1 + Math.cos(t * Math.PI)) / 2, r = Math.max(roofHeight(p[2]), 0);
     return [JOIN + (end - JOIN) * t, r + (p[1] - r) * k + 0.009 * (i === 0 ? 0 : 1), p[2]];
   }));
-  m.scope("tail", () => { for (const s of [1, -1]) put(m, X, e, "canopy", cells(grid), s); });
+  m.scope("tail", () => {
+    for (const s of [1, -1]) {
+      put(m, X, e, "canopy", cells(grid), s);
+      // its side and rear edges closed down to the coach's roof
+      const wall = (a: Vec3, b: Vec3, n: Vec3): void => {
+        const p = (v: Vec3, y: number): Vec3 => [X(v[0]), v[1] - y, s * v[2]];
+        m.facets("canopy", [p(a, 0), p(b, 0), p(b, 0.02), p(a, 0), p(b, 0.02), p(a, 0.02)], n);
+      };
+      for (let i = 0; i < n; i++) wall(grid[i]![ARCH.length - 1]!, grid[i + 1]![ARCH.length - 1]!, [0, 0.05, s]);
+      for (let j = 0; j + 1 < ARCH.length; j++) wall(grid[n]![j]!, grid[n]![j + 1]!, [-e, 0, 0]);
+    }
+  });
 }
 
 /** The nose from its tip over the join to the dome's tail on the coach's roof, X the place of d behind the tip. */
@@ -381,6 +407,6 @@ export function drawScreenNumber(m: MeshBuilder, X: At, number: string): void {
   const e = Math.sign(X(0) - X(1));
   m.scope("screen number", () => {
     const h = 0.075, w = 0.052, gap = 0.016, half = strokeWidth(number, w, gap) / 2;
-    lay(m, X, e, e, BLACK_SKIN, "numberInk", threes(strokeText(number, -half, 0, h, w, gap, false, 0.013).map(([u, v]): Pt => [0.57 - u, 3.0 + v + u * 0.12])), 0.013, true);
+    lay(m, X, e, e, BLACK_SKIN, "numberInk", threes(strokeText(number, -half, 0, h, w, gap, false, 0.013).map(([u, v]): Pt => [0.57 - u, 3.0 + v + u * 0.12])), 0.011, true, false);
   });
 }

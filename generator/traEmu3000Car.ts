@@ -11,7 +11,7 @@ import { edgeAt } from "./seriesCab.ts";
 import { strokeText, strokeWidth } from "./strokeFont.ts";
 import { block, side } from "./vehicleParts.ts";
 import { extrude } from "./dieselParts.ts";
-import { insulator } from "./czElectricKit.ts";
+import { singleArm } from "./czElectricKit.ts";
 import { BODY, HALF, JOIN, ROOF_EDGE, roofHeight } from "./traEmu3000Nose.ts";
 
 type At = (d: number) => number;
@@ -28,15 +28,17 @@ interface CarSpec {
   /** The small windows of the toilets, the side displays, the coloured strips. */
   small: readonly Pt[];
   displays: readonly Pt[];
+  /** The strips on the car's left side; `stripsRight` those on its right: from either side the short one is on the viewer's left. */
   strips: readonly Pt[];
+  stripsRight: readonly Pt[];
   /** The number's letters, its place, the TRA emblem's middle and the low hatches with their red stopcock squares. */
   letters: string;
   numberAt: number;
   emblem: number;
   hatches: readonly Pt[];
   squares: readonly number[];
-  /** On the roof: air conditioners, low boxes with their tops. */
-  coolers: readonly Pt[];
+  /** On the roof: the air conditioners' rear ends, low boxes with their tops. */
+  coolers: readonly number[];
   boxes: ReadonlyArray<readonly [number, number, number, number]>;
   /** Under the floor: cases (from, to, foot, panels, look) and round tanks. */
   cases: ReadonlyArray<readonly [number, number, number, number, Look]>;
@@ -47,17 +49,17 @@ const FRONT_DOOR: Pt = [2.6, 3.54], REAR_DOOR: Pt = [18.5, 19.42];
 
 const EM: CarSpec = {
   doors: [FRONT_DOOR, REAR_DOOR], windows: row(4.18, 1.028, 0.77, 13), small: [[0.48, 0.96]],
-  displays: [[4.13, 4.92], [16.5, 17.28]], strips: [[0, 1.64], [13.2, 19.8]],
+  displays: [[4.13, 4.92], [16.5, 17.28]], strips: [[0, 1.64], [13.2, 19.8]], stripsRight: [[0, 6.6], [18.16, 19.8]],
   letters: "45EM", numberAt: 10.05, emblem: 17.9, hatches: [[1.72, 2.2], [17.72, 18.14]], squares: [1.45, 17.36],
-  coolers: [[3.4, 8.45], [10.8, 16.15]], boxes: [[16.5, 18.5, 0.5, 0.12]],
+  coolers: [8.78, 16.67], boxes: [[16.95, 18.3, 0.5, 0.12]],
   cases: [[4.92, 6.55, 0.3, 2, "panel"], [7.6, 9.75, 0.46, 1, "pale"], [9.9, 10.62, 0.33, 1, "panel"], [10.72, 12.62, 0.3, 2, "louvre"], [13.1, 14.2, 0.34, 1, "louvre"]], tanks: [7.1],
 };
 export const CARS: Record<Emu3000Car, CarSpec> = {
   ed: {
     doors: [[4.92, 5.84], [17.58, 18.5]], windows: row(7.1, 1.013, 0.76, 10), small: [[20.05, 20.53]],
-    displays: [[7.06, 7.88], [16.17, 16.98]], strips: [[14.5, 20.95]],
+    displays: [[7.06, 7.88], [16.17, 16.98]], strips: [[14.5, 20.95]], stripsRight: [[19.31, 20.95]],
     letters: "45ED", numberAt: 11.8, emblem: 19.37, hatches: [[6.28, 6.78]], squares: [7.05],
-    coolers: [[6.4, 10.45], [14.1, 18.2]], boxes: [[5.3, 5.8, 0.3, 0.26], [18.55, 20.0, 0.5, 0.2]],
+    coolers: [10.5, 18.35], boxes: [[5.3, 5.8, 0.3, 0.26], [18.55, 20.0, 0.5, 0.2]],
     cases: [[7.4, 9.5, 0.33, 2, "panel"], [9.78, 11.44, 0.29, 2, "panel"], [11.64, 12.93, 0.41, 1, "pale"]], tanks: [14.7, 15.6],
   },
   em: EM,
@@ -65,14 +67,13 @@ export const CARS: Record<Emu3000Car, CarSpec> = {
   // the business car: twelve windows at a wider pitch before the 2+1 seats
   ms: {
     ...EM, windows: [...row(4.23, 1.099, 0.77, 11), [16.42, 17.19]], displays: [[4.2, 4.98], [14.12, 14.9]],
-    coolers: [[3.85, 8.7], [11.3, 16.4]],
     cases: [[4.92, 6.6, 0.3, 2, "panel"], [8.15, 9.69, 0.44, 1, "pale"], [9.93, 11.9, 0.3, 2, "louvre"], [12.0, 14.23, 0.32, 2, "louvre"]], tanks: [7.2],
   },
   // the pantograph car: the wide toilet pushes its door back from the end, the gear stands over it
   ep: {
     ...EM, doors: [[3.64, 4.56], REAR_DOOR], windows: row(5.21, 1.024, 0.79, 12), small: [[1.69, 2.17]],
     displays: [[5.18, 6.0], [16.5, 17.3]], letters: "45EP", hatches: [[2.72, 3.2], [17.72, 18.14]], squares: [2.45, 17.36],
-    coolers: [[6.45, 10.7], [12.25, 16.7]], boxes: [[10.95, 11.35, 0.28, 0.42], [17.0, 18.5, 0.5, 0.12]],
+    coolers: [10.8, 16.97], boxes: [[10.95, 11.35, 0.28, 0.42], [17.2, 18.5, 0.5, 0.12]],
     cases: [[4.98, 6.79, 0.3, 2, "panel"], [8.95, 10.32, 0.42, 1, "pale"], [10.75, 12.0, 0.5, 1, "panel"]], tanks: [7.4, 13.5],
   },
 };
@@ -90,7 +91,7 @@ const foldAt = (i: number): Pt => {
   const a = facing(Math.max(0, i - 1)), b = facing(Math.min(HALF.length - 2, i)), k = 1 + a[0] * b[0] + a[1] * b[1];
   return [(a[0] + b[0]) / k, (a[1] + b[1]) / k];
 };
-/** A convex polygon [d, y] painted on side s of the coach body, `proud` off it, cut where the side folds. */
+/** A convex polygon [d, y] painted on side s of the coach body, `proud` off it, cut where the side folds, its edges closed down to the side. */
 function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud: number): void {
   for (let i = 0; i + 1 < HALF.length; i++) {
     const y0 = HALF[i]![0], z0 = HALF[i]![1], y1 = HALF[i + 1]![0], z1 = HALF[i + 1]![1];
@@ -106,9 +107,9 @@ function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[
     }
     if (p.length < 3) continue;
     const n = facing(i), n0 = foldAt(i), n1 = foldAt(i + 1);
-    const at = (q: Pt): Vec3 => {
+    const at = (q: Pt, off: number = proud): Vec3 => {
       const k = (q[1] - y0) / (y1 - y0);
-      return [X(q[0]), q[1] + (n0[0] + (n1[0] - n0[0]) * k) * proud, s * (z0 + (z1 - z0) * k + (n0[1] + (n1[1] - n0[1]) * k) * proud)];
+      return [X(q[0]), q[1] + (n0[0] + (n1[0] - n0[0]) * k) * off, s * (z0 + (z1 - z0) * k + (n0[1] + (n1[1] - n0[1]) * k) * off)];
     };
     const pts: Vec3[] = [];
     for (let k = 1; k + 1 < p.length; k++) {
@@ -116,6 +117,15 @@ function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[
       if (Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) > 1e-7) pts.push(at(a), at(b), at(c));
     }
     if (pts.length) m.facets(mat, pts, [0, n[0], s * n[1]]);
+    if (proud <= 0) continue;
+    const mid: Pt = [p.reduce((t, q) => t + q[0], 0) / p.length, p.reduce((t, q) => t + q[1], 0) / p.length];
+    for (let k = 0; k < p.length; k++) {
+      const a = p[k]!, b = p[(k + 1) % p.length]!, flat = Math.abs(a[1] - b[1]) < 1e-9;
+      // not along a fold, where the paint runs on
+      if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 1e-6 || (flat && ((Math.abs(a[1] - y0) < 1e-9 && poly.some((q) => q[1] < y0 - 1e-9)) || (Math.abs(a[1] - y1) < 1e-9 && poly.some((q) => q[1] > y1 + 1e-9))))) continue;
+      const u = (a[0] + b[0]) / 2 - mid[0], v = (a[1] + b[1]) / 2 - mid[1];
+      m.facets(mat, [at(a), at(b), at(b, 0), at(a), at(b, 0), at(a, 0)], flat ? [0, v * n[1], -s * v * n[0]] : [X(u) - X(0), 0, 0]);
+    }
   }
 }
 const rect = (d0: number, d1: number, y0: number, y1: number): Pt[] => [[d0, y0], [d1, y0], [d1, y1], [d0, y1]];
@@ -176,7 +186,7 @@ function sidePaint(m: MeshBuilder, X: At, s: number, car: Emu3000Car, from: numb
     // the sides' white carried up the shoulder to the dark roof's edge, the strip on it
     const y = roofHeight(ROOF_EDGE);
     paint(m, X, s, "white", rect(from, length, BODY.S, y), 0.003);
-    for (const [a, b] of c.strips) paint(m, X, s, "strip", rect(a, Math.min(b, length), y - 0.089, y - 0.004), 0.007);
+    for (const [a, b] of s * Math.sign(X(0) - X(1)) < 0 ? c.strips : c.stripsRight) paint(m, X, s, "strip", rect(a, Math.min(b, length), y - 0.089, y - 0.004), 0.007);
   });
   m.scope("small windows", () => {
     for (const [a, b] of c.small) {
@@ -218,6 +228,11 @@ function sidePaint(m: MeshBuilder, X: At, s: number, car: Emu3000Car, from: numb
 // ---------------------------------------------------------------------------
 // roof
 
+/**
+ * The air conditioner's length, one unit in every car: 45EM3351, taken almost square-on, shows 3.8 m. The oblique photographs of
+ * 45EM3011 and 45EM3013 show the unit's flat end face beside its side as well, which makes it look up to 5.4 m long.
+ */
+const COOLER = 3.85;
 /** A plan rectangle between two places along the car, w half wide. */
 const plan = (a: number, b: number, w: number): Ring => [[a, w], [b, w], [b, -w], [a, -w]];
 
@@ -225,27 +240,31 @@ function roof(m: MeshBuilder, X: At, car: Emu3000Car): void {
   const c = CARS[car], C = BODY.C, e = Math.sign(X(0) - X(1));
   const span = (d0: number, d1: number): Pt => [Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1))];
   m.scope("air conditioners", () => {
-    for (const [d0, d1] of c.coolers) {
-      const [a, b] = span(d0, d1), w = 0.98, base = roofHeight(w) - 0.05;
+    for (const d1 of c.coolers) {
+      const d0 = d1 - COOLER, [a, b] = span(d0, d1), w = 0.98, base = roofHeight(w) - 0.05;
       m.scope("unit", () => {
-        // a skirt on the roof, then the pale cover: a long slope ahead, a short one behind, its sides leaning in
-        m.prism("coolerFoot", plan(a + 0.06, b - 0.06, w - 0.03), base, C + 0.07, false);
-        const long = 0.75, short = 0.28, i0 = e > 0 ? short : long, i1 = e > 0 ? long : short;
-        m.prism("coolerSide", plan(a, b, w), C + 0.05, C + 0.13, false);
-        m.cap("coolerSide", plan(a, b, w), C + 0.05, false);
-        m.loft("coolerSide", plan(a, b, w), C + 0.13, plan(a + i0, b - i1, 0.8), C + 0.42, false);
-        m.cap("coolerTop", plan(a + i0, b - i1, 0.8), C + 0.42);
+        // a skirt on the roof, then the pale cover: both ends flat with their corners cut and leaning in, the sides leaning in too
+        m.prism("coolerFoot", plan(a + 0.4, b - 0.4, w - 0.03), base, C + 0.07, false);
+        const ring = (tip: number, tipW: number, corner: number, rear: number, hw: number): Ring => {
+          const r: Array<[number, number]> = [[X(d1 - rear), hw], [X(d0 + corner), hw], [X(d0 + tip), tipW], [X(d0 + tip), -tipW], [X(d0 + corner), -hw], [X(d1 - rear), -hw]];
+          return e > 0 ? r : r.map((_, i) => r[r.length - 1 - i]!);
+        };
+        const low = ring(0, 0.88, 0.1, 0, w), high = ring(0.24, 0.72, 0.32, 0.2, 0.8);
+        m.prism("coolerSide", low, C + 0.05, C + 0.13, false);
+        m.cap("coolerSide", low, C + 0.05, false);
+        m.loft("coolerSide", low, C + 0.13, high, C + 0.42, false);
+        m.cap("coolerTop", high, C + 0.42);
         // the joint between its front cover and the machine, the grille by its rear end
         for (const s of [1, -1]) {
           const on = (u0: number, u1: number, v0: number, v1: number, mat: string, out: number): void => {
             const at = (u: number, v: number): Vec3 => [X(u), C + 0.13 + 0.29 * v + out * 0.5, s * (w - 0.18 * v + out)];
             m.facets(mat, [at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v0), at(u1, v1), at(u0, v1)], [0, 0.18, s * 0.29]);
           };
-          on(d0 + 1.75, d0 + 1.775, 0.02, 0.98, "seam", 0.004);
-          on(d1 - 1.45, d1 - 0.42, 0.3, 0.88, "grille", 0.004);
-          for (let k = 0; k < 7; k++) on(d1 - 1.4 + k * 0.142, d1 - 1.33 + k * 0.142, 0.36, 0.82, "seamPale", 0.008);
+          on(d0 + 0.72, d0 + 0.745, 0.02, 0.98, "seam", 0.004);
+          on(d1 - 1.45, d1 - 0.3, 0.3, 0.88, "grille", 0.004);
+          for (let k = 0; k < 7; k++) on(d1 - 1.4 + k * 0.155, d1 - 1.325 + k * 0.155, 0.36, 0.82, "seamPale", 0.008);
         }
-        for (const d of [d0 + 1.6, d1 - 0.35]) for (const s of [1, -1]) { const p = span(d - 0.08, d + 0.08); block(m, "aerialGrey", p[0], p[1], C - 0.1, C + 0.03, ...side(s, 0.93, 1.04)); }
+        for (const d of [d0 + 0.67, d1 - 0.35]) for (const s of [1, -1]) { const p = span(d - 0.08, d + 0.08); block(m, "aerialGrey", p[0], p[1], C - 0.1, C + 0.03, ...side(s, 0.93, 1.04)); }
       });
     }
   });
@@ -258,6 +277,23 @@ function roof(m: MeshBuilder, X: At, car: Emu3000Car): void {
   });
 }
 
+/** A post insulator from y0 to y1, its sheds closed below. */
+function post(m: MeshBuilder, x: number, z: number, y0: number, y1: number): void {
+  m.prism("insulator", ngon(8, 0.045, 0, x, z), y0, y1 - 0.02, false);
+  for (const f of [0.25, 0.5, 0.75]) {
+    const r = ngon(8, 0.075, Math.PI / 8, x, z), y = y0 + (y1 - y0) * f;
+    m.cap("insulator", r, y - 0.015, false);
+    m.prism("insulator", r, y - 0.015, y + 0.015);
+  }
+  m.cap("steel", ngon(8, 0.05, 0, x, z), y1 - 0.02, false);
+  m.prism("steel", ngon(8, 0.05, 0, x, z), y1 - 0.02, y1);
+}
+/** The single-arm pantograph on four such posts. */
+export function drawPantograph(m: MeshBuilder, x: number, roofY: number, raised: boolean): void {
+  const baseY = roofY + 0.25;
+  m.scope("insulators", () => { for (const dx of [-0.5, 0.5]) for (const z of [-0.45, 0.45]) post(m, x + dx, z, roofY - 0.08, baseY); });
+  singleArm(m, { xc: x, roofY, baseY, h: 1, raised, ownInsulators: true });
+}
 /** The pantograph car's high-voltage gear: x the pantograph's centre, its front end toward f. */
 export function pantographGear(m: MeshBuilder, x: number, C: number): void {
   // measured from the body's front end, the pantograph's centre at PANTO
@@ -266,9 +302,9 @@ export function pantographGear(m: MeshBuilder, x: number, C: number): void {
   const cable = (a: Vec3, b: Vec3): void => m.rod("lead", a, b, 0.018, 5);
   m.scope("gear", () => {
     plinth(0.12, 0.72, 0.42, 0.13);
-    insulator(m, X(0.36), 0, C + 0.12, C + 0.55);
+    post(m, X(0.36), 0, C + 0.12, C + 0.55);
     plinth(0.86, 1.3, 0.5, 0.08);
-    insulator(m, X(0.98), 0.25, C + 0.07, C + 0.42); insulator(m, X(1.18), -0.25, C + 0.07, C + 0.42);
+    post(m, X(0.98), 0.25, C + 0.07, C + 0.42); post(m, X(1.18), -0.25, C + 0.07, C + 0.42);
     // the vacuum breaker on its base, the arrester behind it
     plinth(1.36, 1.95, 0.6, 0.08);
     for (const z of [0.2, -0.2]) m.prism("breaker", ngon(10, 0.15, 0, X(1.66), z), C + 0.07, C + 0.36);
