@@ -97,7 +97,7 @@ function series(face: SeriesCabFace, rebuilt: boolean): ShinkansenSeries {
     bodyStep: 4,
     // one bogie under each cab, one under each joint; a lone car keeps its own axle of it
     jacobs: true, bogieCentres: 10.4, wheelR: WHEEL_R, wheelbase: WHEELBASE.joint, endBogies: [CAB_BOGIE - JOIN, 0], wholeSkirt: true,
-    drawBogie: (m, x) => cabBogie(m, x), drawJacobsBogie: jointBogie, drawLoneAxle: loneAxle,
+    drawBogie: (m, x) => cabBogie(m, x), drawJacobsBogie: (m, x) => jointBogie(m, x), drawLoneAxle: (m, x, k) => loneAxle(m, x, k),
     // fed from the conductor rail: no pantograph
     metro: true,
     // no gangways between the cars: every car a closed box, windows in its inner end walls

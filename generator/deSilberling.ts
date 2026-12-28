@@ -51,6 +51,8 @@ const SEAM = 3.1;
 /** The window row, and the rail of the drop light over its middle. */
 const ROW: Pt = [1.99, 3.0];
 const RAIL = 2.51;
+/** A side window in its place, its glass and, unless it is fixed, the height of its rail. */
+interface SideWindow { w: Pt; glass: string; rail?: number }
 /** The Karlsruhe cab's skin reaches this far behind its tip (its roof less), and the tip stands this far behind the buffers. */
 const CAB = 3.25;
 const CAB_ROOF = 2.4;
@@ -583,7 +585,7 @@ export function silberling(unit: Unit, livery: Livery): MeshBuilder {
     name: "body", section: icOutline(FOOT), plan: [[FULL, HALF], [far, HALF]], bands: bandsOf(livery),
     openings: [1, -1].flatMap((s) => y.doors.map((d) => coach.doorOpening(s, boxOf(d.at), 0.014))),
   };
-  const windows = [...y.windows.map((w) => ({ w, glass: "glass", rail: RAIL })), ...y.frosted.map((w) => ({ w, glass: "frosted", rail: RAIL })), ...(y.fixed ?? []).map((w) => ({ w, glass: "glass", rail: undefined }))].sort((a, b) => a.w[0] - b.w[0]);
+  const windows = [...y.windows.map((w): SideWindow => ({ w, glass: "glass", rail: RAIL })), ...y.frosted.map((w): SideWindow => ({ w, glass: "frosted", rail: RAIL })), ...(y.fixed ?? []).map((w): SideWindow => ({ w, glass: "glass" }))].sort((a, b) => a.w[0] - b.w[0]);
   m.scope("body", () => {
     coach.volume(body);
     // the roof apart, so the doorways do not cut it; the end shells carry its hoods

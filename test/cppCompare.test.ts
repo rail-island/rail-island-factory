@@ -62,6 +62,22 @@ const REGRESSIONS = [
   "proc-vehicle-western-star-4900",
   // its depth cache is kept from build to build
   "proc-vehicle-cr-crh380am",
+  // did not transpile: Object.create, a Record typed by its literal's number keys, module-level destructuring
+  // beside other declarations, a chained flatMap, a tuple or a number tested for absence past the end
+  "proc-vehicle-jnr-c57",
+  "proc-vehicle-solaris-urbino-iv",
+  "proc-vehicle-tra-dr2700",
+  "proc-vehicle-lms-coronation",
+  "proc-vehicle-tra-emu500",
+  "proc-vehicle-tra-emu900",
+  "proc-vehicle-nyc-hudson-j1",
+  "proc-vehicle-db-silberling",
+  // transpiled but did not compile: a class's getters destructured, a function with an optional last
+  // parameter given as a field's value
+  "proc-vehicle-hha-dt3",
+  "proc-preview-metro-station-tiled-hall",
+  // crashed: a table read with a key cast to one of its names
+  "proc-preview-metro-station-vaulted-hall",
 ];
 
 it.skipIf(!hasCompiler)("builds the designs that once differed in C++ exactly as in TypeScript", async () => {

@@ -196,7 +196,7 @@ function skin(m: MeshBuilder, X: At, e: number): void {
   });
   m.scope("plane", () => { for (const s of [1, -1]) plane(m, X, e, "blue", [[0, BODY.B], ...rings[0]!].map((p): Pt => [s * p[0]!, p[1]!]), 0); });
   m.scope("white bands", () => {
-    const z = (y: number): number => rings[0]!.reduce((t, p, i) => { const q = rings[0]![i + 1]; return q && y >= p[1] && y <= q[1] && q[1] > p[1] ? p[0] + ((q[0] - p[0]) * (y - p[1])) / (q[1] - p[1]) : t; }, 0);
+    const z = (y: number): number => rings[0]!.reduce((t, p, i) => { if (i + 1 >= rings[0]!.length) return t; const q = rings[0]![i + 1]!; return y >= p[1] && y <= q[1] && q[1] > p[1] ? p[0] + ((q[0] - p[0]) * (y - p[1])) / (q[1] - p[1]) : t; }, 0);
     for (const s of [1, -1]) {
       const at = (poly: readonly Pt[]): void => plane(m, X, e, "white", poly.map((p): Pt => [s * p[0], p[1]]), 0.004);
       const [b0, b1] = WHITE[0]!, [l0, l1] = WHITE[1]!, [t0, t1] = WHITE[2]!;

@@ -143,7 +143,7 @@ function truck(t: Steam, b: { x0: number; x1: number; y: number }): void {
   for (const s of [-1, 1]) {
     t.sideBox("truck", s, b.x0 + 0.05, last + 0.6, 0.86, 1.05, 0.92, 1.1);
     for (let i = 2; i < PT_AXLES.length; i++) {
-      const x = PT_AXLES[i]!, next = PT_AXLES[i + 1] ?? last + 1.1;
+      const x = PT_AXLES[i]!, next = i + 1 < PT_AXLES.length ? PT_AXLES[i + 1]! : last + 1.1;
       box(s, x);
       // the pedestal between this axle and the next, narrow at its foot; the slanted brake hanger over it
       const c = (x + next) / 2, w = (next - x) / 2 - 0.19;

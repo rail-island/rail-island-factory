@@ -142,6 +142,12 @@ A tuple value is never undefined. The factory compiles without `noUncheckedIndex
   included. A local read from an array of another element type (`const parts = inside.parts`, typed
   apart from the core's parts) is a converted copy as well, so a mutating call on it (`push`,
   `splice`, `sort`, ...) is refused: type the two alike (`loadPart.ts` `Inside`).
+- **Accepted, but wrong in C++.** Three forms pass the transpiler and fail later; write the form in
+  brackets. A table read with a key cast to one of its names (`{ ... }[type as "tiled_hall"]`) finds that
+  name alone, and calling what it returns crashes (type the table `Record<string, ...>`). Destructuring a
+  class's getter (`const { w } = hall`) does not compile (`const w = hall.w`). Nor does a function with a
+  default for its last parameter given where a field's function type has fewer (`drawLoneAxle: loneAxle`;
+  wrap it: `(m, x, k) => loneAxle(m, x, k)`). `--compare` finds all three (`sets/metroStation.ts`, `hhaDt3.ts`).
 - **A union converts arm by arm.** A union passed as another union (a callback returning
   `{ skipTo, party } | boolean` where `{ skipTo, party? } | boolean` is expected, `blockKit.ts`)
   converts the arm it holds, so a `true` stays `true`.

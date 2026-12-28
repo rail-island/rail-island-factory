@@ -98,10 +98,10 @@ function read(m: MeshBuilder, X: At, e: number, s: number, mat: string, tris: Re
 /** The railway's emblem: a ring open at the top and across the middle, a rail's section standing in it. */
 const EMBLEM: readonly Pt[] = ((): Pt[] => {
   const r = 0.19, q = 0.163, g = 0.017, cut = Math.asin(g / r), top = 0.13, P = Math.PI;
-  const arc = (a0: number, a1: number, n: number): Pt[] => Array.from({ length: n }).flatMap((_, i): Pt[] => {
+  const arc = (a0: number, a1: number, n: number): Pt[] => Array.from({ length: n }, (_, i): Pt[] => {
     const a = a0 + ((a1 - a0) * i) / n, b = a0 + ((a1 - a0) * (i + 1)) / n;
     return fan([[r * Math.cos(a), r * Math.sin(a)], [r * Math.cos(b), r * Math.sin(b)], [q * Math.cos(b), q * Math.sin(b)], [q * Math.cos(a), q * Math.sin(a)]]);
-  });
+  }).flat();
   return [
     ...arc(cut, P / 2 - top, 5), ...arc(P / 2 + top, P - cut, 5), ...arc(P + cut, 2 * P - cut, 10),
     ...fan(box(-0.165, 0.165, g, g + 0.026)), ...fan(box(-0.165, 0.165, -g - 0.026, -g)),
@@ -111,10 +111,10 @@ const EMBLEM: readonly Pt[] = ((): Pt[] => {
   ];
 })();
 /** A cyclist and a wheelchair user, each in a square 0.18 wide about the origin. */
-const wheel = (u: number, v: number, r: number, t: number, n: number): Pt[] => Array.from({ length: n }).flatMap((_, i): Pt[] => {
+const wheel = (u: number, v: number, r: number, t: number, n: number): Pt[] => Array.from({ length: n }, (_, i): Pt[] => {
   const a = (i / n) * 2 * Math.PI, b = ((i + 1) / n) * 2 * Math.PI, q = r - t;
   return fan([[u + r * Math.cos(a), v + r * Math.sin(a)], [u + r * Math.cos(b), v + r * Math.sin(b)], [u + q * Math.cos(b), v + q * Math.sin(b)], [u + q * Math.cos(a), v + q * Math.sin(a)]]);
-});
+}).flat();
 const line = (p: readonly Pt[], w: number): Pt[] => strip(p, w).flatMap((q) => fan(q));
 const BIKE: Pt[] = [...wheel(-0.048, -0.03, 0.033, 0.009, 7), ...wheel(0.048, -0.03, 0.033, 0.009, 7), ...line([[-0.048, -0.03], [-0.02, 0.018], [0.03, 0.018], [0.048, -0.03]], 0.01), ...line([[-0.02, 0.018], [0.004, -0.03], [0.03, 0.018]], 0.01), ...line([[0.018, 0.04], [0.032, 0.036], [0.03, 0.018]], 0.01)];
 const CHAIR: Pt[] = [...wheel(-0.005, -0.022, 0.045, 0.011, 9), ...fan(disc(-0.018, 0.068, 0.014, 0.014, 6)), ...line([[-0.016, 0.048], [-0.008, 0.0], [0.038, -0.002], [0.056, -0.05]], 0.015)];

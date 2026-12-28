@@ -133,8 +133,19 @@ const PANE: PaneStyle = { glass: [SILL + 0.05, 2.32], inset: 0.02, glassMat: "gl
 const DOOR: DoorStyle = { bottom: 0.31, top: 2.32, leafMat: "frame", panes: [[0.42, 2.25]], leaves: 2 };
 type Window = readonly [u0: number, u1: number, vent?: boolean];
 
+export type UrbinoLength = "12" | "18";
+interface UrbinoLayout {
+  length: number;
+  axles: readonly number[];
+  bodies: ReadonlyArray<readonly [number, number]>;
+  doors: ReadonlyArray<readonly [number, number]>;
+  right: readonly Window[];
+  left: readonly Window[];
+  tower: readonly [number, number];
+}
+
 /** Where the 12 and the 18 differ; both measured on Solaris's own side view and the photographs. */
-const LAYOUT = {
+const LAYOUT: Record<UrbinoLength, UrbinoLayout> = {
   "12": {
     length: 12.0, axles: [2.7, 8.6], bodies: [[0, 12.0]],
     doors: [[0.42, 1.66], [4.76, 6.14], [9.64, 11.05]],
@@ -149,9 +160,7 @@ const LAYOUT = {
     left: [[1.62, 3.12], [3.18, 4.66, true], [4.72, 6.2, true], [6.26, 7.74, true], [7.8, 9.42], [11.32, 12.72, true], [12.78, 14.2, true], [14.26, 15.68, true], [15.74, 16.5]],
     tower: [16.62, 17.72],
   },
-} as const satisfies Record<string, { length: number; axles: readonly number[]; bodies: ReadonlyArray<readonly [number, number]>; doors: ReadonlyArray<readonly [number, number]>; right: readonly Window[]; left: readonly Window[]; tower: readonly [number, number] }>;
-
-export type UrbinoLength = keyof typeof LAYOUT;
+};
 
 /** A convex outline [u, y] painted on side `s`, within one straight piece of the section. */
 function shape(c: CityCtx, group: string, mat: string, s: number, pts: readonly Pt[], proud = 0.004): void {

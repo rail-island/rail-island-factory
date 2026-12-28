@@ -10,7 +10,7 @@ import { ngon, type MaterialSpec, type MeshBuilder, type Ring } from "./meshBuil
 import type { Vec3 } from "./meshCore.ts";
 import { disc, pipe, sideField, sidePlate, turned, tyreBack } from "./deSteam01Parts.ts";
 import { bar, type RodName, type RunningGearSpec, type SteamEngine } from "./steamGear.ts";
-import type { Pt, Steam } from "./steamParts.ts";
+import { Steam, type Pt } from "./steamParts.ts";
 import { strokeText, strokeWidth } from "./strokeFont.ts";
 
 export type D51Variant = "standard" | "namekuji";
@@ -246,7 +246,7 @@ export function engineTruck(t: Steam, b: { x0: number }): void {
 }
 
 /** The same engine seen from `d` metres further back: what is drawn at the D51's x lands at x + d (the C57 sets the D51's trailing truck and tender end at its own places). */
-export const shifted = (t: Steam, d: number): Steam => Object.create(t, { X: { value: (x: number) => t.X(x + d) } }) as Steam;
+export const shifted = (t: Steam, d: number): Steam => new Steam({}, t.xc - d, t.m);
 
 // --- fittings the engine and the tender share ---
 

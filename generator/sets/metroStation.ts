@@ -637,7 +637,9 @@ function tiledHall(h: Hall): void {
   h.onWalls(0, 0.08, 1.7, 2.1, tone(st.accent, 0.7), "band", { detail: true });
   // none where a name board hangs
   const names = along(h.site.length, 22, 11);
-  if (st.v.wall === "posters") h.each(22, 5.5, (s, i) => names.every((n) => Math.abs(n - s) > (NAME_SIZE[0] + 3.4) / 2 + 0.2) && h.walled((u, k) => poster(h, s, u, k, i + (k > 0 ? 3 : 0))));
+  if (st.v.wall === "posters") h.each(22, 5.5, (s, i) => {
+    if (names.every((n) => Math.abs(n - s) > (NAME_SIZE[0] + 3.4) / 2 + 0.2)) h.walled((u, k) => poster(h, s, u, k, i + (k > 0 ? 3 : 0)));
+  });
   platformLights(h, st.v.lamps === "round", 0.4);
   nameBoards(h, st.accent, WHITE, NAME_Y, 0);
 }
@@ -685,7 +687,7 @@ export function vaultSpring(site: MetroHallSite): number {
 const VAULT_SEGMENTS = 14;
 
 function vaultedHall(h: Hall): void {
-  const { st, w, c } = h;
+  const st = h.st, w = h.w, c = h.c;
   const spring = vaultSpring(h.site);
   const at = (u: number): number => spring + (c - spring) * Math.sqrt(Math.max(0, 1 - (u / w) ** 2));
   h.walls(spring, st.wall, "stone");
@@ -834,7 +836,8 @@ function palaceHall(h: Hall): void {
 export function hall(type: string, site: MetroHallSite, params?: MetroParams): MetroBuild<MetroHallMaterial> {
   const st = styleOf(type, params);
   const h = new Hall(site, st);
-  ({ tiled_hall: tiledHall, colour_panels: colourPanels, vaulted_hall: vaultedHall, glass_hall: glassHall, palace_hall: palaceHall })[st.type as "tiled_hall"](h);
+  const halls: Record<string, (h: Hall) => void> = { tiled_hall: tiledHall, colour_panels: colourPanels, vaulted_hall: vaultedHall, glass_hall: glassHall, palace_hall: palaceHall };
+  halls[st.type]!(h);
   // what would lie past the hall's ends (its mouth, or the next piece of tunnel) is left out
   h.out.items = h.out.items.filter((it) => it.s - it.ss / 2 >= -0.01 && it.s + it.ss / 2 <= site.length + 0.01);
   return h.out;

@@ -49,7 +49,7 @@ const FRONT_ROW: readonly Span[] = [[0.505, 1.208], [1.439, 2.146]], CAB_WINDOW:
 /** Windows with their lower sash raised, by index in the side's list. */
 const RAISED: readonly number[] = [1, 3, 9];
 const EMERGENCY: Span = [5.27, 5.975], CREW: Span = [1.353, 1.73], DOOR: Span = [18.6, 19.35];
-const [DOOR_FOOT, DOOR_HEAD] = [0.905, 2.79], RIBS_END = 18.42;
+const DOOR_FOOT = 0.905, DOOR_HEAD = 2.79, RIBS_END = 18.42;
 
 const frameAt = (cx: number): CarFrame => ({ kx: 1, ky: 1, kz: 1, centre: DR_BODY / 2 - cx, sideH: 4, frontH: 4 });
 /** A side box from d0 to d1 and y0 to y1, in the builder's x (from the rear face). */

@@ -521,7 +521,7 @@ export const CORONATION_TENDER_AXLES = [16.285, 18.571, 20.857].map((x) => x - E
 const T_D = 1.295;
 /** The tank from its front to its rear plate; the side sheets run on over the buffers toward the coach. */
 export const CORONATION_TANK = { x0: 0.1, back: 6.75, beam: 6.98, half: 1.315, end: T_END } as const;
-const { x0: T0, back: T_BACK, beam: T_BEAM } = CORONATION_TANK, SHEET = 7.2;
+const T0 = CORONATION_TANK.x0, T_BACK = CORONATION_TANK.back, T_BEAM = CORONATION_TANK.beam, SHEET = 7.2;
 const T_HALF = CORONATION_TANK.half, T_FOOT = 0.98;
 /** The side's section from the foot up: upright, then the flat turned-in top. */
 const T_SIDE: readonly Pt[] = [[T_HALF, T_FOOT], [T_HALF, 1.29], [T_HALF, 2.08], [T_HALF, 2.23], [T_HALF, 2.39], [T_HALF, 2.42], [T_HALF, 2.57], [T_HALF, 2.6], [T_HALF, 2.74], [T_HALF, 2.86], [T_HALF, 3.15], [1.285, 3.24], [0.92, 3.64]];
