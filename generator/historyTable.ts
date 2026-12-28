@@ -682,6 +682,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-hadgs-hopper-wagon": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild its framed panels, X-braced hatches, single diagonals, curved roof, chutes, brake gear and full lettering." },
   ],
+  "proc-vehicle-hha-dt1": [
+    { date: "2026-12-28", kind: "created", by: "Claude Opus 5.6", prompt: "Add the two-car DT1 of the Hamburg U-Bahn." },
+  ],
   "proc-vehicle-hha-dt2": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Add the two-car DT2 of the Hamburg U-Bahn, which looks much like the DT3." },
   ],
