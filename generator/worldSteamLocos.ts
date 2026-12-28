@@ -60,7 +60,7 @@ export const WORLD_STEAM: Record<string, SteamDesign> = {
     liveries: { appleGreen: { title: "Apple green", palette: { paint: "#3a7a3a", wheel: "#3a7a3a", frame: "#7a2e22", smokebox: "#1c1d22" }, number: "4472" }, brGreen: { title: "BR green", palette: { paint: "#1f4d2e", wheel: "#1f4d2e", frame: "#1d1e20", smokebox: "#1c1d22" }, number: "60103" }, usTour: { title: "US tour", palette: { paint: "#3a7a3a", wheel: "#3a7a3a", frame: "#7a2e22", smokebox: "#1c1d22" }, number: "4472" }, preserved: { title: "Preserved green", palette: { paint: "#3a7a3a", wheel: "#3a7a3a", frame: "#7a2e22", smokebox: "#1c1d22" }, number: "4472" }, wartimeBlack: { title: "Wartime black", palette: { paint: "#1d1e20", wheel: "#1d1e20", frame: "#1d1e20", smokebox: "#1c1d22" }, number: "502" } } },
   // the A1 is drawn with the A3's parts (gnrA1.ts); this entry gives the title, the measures and the livery keys
   "proc-vehicle-gnr-a1": { base: { ...UK, top: 4.06, title: "GNR A1", lead: 2, coupled: 3, trail: 1, leadD: 0.965, coupledD: 2.032, trailD: 1.118, boilerR: 0.85, deflectors: "none", domes: 1, palette: { paint: "#5d944b", wheel: "#528544", frame: "#4c2b22", smokebox: "#26282c" }, tender: { length: 7.86, axles: 4, d: 1.27 }, number: "1470" },
-    liveries: { gnr: { title: "GNR 1470", palette: { paint: "#5d944b", wheel: "#528544", frame: "#4c2b22", smokebox: "#26282c" }, number: "1470" }, lner: { title: "LNER 4474", palette: { paint: "#5d944b", wheel: "#528544", frame: "#1b1c1e", smokebox: "#26282c" }, number: "4474" } } },
+    liveries: { gnr: { title: "GNR 1470", palette: { paint: "#5d944b", wheel: "#528544", frame: "#4c2b22", smokebox: "#26282c" }, number: "1470" }, lner1470: { title: "LNER 1470N", palette: { paint: "#5d944b", wheel: "#528544", frame: "#1b1c1e", smokebox: "#26282c" }, number: "1470N" }, lner: { title: "LNER 4474", palette: { paint: "#5d944b", wheel: "#528544", frame: "#1b1c1e", smokebox: "#26282c" }, number: "4474" }, thompson: { title: "Thompson 4470", palette: { paint: "#20345f", wheel: "#20345f", frame: "#1b1c1e", smokebox: "#26282c" }, number: "4470" } } },
   "proc-vehicle-gwr-castle": GWR_CASTLE_WORLD,
   "proc-vehicle-lms-black-five": LMS_BLACK_FIVE_WORLD,
   // the Coronation is drawn from its own spec (lmsCoronation.ts, without the casing lmsDuchess.ts); this entry gives the title, the measures and the livery keys
@@ -213,6 +213,16 @@ const lnerA3Game = (weight: number, power: number, maxspeed: number, tender: num
   }))),
 });
 
+/** The A1's; the Thompson rebuild is 101.5 long tons with a 60.7 ton tender, its power scaled by the tractive effort like the A1's. */
+const gnrA1Game: GameProperties = {
+  ...steamGame(94, 1180, 160, 57),
+  variants: [
+    ...["", "lner1470", "lner"].map((livery) => ({ params: { unit: "tender", ...(livery ? { livery } : {}) }, weight: 57, power: 0 })),
+    { params: { livery: "thompson" }, weight: 103, power: 1480 },
+    { params: { unit: "tender", livery: "thompson" }, weight: 61.7, power: 0 },
+  ],
+};
+
 const design = (id: string, build: (v?: ParamValues) => MeshBuilder, buildLod: (v?: ParamValues) => MeshBuilder, game: GameProperties, references: string, loadingGauge?: "uk" | "us"): ProceduralDesign => ({
   id, title: WORLD_STEAM[id]!.base.title, build, buildLod, params: PARAMS[id]!, game, catalog: STEAM_CATALOG, references, ...(loadingGauge ? { loadingGauge } : {}),
 });
@@ -227,7 +237,7 @@ export const WORLD_STEAM_DESIGNS: ProceduralDesign[] = [
   design("proc-vehicle-lner-a4", lnerA4, lnerA4Lod, steamGame(104, 1360, 160, 65), "lner-a4", "uk"),
   design("proc-vehicle-lner-a3", lnerA3, lnerA3Lod, lnerA3Game(98, 1300, 160, 58), "lner-a3", "uk"),
   // as built it stood 4.06 m high, over the W6a gauge the later engines were cut down to: it keeps the default gauge
-  design("proc-vehicle-gnr-a1", gnrA1, gnrA1Lod, { ...steamGame(94, 1180, 160, 57), variants: [{ params: { unit: "tender" }, weight: 57, power: 0 }, { params: { unit: "tender", livery: "lner" }, weight: 57, power: 0 }] }, "gnr-a1"),
+  design("proc-vehicle-gnr-a1", gnrA1, gnrA1Lod, gnrA1Game, "gnr-a1"),
   design("proc-vehicle-gwr-castle", gwrCastle, gwrCastleLod, steamGame(81, 1100, 145, 47), "gwr-castle", "uk"),
   design("proc-vehicle-lms-black-five", lmsBlackFive, lmsBlackFiveLod, steamGame(73, 1000, 130, 54), "lms-black-five", "uk"),
   design("proc-vehicle-lms-coronation", lmsCoronation, lmsCoronationLod, steamGame(110, 1870, 160, 57), "lms-coronation", "uk"),

@@ -886,6 +886,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-gnr-a1": [
     { date: "2026-12-28", kind: "created", by: "Claude Opus 5.6", prompt: "Add Gresley's first A1 Pacific of the Great Northern Railway as it looked in 1922, such as No. 1470 Great Northern." },
+    { date: "2026-12-28", kind: "changed", by: "Claude Opus 5.6", prompt: "Show No. 1470 Great Northern in the three stages of its life: Great Northern Railway, LNER and the Thompson rebuild." },
   ],
   "proc-vehicle-lner-a3": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with its own boiler, cab, running gear and tender." },

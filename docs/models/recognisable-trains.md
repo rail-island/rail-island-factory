@@ -362,17 +362,30 @@ frame of its own; the tender's front plate and the backhead are simplified.
 
 ## gnr-a1
 
-`generator/gnrA1.ts` gives the A3's builder (`gresleySpec`, `lnerA3.ts`) two looks of the class it grew out of, held by
+`generator/gnrA1.ts` gives the A3's builder (`gresleySpec`, `lnerA3.ts`) three looks of the class it grew out of, and
+`generator/thompsonA1.ts` draws the first engine as rebuilt in 1945; all held by
 `test/face-gnr-a1.test.ts`; the photographs are in `assets/gnr-a1/SOURCES.md`.
 
-- **Front**: the A3's round door, bright straps, curved frame plates and well; "No 1470" or "No 4474" on the red beam.
+- **Front**: the A3's round door, bright straps, curved frame plates and well; the number on the red beam.
 - **Top**: a single chimney and a round dome. On `gnr` both, and the safety valves, stand 75 mm taller (4.06 m, 13 ft 4 in):
-  over the W6a gauge, so the design keeps the default loading gauge. `lner` is cut down to the A3's height.
+  over the W6a gauge, so the design keeps the default loading gauge. `lner1470` stands as tall, `lner` is cut down to the A3's height.
 - **Side**: the curved GREAT NORTHERN or VICTOR WILD plate; `gnr` has brown valances and frames, a green panel on each
-  cylinder and the number on the cab; `lner` black valances and a brass plate on the cab.
-- **Tender**: the Great Northern type with coal rails; G N R widely spaced, or L N E R over a larger 4474.
+  cylinder and the number on the cab; `lner1470` and `lner` black valances and a brass plate on the cab.
+- **Tender**: the Great Northern type with coal rails; G N R widely spaced, or L N E R over a larger 1470N or 4474.
 
-Known differences: those of the A3; the brown and the green are not sampled (the photographs are black and white).
+`thompson` is 4470 of 1945, measured on its side-on works photograph and seen with deflectors on a later one:
+
+- **Front**: the A3's door and beam between flat deflectors 2 m long, down to the running board, each with a straight red
+  GREAT NORTHERN plate.
+- **Top**: a double chimney, header covers on a smokebox 2.93 m long, the low teardrop dome.
+- **Side**: the cylinders stand behind the bogie (wheelbase 11.71 m, the A1's 10.90); the board steps from 1.87 to 2.17 m
+  over the drivers, which have no splashers, and falls in an S to the cab.
+- **Paint**: blue lined red and black; 4470 over an oval plate on the cab, N E on a flush tender without a corridor (the
+  A3's tender body, kind `highSided`).
+
+Known differences: those of the A3; no colour is sampled (the photographs are black and white; the blue follows the written
+"Prussian blue with double red lining"); the numbers on 1470N's and 4470's red beam and 4470's red name plate are not
+confirmed by a photograph; the cab is the A3's.
 
 ## gwr-castle
 
