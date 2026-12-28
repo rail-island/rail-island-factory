@@ -1061,6 +1061,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-db-423": series(50, 50, ELRL, { cars: 4 }),
   "proc-vehicle-hha-dt2": series(129, 129, ELRL, { cars: 2 }),
   "proc-vehicle-hha-dt3": series(131, 102, ELRL, { cars: 3, liveries: ["dt3e"] }),
+  "proc-vehicle-db-470": series(65, 68, ELRL, { cars: 3, liveries: ["oceanBlue"] }),
   "proc-vehicle-db-472": series(65, 66, ELRL, { cars: 3, liveries: ["red"] }),
   "proc-vehicle-hha-dt4": series(102, 100, ELRL, { cars: 4, liveries: ["dt45"] }),
   "proc-vehicle-db-474": series(70, 68, ELRL, { cars: 3 }),

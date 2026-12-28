@@ -258,6 +258,7 @@
     "proc-vehicle-db-212": 55,
     "proc-vehicle-db-218": 175,
     "proc-vehicle-db-423": 164,
+    "proc-vehicle-db-470": 946,
     "proc-vehicle-db-472": 900,
     "proc-vehicle-db-474": 902,
     "proc-vehicle-db-628": 106,
@@ -2537,6 +2538,26 @@
       "proc-vehicle-db-423?unit=middleCar": {
         "id": 6040,
         "size": 6
+      },
+      "proc-vehicle-db-470?": {
+        "id": 1071,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-db-470?formation=3 cars": {
+        "id": 1083,
+        "size": 9,
+        "page": 2
+      },
+      "proc-vehicle-db-470?livery=oceanBlue": {
+        "id": 1079,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-db-470?unit=middleCar": {
+        "id": 1075,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-db-472?": {
         "id": 12258,
