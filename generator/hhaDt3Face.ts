@@ -42,7 +42,7 @@ export const grown = (r: FaceRect, by: number, mat: string): FaceRect => ({ lat:
 export function text(n: CabNose, mat: string, t: string, a: number, y: number, h: number, w: number, stroke: number, proud: number): void {
   n.decal(mat, strokeText(t, a, y, h, w, w * 0.28, false, stroke), proud);
 }
-const widthOf = (t: string, w: number): number => strokeWidth(t, w, w * 0.28);
+export const widthOf = (t: string, w: number): number => strokeWidth(t, w, w * 0.28);
 
 /** The Hochbahn's emblem: the castle with H H over A, about (lat, y), `r` its ring's radius. */
 export function emblem(n: CabNose, lat: number, y: number, r: number, castle: string, gate: string, proud: number): void {
