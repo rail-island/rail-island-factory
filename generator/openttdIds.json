@@ -20,6 +20,7 @@
     "proc-vehicle-airbus-beluga": 74,
     "proc-vehicle-airbus-beluga-xl": 612,
     "proc-vehicle-airbus-h145": 617,
+    "proc-vehicle-akn-vta": 946,
     "proc-vehicle-alexandria-double-deck": 809,
     "proc-vehicle-alishan-shay": 929,
     "proc-vehicle-alstom-citadis": 755,
@@ -947,6 +948,16 @@
   },
   "vehicles": {
     "train": {
+      "proc-vehicle-akn-vta?": {
+        "id": 1071,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-akn-vta?formation=2 cars": {
+        "id": 1075,
+        "size": 4,
+        "page": 2
+      },
       "proc-vehicle-alishan-shay?": {
         "id": 758,
         "size": 4,

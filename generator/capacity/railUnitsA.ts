@@ -575,6 +575,11 @@ export const RAIL_UNITS_A: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "3" }, seats: 402 },
     ],
   },
+  "proc-vehicle-akn-vta": {
+    seats: 110,
+    source: "dt5online.de (Baureihe 133: LHB VTA): 96 seats + 124 standing at 0.25 m2 each for the two-part unit, halved for one part",
+    variants: [{ params: { unit: "train" }, seats: 220 }],
+  },
   "proc-vehicle-hha-dt2": {
     seats: 129,
     source: "Wikipedia (en: Hamburg U-Bahn Type DT2): a two-car unit 258 places (82 seated), two like cars",
