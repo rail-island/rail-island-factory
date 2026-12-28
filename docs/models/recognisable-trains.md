@@ -360,6 +360,20 @@ The later liveries are the same engine at another date, each from its own photog
 Known differences: the third cylinder and its valve gear are not drawn; the crest is a few flat shapes; the bogie has no
 frame of its own; the tender's front plate and the backhead are simplified.
 
+## gnr-a1
+
+`generator/gnrA1.ts` gives the A3's builder (`gresleySpec`, `lnerA3.ts`) two looks of the class it grew out of, held by
+`test/face-gnr-a1.test.ts`; the photographs are in `assets/gnr-a1/SOURCES.md`.
+
+- **Front**: the A3's round door, bright straps, curved frame plates and well; "No 1470" or "No 4474" on the red beam.
+- **Top**: a single chimney and a round dome. On `gnr` both, and the safety valves, stand 75 mm taller (4.06 m, 13 ft 4 in):
+  over the W6a gauge, so the design keeps the default loading gauge. `lner` is cut down to the A3's height.
+- **Side**: the curved GREAT NORTHERN or VICTOR WILD plate; `gnr` has brown valances and frames, a green panel on each
+  cylinder and the number on the cab; `lner` black valances and a brass plate on the cab.
+- **Tender**: the Great Northern type with coal rails; G N R widely spaced, or L N E R over a larger 4474.
+
+Known differences: those of the A3; the brown and the green are not sampled (the photographs are black and white).
+
 ## gwr-castle
 
 4079 Pendennis Castle as preserved (`generator/gwrCastle.ts`), after five photographs in `assets/gwr-castle/`.

@@ -1286,6 +1286,10 @@
   "proc-vehicle-gm-new-look": [
     "livery"
   ],
+  "proc-vehicle-gnr-a1": [
+    "unit",
+    "livery"
+  ],
   "proc-vehicle-gotha-t2-62": [],
   "proc-vehicle-gulfstream-g650": [
     "colour"
@@ -1495,36 +1499,6 @@
     "unit",
     "cars",
     "livery"
-  ],
-  "proc-vehicle-tra-chu-kuang": [
-    "car"
-  ],
-  "proc-vehicle-taipei-c301": [
-    "unit",
-    "cars"
-  ],
-  "proc-vehicle-tra-e1000": [
-    "unit",
-    "cars"
-  ],
-  "proc-vehicle-tra-blue-coach": [
-    "unit"
-  ],
-  "proc-vehicle-tra-dr2700": [
-    "unit",
-    "cars"
-  ],
-  "proc-vehicle-tra-temu1000": [
-    "unit",
-    "cars"
-  ],
-  "proc-vehicle-tra-emu800": [
-    "unit",
-    "cars"
-  ],
-  "proc-vehicle-tra-temu2000": [
-    "unit",
-    "cars"
   ],
   "proc-vehicle-jr-kiha40": [
     "livery"
@@ -2366,6 +2340,10 @@
   "proc-vehicle-sukhoi-superjet": [
     "livery"
   ],
+  "proc-vehicle-taipei-c301": [
+    "unit",
+    "cars"
+  ],
   "proc-vehicle-talgo-iii": [
     "unit",
     "cars"
@@ -2434,22 +2412,28 @@
   "proc-vehicle-toyota-coaster": [
     "colour"
   ],
+  "proc-vehicle-tra-blue-coach": [
+    "unit"
+  ],
+  "proc-vehicle-tra-chu-kuang": [
+    "car"
+  ],
   "proc-vehicle-tra-ct270": [
     "unit"
+  ],
+  "proc-vehicle-tra-dr2700": [
+    "unit",
+    "cars"
   ],
   "proc-vehicle-tra-dt650": [
     "unit"
   ],
-  "proc-vehicle-tra-emu500": [
-    "unit",
-    "cars"
-  ],
-  "proc-vehicle-tra-emu100": [
+  "proc-vehicle-tra-e1000": [
     "unit",
     "cars"
   ],
   "proc-vehicle-tra-e200": [],
-  "proc-vehicle-tra-emu900": [
+  "proc-vehicle-tra-emu100": [
     "unit",
     "cars"
   ],
@@ -2457,6 +2441,22 @@
     "unit",
     "cars",
     "livery"
+  ],
+  "proc-vehicle-tra-emu500": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-tra-emu800": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-tra-emu900": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-tra-temu1000": [
+    "unit",
+    "cars"
   ],
   "proc-vehicle-tra-temu2000": [
     "unit",

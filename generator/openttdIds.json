@@ -352,6 +352,7 @@
     "proc-vehicle-gm-new-look": 480,
     "proc-vehicle-gm-scenicruiser": 481,
     "proc-vehicle-gmunden-vario": 786,
+    "proc-vehicle-gnr-a1": 946,
     "proc-vehicle-gotha-t2-62": 742,
     "proc-vehicle-gothenburg-m29": 779,
     "proc-vehicle-gulfstream-g650": 571,
@@ -3093,6 +3094,26 @@
       "proc-vehicle-glacier-express?unit=second": {
         "id": 7476,
         "size": 6
+      },
+      "proc-vehicle-gnr-a1?": {
+        "id": 1071,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-gnr-a1?formation=with tender": {
+        "id": 1083,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-gnr-a1?livery=lner": {
+        "id": 1079,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-gnr-a1?unit=tender": {
+        "id": 1075,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-gwr-castle?": {
         "id": 8552,

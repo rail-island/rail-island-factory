@@ -884,6 +884,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
     { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "More versions of the LMS Coronation: add the engine without its casing in crimson, blue and green, and the streamlined one in wartime black." },
     { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "More liveries for the LMS Coronation: British Railways maroon, the LMS's lined black and blue-grey of 1946, and the streamlined engine in works grey." },
   ],
+  "proc-vehicle-gnr-a1": [
+    { date: "2026-12-28", kind: "created", by: "Claude Opus 5.6", prompt: "Add Gresley's first A1 Pacific of the Great Northern Railway as it looked in 1922, such as No. 1470 Great Northern." },
+  ],
   "proc-vehicle-lner-a3": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with its own boiler, cab, running gear and tender." },
     { date: "2026-12-27", kind: "changed", by: "Claude Opus 5.6", prompt: "Add more liveries of Flying Scotsman, a choice of tenders and a feature of its own such as the train headboard." },
