@@ -88,13 +88,17 @@ The history below speaks of drafts in the old sense: models not confirmed.
   The five metro station types' pages (docs/models/metro-stations.md), 2026-12.
   The inbox of 2026-12-27: the Solaris Urbino IV, Skoda 24Tr, TEDOM Kronos 123, SOR CN 8.5 and
   Yutong U10 buses, the NYC J-1 / J-3a Hudson, JNR C57 and LMS Coronation, the DB Silberling,
-  the Lisbon Articulado, the GE V8 and the CP 2240; the Tatra T2R went to the drafts (since 2026-12-29 a variant of the draft Tatra T2).
+  the Lisbon Articulado, the GE V8 and the CP 2240; the Tatra T2R went to the drafts (since 2026-12-29 a variant of the Tatra T2).
   The first Taiwanese trains (2026-12-27): the THSR 700T, the TRA EMU3000, TEMU2000 and DT650 and
   the Alishan Shay.
   The second inbox of 2026-12-27: fifteen more Taiwanese vehicles (docs/models/tra-*.md, docs/models/taipei-c301.md) -
   the TRA TEMU1000 Taroko, EMU100, EMU500, EMU800, EMU900, DR1000 and DR2700, the E200, E1000,
   R20, R100 and CT270, the blue and the Chu-Kuang coaches and the Taipei Metro C301 - and the
   Hamburg U-Bahn DT2 (docs/models/hha-dt2.md).
+  The inbox of 2026-12-29: the JNR OHaFu 33 (docs/models/jnr-ohafu33.md), the FS E.656 Caimano
+  (docs/models/fs-e656.md), the GNR A1 and Raven's LNER A2 (docs/models/uk-trains.md), the Hamburg
+  U-Bahn DT1 (docs/models/hha-dt1.md), the AKN VTA (docs/models/akn-vta.md) and the DB 470/870
+  (docs/models/db-470.md); and two drafts, the Concorde and the Tatra T2.
 The lists are kept apart from the designs, like `factTable.ts`: a design module is
 bundled into each of its models' JS files, so a flag stated there would rewrite them.
 
