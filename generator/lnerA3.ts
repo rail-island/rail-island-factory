@@ -26,7 +26,7 @@ import type { LocoSpec } from "./steamLoco.ts";
 import { mirrored, type Pt, type Steam } from "./steamParts.ts";
 
 export type A3Livery = "appleGreen" | "brGreen" | "usTour" | "preserved" | "wartimeBlack";
-export type A3Tender = "corridor" | "coalRails" | "water";
+export type A3Tender = "corridor" | "coalRails" | "water" | "highSided";
 
 const mat = (hex: string, r: number): MaterialSpec => ({ color: hex, roughness: r });
 
@@ -49,7 +49,7 @@ const COMMON: Record<string, MaterialSpec> = {
 };
 
 /** What differs between the liveries: the paint, the number, the lettering and the fittings of the engine's later years. */
-interface A3Look {
+export interface A3Look {
   palette: Record<string, MaterialSpec>;
   number: string;
   /** The lettering's shade, off the letters to the right and down. */
@@ -67,9 +67,21 @@ interface A3Look {
   /** The letters along the tender: the first tender's, the second one's. */
   tenderText: string;
   waterText: string;
+  /** What the A1 (gnrA1.ts) says otherwise; without them the engine is Flying Scotsman. */
+  name?: string;
+  /** How much taller the first chimney, dome and safety valves stood, m. */
+  taller?: number;
+  /** The paint of the valances and the frames' edges, black without it. */
+  valance?: string;
+  /** A green panel edged white on each cylinder. */
+  cylinderPanel?: boolean;
+  /** The number under the railway's initials on the tender, a brass plate in its place on the cab. */
+  tenderNumber?: boolean;
+  /** The tender's letters, m from one to the next. */
+  letterPitch?: number;
 }
 
-const APPLE: Record<string, MaterialSpec> = {
+export const APPLE: Record<string, MaterialSpec> = {
   ...COMMON,
   paint: mat("#5d944b", 0.42), tender: mat("#5d944b", 0.42), wheel: mat("#528544", 0.5),
   tenderTop: mat("#26272a", 0.6), line: mat("#eceadf", 0.5), band: mat("#17181a", 0.5),
@@ -130,20 +142,20 @@ export const A3_WHEELS = { lead: 0.965, coupled: 2.032, trail: 1.118, tender: 1.
 /** The plane between engine and tender. */
 const END = 13.6;
 /** The smokebox: its front plate, its joint with the barrel; its centre and radius. */
-const SB = { x0: 1.6, x1: 3.7, y: 2.79, r: 0.93 };
+export const SB = { x0: 1.6, x1: 3.7, y: 2.79, r: 0.93 };
 /** The barrel's stations (x, centre height, radius): parallel, then the taper course, its underside dropping. */
-const BARREL: Array<[number, number, number]> = [[SB.x1, 2.79, 0.915], [5.15, 2.79, 0.915], [8.05, 2.775, 0.985], [9.62, 2.77, 0.998], [11.3, 2.77, 0.984]];
+export const BARREL: Array<[number, number, number]> = [[SB.x1, 2.79, 0.915], [5.15, 2.79, 0.915], [8.05, 2.775, 0.985], [9.62, 2.77, 0.998], [11.3, 2.77, 0.984]];
 const FIREBOX = { x0: 9.62, x1: 11.55, y: 2.77, r: 1.0, foot: 1.28, half: 1.2 };
-const CAB = { x0: 11.55, x1: 13.21, half: 1.33, y0: 1.28, eave: 3.32, ridge: 3.91 };
+export const CAB = { x0: 11.55, x1: 13.21, half: 1.33, y0: 1.28, eave: 3.32, ridge: 3.91 };
 /** The running board: low at the front, its S over the first driver, high over the drivers, the drop to the cab. */
-const BOARD_HALF = 1.36;
+export const BOARD_HALF = 1.36;
 export const A3_BOARD: Pt[] = [
   [1.27, 1.715], [4.05, 1.715], [4.24, 1.735], [4.42, 1.79], [4.58, 1.85], [4.74, 1.89], [4.92, 1.905],
   [9.72, 1.905], [9.92, 1.885], [10.08, 1.82], [10.22, 1.71], [10.36, 1.55], [10.48, 1.41], [10.6, 1.32], [10.76, 1.28], [13.42, 1.28],
 ];
 /** The board's front end: an ogee from the front plate down to the buffer beam. */
 const FRONT_CURVE: Pt[] = [[0.5, 1.355], [0.72, 1.365], [0.86, 1.395], [0.97, 1.45], [1.04, 1.53], [1.09, 1.61], [1.16, 1.685], [1.27, 1.715]];
-const VALANCE = 0.13;
+export const VALANCE = 0.13;
 /** The splashers: their radius about the axle and their outer face. */
 const SPLASH = { r: 1.1, z: 1.03, y: 1.0 };
 
@@ -152,14 +164,14 @@ const N = 28;
 // --- helpers ---
 
 /** A flat polygon (convex) wound to look along `out`. */
-function face(m: MeshBuilder, mt: string, p: Vec3[], out: Vec3): void {
+export function face(m: MeshBuilder, mt: string, p: Vec3[], out: Vec3): void {
   const pts: Vec3[] = [];
   for (let i = 1; i + 1 < p.length; i++) pts.push(p[0]!, p[i]!, p[i + 1]!);
   m.facets(mt, pts, out);
 }
 
 /** A plate sunk into the sheet behind it: its face and its edge back along `inward`, no hidden back. */
-function stud(m: MeshBuilder, mt: string, p: Vec3[], inward: Vec3): void {
+export function stud(m: MeshBuilder, mt: string, p: Vec3[], inward: Vec3): void {
   face(m, mt, p, [-inward[0], -inward[1], -inward[2]]);
   const c = [0, 1, 2].map((k) => p.reduce((v, q) => v + q[k]!, 0) / p.length);
   p.forEach((a, i) => {
@@ -170,7 +182,7 @@ function stud(m: MeshBuilder, mt: string, p: Vec3[], inward: Vec3): void {
 }
 
 /** A body of revolution about the vertical axis through source x: the (y, radius) `profile`, stretched `len` longer along x, closed on top. */
-function lathe(t: Steam, mt: string, x: number, profile: Pt[], o: { n?: number; len?: number; z?: number; topMat?: string } = {}): void {
+export function lathe(t: Steam, mt: string, x: number, profile: Pt[], o: { n?: number; len?: number; z?: number; topMat?: string } = {}): void {
   const n = o.n ?? 20;
   const ring = (r: number): Ring => ngon(n, r, Math.PI / n, 0, 0).map(([a, b]): [number, number] => [t.X(x) + a + Math.sign(a) * (o.len ?? 0) / 2, (o.z ?? 0) + b]);
   for (let i = 0; i + 1 < profile.length; i++) {
@@ -182,7 +194,7 @@ function lathe(t: Steam, mt: string, x: number, profile: Pt[], o: { n?: number; 
 }
 
 /** Rings along x about (y, z = 0): (x, radius) stations front to back, closed at the front when `front`. */
-function turned(t: Steam, mt: string, y: number, st: Pt[], front = false, n = N): void {
+export function turned(t: Steam, mt: string, y: number, st: Pt[], front = false, n = N): void {
   const ring = (r: number) => ngon(n, r, Math.PI / n, 0, y);
   for (let i = 0; i + 1 < st.length; i++) {
     const [[xa, ra], [xb, rb]] = [st[i]!, st[i + 1]!];
@@ -201,7 +213,7 @@ function rounded(u0: number, u1: number, v0: number, v1: number, r: number, k = 
 }
 
 /** A painted line `w` wide along the (x, y) polyline `pts`, on side s at |z| = z. */
-function stripe(t: Steam, mt: string, s: number, pts: Pt[], z: number, w: number, closed = false): void {
+export function stripe(t: Steam, mt: string, s: number, pts: Pt[], z: number, w: number, closed = false): void {
   const out: Vec3[] = [];
   const n = pts.length;
   // the mitred normal at each point
@@ -219,7 +231,7 @@ function stripe(t: Steam, mt: string, s: number, pts: Pt[], z: number, w: number
 }
 
 /** A lined panel: a black band between two fine lines; nothing on plain black. */
-function panel(t: Steam, look: A3Look, s: number, x0: number, x1: number, y0: number, y1: number, z: number, r = 0.12): void {
+export function panel(t: Steam, look: A3Look, s: number, x0: number, x1: number, y0: number, y1: number, z: number, r = 0.12): void {
   if (!look.lined) return;
   t.m.scope("lining", () => {
     stripe(t, "band", s, rounded(x0, x1, y0, y1, r), z + 0.004, 0.034, true);
@@ -228,7 +240,7 @@ function panel(t: Steam, look: A3Look, s: number, x0: number, x1: number, y0: nu
 }
 
 /** Lettering on side s centred at source x, its foot at y, on |z| = z, with the livery's shade behind it. */
-function lettering(t: Steam, look: A3Look, s: number, text: string, x: number, y: number, h: number, z: number, o: { w?: number; gap?: number; stroke?: number } = {}): void {
+export function lettering(t: Steam, look: A3Look, s: number, text: string, x: number, y: number, h: number, z: number, o: { w?: number; gap?: number; stroke?: number } = {}): void {
   const w = o.w ?? h * 0.62, gap = o.gap ?? h * 0.16, stroke = o.stroke ?? h * 0.17;
   const width = strokeWidth(text, w, gap);
   const u0 = t.X(x) + (s > 0 ? -width / 2 : width / 2);
@@ -240,11 +252,11 @@ function lettering(t: Steam, look: A3Look, s: number, text: string, x: number, y
 
 // --- the boiler ---
 
-function boilerBands(t: Steam): void {
+export function boilerBands(t: Steam, barrel = BARREL, at = [3.76, 5.15, 6.58, 8.05, 9.5]): void {
   t.m.scope("boiler bands", () => {
-    for (const x of [3.76, 5.15, 6.58, 8.05, 9.5]) {
-      const k = BARREL.findIndex((b) => b[0] >= x);
-      const [a, b] = [BARREL[Math.max(0, k - 1)]!, BARREL[k]!];
+    for (const x of at) {
+      const k = barrel.findIndex((b) => b[0] >= x);
+      const [a, b] = [barrel[Math.max(0, k - 1)]!, barrel[k]!];
       const f = b[0] === a[0] ? 0 : (x - a[0]) / (b[0] - a[0]);
       const [y, r] = [a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])];
       // one low hoop, its slopes the fine lines, its flat the black band; left out under the belly, where the frame hides it
@@ -289,7 +301,7 @@ function boiler(t: Steam, look: A3Look): void {
 }
 
 /** The door: a wide dished disc in its rim, two straps from the hinge on the engine's left, the dart and its handles. */
-function smokeboxDoor(t: Steam, look: A3Look): void {
+export function smokeboxDoor(t: Steam, look: A3Look): void {
   const m = t.m;
   const X = (x: number) => t.X(SB.x0 - x);
   /** The door's dish: how far it stands out at radius r. */
@@ -348,7 +360,7 @@ const FIREBOX_HALF: Pt[] = [
 /** The front edge of the side sheet leans back from the boiler's middle to the running board. */
 const fireboxFront = (y: number): number => (y >= 2.8 ? FIREBOX.x0 : FIREBOX.x0 + (2.8 - y) * 0.94);
 
-function firebox(t: Steam): void {
+export function firebox(t: Steam): void {
   const m = t.m;
   m.scope("firebox", () => {
     for (const s of [-1, 1]) {
@@ -381,12 +393,15 @@ function firebox(t: Steam): void {
 function mountings(t: Steam, look: A3Look): void {
   const m = t.m;
   const x = 2.62;
-  m.emit("smoke", [t.X(x), 3.985, 0], 0.26);
+  const up = look.taller ?? 0;
+  /** A profile whose stations over its foot stand `up` higher. */
+  const tall = (p: Pt[]): Pt[] => (up ? p.map(([y, q], i): Pt => [i === 0 ? y : y + up, q]) : p);
+  m.emit("smoke", [t.X(x), 3.985 + up, 0], 0.26);
   m.scope("chimney", () => {
     const o = { n: look.doubleChimney ? 16 : 18, len: look.doubleChimney ? 0.42 : 0 };
-    lathe(t, "smokebox", x, [[3.52, 0.42], [3.7, 0.33], [3.77, 0.275], [3.86, 0.265], [3.915, 0.285], [3.95, 0.33], [3.975, 0.33], [3.985, 0.3]], { ...o, topMat: "smokebox" });
+    lathe(t, "smokebox", x, tall([[3.52, 0.42], [3.7, 0.33], [3.77, 0.275], [3.86, 0.265], [3.915, 0.285], [3.95, 0.33], [3.975, 0.33], [3.985, 0.3]]), { ...o, topMat: "smokebox" });
     // the dark mouth inside the rim
-    const mouth = ngon(o.n, 0.24, Math.PI / o.n, 0, 0).map(([a, b]): Vec3 => [t.X(x) + a + Math.sign(a) * o.len / 2, 3.989, b]);
+    const mouth = ngon(o.n, 0.24, Math.PI / o.n, 0, 0).map(([a, b]): Vec3 => [t.X(x) + a + Math.sign(a) * o.len / 2, 3.989 + up, b]);
     face(m, "coal", mouth, [0, 1, 0]);
   });
   m.scope("snifting valve", () => lathe(t, "smokebox", 3.38, [[3.6, 0.08], [3.79, 0.08], [3.795, 0.11], [3.86, 0.11], [3.88, 0.08]], { n: 6 }));
@@ -394,10 +409,10 @@ function mountings(t: Steam, look: A3Look): void {
     if (look.banjo) {
       // the streamlined dome of the later boilers: long and low
       lathe(t, "paint", 8.0, [[3.6, 0.42], [3.78, 0.36], [3.85, 0.32], [3.89, 0.26], [3.905, 0.18]], { n: 16, len: 1.05 });
-    } else lathe(t, "paint", 6.45, [[3.5, 0.46], [3.7, 0.425], [3.82, 0.39], [3.91, 0.32], [3.96, 0.23], [3.985, 0.11]], { n: 20 });
+    } else lathe(t, "paint", 6.45, tall([[3.5, 0.46], [3.7, 0.425], [3.82, 0.39], [3.91, 0.32], [3.96, 0.23], [3.985, 0.11]]), { n: 20 });
   });
   m.scope("safety valves", () => {
-    for (const vx of [10.57, 10.94]) lathe(t, "black", vx, [[3.65, 0.06], [3.83, 0.06], [3.835, 0.085], [3.885, 0.085]], { n: 8 });
+    for (const vx of [10.57, 10.94]) lathe(t, "black", vx, tall([[3.65, 0.06], [3.83, 0.06], [3.835, 0.085], [3.885, 0.085]]), { n: 8 });
     lathe(t, "brass", 11.38, [[3.65, 0.03], [3.84, 0.03], [3.845, 0.045], [3.93, 0.045]], { n: 6 });
   });
   m.scope("handrails", () => {
@@ -438,11 +453,11 @@ function mountings(t: Steam, look: A3Look): void {
 }
 
 /** The steam pipes' casings, leaning from the smokebox out to the cylinders. */
-function steamPipes(t: Steam): void {
+export function steamPipes(t: Steam, foot = 1.8): void {
   t.m.scope("steam pipes", () => {
     for (const s of [-1, 1]) {
       const ring = (a: number, b: number, z: number): Ring => ngon(12, 1, Math.PI / 12, 0, 0).map(([u, v]): [number, number] => [t.X(2.55) + u * a, s * z + v * b]);
-      t.m.loft("casing", ring(0.21, 0.15, 1.05), 1.8, ring(0.16, 0.13, 0.8), 2.62, true);
+      t.m.loft("casing", ring(0.21, 0.15, 1.05), foot, ring(0.16, 0.13, 0.8), 2.62, true);
     }
   });
 }
@@ -463,34 +478,38 @@ function board(t: Steam, prof: Pt[], za: number, zb: number): void {
     face(m, "black", [[t.X(p[0]), p[1] - 0.04, za], [t.X(p[0]), p[1], za], [t.X(p[0]), p[1], zb], [t.X(p[0]), p[1] - 0.04, zb]], [out, 0, 0]);
 }
 
-function runningBoard(t: Steam, look: A3Look): void {
+/** The board's outline: its front curve and its course to the cab, and whether plates stand on it over the cylinders. */
+export interface BoardShape { front: Pt[]; course: Pt[]; plates: boolean }
+
+export function runningBoard(t: Steam, look: A3Look, shape: BoardShape = { front: FRONT_CURVE, course: A3_BOARD, plates: true }): void {
   const m = t.m;
+  const edge = look.valance ?? "black";
   m.scope("running board", () => {
-    board(t, A3_BOARD, -BOARD_HALF, BOARD_HALF);
-    for (const s of [-1, 1]) board(t, FRONT_CURVE, s > 0 ? 0.6 : -BOARD_HALF, s > 0 ? BOARD_HALF : -0.6);
+    board(t, shape.course, -BOARD_HALF, BOARD_HALF);
+    for (const s of [-1, 1]) board(t, shape.front, s > 0 ? 0.6 : -BOARD_HALF, s > 0 ? BOARD_HALF : -0.6);
     m.scope("valance", () => {
-      const all = [...FRONT_CURVE, ...A3_BOARD.slice(1)];
+      const all = [...shape.front, ...shape.course.slice(1)];
       for (const s of [-1, 1]) {
         for (let i = 0; i + 1 < all.length; i++) {
           const [[xa, ya], [xb, yb]] = [all[i]!, all[i + 1]!];
           const P = (x: number, y: number, z: number): Vec3 => [t.X(x), y, s * z];
           const [o, n] = [BOARD_HALF, BOARD_HALF - 0.03];
-          face(m, "black", [P(xa, ya, o), P(xb, yb, o), P(xb, yb - VALANCE, o), P(xa, ya - VALANCE, o)], [0, 0, s]);
-          face(m, "black", [P(xa, ya - 0.04, n), P(xb, yb - 0.04, n), P(xb, yb - VALANCE, n), P(xa, ya - VALANCE, n)], [0, 0, -s]);
-          face(m, "black", [P(xa, ya - VALANCE, n), P(xb, yb - VALANCE, n), P(xb, yb - VALANCE, o), P(xa, ya - VALANCE, o)], [ya - yb, xa - xb, 0]);
+          face(m, edge, [P(xa, ya, o), P(xb, yb, o), P(xb, yb - VALANCE, o), P(xa, ya - VALANCE, o)], [0, 0, s]);
+          face(m, edge, [P(xa, ya - 0.04, n), P(xb, yb - 0.04, n), P(xb, yb - VALANCE, n), P(xa, ya - VALANCE, n)], [0, 0, -s]);
+          face(m, edge, [P(xa, ya - VALANCE, n), P(xb, yb - VALANCE, n), P(xb, yb - VALANCE, o), P(xa, ya - VALANCE, o)], [ya - yb, xa - xb, 0]);
         }
         for (const [p, out] of [[all[0]!, 1], [all[all.length - 1]!, -1]] as const) {
           const [x, y] = [t.X(p[0]), p[1]];
-          face(m, "black", [[x, y - VALANCE, s * (BOARD_HALF - 0.03)], [x, y - 0.04, s * (BOARD_HALF - 0.03)], [x, y - 0.04, s * BOARD_HALF], [x, y - VALANCE, s * BOARD_HALF]], [out, 0, 0]);
+          face(m, edge, [[x, y - VALANCE, s * (BOARD_HALF - 0.03)], [x, y - 0.04, s * (BOARD_HALF - 0.03)], [x, y - 0.04, s * BOARD_HALF], [x, y - VALANCE, s * BOARD_HALF]], [out, 0, 0]);
         }
         // the fine line along the valance's upper edge
         if (look.lined) stripe(t, "line", s, all.map(([x, y]): Pt => [x, y - 0.035]), BOARD_HALF + 0.004, 0.014);
         // the panel over the valance's front end, down beside the beam
-        m.slab("black", [[t.X(0.5), 1.225, s * BOARD_HALF], [t.X(0.86), 1.265, s * BOARD_HALF], [t.X(0.7), 1.0, s * BOARD_HALF], [t.X(0.5), 0.96, s * BOARD_HALF]], [0, 0, -s * 0.03]);
+        m.slab(edge, [[t.X(0.5), 1.225, s * BOARD_HALF], [t.X(0.86), 1.265, s * BOARD_HALF], [t.X(0.7), 1.0, s * BOARD_HALF], [t.X(0.5), 0.96, s * BOARD_HALF]], [0, 0, -s * 0.03]);
       }
     });
     // the raised plates beside the smokebox, over the cylinders
-    m.scope("raised plates", () => { for (const s of [-1, 1]) t.sideBox("casing", s, 1.8, 4.5, 1.7, 1.83, 0.3, 1.17); });
+    if (shape.plates) m.scope("raised plates", () => { for (const s of [-1, 1]) t.sideBox("casing", s, 1.8, 4.5, 1.7, 1.83, 0.3, 1.17); });
   });
 }
 
@@ -505,18 +524,18 @@ function splashers(t: Steam, look: A3Look): void {
       const P = (p: Pt, z: number): Vec3 => [t.X(p[0]), p[1], s * z];
       m.slab("paint", arc(SPLASH.r, a0).map((p) => P(p, SPLASH.z)), [0, 0, -s * 0.5]);
       // the lining inside the rim: black with a fine line either side
-      if (!look.lined) { if (k === 1) namePlate(t, s, x); continue; }
+      if (!look.lined) { if (k === 1) namePlate(t, s, x, look.name); continue; }
       const inner = Math.asin((y0 + 0.012 - SPLASH.y) / (SPLASH.r - 0.045));
       stripe(t, "band", s, arc(SPLASH.r - 0.045, inner), SPLASH.z + 0.004, 0.034);
       stripe(t, "line", s, arc(SPLASH.r - 0.071, Math.asin((y0 + 0.01 - SPLASH.y) / (SPLASH.r - 0.071))), SPLASH.z + 0.004, 0.016);
       stripe(t, "line", s, arc(SPLASH.r - 0.019, Math.asin((y0 + 0.01 - SPLASH.y) / (SPLASH.r - 0.019))), SPLASH.z + 0.004, 0.016);
-      if (k === 1) namePlate(t, s, x);
+      if (k === 1) namePlate(t, s, x, look.name);
     }
   }));
 }
 
 /** The curved name plate standing on the middle splasher. */
-function namePlate(t: Steam, s: number, x: number): void {
+function namePlate(t: Steam, s: number, x: number, text = "FLYING SCOTSMAN"): void {
   const m = t.m;
   m.scope("name plate", () => {
     const [r0, r1, half, z] = [SPLASH.r + 0.012, SPLASH.r + 0.175, 0.6, SPLASH.z - 0.02];
@@ -529,7 +548,6 @@ function namePlate(t: Steam, s: number, x: number): void {
         face(m, "brass", [at(ra, a, z + 0.004), at(ra, b, z + 0.004), at(rb, b, z + 0.004), at(rb, a, z + 0.004)], [0, 0, s]);
     }
     // the letters stand round the arc, reading from outside
-    const text = "FLYING SCOTSMAN";
     const [h, w, gap] = [0.095, 0.058, 0.02];
     const width = strokeWidth(text, w, gap);
     const rb = r0 + 0.034;
@@ -538,7 +556,7 @@ function namePlate(t: Steam, s: number, x: number): void {
 }
 
 /** The front: the well between the frames, the two curved frame plates, the beam, buffers, coupling, hose and lamps. */
-function front(t: Steam, look: A3Look): void {
+export function front(t: Steam, look: A3Look): void {
   const m = t.m;
   const B = 0.457;
   m.scope("front platform", () => {
@@ -700,7 +718,7 @@ function deflectors(t: Steam, look: A3Look): void {
 /** Half the cab's roof, eave to ridge. */
 const ROOF_HALF: Pt[] = [[1.36, 3.31], [1.31, 3.42], [1.19, 3.55], [0.99, 3.69], [0.72, 3.8], [0.38, 3.88], [0, CAB.ridge]];
 
-function cab(t: Steam, look: A3Look): void {
+export function cab(t: Steam, look: A3Look): void {
   const m = t.m;
   const { x0, x1, half, y0, eave } = CAB;
   const T = 0.04;
@@ -765,6 +783,7 @@ function cab(t: Steam, look: A3Look): void {
       } else {
         panel(t, look, s, 11.62, 13.12, 1.36, 2.46, half, 0.05);
         if (look.tour) arms(t, s, 12.37, 1.95, half);
+        else if (look.tenderNumber) stud(m, "brass", ngon(12, 1, 0, 0, 0).map(([u, v]): Vec3 => [t.X(12.37) + u * 0.19, 1.95 + v * 0.115, s * (half + 0.012)]), [0, 0, -s * 0.02]);
         else lettering(t, look, s, look.number, 12.37, 2.0, 0.31, half, { w: 0.21, gap: 0.075, stroke: 0.056 });
       }
     }
@@ -784,7 +803,7 @@ function arms(t: Steam, s: number, x: number, y: number, z: number): void {
 }
 
 /** Under the cab: the ash pan, the Cartazzi axle's frame, the steps and the drawbar. */
-function underCab(t: Steam): void {
+export function underCab(t: Steam): void {
   const m = t.m;
   m.scope("ash pan", () => {
     for (const s of [-1, 1]) m.slab("black", ([[10.5, 1.28], [10.5, 0.75], [10.7, 0.5], [11.5, 0.5], [11.5, 1.26]] as Pt[]).map(([x, y]): Vec3 => [t.X(x), y, s * 0.98]), [0, 0, -s * 0.3]);
@@ -802,11 +821,10 @@ function underCab(t: Steam): void {
   });
 }
 
-function engine(livery: string, board: boolean): LocoSpec {
-  const look = lnerA3Look(livery);
+function engine(look: A3Look, board: boolean, title: string): LocoSpec {
   const { lead, coupled, trail } = A3_AXLES;
   return {
-    title: "LNER A3",
+    title,
     palette: look.palette,
     heads: [0, END],
     beams: { front: false, rear: false },
@@ -825,8 +843,8 @@ function engine(livery: string, board: boolean): LocoSpec {
       cylinderDressing: (m, s, c) => {
         const sec: Pt[] = ([[0.72, 0.8], [1.22, 0.8], [1.335, 0.92], [1.335, 1.5], [1.29, 1.61], [0.72, 1.61]] as Pt[]).map(([z, y]) => [s * z, y]);
         m.sweep("casing", "x", sec, c.x0 + 0.09, sec, c.x1 - 0.09);
-        // the tour's cylinders wear a green panel edged white
-        if (look.tour) for (const [mt, g, d] of [["line", 0, 0.004], ["paint", 0.025, 0.008]] as const) {
+        // the tour's cylinders and those of 1470 wear a green panel edged white
+        if (look.tour || look.cylinderPanel) for (const [mt, g, d] of [["line", 0, 0.004], ["paint", 0.025, 0.008]] as const) {
           const [xa, xb] = [c.x0 + 0.2 + g, c.x1 - 0.2 - g];
           face(m, mt, [[xa, 0.97 + g, s * (1.335 + d)], [xb, 0.97 + g, s * (1.335 + d)], [xb, 1.45 - g, s * (1.335 + d)], [xa, 1.45 - g, s * (1.335 + d)]], [0, 0, s]);
         }
@@ -958,7 +976,12 @@ function tenderBody(t: Steam, look: A3Look, kind: string): void {
       panel(t, look, s, 0.5, B.x1 - 0.13, B.y0 + 0.14, B.side - 0.09, B.half);
       const text = water ? look.waterText : look.tenderText;
       if (look.br) crest(t, s, 3.9, rails ? 2.1 : 2.25, B.half);
-      else [...text].forEach((c, i) => lettering(t, look, s, c, 3.85 - s * (i - (text.length - 1) / 2) * 1.24, rails ? 1.98 : 2.12, 0.31, B.half, { w: 0.23, stroke: 0.058 }));
+      else {
+        // the initials alone, or over the number
+        const y = (rails ? 1.98 : 2.12) + (look.tenderNumber ? 0.27 : 0);
+        [...text].forEach((c, i) => lettering(t, look, s, c, 3.85 - s * (i - (text.length - 1) / 2) * (look.letterPitch ?? 1.24), y, look.tenderNumber ? 0.24 : 0.31, B.half, { w: look.tenderNumber ? 0.18 : 0.23, stroke: look.tenderNumber ? 0.046 : 0.058 }));
+        if (look.tenderNumber) lettering(t, look, s, look.number, 3.85, 1.63, 0.38, B.half, { w: 0.27, gap: 0.1, stroke: 0.07 });
+      }
     }
   });
 }
@@ -989,7 +1012,7 @@ function crest(t: Steam, s: number, x: number, y: number, z: number): void {
 function tenderFrame(t: Steam, look: A3Look): void {
   const m = t.m;
   m.scope("footplate", () => {
-    t.box("black", 0.02, BODY.x1 + 0.03, 1.235, BODY.y0 - 0.002, -1.33, 1.33);
+    t.box(look.valance ?? "black", 0.02, BODY.x1 + 0.03, 1.235, BODY.y0 - 0.002, -1.33, 1.33);
     if (look.lined) for (const s of [-1, 1]) stripe(t, "line", s, [[0.04, 1.26], [BODY.x1, 1.26]], 1.334, 0.013);
     t.box("black", 0, 0.12, 0.8, 1.23, -1.15, 1.15);
   });
@@ -1029,7 +1052,8 @@ function tenderFrame(t: Steam, look: A3Look): void {
 function tenderRear(t: Steam, kind: string): void {
   const m = t.m;
   const x0 = BODY.x1;
-  if (kind !== "coalRails") m.scope("corridor connection", () => {
+  const corridor = kind !== "coalRails" && kind !== "highSided";
+  if (corridor) m.scope("corridor connection", () => {
     const sec = (g: number): Pt[] => mirrored([[0.6 - g, 1.27 + g], [0.6 - g, 3.3 - g], [0.48 - g, 3.42 - g], [0, 3.45 - g]]);
     // the bellows in folds, the face plate, the board that closes it
     const F = 5;
@@ -1046,8 +1070,8 @@ function tenderRear(t: Steam, kind: string): void {
   });
   m.scope("rear plate fittings", () => {
     // the round light of the corridor, on the right
-    if (kind !== "coalRails") m.tube("steel", "x", 0.93, 2.97, 0.17, 0.13, t.X(x0) - 0.02, t.X(x0 + 0.03), 16);
-    if (kind !== "coalRails") m.sweep("glass", "x", ngon(16, 0.135, Math.PI / 16, 0.93, 2.97), t.X(x0) - 0.01, ngon(16, 0.135, Math.PI / 16, 0.93, 2.97), t.X(x0 + 0.012));
+    if (corridor) m.tube("steel", "x", 0.93, 2.97, 0.17, 0.13, t.X(x0) - 0.02, t.X(x0 + 0.03), 16);
+    if (corridor) m.sweep("glass", "x", ngon(16, 0.135, Math.PI / 16, 0.93, 2.97), t.X(x0) - 0.01, ngon(16, 0.135, Math.PI / 16, 0.93, 2.97), t.X(x0 + 0.012));
     for (const s of [-1, 1]) {
       m.rod("steel", [t.X(x0 + 0.05), 1.4, s * 1.2], [t.X(x0 + 0.05), 2.6, s * 1.2], 0.016, 6);
       for (const y of [1.45, 2.55]) m.rod("steel", [t.X(x0 - 0.01), y, s * 1.2], [t.X(x0 + 0.05), y, s * 1.2], 0.014, 6);
@@ -1064,10 +1088,9 @@ function tenderRear(t: Steam, kind: string): void {
   });
 }
 
-function tender(livery: string, kind: string): LocoSpec {
-  const look = lnerA3Look(livery);
+export function tender(look: A3Look, kind: string, title: string): LocoSpec {
   return {
-    title: "LNER A3 tender",
+    title: `${title} tender`,
     palette: look.palette,
     heads: [0, T_HEADS],
     beams: { front: false, rear: false },
@@ -1086,13 +1109,23 @@ export interface A3Options { tender?: string; headboard?: string }
 
 /** The spec of the engine or its tender. */
 export function lnerA3Spec(unit: string, livery: string, o: A3Options = {}): LocoSpec {
-  return unit === "tender" ? tender(livery, o.tender ?? "corridor") : engine(livery, o.headboard === "flyingScotsman");
+  return gresleySpec(unit, lnerA3Look(livery), o);
+}
+
+/** The spec of any engine of the family (the A3, the A1 of gnrA1.ts) in its own look. */
+export function gresleySpec(unit: string, look: A3Look, o: A3Options = {}, title = "LNER A3"): LocoSpec {
+  return unit === "tender" ? tender(look, o.tender ?? "corridor", title) : engine(look, o.headboard === "flyingScotsman", title);
 }
 
 /** What the distant model is drawn from: the same outline in the kit's own terms (lodSteam.ts). */
 export function lnerA3LodSpec(unit: string, livery: string, o: A3Options = {}): LocoSpec {
-  const look = lnerA3Look(livery);
-  const full = lnerA3Spec(unit, livery, o);
+  return gresleyLodSpec(unit, lnerA3Look(livery), o);
+}
+
+/** The distant model's spec of any engine of the family. */
+export function gresleyLodSpec(unit: string, look: A3Look, o: A3Options = {}, title = "LNER A3"): LocoSpec {
+  const up = look.taller ?? 0;
+  const full = gresleySpec(unit, look, o, title);
   const { extras: _, ...base } = full;
   if (unit === "tender") {
     const [rails, water] = [o.tender === "coalRails", o.tender === "water"];
@@ -1112,8 +1145,8 @@ export function lnerA3LodSpec(unit: string, livery: string, o: A3Options = {}): 
     frame: undefined,
     gear: { ...full.gear, engines: [] },
     boiler: { x0: SB.x0, x1: 11.55, y: 2.78, r: 0.96, smokebox: SB.x1 - SB.x0, paint: "body" },
-    chimney: { x: 2.62, top: 3.98, r: look.doubleChimney ? 0.36 : 0.28 },
-    domes: look.banjo ? [] : [{ x: 6.45, top: 3.98, r: 0.36, mat: "body" }],
+    chimney: { x: 2.62, top: 3.98 + up, r: look.doubleChimney ? 0.36 : 0.28 },
+    domes: look.banjo ? [] : [{ x: 6.45, top: 3.98 + up, r: 0.36, mat: "body" }],
     // the deflectors' triangles come out of the board's first step and the low dome, so that the red beam stays in the budget
     runningBoard: { profile: [[0.5, 1.36], [1.15, 1.71], ...(look.deflectors ? [] : [[4.05, 1.71]] as Pt[]), [4.8, 1.9], [9.8, 1.9], [10.6, 1.29], [13.42, 1.28]], half: BOARD_HALF, valance: VALANCE },
     cab: { mat: "body", x0: CAB.x0, x1: CAB.x1, half: [[CAB.half, CAB.y0], [CAB.half, 3.32], [0.95, 3.7], [0, CAB.ridge]], roofY: 3.32, windows: [{ x0: 11.75, x1: 12.88, y0: 2.58, y1: 3.22 }] },
