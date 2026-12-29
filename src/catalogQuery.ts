@@ -273,9 +273,9 @@ export function level2Of(r: CatalogRecord): string {
   return (g === "building" ? r.category : r.group) || OTHER_CHIP;
 }
 
-/** The third chip level: a locomotive's or a unit's traction. Nothing else has a finer split. */
+/** The third chip level: a locomotive's or a unit's traction. Nothing else has a finer split (every metro is electric). */
 export function level3Of(r: CatalogRecord): string {
-  return (groupOf(r) === "train" && r.traction !== ANIMAL_TRACTION ? r.traction : "") || OTHER_CHIP;
+  return (groupOf(r) === "train" && r.group !== "metro" && r.traction !== ANIMAL_TRACTION ? r.traction : "") || OTHER_CHIP;
 }
 
 /** What the three chip rows have picked: one value per row at most, null for All. */

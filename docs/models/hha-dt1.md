@@ -26,7 +26,7 @@ motor bogies of its own, unlike the DT2 and the DT3, which share one under a joi
   emblem. Every passenger window has an opening light over a cream bar.
 - **Roof**: dull red with bright red edges, seven low ventilators on the left and five on the right.
 
-Its running sound is stated in `generator/soundTable.ts` (a resistor-controlled electric unit): the metro group has none.
+Its running sound is stated in `generator/soundTable.ts` (a resistor-controlled electric unit): a metro derives the modern converters.
 The bogies, the underfloor box and the coupler are the DT3's (`generator/hhaDt3Car.ts`, `generator/hhaDt3Face.ts`).
 
 ## Figures

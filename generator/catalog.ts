@@ -283,6 +283,8 @@ export function sceneryOf(entry: Pick<MetaEntry, "category" | "group" | "tractio
   if (entry.category === "Characters") return { way: "ground", marker: DOOR_HEIGHT };
   if (entry.category !== "Rail vehicles") return null;
   if (entry.group === "tram") return { way: "tram", wireTop: TRAM_COLLECTOR_TOP };
+  // a metro is electric off its third rail: no wire over it
+  if (entry.group === "metro") return { way: "rail" };
   return entry.traction === "electric" ? { way: "rail", wireTop: RAIL_COLLECTOR_TOP } : { way: "rail" };
 }
 
@@ -427,6 +429,15 @@ export const REFS_DIR = "refs";
 /** The file types copied as source images, all of which a browser shows in an <img>. */
 export const REFERENCE_EXTENSIONS = [".bmp", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"] as const;
 
+/**
+ * A family's traction as exported: the one its catalog fields state, and electric for
+ * every metro train, whose fields state none -- all of them run off a third rail. Added
+ * here rather than on the fields, which are bundled into every metro model's JS file.
+ */
+export function tractionOf(fields: Pick<CatalogFields, "category" | "group" | "traction">): string | undefined {
+  return fields.traction ?? (fields.category === "Rail vehicles" && fields.group === "metro" ? "electric" : undefined);
+}
+
 /** One design's entry, with the catalog fields of its family (the skyscrapers' by default) and its built rig. */
 export function metaEntry(
   design: ProceduralDesign,
@@ -436,13 +447,14 @@ export function metaEntry(
   seat: readonly [number, number, number] | null = null,
   door: readonly [number, number, number] | null = null,
 ): MetaEntry {
+  const traction = tractionOf(fields);
   return {
     id: proceduralId(design.id),
     title: design.title,
     ...(fields.yaw !== undefined ? { yaw:fields.yaw } : {}),
     category: fields.category,
     group: fields.group,
-    ...(fields.traction ? { traction: fields.traction } : {}),
+    ...(traction ? { traction } : {}),
     ...(fields.gameId ? { gameId: fields.gameId } : {}),
     js: `${proceduralId(design.id)}.js`,
     thumb: `${proceduralId(design.id)}.png`,
@@ -489,7 +501,7 @@ function gameWithSounds(design: ProceduralDesign, fields: CatalogFields): { game
   const yawed = Math.abs(fields.yaw ?? 0) % 180 === 90;
   const hullStuds =
     fields.category === "Ships" ? shipHullStuds(design, () => measuredExtent(design, defaultValues(design))[yawed ? 2 : 0]) : undefined;
-  const out = withSounds(game, design, { category: fields.category, group: fields.group, traction: fields.traction, hullStuds });
+  const out = withSounds(game, design, { category: fields.category, group: fields.group, traction: tractionOf(fields), hullStuds });
   return out ? { game: out as ExportedGame } : {};
 }
 

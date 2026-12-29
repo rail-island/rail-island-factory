@@ -38,7 +38,7 @@ The `livery` parameter picks the build:
   collar at the inner end, the blue and orange indicators behind the cab.
 - **Roof**: pale ribbed sheet with eight ventilators, five on the left and three on the right.
 
-Its running sound is stated in `generator/soundTable.ts` (a resistor-controlled electric unit): the metro group has none.
+Its running sound is stated in `generator/soundTable.ts` (a resistor-controlled electric unit): a metro derives the modern converters.
 
 The DT3's module draws the sides, collar, ventilators, underfloor box and bogies; the DT2 passes its own
 measures (`lights`, `only`, the joint's wheelbase), and the DT3 stays byte-identical.

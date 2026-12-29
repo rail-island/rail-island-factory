@@ -53,10 +53,15 @@ export interface DeclaredSounds {
 }
 
 export const SOUND_TABLE: Readonly<Record<string, DeclaredSounds>> = {
-  // A metro train gets no engine from its group; the Hamburg DT1's and DT2's is an old resistor-controlled electric unit
-  // (docs/models/hha-dt2.md), heard as one.
+  // A metro train derives the modern converters; these are the old ones, whose cam switches or stepped
+  // switchgear cut resistors out notch by notch: Hamburg's DT1, DT2 (docs/models/hha-dt2.md) and DT3 and
+  // the S-Bahn's 472, the 81-71 (its resistor bank hangs under the floor) and London's 1938 Stock.
   "proc-vehicle-hha-dt1": { sounds: { engine: { id: "electric-engine-resistor" } } },
   "proc-vehicle-hha-dt2": { sounds: { engine: { id: "electric-engine-resistor" } } },
+  "proc-vehicle-hha-dt3": { sounds: { engine: { id: "electric-engine-resistor" } } },
+  "proc-vehicle-db-472": { sounds: { engine: { id: "electric-engine-resistor" } } },
+  "proc-vehicle-metro-81-71": { sounds: { engine: { id: "electric-engine-resistor" } } },
+  "proc-vehicle-lu-1938-stock": { sounds: { engine: { id: "electric-engine-resistor" } } },
   // The helicopters (worldRotorcraft.ts): the rotor and turbine loop, pinned by rotor size
   // (0 a 10.2 m rotor, 1 a 21.3 m one: (diameter - 10.2) / 11.1) and the main blade count.
   "proc-vehicle-bell-206": { sounds: { engine: { id: "helicopter", params: { size: 0, blades: 2 } } } },

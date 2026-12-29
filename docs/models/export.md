@@ -172,7 +172,9 @@ TGV sets) also carries `traction`: `electric`, `diesel` or `steam`. Its catalog
 fields set it (`ELECTRIC_LOCO_CATALOG`, `DIESEL_LOCO_CATALOG`, `STEAM_CATALOG`,
 `EMU_CATALOG`, `DMU_CATALOG`, `STEAM_RAILCAR_CATALOG`). A **tram** carries one
 too: `electric` (`TRAM_CATALOG`), `steam` (the steam tram) or `cable` (the San
-Francisco and Dunedin cable cars). Every **animal-drawn** vehicle - a horsecar, a
+Francisco and Dunedin cable cars). Every **metro** train (group `metro`) carries
+`electric`: its fields state none, being fed by a third rail, and the export adds it
+(`tractionOf`); the site draws no wire over it (`sceneryOf`). Every **animal-drawn** vehicle - a horsecar, a
 horse railway's coach or wagon, a road coach - carries `animal`
 ([animal-drawn-vehicles.md](animal-drawn-vehicles.md)); the game and the site file
 them under an Animal pill and chip by it. No other entry has the key.

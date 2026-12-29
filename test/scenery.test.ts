@@ -23,6 +23,8 @@ describe("viewer scenery", () => {
     expect(sceneryOf({ category: "Rail vehicles", group: "unit", traction: "diesel" })).toEqual({ way: "rail" });
     expect(sceneryOf({ category: "Rail vehicles", group: "coach" })).toEqual({ way: "rail" });
     expect(sceneryOf({ category: "Rail vehicles", group: "metro" })).toEqual({ way: "rail" });
+    // electric off its third rail: still no wire
+    expect(sceneryOf({ category: "Rail vehicles", group: "metro", traction: "electric" })).toEqual({ way: "rail" });
   });
 
   it("puts a tram on its road under the trolley wire", () => {

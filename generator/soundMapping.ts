@@ -208,14 +208,14 @@ export const HIGH_SPEED_KMH = 200;
 
 /**
  * A rail electric's engine: a high-speed train (HIGH_SPEED_KMH and over) the
- * Shinkansen's, a multiple unit the three-phase converters of a modern train, a
+ * Shinkansen's, a multiple unit or a metro train the three-phase converters of a modern train, a
  * locomotive the resistor locomotive's blowers, gears and notches. A model whose
  * equipment differs (a three-phase locomotive, an old resistor unit) states it in
  * the table. The game sets `speed` and `load`; nothing is pinned.
  */
 export function electricEngine(group: string | undefined, maxspeed: number | null | undefined): SoundSlot {
   if ((maxspeed ?? 0) >= HIGH_SPEED_KMH) return { id: "electric-engine-shinkansen" };
-  return { id: group === "unit" ? "electric-engine-converter" : "electric-engine-resistor" };
+  return { id: group === "unit" || group === "metro" ? "electric-engine-converter" : "electric-engine-resistor" };
 }
 
 /** A tram rings its bell as it moves off from a stop: the two short rings of a Czech tram driver. */

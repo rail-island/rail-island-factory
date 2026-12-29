@@ -92,10 +92,10 @@ the game keeps no rule of its own:
 | rail, `traction: "diesel"`, group `unit` (a railcar, a DMU) | `loco-horn` by weight, as below; calls `crossing`, `tunnel` | `diesel-engine-railcar`, size 0 (40 t) to 1 (140 t) |
 | rail, `traction: "diesel"`, any other group (a locomotive) | `loco-horn`, pitch 370 Hz (40 t) to 220 Hz (140 t); calls `crossing`, `tunnel` | `diesel-engine-shunter` under 80 t (`MAINLINE_TONNES`), `diesel-engine-mainline` from 80 t; size 0 (40 t) to 1 (140 t) |
 | rail, `traction: "electric"`, top speed 200 km/h or more (`HIGH_SPEED_KMH`) | `loco-horn` by weight; calls `crossing`, `tunnel` | `electric-engine-shinkansen` (the TGVs, the Shinkansen) |
-| rail, `traction: "electric"`, group `unit` | `loco-horn` by weight; calls `crossing`, `tunnel` | `electric-engine-converter` (three-phase converters) |
+| rail, `traction: "electric"`, group `unit` or `metro` | `loco-horn` by weight; calls `crossing`, `tunnel` | `electric-engine-converter` (three-phase converters) |
 | rail, `traction: "electric"`, any other group (a locomotive) | `loco-horn` by weight; calls `crossing`, `tunnel` | `electric-engine-resistor` (blowers, gears, the controller's notches) |
 | rail, group `tram` (any traction but `animal`) | `tram-bell`; calls `departure` | none |
-| every other rail vehicle (metro, coaches, wagons) | `loco-horn` by weight; calls `crossing`, `tunnel` | none |
+| every other rail vehicle (coaches, wagons) | `loco-horn` by weight; calls `crossing`, `tunnel` | none |
 | ship | `ship-horn`, pitch 196 Hz (20 studs) to 70 Hz (120 studs), 0.7 to 2.2 s; the world fleet's steamships state a `steam-whistle` in the table ([world-ships.md](world-ships.md)) | - |
 | road vehicle, group `bus` | none | `diesel-engine-bus`, as measured (no size) |
 | road vehicle, group `truck` | none | `diesel-engine-truck`, as measured (no size) |
@@ -112,7 +112,10 @@ An electric's motors are derived from its group and its top speed
 the electrics whose equipment differs: the three-phase CD 169 and OBB 1012 and
 the ICE 1 (whose converters the design was measured from) run
 `electric-engine-converter`, the 1960s resistor unit CD 451
-`electric-engine-resistor`. The game sets `speed` (its share of the vehicle's
+`electric-engine-resistor`. A metro's fields state no traction (it runs off a third rail);
+the export makes every one `electric` (`tractionOf`), so a new metro is never silent, and
+the table states the old resistor-controlled ones: the Hamburg DT1, DT2 and DT3, the DB 472,
+the 81-71 and the 1938 Stock. The game sets `speed` (its share of the vehicle's
 top speed) and `load`; nothing is pinned.
 
 The horns, whistles and steam beats are the rules the game used to apply itself

@@ -228,6 +228,21 @@ describe("a design's exported sounds", () => {
     expect(heavy.sounds?.horn).toEqual(railHorn(false, 87));
   });
 
+  // Regression (rail-island-webapp issue 247): a metro's catalog fields state no traction, so the
+  // DB 472 and 474, the DT3, the DT4 and eight others were exported with a horn and no running sound.
+  it("give every metro train an electric engine and electric traction", () => {
+    const metros = vehicles.filter((v) => v.group === "metro");
+    expect(metros.length).toBeGreaterThanOrEqual(14);
+    for (const m of metros) {
+      expect(m.traction, m.id).toBe("electric");
+      expect(m.game!.sounds!.engine?.id, m.id).toMatch(/^electric-engine-/);
+    }
+    const engineOf = (id: string) => byId(id).game!.sounds!.engine!.id;
+    for (const id of ["hha-dt1", "hha-dt2", "hha-dt3", "db-472", "metro-81-71", "lu-1938-stock"]) expect(engineOf(`proc-vehicle-${id}`), id).toBe("electric-engine-resistor");
+    for (const id of ["hha-dt4", "db-474", "nyc-r160", "cta-5000", "taipei-c301", "prague-metro-m1", "prague-metro-81-71m", "lisbon-metro-ml95"])
+      expect(engineOf(`proc-vehicle-${id}`), id).toBe("electric-engine-converter");
+  });
+
   it("give every ship a horn by its hull, the bigger the deeper, but a steamship its stated whistle", () => {
     const ships = vehicles.filter((v) => v.category === "Ships");
     expect(ships.length).toBeGreaterThan(0);
