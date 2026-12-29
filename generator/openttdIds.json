@@ -7955,17 +7955,44 @@
         "id": 2334,
         "size": 4
       },
-      "proc-vehicle-tatra-t2r?": {
-        "id": 3691,
+      "proc-vehicle-tatra-t2?variant=brno": {
+        "id": 3711,
         "size": 4
       },
-      "proc-vehicle-tatra-t2r?livery=brno": {
+      "proc-vehicle-tatra-t2?variant=brnoT2r": {
         "id": 3699,
         "size": 4
       },
-      "proc-vehicle-tatra-t2r?livery=liberec90": {
+      "proc-vehicle-tatra-t2?variant=liberec": {
+        "id": 3691,
+        "size": 4
+      },
+      "proc-vehicle-tatra-t2?variant=liberec90": {
         "id": 3695,
         "size": 4
+      },
+      "proc-vehicle-tatra-t2?variant=moscow": {
+        "id": 3715,
+        "size": 4
+      },
+      "proc-vehicle-tatra-t2?variant=plzen": {
+        "id": 3707,
+        "size": 4
+      },
+      "proc-vehicle-tatra-t2r?": {
+        "id": 3691,
+        "size": 4,
+        "retired": true
+      },
+      "proc-vehicle-tatra-t2r?livery=brno": {
+        "id": 3699,
+        "size": 4,
+        "retired": true
+      },
+      "proc-vehicle-tatra-t2r?livery=liberec90": {
+        "id": 3695,
+        "size": 4,
+        "retired": true
       },
       "proc-vehicle-tatra-t3?": {
         "id": 624,
@@ -10183,5 +10210,9 @@
       }
     }
   },
-  "aliases": {}
+  "aliases": {
+    "proc-vehicle-tatra-t2?variant=brnoT2r": "proc-vehicle-tatra-t2r?livery=brno",
+    "proc-vehicle-tatra-t2?variant=liberec": "proc-vehicle-tatra-t2r?",
+    "proc-vehicle-tatra-t2?variant=liberec90": "proc-vehicle-tatra-t2r?livery=liberec90"
+  }
 }

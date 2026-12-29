@@ -262,6 +262,12 @@ export interface WorldTramSpec {
    * `front`, `frontShape`, `screen` and `cabPaint` still describe the distant model.
    */
   faces?: { front?: BusFace; rear?: BusFace };
+  /**
+   * The sides narrowing toward the curved ends (`faces`), [metres behind the end, half width],
+   * ascending to the full half width: doors and windows stand on the narrowing side. The front's,
+   * and the rear's (default as wide as the body up to its face).
+   */
+  taper?: { front?: ReadonlyArray<readonly [number, number]>; rear?: ReadonlyArray<readonly [number, number]> };
   /** The cross-section's right half, [z, y] from the skirt's foot up to the crown, convex, in place of `roof`'s. */
   section?: ReadonlyArray<readonly [number, number]>;
   /**
@@ -339,6 +345,12 @@ function faceOf(s: WorldTramSpec, e: number): BusFace | undefined {
   return f;
 }
 
+/** The body's half width `d` metres behind end `e`, narrower toward a tapering end (`taper`). */
+export function halfWidthAt(s: WorldTramSpec, e: number, d: number): number {
+  const taper = e > 0 ? s.taper?.front : s.taper?.rear;
+  return taper ? lerp(taper.map(([u, h]): Pt => [u, h]), d) : s.width / 2;
+}
+
 /** The cross-section (z, y) of the body: vertical sides to the eave, the roof arched or flat. */
 function sectionRing(s: WorldTramSpec): Pt[] {
   const hw = s.width / 2;
@@ -357,7 +369,10 @@ function profiles(s: WorldTramSpec, sec: SectionLayout, X: (u: number) => number
   const foot = s.screen[0] - 0.05;
   const end = (shape: EndShape | null, at: number, dir: number) => {
     // dir +1: the front end at x1, the shape running back toward -x
-    const plan: Pt[] = shape ? shape.plan.map(([b, f]): Pt => [at - dir * b, f * hw]) : [[at, hw]];
+    const taper = dir > 0 ? s.taper?.front : s.taper?.rear;
+    const plan: Pt[] = shape && taper
+      ? [...shape.plan.map(([b, f]): Pt => [at - dir * b, f * halfWidthAt(s, dir, b)]), ...taper.filter(([b]) => b > shape.plan[shape.plan.length - 1]![0] + 1e-6).map(([b, h]): Pt => [at - dir * b, h])]
+      : shape ? shape.plan.map(([b, f]): Pt => [at - dir * b, f * hw]) : [[at, hw]];
     const upper: Pt[] = shape ? (shape.upper ?? shape.plan).map(([b, f]): Pt => [at - dir * b, f * hw]) : [[at, hw]];
     const top: Pt[] = shape ? shape.top.map(([b, f]): Pt => [at - dir * b, foot + f * (s.height - foot)]) : [[at, s.height]];
     const apron: Pt[] = shape?.apron ? shape.apron.map(([b, y]): Pt => [at - dir * b, y < 0 ? s.floor : Math.max(y, s.floor)]) : [[at, s.floor]];
@@ -365,6 +380,11 @@ function profiles(s: WorldTramSpec, sec: SectionLayout, X: (u: number) => number
   };
   const cut = (face: BusFace, at: number, dir: number) => {
     const x = at - dir * face.face.dJoin;
+    const taper = dir > 0 ? s.taper?.front : s.taper?.rear;
+    if (taper) {
+      const plan: Pt[] = [[x, halfWidthAt(s, dir, face.face.dJoin)], ...taper.filter(([b]) => b > face.face.dJoin + 1e-6).map(([b, h]): Pt => [at - dir * b, h])];
+      return { plan, top: [[x, s.height]] as Pt[], apron: [[x, s.floor]] as Pt[], upper: plan };
+    }
     return { plan: [[x, hw]] as Pt[], top: [[x, s.height]] as Pt[], apron: [[x, s.floor]] as Pt[], upper: [[x, hw]] as Pt[] };
   };
   const faces = { f: faced && sec.front ? faceOf(s, 1) : undefined, r: faced && sec.rear ? faceOf(s, -1) : undefined };
@@ -993,7 +1013,9 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
       const y = s.lamps ?? Math.max(s.floor + 0.3, 0.75);
       const dress = s.nose;
       const face = faceOf(s, e);
-      if (face) m.scope("face", () => drawFaceOn(m, face, e as 1 | -1, e > 0 ? sec.x1 : sec.x0, sectionRing(s)));
+      // the face meets the body's section as wide as a tapering side leaves it there
+      const join = face ? halfWidthAt(s, e, face.face.dJoin) / hw : 1;
+      if (face) m.scope("face", () => drawFaceOn(m, face, e as 1 | -1, e > 0 ? sec.x1 : sec.x0, join === 1 ? sectionRing(s) : sectionRing(s).map(([z, y]): Pt => [z * join, y])));
       else if (dress?.heads || dress?.tails) m.scope("lamps", () => {
         const housing = dress.housing ?? "underframe";
         if (head) for (const [ly, lz, r] of dress.heads ?? []) for (const z of mirrored(lz)) noseLamp(m, v, e, ly, z, r, "lampHead", housing);

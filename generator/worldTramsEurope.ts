@@ -20,7 +20,7 @@ import { lisbonArticuladoSpec } from "./tramLisbonArticulado.ts";
 import { portoEurotramSpec } from "./tramPortoEurotram.ts";
 import { forCitySpec } from "./tramSkoda15t.ts";
 import { k2Spec, type K2Livery } from "./tatraK2.ts";
-import { t2rSpec, type T2rLivery } from "./tatraT2r.ts";
+import { t2Spec, type T2Variant } from "./tatraT2.ts";
 import { balloonFarSpec, balloonSpec } from "./blackpoolBalloon.ts";
 
 const lod = (s: WorldTramSpec): MeshBuilder => worldTramLod(s, tramLodBudget(s));
@@ -49,23 +49,17 @@ export function tatraT1Spec(): WorldTramSpec {
   });
 }
 
-export function tatraT2Spec(): WorldTramSpec {
-  return classic({
-    sections: [15.2], width: 2.5, height: 3.06, front: "pcc",
-    doors: doorsAt(1.1, 1.4, 7.2, 12.6),
-    trucks: bogies(1.9, 4.1, 11.1),
-    collector: diamond(4.8),
-    colors: { skirt: "#c8202a", body: "#c8202a", upper: "#ece4cc" },
-    paint: [[0.9, "skirt"], [1.05, "upper"], [1.55, "body"], [3.5, "upper"]],
-    roofBoxes: [[10.4, 12.4, 0.5, 0.3, "roofBox"]],
-  });
-}
+/** The T2 as its towns ran it, then the T2R it was rebuilt into, each a photographed car. */
+export const T2_PARAMS: readonly ParamSpec[] = [{
+  name: "variant", title: "Variant", default: "prague",
+  values: [
+    { value: "prague", title: "T2 Prague" }, { value: "plzen", title: "T2 Plzen 133" }, { value: "brno", title: "T2 Brno 1435" }, { value: "moscow", title: "T2 Moscow 378" },
+    { value: "liberec", title: "T2R Liberec 18" }, { value: "liberec90", title: "T2R Liberec 21" }, { value: "brnoT2r", title: "T2R Brno 4122" },
+  ],
+}];
 
-/** Liberec's last cars by their running numbers (18 as rebuilt, 21 of the 1990s) and Brno's red and cream. */
-export const T2R_PARAMS: readonly ParamSpec[] = [liveryParam(["liberec", "Liberec 18"], ["liberec90", "Liberec 21"], ["brno", "Brno"])];
-
-export function tatraT2rSpec(p?: ParamValues): WorldTramSpec {
-  return t2rSpec(resolveParams(T2R_PARAMS, p).livery as T2rLivery);
+export function tatraT2Spec(p?: ParamValues): WorldTramSpec {
+  return t2Spec(resolveParams(T2_PARAMS, p).variant as T2Variant);
 }
 
 export const T4_PARAMS: readonly ParamSpec[] = [unitParam("Trailer B4D")];
@@ -975,10 +969,8 @@ export function turin2800Spec(): WorldTramSpec {
 
 export function tatraT1(): MeshBuilder { return worldTram(tatraT1Spec()); }
 export function tatraT1Lod(): MeshBuilder { return lod(tatraT1Spec()); }
-export function tatraT2(): MeshBuilder { return worldTram(tatraT2Spec()); }
-export function tatraT2Lod(): MeshBuilder { return lod(tatraT2Spec()); }
-export function tatraT2r(p?: ParamValues): MeshBuilder { return worldTram(tatraT2rSpec(p)); }
-export function tatraT2rLod(p?: ParamValues): MeshBuilder { return lod(tatraT2rSpec(p)); }
+export function tatraT2(p?: ParamValues): MeshBuilder { return worldTram(tatraT2Spec(p)); }
+export function tatraT2Lod(p?: ParamValues): MeshBuilder { return lod(tatraT2Spec(p)); }
 export function tatraT4(p?: ParamValues): MeshBuilder { return worldTram(tatraT4Spec(p)); }
 export function tatraT4Lod(p?: ParamValues): MeshBuilder { return lod(tatraT4Spec(p)); }
 export function tatraK2(p?: ParamValues): MeshBuilder { return worldTram(tatraK2Spec(p)); }
@@ -1124,8 +1116,7 @@ const T = (id: string, title: string, spec: WorldTram["spec"], build: WorldTram[
 
 export const EUROPE_TRAM_SPECS: readonly WorldTram[] = [
   T("tatra-t1", "Tatra T1", tatraT1Spec, tatraT1, tatraT1Lod, g(15.8, 160, 60)),
-  T("tatra-t2", "Tatra T2", tatraT2Spec, tatraT2, tatraT2Lod, g(16.5, 160, 55)),
-  T("tatra-t2r", "Tatra T2R", tatraT2rSpec, tatraT2r, tatraT2rLod, g(18.1, 160, 65), { params: T2R_PARAMS }),
+  T("tatra-t2", "Tatra T2", tatraT2Spec, tatraT2, tatraT2Lod, g(16.5, 160, 55, ["liberec", "liberec90", "brnoT2r"].map((variant) => ({ params: { variant }, weight: 18.1, maxspeed: 65 }))), { params: T2_PARAMS }),
   T("tatra-t4", "Tatra T4D", tatraT4Spec, tatraT4, tatraT4Lod, g(16.0, 176, 55, [{ params: { unit: "trailer" }, weight: 10.5, power: 0 }]), { params: T4_PARAMS }),
   T("tatra-k2", "Tatra K2", tatraK2Spec, tatraK2, tatraK2Lod, g(22.0, 160, 65), { params: K2_PARAMS, finishParams: ["livery"] }),
   T("tatra-t5c5", "Tatra T5C5", tatraT5c5Spec, tatraT5c5, tatraT5c5Lod, g(18.0, 176, 65)),

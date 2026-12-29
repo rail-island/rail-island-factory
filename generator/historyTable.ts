@@ -1362,8 +1362,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-tatra-kt8": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (flat raked windscreen with corner posts, route boxes, stacked door lights, ribbed roof cover)." },
   ],
-  "proc-vehicle-tatra-t2r": [
+  "proc-vehicle-tatra-t2": [
     { date: "2026-12-23", kind: "created", by: "Claude Opus 5.6", prompt: "Add the modernised Tatra T2R tram as it ran in Liberec until 2018." },
+    { date: "2026-12-29", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Join the Tatra T2 and T2R into one model with variants and redraw it from photographs, with its real corner, tail and side lamps." },
   ],
   "proc-vehicle-tatra-t3": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (bowed windscreen, roof dome with the route plate, round lamps in the red belt)." },

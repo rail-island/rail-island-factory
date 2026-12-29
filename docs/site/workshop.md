@@ -88,7 +88,7 @@ The history below speaks of drafts in the old sense: models not confirmed.
   The five metro station types' pages (docs/models/metro-stations.md), 2026-12.
   The inbox of 2026-12-27: the Solaris Urbino IV, Skoda 24Tr, TEDOM Kronos 123, SOR CN 8.5 and
   Yutong U10 buses, the NYC J-1 / J-3a Hudson, JNR C57 and LMS Coronation, the DB Silberling,
-  the Lisbon Articulado, the GE V8 and the CP 2240; the Tatra T2R went to the drafts.
+  the Lisbon Articulado, the GE V8 and the CP 2240; the Tatra T2R went to the drafts (since 2026-12-29 a variant of the draft Tatra T2).
   The first Taiwanese trains (2026-12-27): the THSR 700T, the TRA EMU3000, TEMU2000 and DT650 and
   the Alishan Shay.
   The second inbox of 2026-12-27: fifteen more Taiwanese vehicles (docs/models/tra-*.md, docs/models/taipei-c301.md) -
