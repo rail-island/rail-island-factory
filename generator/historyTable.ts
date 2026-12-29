@@ -684,6 +684,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-hha-dt2": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Add the two-car DT2 of the Hamburg U-Bahn, which looks much like the DT3." },
+    { date: "2026-12-28", kind: "changed", by: "Claude Opus 5.6", prompt: "Add the version of the 1960s as well: the DT2 with the front it was built with." },
   ],
   "proc-vehicle-hha-dt3": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with both fronts redrawn with their signs, lamps, emblems and ribbed bumpers, corner windows, ribbed steel sides, roof ventilators and four bogies under the unit." },

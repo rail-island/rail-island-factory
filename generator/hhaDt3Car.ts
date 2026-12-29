@@ -48,6 +48,10 @@ export interface Dt3Car {
   rebuilt: boolean;
   /** The windows with an opening light, one flag for each of `sides.windows`, alike on both sides (the DT2); the DT3's own rule without it. */
   lights?: readonly boolean[];
+  /** No door indicators behind the cab: they came with the driver-only conversion of 1977 - 1982 (the original DT2). */
+  noDoorLamps?: boolean;
+  /** The number in one line on a plate about this d behind the tip, in place of the DT3's (the original DT2). */
+  plateAt?: number;
 }
 
 const fan = (poly: readonly Pt[]): Pt[] => { const out: Pt[] = []; for (let i = 1; i + 1 < poly.length; i++) out.push(poly[0]!, poly[i]!, poly[i + 1]!); return out; };
@@ -106,7 +110,7 @@ export function sides(m: MeshBuilder, b: SliceBody, X: At, car: Dt3Car): void {
       sidePanel(m, b, X, s, "steelDark", L(p) - 0.02, L(q) + 0.02, 0.975, 0.995, 0.03, 0.05);
     }
   });
-  m.scope("door lamps", () => {
+  if (!car.noDoorLamps) m.scope("door lamps", () => {
     // the blue and the red indicator behind the cab's window (on a middle car behind its front collar)
     for (const s of [1, -1]) {
       const a = car.end ? L(1.09) : 0.19;
@@ -116,11 +120,12 @@ export function sides(m: MeshBuilder, b: SliceBody, X: At, car: Dt3Car): void {
   });
   m.scope("figures", () => {
     // the pale plate over the pier between the first two windows behind the front door
-    const c = car.end ? L(6.605) : (car.sides.windows[1]![1] + car.sides.windows[2]![0]) / 2;
+    const c = car.plateAt !== undefined ? L(car.plateAt) : car.end ? L(6.605) : (car.sides.windows[1]![1] + car.sides.windows[2]![0]) / 2;
     const put = (t: string, y: number, h: number, w: number): void => {
       for (const s of [1, -1]) sideDecal(m, b, X, s, "ink", strokeText(t, -strokeWidth(t, w, w * 0.25) / 2, y, h, w, w * 0.25, false, h * 0.16).map(([u, v]): Pt => [c - dir * s * u, v]), 0.012);
     };
-    if (car.rebuilt) { for (const s of [1, -1]) sidePanel(m, b, X, s, "plate", c - 0.18, c + 0.18, 2.79, 2.9, 0.006, 0.01); put(`${car.unit}-${car.figure}`, 2.805, 0.08, 0.045); }
+    if (car.plateAt !== undefined) { for (const s of [1, -1]) sidePanel(m, b, X, s, "plate", c - 0.13, c + 0.13, 2.66, 2.79, 0.006, 0.01); put(`${car.unit}${car.figure}`, 2.68, 0.09, 0.042); }
+    else if (car.rebuilt) { for (const s of [1, -1]) sidePanel(m, b, X, s, "plate", c - 0.18, c + 0.18, 2.79, 2.9, 0.006, 0.01); put(`${car.unit}-${car.figure}`, 2.805, 0.08, 0.045); }
     else { for (const s of [1, -1]) sidePanel(m, b, X, s, "plate", c - 0.11, c + 0.11, 2.745, 2.93, 0.006, 0.01); put(car.unit, 2.842, 0.075, 0.044); put(car.figure, 2.758, 0.07, 0.044); }
   });
   if (car.end) cabSide(m, b, X, L, car.rebuilt);
