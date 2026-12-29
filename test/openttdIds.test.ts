@@ -49,7 +49,13 @@ describe("the committed id table", () => {
       for (const page of new Set(Object.values(blocks).map((b) => b.page ?? 1))) {
         expect(page >= 1 && page <= LAST_ID_PAGE && (page === 1) === (Object.values(blocks).find((b) => (b.page ?? 1) === page)!.page === undefined)).toBe(true);
       }
-      const sorted = Object.values(blocks).sort((a, b) => (a.page ?? 1) - (b.page ?? 1) || a.id - b.id);
+      // a renamed item's old key stays retired on the very block its alias handed on
+      const handedOn = new Set(Object.entries(OPENTTD_ID_TABLE.aliases).filter(([key, old]) => blocks[key] && blocks[old]).map(([key, old]) => {
+        expect(blocks[old]!.retired, old).toBe(true);
+        expect({ id: blocks[key]!.id, size: blocks[key]!.size, page: blocks[key]!.page }, key).toEqual({ id: blocks[old]!.id, size: blocks[old]!.size, page: blocks[old]!.page });
+        return old;
+      }));
+      const sorted = Object.entries(blocks).filter(([key]) => !handedOn.has(key)).map(([, b]) => b).sort((a, b) => (a.page ?? 1) - (b.page ?? 1) || a.id - b.id);
       for (const [i, b] of sorted.entries()) {
         expect(b.id).toBeGreaterThanOrEqual(FIRST_LOCAL_ID);
         expect(b.id + b.size - 1).toBeLessThanOrEqual(LAST_TABLE_ID);
