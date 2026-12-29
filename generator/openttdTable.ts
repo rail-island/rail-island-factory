@@ -457,6 +457,15 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     formations: [formation("with tender", {}, { unit: "tender" }), formation("Namekuji with tender", { variant: "namekuji" }, { unit: "tender", variant: "namekuji" })],
   }),
   "proc-vehicle-tra-dt650": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
+  // the end group's two cars twice, as in the four-car train
+  "proc-vehicle-fs-etr300": pax(40, ELRL, {
+    variants: [at({ unit: "kitchenCar" }, { capacity: 0 })],
+    presets: presets({ unit: "middleCar" }, { unit: "kitchenCar" }),
+    formations: [
+      formation("4 cars", {}, [{ unit: "middleCar" }, "turned"], { unit: "middleCar" }, [{}, "turned"]),
+      formation("7 cars", {}, [{ unit: "middleCar" }, "turned"], { unit: "middleCar" }, { unit: "kitchenCar" }, [{ unit: "middleCar" }, "turned"], { unit: "middleCar" }, [{}, "turned"]),
+    ],
+  }),
   "proc-vehicle-fs-e656": loco(ELRL, { presets: presets({ livery: "xmpr" }) }),
   "proc-vehicle-tra-e200": loco(ELRL, { presets: presets(...each("series", "e300", "e400")) }),
   "proc-vehicle-alishan-shay": loco(RAIL, { presets: presets() }), // 762 mm gauge drawn on the game's one track

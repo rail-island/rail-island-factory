@@ -734,6 +734,10 @@ bare steel with a blue belt and yellow door heads. Detail in [tra-emu500.md](tra
 
 Held by `test/face-fs-e656.test.ts`; listed in [fs-e656.md](fs-e656.md#measurements).
 
+## FS ETR 300 Settebello (`fs-etr300`)
+
+Held by `test/face-fs-etr300.test.ts`; listed in [fs-etr300.md](fs-etr300.md#the-end).
+
 ## TRA E200, E300, E400 (`tra-e200`)
 
 Held by `test/face-tra-e200.test.ts`; listed in [tra-e200.md](tra-e200.md#the-front).

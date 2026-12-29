@@ -53,6 +53,7 @@ export const CAB_TABLE: Readonly<Record<string, DeclaredCab>> = {
   [v("shinkansen-0")]: { cars: { motorCar: false } },
   [v("mtr-m-train")]: { cars: { aCar: true, bCar: false, cCar: false, dCar: false } },
   [v("tgv")]: { cars: { set: false } },
+  [v("fs-etr300")]: { cars: { kitchenCar: false } },
   [v("talgo-iii")]: { cars: { endCar: false, train: false } },
   [v("dr-sbahn-berlin")]: { cars: { drivingTrailer: true } },
   [v("db-dosto")]: { cars: { drivingTrailer: true } },
