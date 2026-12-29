@@ -1602,6 +1602,9 @@
     "unit",
     "livery"
   ],
+  "proc-vehicle-lner-a2-raven": [
+    "unit"
+  ],
   "proc-vehicle-lner-a3": [
     "unit",
     "livery",

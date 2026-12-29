@@ -904,6 +904,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
     { date: "2026-12-28", kind: "created", by: "Claude Opus 5.6", prompt: "Add Gresley's first A1 Pacific of the Great Northern Railway as it looked in 1922, such as No. 1470 Great Northern." },
     { date: "2026-12-28", kind: "changed", by: "Claude Opus 5.6", prompt: "Show No. 1470 Great Northern in the three stages of its life: Great Northern Railway, LNER and the Thompson rebuild." },
   ],
+  "proc-vehicle-lner-a2-raven": [
+    { date: "2026-12-29", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Raven Class, the LNER's Pacific designed by Vincent Raven." },
+  ],
   "proc-vehicle-lner-a3": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with its own boiler, cab, running gear and tender." },
     { date: "2026-12-27", kind: "changed", by: "Claude Opus 5.6", prompt: "Add more liveries of Flying Scotsman, a choice of tenders and a feature of its own such as the train headboard." },

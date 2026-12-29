@@ -49,6 +49,7 @@ wide, so a boiler radius whose saddle would lie on the frame plates' faces (0.69
 | `proc-vehicle-renfe-242f` | Spain | 2'D2' | 1.9 m | Wagner | four axles |
 | `proc-vehicle-lner-a4` | the United Kingdom | 2'C1' | 2.03 m | none | four axles (own spec, `lnerA4.ts`) |
 | `proc-vehicle-gnr-a1` | the United Kingdom | 2'C1' | 2.03 m | none (the A3's parts, `gnrA1.ts`; the 1945 rebuild `thompsonA1.ts`) | four axles, coal rails |
+| `proc-vehicle-lner-a2-raven` | the United Kingdom | 2'C1' | 2.03 m | none (own spec, `lnerA2Raven.ts`) | three axles |
 | `proc-vehicle-lner-a3` | the United Kingdom | 2'C1' | 2.03 m | none; German type in BR green (own parts, `lnerA3.ts`) | four axles |
 | `proc-vehicle-gwr-castle` | the United Kingdom | 2'C | 2.045 m | none | three axles (own spec, `gwrCastle.ts`) |
 | `proc-vehicle-lms-black-five` | the United Kingdom | 2'C | 1.83 m | none | three axles (own spec, `lmsBlackFive.ts`) |
