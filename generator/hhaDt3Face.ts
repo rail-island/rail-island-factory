@@ -211,7 +211,8 @@ export function wiper(m: MeshBuilder, P: At, a: number, y0: number, b: number, y
 
 /** The Scharfenberg coupler: its head 0.25 m ahead of the tip, the cable boxes at its foot; the dark aprons beside it. */
 export function underFront(m: MeshBuilder, P: At): void { couplerHead(m, P); aprons(m, P); }
-export function couplerHead(m: MeshBuilder, P: At): void {
+/** The coupler alone; `marks` false leaves the yellow plugs of the cable boxes out (the DT1). */
+export function couplerHead(m: MeshBuilder, P: At, marks = true): void {
   m.scope("coupler", () => {
     const f = -REACH, face = (mat: string, o: readonly Pt[], d0: number, d1: number): void => {
       const a = P(d0, 0, 0), b = P(d1, 0, 0);
@@ -227,7 +228,7 @@ export function couplerHead(m: MeshBuilder, P: At): void {
         const o: Pt[] = [[s * 0.06, 0.345], [s * 0.3, 0.345], [s * 0.3, 0.455], [s * 0.06, 0.455]];
         face("coupler", s > 0 ? o : [...o].reverse(), f + 0.015, f + 0.3);
         const q: Pt[] = [[s * 0.11, 0.375], [s * 0.2, 0.375], [s * 0.2, 0.42], [s * 0.11, 0.42]];
-        face("warnYellow", s > 0 ? q : [...q].reverse(), f + 0.01, f + 0.03);
+        if (marks) face("warnYellow", s > 0 ? q : [...q].reverse(), f + 0.01, f + 0.03);
       }
     });
     const bar: Pt[] = [[-0.15, 0.5], [0.15, 0.5], [0.13, 0.75], [-0.13, 0.75]];
