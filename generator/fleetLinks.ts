@@ -414,6 +414,12 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: ConcordeBG.jpg", url: "https://commons.wikimedia.org/wiki/File:ConcordeBG.jpg" },
     { title: "Wikimedia Commons: Air France Concorde; F-BVFF@GVA;09.09.1995 (6083478845).jpg", url: "https://commons.wikimedia.org/wiki/File:Air_France_Concorde;_F-BVFF@GVA;09.09.1995_(6083478845).jpg" },
     { title: "Wikimedia Commons: 215ey - Air France Concorde; F-BVFB@CDG;19.03.2003 (4708436781).jpg", url: "https://commons.wikimedia.org/wiki/File:215ey_-_Air_France_Concorde;_F-BVFB@CDG;19.03.2003_(4708436781).jpg" },
+    { title: "Wikimedia Commons: Concorde G-BOAC.png", url: "https://commons.wikimedia.org/wiki/File:Concorde_G-BOAC.png" },
+    { title: "Wikimedia Commons: Concorde F-BVFA (205) at Smithsonian.jpg", url: "https://commons.wikimedia.org/wiki/File:Concorde_F-BVFA_(205)_at_Smithsonian.jpg" },
+    { title: "Wikimedia Commons: MOF-Concorde front WL.jpg", url: "https://commons.wikimedia.org/wiki/File:MOF-Concorde_front_WL.jpg" },
+    { title: "Wikimedia Commons: G-BOAB 1 B.Ae-Aerospatiale Concorde 102 British Airways MAN 13SEP98.jpg", url: "https://commons.wikimedia.org/wiki/File:G-BOAB_1_B.Ae-Aerospatiale_Concorde_102_British_Airways_MAN_13SEP98.jpg" },
+    { title: "Wikimedia Commons: DSC 2874-F-BVFC (10391805294).jpg", url: "https://commons.wikimedia.org/wiki/File:DSC_2874-F-BVFC_(10391805294).jpg" },
+    { title: "Wikimedia Commons: Technik Museum Sinsheim - Concorde.jpg", url: "https://commons.wikimedia.org/wiki/File:Technik_Museum_Sinsheim_-_Concorde.jpg" },
   ],
   "proc-vehicle-convair-880": [
     { title: "Wikipedia: Convair 880", url: "https://en.wikipedia.org/wiki/Convair_880" },

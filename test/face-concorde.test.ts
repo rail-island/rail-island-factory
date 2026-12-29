@@ -6,7 +6,7 @@ import { findCoplanarOverlaps } from "../generator/coplanar";
 import { poseGlb } from "../generator/glbPose";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 
-const LIVERIES = ["britishAirways", "airFrance"];
+const LIVERIES = ["britishAirways", "britishAirways1984", "airFrance"];
 const load = (glb: Uint8Array) => { const { json, bin } = parseGlb(glb); return collectTriangles(json, bin, {}); };
 type T = ReturnType<typeof load>[number];
 /** Metres behind the nose. */
@@ -66,9 +66,47 @@ describe("Concorde", () => {
     expect(tip(load(down))[1]!).toBeLessThan(2.6);
   });
 
+  it("sinks the visor into the drooped nose, which bares the windscreen", () => {
+    const { json } = parseGlb(ba.glb) as unknown as { json: { nodes: Array<{ name: string; children?: number[] }> } };
+    const nose = json.nodes.find((n) => n.name === "nose")!;
+    expect(nose.children?.map((k) => json.nodes[k]!.name)).toContain("visor");
+    const [up, down] = [load(ba.glb), load(poseGlb(ba.glb, 8, 0))];
+    // what a look straight down on the nose meets first, over the visor's length
+    const seen = (ts: T[], from: number, to: number): Set<string> => {
+      const out = new Set<string>();
+      const near = ts.filter((t) => t.p.some((p) => d(p) < 9));
+      for (let at = from; at <= to; at += 0.1) for (const z of [-0.61, -0.33, -0.11, 0.13, 0.37, 0.59]) {
+        let [best, mat] = [-Infinity, ""];
+        const X = 30.83 - at;
+        for (const t of near) {
+          const [a, b, c] = t.p as unknown as number[][];
+          const det = (b![2]! - c![2]!) * (a![0]! - c![0]!) + (c![0]! - b![0]!) * (a![2]! - c![2]!);
+          if (Math.abs(det) < 1e-9) continue;
+          const u = ((b![2]! - c![2]!) * (X - c![0]!) + (c![0]! - b![0]!) * (z - c![2]!)) / det;
+          const v = ((c![2]! - a![2]!) * (X - c![0]!) + (a![0]! - c![0]!) * (z - c![2]!)) / det;
+          if (u < 0 || v < 0 || u + v > 1) continue;
+          const y = u * a![1]! + v * b![1]! + (1 - u - v) * c![1]!;
+          if (y > best) [best, mat] = [y, t.material];
+        }
+        out.add(mat);
+      }
+      return out;
+    };
+    expect(seen(up, 5.2, 5.9)).toContain("glass");
+    expect([...seen(down, 4, 5.9)]).toEqual(["white"]);
+    // the upright windscreen is in the light behind the deck
+    expect(seen(down, 6.2, 6.8)).toContain("glass");
+  });
+
+  it("bends the outer wing's leading edge down", () => {
+    const lead = (z: number): number => { const v = pts((t) => t.material === "white" && t.p.every((p) => p[1]! < 4.8)).filter((p) => Math.abs(p[2]! - z) < 0.02); return v.reduce((a, b) => (d(b) < d(a) ? b : a))[1]!; };
+    expect(lead(9.6)).toBeLessThan(3.42 - 0.2);
+  });
+
   it("paints each airline's own fin", () => {
     const fin = (l: string): string => [...new Set(models.get(l)!.tris.filter((t) => t.p.every((p) => p[1]! > 6.9)).map((t) => t.material))].sort().join();
     expect(fin("britishAirways")).toContain("baRed");
+    expect(fin("britishAirways1984")).toContain("baBlue");
     expect(fin("airFrance")).toContain("afBlue");
     expect(fin("airFrance")).not.toContain("baRed");
   });

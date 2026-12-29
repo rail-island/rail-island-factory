@@ -1379,7 +1379,7 @@ function worldAircraftTable(): Record<string, OpenttdProperties> {
     ["airbus-a300", 266, L("lufthansa", "thai")], ["airbus-a310", 220, L("lufthansa", "airIndia")],
     ["airbus-a320neo", 220, L("turkish", "chinaSouthern")], ["airbus-a330", 300, L("turkish", "aerLingus")],
     ["airbus-a340", 380, L("iberia", "etihad")], ["airbus-a350", 325, L("singapore", "finnair")],
-    ["airbus-a220", 140, L("airCanada", "delta")], ["concorde", 100, L("airFrance")],
+    ["airbus-a220", 140, L("airCanada", "delta")], ["concorde", 100, L("airFrance", "britishAirways1984")],
     ["caravelle", 80, L("sas", "sabena")], ["dh-comet", 81, L("bea", "aerolineas")],
     ["vickers-vc10", 135, L("britishAirways", "kenya")], ["hs-trident", 115, L("britishAirways", "airChina")],
     ["bac-111", 119, L("tarom", "aerLingus")], ["bae-146", 100, L("lufthansa", "swiss")],

@@ -374,6 +374,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-concorde": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "A player asked for Concorde: rebuild the draft from photographs with the ogee wing, paired box nacelles, the visor over a drooping nose, the filleted fin and the British Airways and Air France liveries." },
+    { date: "2026-12-29", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Rebuild Concorde with the newest skills: a visor that sinks into the drooping nose, the upright windscreen, a cambered wing, open intakes, detailed landing gear and the British Airways livery of 1984." },
   ],
   "proc-vehicle-cp-2240": [
     { date: "2026-12-23", kind: "created", by: "Claude Opus 5.6", prompt: "Add the CP 2240 three-car regional electric unit of Portugal." },

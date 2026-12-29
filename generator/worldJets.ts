@@ -269,7 +269,7 @@ export const airbusA220Spec = (p?: ParamValues): AirframeSpec => ({ ...brief({
 // ---------------------------------------------------------------------------
 // Europe: France, Britain, the Netherlands
 
-const CONCORDE = /* @__PURE__ */ L("britishAirways", "airFrance");
+const CONCORDE = /* @__PURE__ */ L("britishAirways", "britishAirways1984", "airFrance");
 // drawn by its own module (concorde.ts)
 
 const CARAVELLE = /* @__PURE__ */ L("airFrance", "sas", "sabena");

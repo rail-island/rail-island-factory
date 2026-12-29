@@ -39,7 +39,7 @@ defaults (budget 10,000, LOD 200). Parameters list their values, the default fir
 | `veh-airbus-a340` | Airbus A340-600 | airliner nose, low wing, pods x4, conventional tail, tricycle | 75.36 x 63.45 x 17.22 | livery: lufthansa2018, iberia, etihad | 2002 / 380 | 7,264 |
 | `veh-airbus-a350` | Airbus A350-900 | airliner nose, low wing, pods x2, conventional tail, tricycle | 66.8 x 64.75 x 17.05 | livery: qatar, singapore, finnair | 2015 / 325 | 5,322 |
 | `veh-airbus-a220` | Airbus A220-300 | airliner nose, low wing, pods x2, conventional tail, tricycle | 38.71 x 35.1 x 11.5 | livery: swiss, airCanada, delta | 2016 / 140 | 4,252 |
-| `veh-concorde` | Concorde | own drawing (`concorde.ts`): drooping nose, ogee wing, two paired nacelles, no tailplane, tricycle | 61.66 x 25.6 x 12.2 | livery: britishAirways, airFrance | 1976 / 100 | 7,141 |
+| `veh-concorde` | Concorde | own drawing (`concorde.ts`): drooping nose with a sinking visor, ogee wing, two paired nacelles, no tailplane, tricycle | 61.66 x 25.6 x 12.2 | livery: britishAirways, britishAirways1984, airFrance | 1976 / 100 | 9,091 |
 | `veh-caravelle` | Sud Aviation Caravelle | airliner nose, low wing, rear x2, cruciform tail, tricycle | 32.01 x 34.3 x 8.72 | livery: airFrance, sas, sabena | 1959 / 80 | 4,320 |
 | `veh-dh-comet` | de Havilland Comet 4 | airliner nose, low wing, buried x4, conventional tail, tricycle | 33.99 x 35 x 8.99 | livery: boac, bea, aerolineas | 1958 / 81 | 5,068 |
 | `veh-vickers-vc10` | Vickers VC10 | airliner nose, low wing, rear x4, T tail, tricycle | 48.36 x 44.55 x 12.04 | livery: boac, britishAirways, kenya | 1964 / 135 | 5,368 |
@@ -216,11 +216,16 @@ leading edge (the run first, the turn following).
 
 **Concorde** has its own drawing, `generator/concorde.ts` (measurements in its comments, test
 `test/face-concorde.test.ts`): the profile off a side photograph, the ogee wing off one from below, the
-engines in two boxes with raked intakes, a splitter and dark nozzle bays, the fin with its long fillet, the
-strakes, the tail bumper. Its livery parameter keeps the values `britishAirways` (G-BOAB's "Chatham
-Dockyard" flag) and `airFrance`. The nose is the part `nose`: the skin ahead of a hinge at d 6.85 and
-the visor's panes, pivoted on the hinge's keel; the flat windscreen stands inside it. The clip **`nose`**
-(drive `droop`, times 0 to 1, 8 steps, eased) turns it down 12.5 degrees, the landing setting. The kit's
+engines in two boxes with raked intakes (light walls and ramps over the dark duct, a dark splitter) and dark
+nozzle bays, the outer wing's leading edge bent down (`camber`), the fin with its long fillet, the strakes,
+the blade aerial, the elevons' jack fairings, the gear with its braces, leg doors and guard bars, the tail
+bumper. Its livery parameter keeps the values `britishAirways` (G-BOAB's "Chatham Dockyard" flag) and
+`airFrance`; `britishAirways1984` is the scheme of 1984 to 1997 off G-BOAC and G-BOAB, without its crest.
+The nose is the part `nose`: the skin ahead of a hinge at d 6.85, its top a low deck, pivoted on the
+hinge's keel. The visor is the part `visor` inside it, a glazed shell standing on the deck; the upright
+windscreen with its white frames stands on the fuselage behind it. The clip **`nose`** (drive `droop`,
+times 0 to 1, 8 steps, eased) first sinks the visor through the deck into the nose, which bares the
+windscreen, and turns the nose down 12.5 degrees, the landing setting. The kit's
 own droop (`FuselageSpec.droop`) does the same for a spec. `flaps` and `droop`
 are state clips with drives of their own (`meshCore.ts` `ClipDrive`), so the game,
 which does not know them, leaves them alone, and nothing moves a pantograph-like
@@ -315,7 +320,7 @@ engines, tail, gear, doors and windows are read off photographs and three-views 
   the wing box, but no flap-track fairings or antennas (the original aircraft have them).
 - The propellers turn at a visual rate (0.24 s a turn), all clockwise seen from behind.
 - Taildraggers stand level, not tail-down.
-- Concorde's visor and nose move as one, and the 5 degree take-off setting has no pose of its own; the
+- Concorde's 5 degree take-off setting has no pose of its own; the
   Tu-144's canards are flat plates.
 - The flaps are single Fowler panels (no flap-track fairings, no slats or spoilers).
 - The Beluga XL's eyes and smile are simplified decals; the Dreamlifter's swing tail and
