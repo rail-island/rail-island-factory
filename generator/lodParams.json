@@ -1513,6 +1513,39 @@
     "cars",
     "livery"
   ],
+  "proc-vehicle-tra-chu-kuang": [
+    "car"
+  ],
+  "proc-vehicle-taipei-c301": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-tra-e1000": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-jnr-ohafu33": [
+    "livery"
+  ],
+  "proc-vehicle-tra-blue-coach": [
+    "unit"
+  ],
+  "proc-vehicle-tra-dr2700": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-tra-temu1000": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-tra-emu800": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-tra-temu2000": [
+    "unit",
+    "cars"
+  ],
   "proc-vehicle-jr-kiha40": [
     "livery"
   ],

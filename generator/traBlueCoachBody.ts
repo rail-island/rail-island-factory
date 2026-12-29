@@ -63,7 +63,7 @@ export const archY = (z: number): number => table([[0, CROWN], ...[...ROOF].reve
 // --- small helpers --------------------------------------------------------------------------------
 
 /** A flat polygon as a fan facing n. */
-function fan(m: MeshBuilder, mat: string, pts: readonly Vec3[], n: Vec3): void {
+export function fan(m: MeshBuilder, mat: string, pts: readonly Vec3[], n: Vec3): void {
   const out: Vec3[] = [];
   for (let k = 1; k + 1 < pts.length; k++) out.push(pts[0]!, pts[k]!, pts[k + 1]!);
   m.facets(mat, out, n);
@@ -86,13 +86,13 @@ export function patch(m: MeshBuilder, b: SliceBody, X: Along, s: number, mat: st
 const along = (m: MeshBuilder, mat: string, ring: Pt[], X: Along, d0: number, d1: number): void => m.sweep(mat, "x", ring, Math.min(X(d0), X(d1)), ring, Math.max(X(d0), X(d1)));
 
 /** A prism across the car on side s between |z| = z0 and z1. */
-function across(m: MeshBuilder, mat: string, ring: Pt[], s: number, z0: number, z1: number): void {
+export function across(m: MeshBuilder, mat: string, ring: Pt[], s: number, z0: number, z1: number): void {
   const [a, c] = side(s, z0, z1);
   m.sweep(mat, "z", ring, a, ring, c);
 }
 
 /** A standing coil spring: stacked rings, waist and belly. */
-function coil(m: MeshBuilder, x: number, z: number, r: number, y0: number, y1: number, turns: number): void {
+export function coil(m: MeshBuilder, x: number, z: number, r: number, y0: number, y1: number, turns: number): void {
   const t = (y1 - y0) / turns, thin = ngon(7, r * 0.76, 0, x, z), wide = ngon(7, r, 0, x, z);
   for (let k = 0; k < turns; k++) {
     m.loft("spring", thin, y0 + k * t, wide, y0 + (k + 0.5) * t, false);
@@ -365,7 +365,7 @@ export const TR40_BASE = 2.4;
 export const TR35_BASE = 2.1;
 
 /** The two wheelsets of a bogie at xc: a facet of each wheel lies on the rail. */
-function wheelsets(m: MeshBuilder, xc: number, base: number): void {
+export function wheelsets(m: MeshBuilder, xc: number, base: number): void {
   const N = 20, ay = WHEEL * Math.cos(Math.PI / N);
   for (const q of [-1, 1])
     m.scope("wheelset", () => {
@@ -380,7 +380,7 @@ function wheelsets(m: MeshBuilder, xc: number, base: number): void {
 }
 
 /** The brake shoes both sides of each wheel. */
-function shoes(m: MeshBuilder, xc: number, base: number): void {
+export function shoes(m: MeshBuilder, xc: number, base: number): void {
   m.scope("brake shoes", () => {
     for (const s of [-1, 1]) for (const q of [-1, 1]) for (const k of [-1, 1]) {
       const x = xc + (q * base) / 2 + k * (WHEEL + 0.045);

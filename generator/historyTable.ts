@@ -772,6 +772,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-jnr-c57": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the JNR C57, Japan's express Pacific; build it with its tender as C57 180 and C57 1." },
   ],
+  "proc-vehicle-jnr-ohafu33": [
+    { date: "2026-12-29", kind: "created", by: "Claude Opus 5.6", prompt: "Add the JNR OHaFu 33, Japan's steel passenger coach with a guard's compartment." },
+  ],
   "proc-vehicle-jnr-c62": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild smoke deflectors that slope down to the beam, big open cylinders with full Walschaerts gear, dark Boxpok wheels and new pipework." },
   ],

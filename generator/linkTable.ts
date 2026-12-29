@@ -195,6 +195,10 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: DR2700 series", url: "https://en.wikipedia.org/wiki/DR2700_series" },
     { title: "Wikipedia (zh): Taiwan Railway DR2700", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B5DR2700%E5%9E%8B%E6%9F%B4%E8%81%AF%E8%BB%8A" },
   ],
+  "proc-vehicle-jnr-ohafu33": [
+    { title: "Wikipedia (ja): JNR OHa 35 series coaches", url: "https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AA%E3%83%8F35%E7%B3%BB%E5%AE%A2%E8%BB%8A" },
+    { title: "Wikipedia (ja): Tarumi Railway OHaFu 500 (rebuilt OHaFu 33)", url: "https://ja.wikipedia.org/wiki/%E6%A8%BD%E8%A6%8B%E9%89%84%E9%81%93%E3%82%AA%E3%83%8F%E3%83%95500%E5%BD%A2%E5%AE%A2%E8%BB%8A" },
+  ],
   "proc-vehicle-tra-blue-coach": [
     { title: "Wikipedia (zh): Breezy Blue train", url: "https://zh.wikipedia.org/wiki/%E8%97%8D%E7%9A%AE%E8%A7%A3%E6%86%82%E8%99%9F" },
     { title: "Wikipedia (zh): Taiwan Railway coach type 32200", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B532200%E5%9E%8B%E9%80%9A%E5%8B%A4%E5%AE%A2%E8%BB%8A" },

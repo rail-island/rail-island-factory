@@ -64,6 +64,7 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
     source: "CR 25T soft sleeper 36 berths, 25B hard seat 118 seats (Wikipedia)",
     variants: [{ params: { unit: "hardSeat" }, seats: 118 }],
   },
+  "proc-vehicle-jnr-ohafu33": { seats: 80, source: "JNR OHaFu 33: 80 seats (Wikipedia ja: OHa 35 series; painted on OHaFu 33 2424, assets/jnr-ohafu33)" },
   "proc-vehicle-tra-blue-coach": {
     seats: 68,
     source: "TRA 40TPK32200 68 seats, 35SPK32700 62 seats (Wikipedia zh)",
