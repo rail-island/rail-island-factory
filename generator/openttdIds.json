@@ -339,6 +339,7 @@
     "proc-vehicle-ford-trimotor": 598,
     "proc-vehicle-foshan-hydrogen": 808,
     "proc-vehicle-freightliner-cascadia": 405,
+    "proc-vehicle-fs-e656": 950,
     "proc-vehicle-fuso-aero-queen": 505,
     "proc-vehicle-fuso-canter": 428,
     "proc-vehicle-fuso-super-great": 429,
@@ -3060,6 +3061,16 @@
       "proc-vehicle-falls-hopper-wagon?livery=viamont": {
         "id": 1696,
         "size": 16
+      },
+      "proc-vehicle-fs-e656?": {
+        "id": 1140,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-fs-e656?livery=xmpr": {
+        "id": 1144,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-ge-es44ac?": {
         "id": 4692,
