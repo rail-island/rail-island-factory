@@ -31,6 +31,7 @@ export const ROAD_WATER_AIR: Readonly<Record<string, VehicleCapacityEntry>> = {
     ],
   },
   "proc-vehicle-cistern-semi-truck": { tonnes: 25, commodities: ["oil", "fuel"], source: "tank semi-trailer: about 25 t fuel payload (approx.)" },
+  "proc-vehicle-concorde": { seats: 100, tonnes: 1, commodities: ["goods", "mail"], source: "Concorde: 100 seats in the airline layout (as its OpenTTD figure); a small hold beside the baggage, judged" },
   "proc-vehicle-cruise-ferry": { seats: 2000, tonnes: 2500, commodities: ["goods"], source: "size: judged from a Baltic cruise ferry (2,000-2,800 passengers, vehicle deck: lorries of food and goods)" },
   "proc-vehicle-curitiba-biarticulado": { seats: 270, source: "Volvo B12M biarticulado: 270 passengers (URBS Curitiba)" },
   "proc-vehicle-doppelmayr-omega": { seats: 10, source: "Omega IV-10 on the Disney Skyliner: 10 passengers (Doppelmayr)" },
