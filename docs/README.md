@@ -79,6 +79,7 @@
 | [models/tra-dr1000.md](models/tra-dr1000.md) | Taiwan Railway's DR1000 branch-line railcar: the two different ends, the two sides, paint, roof hoods, bogies, what differs |
 | [models/tra-e1000.md](models/tra-e1000.md) | Taiwan Railway's push-pull Tze-Chiang: the E1000 power car and its coach, trains, the measured nose, paint, roof, bogies, what differs |
 | [models/tra-dr2700.md](models/tra-dr2700.md) | Taiwan Railway's DR2700 Kuang Hua railcar: motor car, trailer and train, the measured front, fluted sides, hump, underfloor, what differs |
+| [models/jnr-ohafu33.md](models/jnr-ohafu33.md) | the JNR OHaFu 33 coach with a guard's compartment (1939): what makes it recognisable, measures, the brown and the blue livery, what differs |
 | [models/tra-blue-coach.md](models/tra-blue-coach.md) | Taiwan Railway's blue opening-window coaches, the Breezy Blue train: types 32200 and 32700, measures, bogies, colours, what differs |
 | [models/tra-chu-kuang.md](models/tra-chu-kuang.md) | Taiwan Railway's orange Chu-Kuang Express coaches: automatic-door coach, folding-door coach, generator van, paint, ends, bogies, what differs |
 | [models/tra-emd.md](models/tra-emd.md) | Taiwan Railway's EMD diesels R20 and R100: what tells them apart, the shared frame, trucks and hood shell, measures, livery, what differs and tests |

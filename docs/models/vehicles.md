@@ -60,6 +60,7 @@ how to add one.
 | `proc-vehicle-tra-e1000` | TRA E1000 | Taiwan's push-pull express (`traE1000.ts`): the E1000 power car, a 35PPT1000 coach, train of 3 - 8 cars with a power car at each end. See [tra-e1000.md](tra-e1000.md) |
 | `proc-vehicle-tra-dr2700` | TRA DR2700 | Taiwan's stainless diesel railcar of 1966 (`traDr2700.ts`): motor car, trailer, train of 2 or 3 cars. See [tra-dr2700.md](tra-dr2700.md) |
 | `proc-vehicle-tra-emu500` | TRA EMU500 | Taiwan Railway's stainless commuter train on the series kit (`traEmu500.ts`): end car, pantograph and middle car and a train of 3 - 4 cars. See [tra-emu500.md](tra-emu500.md) |
+| `proc-vehicle-jnr-ohafu33` | JNR OHaFu 33 | Japan's steel coach with a guard's compartment (`jnrOhafu33.ts`): `livery` brown or blue. See [jnr-ohafu33.md](jnr-ohafu33.md) |
 | `proc-vehicle-tra-blue-coach` | TRA blue coach | Taiwan's blue coaches with opening windows, the Breezy Blue train (`traBlueCoach.ts`): `unit` TPK32200 or SPK32700. See [tra-blue-coach.md](tra-blue-coach.md) |
 | `proc-vehicle-tra-dr1000` | TRA DR1000 | Taiwan's single diesel railcar of the branch lines (`traDr1000.ts`), a cab at each end, one with the gangway hood. See [tra-dr1000.md](tra-dr1000.md) |
 | `proc-vehicle-tra-emu900` | TRA EMU900 | Taiwan Railway's commuter set on the series kit (`traEmu900.ts`): end, middle and pantograph car and a train of 3 - 8 cars. See [tra-emu900.md](tra-emu900.md) |
