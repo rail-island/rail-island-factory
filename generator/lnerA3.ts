@@ -49,7 +49,7 @@ const COMMON: Record<string, MaterialSpec> = {
 };
 
 /** What differs between the liveries: the paint, the number, the lettering and the fittings of the engine's later years. */
-interface A3Look {
+export interface A3Look {
   palette: Record<string, MaterialSpec>;
   number: string;
   /** The lettering's shade, off the letters to the right and down. */
@@ -69,7 +69,7 @@ interface A3Look {
   waterText: string;
 }
 
-const APPLE: Record<string, MaterialSpec> = {
+export const APPLE: Record<string, MaterialSpec> = {
   ...COMMON,
   paint: mat("#5d944b", 0.42), tender: mat("#5d944b", 0.42), wheel: mat("#528544", 0.5),
   tenderTop: mat("#26272a", 0.6), line: mat("#eceadf", 0.5), band: mat("#17181a", 0.5),
@@ -152,14 +152,14 @@ const N = 28;
 // --- helpers ---
 
 /** A flat polygon (convex) wound to look along `out`. */
-function face(m: MeshBuilder, mt: string, p: Vec3[], out: Vec3): void {
+export function face(m: MeshBuilder, mt: string, p: Vec3[], out: Vec3): void {
   const pts: Vec3[] = [];
   for (let i = 1; i + 1 < p.length; i++) pts.push(p[0]!, p[i]!, p[i + 1]!);
   m.facets(mt, pts, out);
 }
 
 /** A plate sunk into the sheet behind it: its face and its edge back along `inward`, no hidden back. */
-function stud(m: MeshBuilder, mt: string, p: Vec3[], inward: Vec3): void {
+export function stud(m: MeshBuilder, mt: string, p: Vec3[], inward: Vec3): void {
   face(m, mt, p, [-inward[0], -inward[1], -inward[2]]);
   const c = [0, 1, 2].map((k) => p.reduce((v, q) => v + q[k]!, 0) / p.length);
   p.forEach((a, i) => {
@@ -170,7 +170,7 @@ function stud(m: MeshBuilder, mt: string, p: Vec3[], inward: Vec3): void {
 }
 
 /** A body of revolution about the vertical axis through source x: the (y, radius) `profile`, stretched `len` longer along x, closed on top. */
-function lathe(t: Steam, mt: string, x: number, profile: Pt[], o: { n?: number; len?: number; z?: number; topMat?: string } = {}): void {
+export function lathe(t: Steam, mt: string, x: number, profile: Pt[], o: { n?: number; len?: number; z?: number; topMat?: string } = {}): void {
   const n = o.n ?? 20;
   const ring = (r: number): Ring => ngon(n, r, Math.PI / n, 0, 0).map(([a, b]): [number, number] => [t.X(x) + a + Math.sign(a) * (o.len ?? 0) / 2, (o.z ?? 0) + b]);
   for (let i = 0; i + 1 < profile.length; i++) {
@@ -182,7 +182,7 @@ function lathe(t: Steam, mt: string, x: number, profile: Pt[], o: { n?: number; 
 }
 
 /** Rings along x about (y, z = 0): (x, radius) stations front to back, closed at the front when `front`. */
-function turned(t: Steam, mt: string, y: number, st: Pt[], front = false, n = N): void {
+export function turned(t: Steam, mt: string, y: number, st: Pt[], front = false, n = N): void {
   const ring = (r: number) => ngon(n, r, Math.PI / n, 0, y);
   for (let i = 0; i + 1 < st.length; i++) {
     const [[xa, ra], [xb, rb]] = [st[i]!, st[i + 1]!];
@@ -201,7 +201,7 @@ function rounded(u0: number, u1: number, v0: number, v1: number, r: number, k = 
 }
 
 /** A painted line `w` wide along the (x, y) polyline `pts`, on side s at |z| = z. */
-function stripe(t: Steam, mt: string, s: number, pts: Pt[], z: number, w: number, closed = false): void {
+export function stripe(t: Steam, mt: string, s: number, pts: Pt[], z: number, w: number, closed = false): void {
   const out: Vec3[] = [];
   const n = pts.length;
   // the mitred normal at each point
@@ -219,7 +219,7 @@ function stripe(t: Steam, mt: string, s: number, pts: Pt[], z: number, w: number
 }
 
 /** A lined panel: a black band between two fine lines; nothing on plain black. */
-function panel(t: Steam, look: A3Look, s: number, x0: number, x1: number, y0: number, y1: number, z: number, r = 0.12): void {
+export function panel(t: Steam, look: A3Look, s: number, x0: number, x1: number, y0: number, y1: number, z: number, r = 0.12): void {
   if (!look.lined) return;
   t.m.scope("lining", () => {
     stripe(t, "band", s, rounded(x0, x1, y0, y1, r), z + 0.004, 0.034, true);
@@ -228,7 +228,7 @@ function panel(t: Steam, look: A3Look, s: number, x0: number, x1: number, y0: nu
 }
 
 /** Lettering on side s centred at source x, its foot at y, on |z| = z, with the livery's shade behind it. */
-function lettering(t: Steam, look: A3Look, s: number, text: string, x: number, y: number, h: number, z: number, o: { w?: number; gap?: number; stroke?: number } = {}): void {
+export function lettering(t: Steam, look: A3Look, s: number, text: string, x: number, y: number, h: number, z: number, o: { w?: number; gap?: number; stroke?: number } = {}): void {
   const w = o.w ?? h * 0.62, gap = o.gap ?? h * 0.16, stroke = o.stroke ?? h * 0.17;
   const width = strokeWidth(text, w, gap);
   const u0 = t.X(x) + (s > 0 ? -width / 2 : width / 2);

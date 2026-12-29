@@ -323,6 +323,25 @@ not drawn; the raised collector is the rear outer one, where the photographs rai
   a skirt from behind the second driver, arched down behind the third; the collar and the slanted front window ahead of the cab.
 - **Differs**: cab and collar shorter than the photographs (the length is fixed), simplified pipes and pumps, an assumed tender rear.
 
+## lner-a2-raven
+
+`generator/lnerA2Raven.ts`, held by `test/face-lner-a2-raven.test.ts`; the photographs are in `assets/lner-a2-raven/SOURCES.md`. A camera fitted to
+each of two three-quarter photographs from the published wheelbases gave the lengths; the model was then drawn through both cameras over the photographs.
+
+- **Front**: a flat round door on two short straps, the handrail that rises over it, the frame plates curved down to the beam with
+  the sloping cover of the middle cylinder between them.
+- **Top**: a very long boiler of one diameter, a short chimney with a wide rim (4.04 m, 13 ft 3 in: over the W6a gauge, so the design keeps the default
+  loading gauge), a low dome, four safety valves in a row before the cab.
+- **Side**: round cylinders between the bogie wheels that drive the **first** coupled axle, no outside valve gear, a big plate carrying the slide
+  bars, flat splashers, a cab with two round-headed windows whose side sheet runs on under the firebox.
+- **Tender**: the North Eastern six-wheeler with a plated coal guard, its front slanting.
+
+`lner` is 2402 City of York as new in 1924 (number on the tender, brass plate on the cab, trailing axle in outside boxes); `lner1930` is 2400 City
+of Newcastle with the number on the cab and the inside trailing bearings of the first two engines.
+
+Known differences: no colour is sampled (the photographs are black and white; the green is the A3's, the lining follows a scale model); the middle
+cylinder and the inside valve gear are not drawn; 2400's later state has no photograph of its own.
+
 ## lner-a3
 
 `generator/lnerA3.ts`, held by `test/face-lner-a3.test.ts`. 60103 side-on gives 84 px/m by its axles (1.29, 3.195, 4.871,

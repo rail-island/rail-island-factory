@@ -31,6 +31,7 @@ import { GWR_CASTLE_WORLD, gwrCastleLodSpec, gwrCastleSpec } from "./gwrCastle.t
 import { LMS_BLACK_FIVE_WORLD, lmsBlackFiveLodSpec, lmsBlackFiveSpec } from "./lmsBlackFive.ts";
 import { BR9F_WORLD, br9fLodSpec, br9fSpec } from "./br9f.ts";
 import { lnerA3LodSpec, lnerA3Spec } from "./lnerA3.ts";
+import { ravenA2LodSpec, ravenA2Spec } from "./lnerA2Raven.ts";
 import { SNCF141R_WORLD, sncf141rLodSpec, sncf141rSpec } from "./fr141r.ts";
 
 /** A design: its engine and, by livery, the paint and number. */
@@ -57,6 +58,9 @@ export const WORLD_STEAM: Record<string, SteamDesign> = {
     liveries: { garterBlue: { title: "Garter blue", palette: { paint: "#1d3f80", wheel: "#a51a1f", frame: "#a51a1f", smokebox: "#1c1d22" }, number: "4468 MALLARD" }, brGreen: { title: "BR green", palette: { paint: "#1f4d2e", wheel: "#1f4d2e", frame: "#1d1e20", smokebox: "#1c1d22" }, number: "60022" } } },
   "proc-vehicle-lner-a3": { base: { ...UK, title: "LNER A3", lead: 2, coupled: 3, trail: 1, leadD: 0.97, coupledD: 2.03, trailD: 1.12, boilerR: 0.85, deflectors: "witte", domes: 1, palette: { paint: "#3a7a3a", wheel: "#3a7a3a", frame: "#7a2e22", smokebox: "#1c1d22" }, tender: { length: 8.0, axles: 4, d: 1.0 }, number: "4472" },
     liveries: { appleGreen: { title: "Apple green", palette: { paint: "#3a7a3a", wheel: "#3a7a3a", frame: "#7a2e22", smokebox: "#1c1d22" }, number: "4472" }, brGreen: { title: "BR green", palette: { paint: "#1f4d2e", wheel: "#1f4d2e", frame: "#1d1e20", smokebox: "#1c1d22" }, number: "60103" }, usTour: { title: "US tour", palette: { paint: "#3a7a3a", wheel: "#3a7a3a", frame: "#7a2e22", smokebox: "#1c1d22" }, number: "4472" }, preserved: { title: "Preserved green", palette: { paint: "#3a7a3a", wheel: "#3a7a3a", frame: "#7a2e22", smokebox: "#1c1d22" }, number: "4472" }, wartimeBlack: { title: "Wartime black", palette: { paint: "#1d1e20", wheel: "#1d1e20", frame: "#1d1e20", smokebox: "#1c1d22" }, number: "502" } } },
+  // Raven's A2 is drawn from its own spec (lnerA2Raven.ts); this entry gives the title, the measures and the livery keys
+  "proc-vehicle-lner-a2-raven": { base: { ...UK, top: 4.04, title: "LNER A2 Raven", lead: 2, coupled: 3, trail: 1, leadD: 0.946, coupledD: 2.032, trailD: 1.149, boilerR: 0.94, deflectors: "none", domes: 1, noValveGear: true, palette: { paint: "#5d944b", wheel: "#528544", frame: "#1b1c1e", smokebox: "#26282c" }, tender: { length: 7.35, axles: 3, d: 1.149 }, number: "2402" },
+    liveries: { lner: { title: "LNER 2402", palette: { paint: "#5d944b", wheel: "#528544", frame: "#1b1c1e", smokebox: "#26282c" }, number: "2402" }, lner1930: { title: "LNER 2400", palette: { paint: "#5d944b", wheel: "#528544", frame: "#1b1c1e", smokebox: "#26282c" }, number: "2400" } } },
   "proc-vehicle-gwr-castle": GWR_CASTLE_WORLD,
   "proc-vehicle-lms-black-five": LMS_BLACK_FIVE_WORLD,
   // the Coronation is drawn from its own spec (lmsCoronation.ts, without the casing lmsDuchess.ts); this entry gives the title, the measures and the livery keys
@@ -146,6 +150,10 @@ export function gwrCastleLod(v?: ParamValues): MeshBuilder { return steamLocoLod
 const lnerA3Params = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-lner-a3"]!, v);
 export function lnerA3(v?: ParamValues): MeshBuilder { const p = lnerA3Params(v); return buildLoco(lnerA3Spec(p.unit!, p.livery!, p)); }
 export function lnerA3Lod(v?: ParamValues): MeshBuilder { const p = lnerA3Params(v); return steamLocoLod(lnerA3LodSpec(p.unit!, p.livery!, p)); }
+// Raven's A2 is drawn from its own spec (lnerA2Raven.ts)
+const lnerA2RavenParams = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-lner-a2-raven"]!, v);
+export function lnerA2Raven(v?: ParamValues): MeshBuilder { const p = lnerA2RavenParams(v); return buildLoco(ravenA2Spec(p.unit!, p.livery!)); }
+export function lnerA2RavenLod(v?: ParamValues): MeshBuilder { const p = lnerA2RavenParams(v); return steamLocoLod(ravenA2LodSpec(p.unit!, p.livery!)); }
 // the Black Five is drawn from its own spec (lmsBlackFive.ts)
 const lmsBlackFiveUnit = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-lms-black-five"]!, v).unit!;
 export function lmsBlackFive(v?: ParamValues): MeshBuilder { return buildLoco(lmsBlackFiveSpec(lmsBlackFiveUnit(v))); }
@@ -205,6 +213,12 @@ const lnerA3Game = (weight: number, power: number, maxspeed: number, tender: num
   }))),
 });
 
+/** Raven's A2: 101.5 and 46.6 long tons; the power is the A3's figure scaled by the tractive effort. */
+const lnerA2RavenGame: GameProperties = {
+  ...steamGame(103.1, 1180, 160, 47.3),
+  variants: [{ params: { unit: "tender" }, weight: 47.3, power: 0 }, { params: { unit: "tender", livery: "lner1930" }, weight: 47.3, power: 0 }],
+};
+
 const design = (id: string, build: (v?: ParamValues) => MeshBuilder, buildLod: (v?: ParamValues) => MeshBuilder, game: GameProperties, references: string, loadingGauge?: "uk" | "us"): ProceduralDesign => ({
   id, title: WORLD_STEAM[id]!.base.title, build, buildLod, params: PARAMS[id]!, game, catalog: STEAM_CATALOG, references, ...(loadingGauge ? { loadingGauge } : {}),
 });
@@ -218,6 +232,8 @@ export const WORLD_STEAM_DESIGNS: ProceduralDesign[] = [
   design("proc-vehicle-renfe-242f", renfe242f, renfe242fLod, steamGame(142.5, 1990, 135, 70.2), "renfe-242f"),
   design("proc-vehicle-lner-a4", lnerA4, lnerA4Lod, steamGame(104, 1360, 160, 65), "lner-a4", "uk"),
   design("proc-vehicle-lner-a3", lnerA3, lnerA3Lod, lnerA3Game(98, 1300, 160, 58), "lner-a3", "uk"),
+  // its chimney stands 13 ft 3 in high, over the W6a gauge: it keeps the default gauge
+  design("proc-vehicle-lner-a2-raven", lnerA2Raven, lnerA2RavenLod, lnerA2RavenGame, "lner-a2-raven"),
   design("proc-vehicle-gwr-castle", gwrCastle, gwrCastleLod, steamGame(81, 1100, 145, 47), "gwr-castle", "uk"),
   design("proc-vehicle-lms-black-five", lmsBlackFive, lmsBlackFiveLod, steamGame(73, 1000, 130, 54), "lms-black-five", "uk"),
   design("proc-vehicle-lms-coronation", lmsCoronation, lmsCoronationLod, steamGame(110, 1870, 160, 57), "lms-coronation", "uk"),
