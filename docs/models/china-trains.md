@@ -27,7 +27,7 @@ Railway's trains. Every design here is filed under China.
 | `proc-vehicle-cr-crh380b` | CRH380B | series, the CRH3C's nose and body with its own lamps, places and roof (`cnCrh380b.ts`, `cnCrh380bCar.ts`) | `unit`, `cars` 2 - 8 | end 25.675 m, middle 24.775 m, 3.1 m wide (real 3.265 m); 9,200 kW, 350 km/h |
 | `proc-vehicle-cr-crh380cl` | CRH380CL | series, a nose, skirts, doors and roof of its own (`generator/cnCrh380cl.ts`, `cnCrh380clNose.ts`, `cnCrh380clCar.ts`) on the CRH3C's lengths, UIC gauge | `unit`, `cars` 2 - 8 (real 16) | end 27.525 m (9.85 m nose), middle 24.775 m, 3.1 m wide (real 3.265 m), 3.89 m high; 350 km/h |
 | `proc-vehicle-cr-crh380d` | CRH380D | series, its own nose (`cnCrh380d*.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the Zefiro 380's full convex nose; 27.85 / 26.6 m cars, 215.3 m for eight; 10,080 kW, 350 km/h |
-| `proc-vehicle-cr-crh1a` | CRH1A | series, its own cab face (`cnCrh1a.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the Regina-derived blunt nose; 26.95 / 26.6 m, 4.04 m high; 5,300 kW, 200 km/h |
+| `proc-vehicle-cr-crh1a` | CRH1A | series, its own nose, cars and bogies (`generator/cnCrh1a*.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the Regina-derived steep blunt nose; pantographs on cars 2 and 7; 26.95 / 26.6 m, 4.04 m high; 5,300 kW, 200 km/h |
 | `proc-vehicle-cr-crh1e` | CRH1E | series, its own short wedge nose, cars and bogies (`generator/cnCrh1e*.ts`), Shinkansen gauge | `unit` (`endCar`, `middleCar` soft sleeper, `train`), `cars` 2 - 8 (real 16) | 28.25 m and 26.6 m cars, 428.9 m for sixteen; 11,000 kW (16 cars), 250 km/h |
 | `proc-vehicle-cr-crh2e` | CRH2E | series, the CRH2A's nose and body with its own eye lamps, crew door and roof cover (`generator/cnCrh2e.ts`), Shinkansen gauge | `unit` (`middleCar` soft sleeper), `cars` 2 - 8 (real 16) | 25.7 / 25 m cars; 9,600 kW (16 cars), 250 km/h |
 | `proc-vehicle-cr-crh2g` | CRH2G | series, its own long cab face (`generator/cnCrh2g.ts`) on the CRH2A body, Shinkansen gauge | `unit`, `cars` 2 - 8 | 25.7 m and 25 m cars, 201.4 m for eight; 6M2T 7,200 kW (assumed); 250 km/h |
@@ -73,7 +73,7 @@ Railway's trains. Every design here is filed under China.
 first design, the catalog sweep; `test/cnJs.test.ts` pins the JS's length, wheelbase and bogie tender.
 The nose regression tests hold each unit's centre line to one smooth convex curve, with no knob, step or lip at the
 coupler hatch: `test/cnCr400bfNose.test.ts` (its tip at the hatch), `test/cnCrh380aNose.test.ts`,
-`test/crh5aNose.test.ts`, `test/face-cr-crh5a.test.ts`, `test/cnCrh1aNose.test.ts`, `test/cnCrh1eNose.test.ts` (also the CRH1E's lamps, mark and roof),
+`test/crh5aNose.test.ts`, `test/face-cr-crh5a.test.ts`, `test/cnCrh1aNose.test.ts`, `test/face-cr-crh1a.test.ts`, `test/cnCrh1eNose.test.ts` (also the CRH1E's lamps, mark and roof),
 `test/cnCr300bfNose.test.ts` (its tip on the snout), `test/cnCr450bfNose.test.ts` (silver at the tip),
 `test/cnCrh2gNose.test.ts`, `test/cnCrh380dNose.test.ts` (its tip at the coupler cover),
 `test/cnCrh3aNose.test.ts` (its tip on the coupler cover, over the skirt's lip), `test/crh5gNose.test.ts` and

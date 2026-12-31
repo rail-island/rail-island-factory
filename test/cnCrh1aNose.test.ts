@@ -1,4 +1,4 @@
-// The CRH1A's nose (generator/cnCrh1a.ts, docs/models/china-units.md "The CRH1A's body"): one smooth
+// The CRH1A's nose (generator/cnCrh1aNose.ts, docs/models/china-units-3.md "The CRH1A's body"): one smooth
 // surface from the apron to the roof, the coupler hatch only a seam outline flush in the lower nose - no
 // knob, lip or step at the tip (the user's feedback on the high-speed noses).
 import { describe, expect, it } from "vitest";
@@ -32,7 +32,8 @@ function frontAt(tris: ReadonlyArray<readonly [V, V, V]>, h: number, zMax: numbe
 describe("the CRH1A's nose", () => {
   const all = readTriangles(designGlb("proc-vehicle-cr-crh1a", { unit: "endCar" }));
   const tipX = triBounds(all).max[0];
-  const tris = all.map((t) => t.p as readonly [V, V, V]);
+  // the wiper, the raised letters' bolts and the cover's handle stand on the surface
+  const tris = all.filter((t) => t.material !== "wiperArm" && t.material !== "bolt" && t.material !== "slot").map((t) => t.p as readonly [V, V, V]);
   // the centre line's profile: d behind the tip by height, 0.5 - 3.75 m over the rail (under the roof lamp)
   const H = Array.from({ length: 66 }, (_, i) => 0.5 + i * 0.05);
   const D = H.map((h) => tipX - frontAt(tris, h, 0.3));
