@@ -784,3 +784,15 @@ square on, cameras fitted to three three-quarter views); the document is [tra-em
 ## TRA EMU800 (`tra-emu800`)
 
 Held by `test/face-tra-emu800.test.ts`; listed in [tra-emu800.md](tra-emu800.md#the-nose).
+
+## SBB FV-Dosto (`sbb-fv-dosto`)
+
+`generator/sbbFvDosto.ts`, `sbbFvDostoNose.ts` and `sbbFvDostoCar.ts`; held by `test/face-sbb-fv-dosto.test.ts`.
+
+- **Front**: a long nose raked about 45 degrees under a black dome; a silver rim from the panel with the SBB emblem up
+  beside the screen; clear lamp wedges tucked under the screen's corners, a big round lamp over a field of LEDs; a lamp
+  window, a camera's pane and a fin in the dome; the red's lower edge rising from the black chin to the white's point.
+- **Side**: a black sweep under the red, its back edge one straight line, with a raked quarter-arch cab window; tall
+  rounded upper windows leaning into the roof; red doors with blue heads inside the bogies, rain rails over them.
+- **Roof**: dark; lowered behind the cab for the pantograph on every end car; the red's slanted end at the step.
+- **Running gear**: coil springs outboard of the axle boxes, a long bright yaw damper on an arm hanging from the body.
