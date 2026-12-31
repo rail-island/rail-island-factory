@@ -1,7 +1,7 @@
 # North American carbody locomotives and the Acela
 
 **Covers** - the streamlined North American designs (`proc-vehicle-emd-f7`, `proc-vehicle-emd-f40ph`, `proc-vehicle-ge-p42dc`, `proc-vehicle-siemens-alc42`, `proc-vehicle-prr-gg1`, `proc-vehicle-amtrak-superliner`, `proc-vehicle-amtrak-acela`): measures, liveries, the carbody kit they are lofted with, the Acela's cars and train, deviations and tests.
-**Code** - `generator/usCarbodies.ts` (`US_CARBODIES`), `generator/emdF7.ts`, `generator/emdF7Nose.ts`, `generator/usF40ph.ts`, `generator/usF40phNose.ts`, `generator/usF40phUnder.ts`, `generator/carbodyKit.ts`, `generator/sliceBody.ts`, `generator/amtrakAcela.ts`, `generator/amtrakAcelaNose.ts`, `test/usCarbodies.test.ts`, `test/face-emd-f7.test.ts`, `test/face-emd-f40ph.test.ts`, `test/face-amtrak-acela.test.ts`, `assets/emd-f7/`, `assets/emd-f40ph/`, `assets/ge-p42dc/`, `assets/siemens-alc42/`, `assets/prr-gg1/`, `assets/amtrak-superliner/`, `assets/amtrak-acela/`
+**Code** - `generator/usCarbodies.ts` (`US_CARBODIES`), `generator/emdF7.ts`, `generator/emdF7Nose.ts`, `generator/usF40ph.ts`, `generator/usF40phNose.ts`, `generator/usF40phUnder.ts`, `generator/usAlc42.ts`, `generator/usAlc42Nose.ts`, `generator/usAlc42Under.ts`, `generator/carbodyKit.ts`, `generator/sliceBody.ts`, `generator/amtrakAcela.ts`, `generator/amtrakAcelaNose.ts`, `test/usCarbodies.test.ts`, `test/face-emd-f7.test.ts`, `test/face-emd-f40ph.test.ts`, `test/face-siemens-alc42.test.ts`, `test/face-amtrak-acela.test.ts`, `assets/emd-f7/`, `assets/emd-f40ph/`, `assets/ge-p42dc/`, `assets/siemens-alc42/`, `assets/prr-gg1/`, `assets/amtrak-superliner/`, `assets/amtrak-acela/`
 **See also** - [us-diesels.md](us-diesels.md), [loading-gauge.md](loading-gauge.md), [shinkansen-0.md](shinkansen-0.md), [vehicles.md](vehicles.md), [openttd-figures.md](openttd-figures.md)
 
 ## The designs
@@ -11,7 +11,7 @@
 | `proc-vehicle-emd-f7` | EMD F7 | `livery`: `santaFe` (red warbonnet), `unionPacific`, `southernPacific` (Daylight); `unit`: `aUnit` (cab), `bUnit` (booster), `train` (`cars` 2 A-B, 3 A-B-A, 4 A-B-B-A) | 15.44 m A, 15.24 m B | about 15,000 the A unit, 8,300 - 8,500 the B unit |
 | `proc-vehicle-emd-f40ph` | EMD F40PH (draft) | `livery`: `phaseIII`, `phaseII` | 17.12 m | about 15,100 |
 | `proc-vehicle-ge-p42dc` | GE P42DC Genesis | `livery`: `phaseV`, `phaseIII`, `via` | 21.03 m | 12,400 - 13,600 |
-| `proc-vehicle-siemens-alc42` | Siemens ALC-42 Charger | `livery`: `phaseVII`, `midwest` (the SC-44's Amtrak Midwest scheme) | 21.79 m | about 13,800 |
+| `proc-vehicle-siemens-alc42` | Siemens ALC-42 Charger | `livery`: `phaseVII`, `midwest` (an SC-44 in the Amtrak Midwest scheme) | 21.79 m | 14,800 - 16,000 |
 | `proc-vehicle-prr-gg1` | PRR GG1 | `livery`: `brunswick`, `tuscan`, `pennCentral` | 24.23 m | 12,700 - 13,700 |
 | `proc-vehicle-amtrak-superliner` | Amtrak Superliner | `unit`: `coach`, `sleeper` | 25.91 m | 11,500 - 11,600 |
 | `proc-vehicle-amtrak-acela` | Acela Express | `unit`: `powerCar`, `businessClass`, `firstClass`, `cafe`, `train` (`cars` 3 - 8, default 4) | 21.22 m power car, 26.64 m coach | about 15,200 the power car, 9,800 - 10,300 a coach with its cabin |
@@ -96,26 +96,13 @@ from the surface toward the front (`crownLamp`).
   **VIA** (915) teal over the cab and roof and along the top, the yellow wedge from the nose
   tapering back over the grey. Fields that cross the lofted facets are panes and decals laid on
   the shell (`p42Strip`, `shapedCrownPane`, the face planes' panels).
-- **Siemens ALC-42** - measured from 304 (a side from above, 59 px/m), 363, 315, 331 and SC-44
-  4610 (assets/siemens-alc42/). The body behind the cab is the kit's flat section (upright sides
-  to the crease at 3.68 m, the upper panel and roof as a three-facet arc to 4.39 m); the whole
-  cab, 4.6 m back from the tip, is one painted cab face (seriesCab.ts `drawCabFace`): the lower
-  face upright and bowed at the ditch lights, the windscreen raked 38 degrees in a shallow vee,
-  wide shallow corners as the pillars leaning in (the face about 0.35 m narrower each side at
-  the windscreen's head than at the lamps, 331; `planInset`), the raked cab side window, door, handrails and mirror.
-  Phase VII: midnight blue, the red cab top over the white sweep from the face's vee to the roof
-  behind the door, the white swoosh (foot at 9.4 m, top at 11.6 m) ahead of the lighter blue
-  rear, the red and white foot stripe; the black windscreen surround down to the vee, the
-  headlights in a black housing and each ditch light pair in an almond housing standing out of
-  the face (red inward, white outward), the red-striped anticlimber over the MU sockets (blue
-  and red), hoses, the end sill either side of the coupler pocket and the plough; the logo on the
-  face and sides. Midwest: silver over a dark grey foot and red stripe, the blue cab under its
-  white sweep, the black surround over the roof, the dots fading back from the cab, two white
-  lines. The red and white rear chevron of photo 304 is Phase VI (301 - 308), not drawn; Phase
-  VII units (309 on, 363) end in the plain lighter blue. Sides differ as photographed: the left one has the louvred radiator intake (6.1 - 7.4
-  m) and the eight-pane filter panel behind the X intake (11.75 - 15.15 m), the right one
-  neither. Roof: cab hatch, horns, hatches, exhaust at 8.15 m, the radiator mesh with two fans
-  over the X intakes.
+- **Siemens ALC-42** - on its own modules, no kit: one surface through rails measured with seven solved cameras
+  (`usAlc42Nose.ts`), its paint cut on the same triangles, lamps, panes and letters draped over it. `phaseVII` is
+  Amtrak 363, an ALC-42: the white vee, the bowed lower skin, slanted lamp housings, the swoosh to a lighter blue rear.
+  `midwest` is IDTX 4610, an SC-44, with its own lower face: round lamps, the mask down round the display, the white
+  band between mask and blue pillar, beacons, dots shrinking from both ends. The two sides differ as photographed.
+  The truck is traced from a square-on photograph of an SC-44's. Phase VI and the special paints are not drawn. The
+  features are listed in [recognisable-trains.md](recognisable-trains.md#siemens-alc42).
 - **PRR GG1** - Loewy's welded body on its own slice body (`gg1Body`, the carbody kit's shell and
   painter with the GG1's own section, no kit change): the lower body upright and full width (10 ft 4 in)
   from its foot (1.22 m) to the shelf (2.85 m) along both hoods; over the shelf each hood's upper part
@@ -177,13 +164,13 @@ Running numbers are illustrative, but for the F40PH's 406 and 257 and the GG1's 
 
 ## Deviations
 
-- The trucks are the diesel toolkit's generic cast truck (the Charger's and the
-  Superliner's are not modelled in detail); the Acela's tilt is not drawn. The cafe car's window layout
+- The trucks are the diesel toolkit's generic cast truck (the Superliner's is not modelled in detail); the Acela's tilt is not drawn. The cafe car's window layout
   and the first class car's left side are not confirmed by a photograph.
 - The P42DC's front and rear offsets keep the model centred (the photo puts the trucks 0.17 m
   further back); its VIA logo, flags and the heritage unit's dates are not drawn.
 - The Superliner's left sides were not photographed side-on: their layout follows the right sides
   and the sleeper's corridor windows are assumed. Places along the car are good to about 0.3 m.
+- No free photograph shows the Charger's rear wall: its door, lamps and rails are assumed.
 - The P42DC's and ALC-42's interiors and the Acela's driving cab are not drawn. The F7 set's units
   are hinged as one articulated vehicle, not coupled loose.
 - The GG1's quill drive and cast frames are simplified to plates, pedestals and covers; the hoods' upper side screens on one side are not drawn.
