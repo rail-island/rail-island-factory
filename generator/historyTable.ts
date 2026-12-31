@@ -669,6 +669,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-glacier-express": [
     { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the panorama roof should be plain blue, without the sky's reflection." },
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with glass running from side into roof, the half Swiss cross, sloped roof edges and the real end wall and gangway." },
   ],
   "proc-vehicle-gm-scenicruiser": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raised deck with its own windscreen, fluted sides, tandem axles, greyhounds)." },
@@ -784,6 +785,21 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-alishan-shay": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build the most iconic trains of Taiwan from photographs: the Alishan Forest Railway's geared Shay No. 25, with its three upright cylinders and moving line shaft on the right side." },
+  ],
+  "proc-vehicle-sbb-fv-dosto": [
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it from solved photographs with its raked nose, slanted lamps, rounded upper windows, doors by car side and new bogies." },
+  ],
+  "proc-vehicle-sbb-rae-tee": [
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the round top lamp, three windscreens, lamp pods, drum coupler cover and the machine car with four pantographs." },
+  ],
+  "proc-vehicle-shinkansen-n700s": [
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the ridged, blunt nose, twin-lamp units, rounded windows and the photographed J30 and Kamome Y4 liveries." },
+  ],
+  "proc-vehicle-siemens-alc42": [
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with a smooth cab, slanted lamp housings, its sprung trucks and the separate long-distance and Midwest fronts." },
+  ],
+  "proc-vehicle-sncf-x73500": [
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with its curved cab, wide lamp panel, dark glazed bands, bogie fairings and open coupler recess." },
   ],
   "proc-vehicle-thsr-700t": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build the most iconic trains of Taiwan from photographs: the high-speed 700T in white and orange, with its own nose, four kinds of car and trains of three to eight cars." },
