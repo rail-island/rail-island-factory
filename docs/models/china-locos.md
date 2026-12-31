@@ -1,7 +1,7 @@
 # China's locomotives, coach and wagons: bodies
 
 **Covers** - how each of China's locomotives, its coach and its wagons is drawn, measured from photographs and drawings: the HXN5, HXD1, HXD2, HXD3D, HXD3C, SS1, SS8, SS4, DF4, DF11, DF8B and DF12, the QJ, SY and JS steam engines, the 25-series coach and the C70 / P70 wagons.
-**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs*.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/cnCoach25Body.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-25t-coach.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-js.test.ts`, `test/face-cr-qj.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b*.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs*.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/cnCoach25Body.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-25t-coach.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-df8b.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-js.test.ts`, `test/face-cr-qj.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md), [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md) (the multiple units), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md)
 
 ## The CR HXN5's body
@@ -276,42 +276,12 @@ projective fit over the louvre panels. The running number is DF11 0010.
 
 ## The CR DF8B Dongfeng's body
 
-`generator/cnDf8b.ts`, its own LocoSpec on the box locomotive kit (`boxLocoKit.ts`, with the kit's
-new optional `knuckle` coupler), measured from the photographs in `assets/cr-df8b/` (SOURCES.md):
-lengths along the side from DF8B 5034 (near-orthographic, 46.7 px/m over the axles), the face's
-heights from the eye-level three-quarter of 5458, the face layout from 5620, whose number it carries.
-
-- **Size.** 22.0 m over the knuckle couplers, the lamp band 10.68 m from the centre (the frame
-  20.9 m); 3.2 m wide (real 3.304 m, narrowed so the handrails stay within the US gauge's 3.3 m:
-  `loadingGauge: "us"`, the real height 4.736 m being over the UIC gauge's 4.7 m); the body's foot
-  1.10 m, the eave 4.05 m, the roof's crown 4.72 m, the horns 4.91 m. Two three-axle bogies on
-  12.0 m centres (the photograph; the traction seats are published at 12.3 m), axles 1.8 m apart,
-  1.05 m wheels.
-- **Cab ends** (both alike, as the works describe them). The lower face leans back 20 degrees
-  from the lamp band to the foot (0.40 m), the 300 mm lamp band (2.22 - 2.52 m) stands forward
-  with the two black lamp housings (white head lamp outboard, red marker inboard) and the red
-  "DF8B 5620" plate between them; the face above leans a little to the windscreens (3.07 -
-  3.93 m, 0.11 - 1.30 m either side of the centre, leaning back 15 degrees, with wipers) and the
-  grab rail under them; the standardised cab's rounded roof cap rises 1.0 m back to the crown,
-  the round headlight standing out of its front edge at 4.5 m, the air conditioner and two horns
-  behind it. In plan the face is flat with its corners rounded back 0.26 m. Below, the grey apron
-  with its slots and brake cocks, the low red plough with its holes, the knuckle coupler at 0.88 m.
-- **Livery.** Blue and cream with the red line: cream band 1.87 - 2.22 m across the face and the
-  cab sides; along the machine room cream 1.87 - 2.46 m with the red line at 2.35 - 2.42 m, the
-  blue panel to 3.85 m and a cream strip under the roof to the eave. Behind each cab door a cream
-  strip leans back between the cab's blue (its rear edge from 9.28 m at the waist to 8.75 m at the
-  eave, through the door) and the machine room's panel. Grey roof, apron and running gear.
-- **Sides** (every photograph shows the same side; the other is drawn alike): the cab window and
-  door with its handrails; the electrical room's two windows and two louvres (upper part in the
-  blue, lower part in the cream under the red line); a window, six slot windows across the cream
-  band with the CR emblem above them in the middle, a window; the cooling room's three louvres and
-  a last window toward the No. 2 cab. Red number plates under each cab window.
-- **Roof.** The electrical room's raised hood with louvred slopes (No. 1 end), three power room
-  hatches and the exhaust, the cooling room's radiator frame with two 1.6 m fans (No. 2 end).
-- **Underframe.** The fuel tank between the bogies with the battery boxes' handles and the main
-  reservoirs at its ends.
-- **Distant model.** The kit's box locomotive LOD from the same tables and paint (100 triangles).
-  The full model: 14,648 triangles.
+`generator/cnDf8b.ts` (sides, roof), `cnDf8bCab.ts` and `cnDf8bGear.ts`, `test/face-cr-df8b.test.ts`: DF8B 5620, measured
+through cameras solved together from 5620, 5458 and 5034 in `assets/cr-df8b/`; the measurements stand in the modules. 22.0 m
+long, 3.2 m wide (real 3.304 m, for the US gauge), eave 3.555 m, 4.73 m high. Five tall louvres run from the blue panel through
+the cream band, the cooling room's three open at the top; the electrical room's roof louvre wraps over the shoulder under an
+arched hood. The headlight is set into the dome, the square air conditioner behind it. The lower face leans in 17 degrees
+(the works say 20) over an almost upright apron. Sides alike (all photographs show one). Distant model: `boxLocoLod`.
 
 ## The CR DF12 Dongfeng's body
 
