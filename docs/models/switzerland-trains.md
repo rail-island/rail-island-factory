@@ -1,7 +1,7 @@
 # Switzerland's trains
 
 **Covers** - the twenty Swiss designs of the eight-country plan: the RAe TEE II, the Roter Pfeil, the ICN, the Giruno, the FV-Dosto, SBB's FLIRT and KISS and the Rhaetian Railway's Allegra; the Re 460, Re 4/4 II, Re 6/6, Ae 6/6, Ce 6/8 II Krokodil and Ae 8/14 Landi; on the metre gauge the RhB Ge 4/4 III and Ge 6/6 I Krokodil and the MGB HGe 4/4 II; the EW IV, IC 2000 and Glacier Express coaches. Their kits, figures, deviations and tests.
-**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/roterPfeil.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/sbbKiss.ts`, `generator/sbbKissNose.ts`, `generator/sbbKissCar.ts`, `generator/sbbIcn.ts`, `generator/sbbIcnNose.ts`, `generator/sbbIcnCar.ts`, `generator/sbbGiruno.ts`, `generator/sbbGirunoNose.ts`, `generator/sbbGirunoSkin.ts`, `generator/sbbGirunoCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/glacierExpress.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
+**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/sbbRaeTee.ts`, `generator/sbbRaeTeeNose.ts`, `generator/sbbRaeTeeCar.ts`, `generator/roterPfeil.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/sbbKiss.ts`, `generator/sbbKissNose.ts`, `generator/sbbKissCar.ts`, `generator/sbbIcn.ts`, `generator/sbbIcnNose.ts`, `generator/sbbIcnCar.ts`, `generator/sbbGiruno.ts`, `generator/sbbGirunoNose.ts`, `generator/sbbGirunoSkin.ts`, `generator/sbbGirunoCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/glacierExpress.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
 **See also** - [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md) (the FLIRT's Dutch sister)
 
 The catalog had no Swiss train before. Every design is filed under Switzerland.
@@ -10,7 +10,7 @@ The catalog had no Swiss train before. Every design is filed under Switzerland.
 
 | id | title | kit | parameters | figures (game) |
 |---|---|---|---|---|
-| `proc-vehicle-sbb-rae-tee` | SBB RAe TEE II | series, cab face, power car | `unit` (`endCar`, `middleCar`, `powerCar`), `cars` 3 - 6, `livery` (`tee`, `gottardo`) | 26.0 m driving cars, 24.43 m others; 2,310 kW; 160 km/h |
+| `proc-vehicle-sbb-rae-tee` | SBB RAe TEE II | series, own cab, sides, bogies and machine car (`sbbRaeTee.ts`) | `unit` (`endCar`, `middleCar`, `powerCar`), `cars` 3 - 6, `livery` (`tee`, `gottardo`) | 26.0 m driving cars, 24.43 m others; 2,310 kW; 160 km/h |
 | `proc-vehicle-sbb-roter-pfeil` | SBB Roter Pfeil | series, single, pantograph on the car | - | 22.4 m; 125 km/h |
 | `proc-vehicle-sbb-icn` | SBB ICN | series, own nose and sides (`sbbIcn.ts`) | `unit`, `cars` 2 - 7 | RABDe 500 001; tilting; 200 km/h |
 | `proc-vehicle-sbb-giruno` | SBB Giruno | series | `unit`, `cars` 2 - 8 | 250 km/h |
@@ -50,23 +50,13 @@ exact shapes, which end of the roof the drawing shows.
 
 ## Deviations
 
-- **RAe TEE II.** Drawn from eight photographs (assets/sbb-rae-tee/SOURCES.md) and de.wikipedia's
-  figures: the driving car's own cab face (`TEE_FACE`): the full lower face with its tip at the
-  big twin-lamp pods on the corners of the bulbous lower face (rounding down into the bumper and up
-  into the chrome strip, its corners sweeping back 1.0 - 1.25 m in plan; it stands 0.66 m ahead of the
-  windscreen's foot), the TEE emblem with its rings, the red coupler cover beside the pocket, the louvred grille,
-  the chrome strip, four windscreen panes wrapping onto the cab sides, the rear-rounded quarter
-  window, the domed roof end with its top lamp; the cab side window on the right only, the
-  destination board ahead of the door on the left and behind it on the right; nine windows on the
-  driving car, ten on the intermediate car, 1.3 m wide at a 2.05 m pitch. The machine car
-  (`powerCar`, second in four and five cars, third in six) on two A1A bogies with its corridor
-  windows, roof-edge louvres and the four diamond pantographs interlaced in pairs, the outer one
-  over the +X bogie raised. The TEE livery's crimson to the window sills and beige to the roof;
-  the RABe EC grey ("Graue Maus") with its white lines round the dark window band. The dining
-  car is drawn as an intermediate car, the machine car's two sides alike (its compartment side
-  not modelled), the side TEE emblem and the grey's "EuroCity" lettering are left out (the stroke
-  font has no C or lower-case u and o).
-
+- **RAe TEE II.** `sbbRaeTee.ts` with its own cab, sides, roof and bogies (`sbbRaeTeeNose.ts`,
+  `sbbRaeTeeCar.ts`), measured by cameras fitted to seven photographs (assets/sbb-rae-tee/SOURCES.md):
+  three windscreens, the wide ones round the corners, the lamps' torpedo housings, the round coupler cover in
+  its recess, each side's own windows, boards and door, the full-width bellows, the machine car's louvres
+  and two pairs of diamond pantographs, the first raised. `tee` is 1053, `gottardo` the grey RABe EC 1051.
+  The dining car is drawn as an intermediate car, the machine car's two sides alike (its other side
+  has no free photograph), the intermediate car's left side after the end car's. Tests: `test/face-sbb-rae-tee.test.ts`.
 - **Metre gauge.** The RhB and MGB stock keeps its real 2.65 m bodies on the game's
   standard-gauge wheelsets, as the KiHa 40 does; the HGe 4/4 II's rack pinions are
   not drawn.

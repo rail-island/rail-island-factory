@@ -12,6 +12,7 @@ import type { Pt } from "./sliceLoft.ts";
 import { arrowFittings } from "./roterPfeil.ts";
 import { ALLEGRA, rhbAllegra, rhbAllegraLod } from "./rhbAllegra.ts";
 import { SBB_FLIRT, sbbFlirt, sbbFlirtLod } from "./sbbFlirt.ts";
+import { RAE_TEE, sbbRaeTee, sbbRaeTeeLod } from "./sbbRaeTee.ts";
 import { SBB_KISS, sbbKiss, sbbKissLod } from "./sbbKiss.ts";
 import { ICN, sbbIcn, sbbIcnLod } from "./sbbIcn.ts";
 import { GIRUNO, sbbGiruno, sbbGirunoLod } from "./sbbGiruno.ts";
@@ -30,120 +31,6 @@ export function chLivery(kind: "sbb" | "sbbRegio" | "tee" | "gottardo" | "rhb" |
     case "redArrow": return { title: "Red Arrow", number, palette: { ...pal({ red: "#c8102e", cream: "#e6dcc0" }), roofS: c("#a9adb0", 0.45) }, bands: [[0, 9, "red"]], roof: "roofS", skirt: "skirtG" };
   }
 }
-
-/**
- * The RAe TEE II's two schemes (photo-sbb-rae-tee-ii-silenen-erstfeld.jpg, photo-raeteeairolo.jpg,
- * photo-ffs-rae-tee-ii-1053-satigny-150414.jpg; photo-graue-maus-in-bern.jpg and the Zurich Comet
- * photograph for the grey): the TEE's crimson below the window sills and beige above, up to a grey
- * roof, aluminium doors; the RABe EC's "Graue Maus" grey below a white line, dark grey round the
- * windows and the windscreen, a white line over them and light grey above.
- */
-const TEE_PALETTE = { roofG: c("#8f9499", 0.55), alu: c("#b8bcbf", 0.3), boxRed: c("#c0272d", 0.5), cabMask: c("#1d1f22", 0.6) };
-/** d behind the tip: the wrap-round windscreen carried onto the cab sides, the pillar, the small rear-rounded quarter window. */
-const TEE_SWEEPS: NonNullable<ShinkansenLivery["endSweeps"]> = [
-  { mat: "frameSilver", front: [[2.24, 0], [3.05, 0]], back: [[2.24, 2.22], [3.05, 2.07]] },
-  { mat: "cabGlass", front: [[2.27, 0], [3.02, 0]], back: [[2.27, 2.18], [3.02, 2.03]] },
-  { mat: "frameSilver", front: [[2.27, 2.3], [2.97, 2.3]], back: [[2.27, 2.52], [2.41, 2.7], [2.62, 2.77], [2.83, 2.7], [2.97, 2.52]] },
-  { mat: "cabGlass", front: [[2.3, 2.33], [2.94, 2.33]], back: [[2.3, 2.5], [2.43, 2.67], [2.62, 2.74], [2.81, 2.67], [2.94, 2.5]] },
-];
-const TEE_LIVERY: ShinkansenLivery = {
-  title: "TEE", number: "1053",
-  palette: { ...TEE_PALETTE, red: c("#9b1b2a"), beige: c("#e6d9b4"), pod: c("#9b1b2a"), emblem: c("#d9dcde", 0.3), lettering: c("#e6d9b4"), letterTee: c("#7a2c27") },
-  bands: [[0, 2.07, "red"], [2.07, 9, "beige"]], doors: [[0, 9, "alu"]],
-  roof: "roofG", skirt: "red",
-  endLettering: [{ text: "T R A N S  E U R O P  E X P R E S S", d: 10.0, y: 3.36, h: 0.15, mat: "letterTee" }],
-  endSweeps: TEE_SWEEPS,
-};
-const GOTTARDO_LIVERY: ShinkansenLivery = {
-  title: "Gottardo grey", number: "1051",
-  palette: { ...TEE_PALETTE, grey: c("#959a9e"), dark: c("#4b5156"), white: c("#e9e9e4"), roofG: c("#a7abae", 0.55), pod: c("#959a9e"), emblem: c("#2e3236", 0.4), lettering: c("#e9e9e4") },
-  bands: [[0, 1.84, "grey"], [1.84, 1.9, "white"], [1.9, 3.34, "dark"], [3.34, 3.4, "white"], [3.4, 9, "grey"]], doors: [[0, 9, "alu"]],
-  roof: "roofG", skirt: "grey", endSweeps: TEE_SWEEPS,
-};
-
-/** The emblem's rings: three circles round the letters, 12 segments each. */
-const TEE_RINGS = [-0.155, 0, 0.155].flatMap((cx) => Array.from({ length: 12 }, (_, k) => {
-  const [a0, a1, r0, r1, cy] = [(Math.PI * k) / 6, (Math.PI * (k + 1)) / 6, 0.108, 0.128, 1.835];
-  const pts: Pt[] = [[cx + r0 * Math.cos(a0), cy + r0 * Math.sin(a0)], [cx + r1 * Math.cos(a0), cy + r1 * Math.sin(a0)], [cx + r1 * Math.cos(a1), cy + r1 * Math.sin(a1)], [cx + r0 * Math.cos(a1), cy + r0 * Math.sin(a1)]];
-  return { mat: "emblem", pts, fine: 2 };
-}));
-
-/**
- * The RAe TEE II's driving end (the photographs above, photo-ffs-rae-1053-a-como-sg.jpg in three-quarter
- * view, the Bern photograph head on): the lower face upright and full, its tip at the lamps; the twin
- * lamps in pods on its corners, the TEE emblem between them, the red coupler cover off to one side and
- * the coupler's pocket beside it; a chrome strip at the paint line; the windscreen of two front panes
- * and two wrapping round the corners onto the cab sides, raked about 24 degrees; the beige dome
- * rounding 3 m back to the roof with the top lamp on it.
- */
-const TEE_FACE: SeriesCabFace = {
-  dJoin: 3.0, dSide: 2.2, first: 5.3, roofFrom: 3.9, reach: 0.3, cols: [7, 5, 1, 2], tolerance: 0.015,
-  // the snout: rounding down into the bumper and up into the chrome strip, the windscreen set back on it
-  profile: [[0.6, 0.56], [0.72, 0.42], [0.85, 0.3], [0.95, 0.23], [1.1, 0.14], [1.25, 0.07], [1.4, 0.025], [1.6, 0], [1.75, 0.025], [1.9, 0.09], [2.0, 0.17], [2.07, 0.26], [2.12, 0.34], [2.2, 0.5], [2.27, 0.66], [3.02, 1.04], [3.1, 1.08], [3.3, 1.2], [3.5, 1.42], [3.65, 1.66], [3.8, 2.0], [3.92, 2.45], [4.0, 3.0]],
-  // its plan: a short front between the pods, the corners sweeping back in long curves
-  bulge: [[0.72, 0.12], [1.6, 0.16], [2.27, 0.12], [3.1, 0.12], [4.0, 0.05]],
-  corner: [[0.72, 0.85], [1.6, 0.8], [2.27, 0.82], [3.1, 0.85], [3.45, 0.9], [3.8, 0.9], [4.0, 0.5]],
-  cornerDepth: [[0.72, 1.0], [1.6, 1.25], [2.0, 1.1], [2.27, 0.95], [3.1, 1.0], [3.45, 1.05], [3.65, 0.9], [3.8, 0.7], [4.0, 0.3]],
-  rows: [0.6, 0.72, 0.85, 0.95, 1.1, 1.25, 1.3, 1.4, 1.6, 1.75, 1.84, 1.9, 2.0, 2.07, 2.12, 2.16, 2.2, 2.24, 2.27, 3.02, 3.05, 3.1, 3.3, 3.34, 3.4, 3.5, 3.65, 3.8, 3.9, 3.92, 4.0],
-  masks: [
-    // the coupler's pocket, the windscreen's chrome frame
-    { lat: [0.0, 0.42], y: [0.85, 1.3], r: 0.06, mat: "cabMask" },
-    { lat: [-1.45, 1.45], y: [2.24, 3.05], r: 0.1, mat: "frameSilver" },
-    // the louvred grille under the left lamp pod
-    { lat: [-1.18, -0.86], y: [0.85, 1.25], r: 0.04, mat: "cabMask" },
-  ],
-  panes: [
-    { lat: [-1.45, -0.68], y: [2.27, 3.02], r: 0.08 }, { lat: [-0.62, -0.04], y: [2.27, 3.02], r: 0.08 },
-    { lat: [0.04, 0.62], y: [2.27, 3.02], r: 0.08 }, { lat: [0.68, 1.45], y: [2.27, 3.02], r: 0.08 },
-  ],
-  // the chrome strip along the paint line under the windscreen
-  decals: [
-    { mat: "frameSilver", pts: [[-1.3, 2.12], [1.3, 2.12], [1.3, 2.155], [-1.3, 2.155]] },
-    ...[0.93, 1.02, 1.11].map((y) => ({ mat: "pod", pts: [[-1.16, y], [-0.88, y], [-0.88, y + 0.045], [-1.16, y + 0.045]] as Pt[] })),
-    // the TEE emblem's three linked rings round its letters
-    ...TEE_RINGS,
-  ],
-  pods: [
-    { lat: -0.84, y: 1.62, w: 0.74, h: 0.34, proud: 0.26, depth: 0.55, mat: "pod", lamps: [[-0.18, 0.14, "lampHead"], [0.18, 0.14, "lampHead"]] },
-    { lat: 0.84, y: 1.62, w: 0.74, h: 0.34, proud: 0.26, depth: 0.55, mat: "pod", lamps: [[-0.18, 0.14, "lampHead"], [0.18, 0.14, "lampHead"]] },
-    // the red cover over the coupling's head
-    { lat: -0.42, y: 1.08, w: 0.75, h: 0.48, r: 0.07, proud: 0.4, depth: 0.6, mat: "boxRed", level: true },
-  ],
-  texts: [{ text: "TEE", lat: 0, y: 1.735, h: 0.2, mat: "emblem" }],
-  roofLamp: [0, 3.52, 0.09],
-  wipers: [[[-0.3, 2.98], [-0.55, 2.4]], [[0.35, 2.98], [0.1, 2.4]]],
-};
-
-/**
- * The RAe TEE II (de.wikipedia's figures: 149.76 m in six cars, 125.33 m in five, so the intermediate
- * cars 24.43 m and the driving cars 26.0 m; 2.84 m wide; bogie centres 18.3 m, the machine car's 17.0 m
- * on two A1A bogies of 1110 mm driving wheels; 2310 kW). The driving trailers lead; the machine car
- * second (third in six cars) carries the four diamond pantographs, interlaced in pairs over its bogies.
- */
-export const RAE_TEE: ShinkansenSeries = {
-  endLength: 26.0, midLength: 24.43, W: 1.42, Y: 1.45, S: 3.67, C: 4.0, lean: 0.95, B: 0.6, A: 0.95,
-  nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: TEE_FACE,
-  // the cab's side window on the right (+Z) side only, the destination board behind the door there and ahead of it on the left
-  cabWindows: [[0.05, 1.05, 2.17, 3.2, 1], [2.3, 2.62, 2.35, 3.15, 1], [0.75, 1.07, 2.35, 3.15, -1]],
-  windows: [[2.15, 3.3]], windowW: 1.3, pitch: 2.05, door: [1.0, 3.42, 2.3, 3.3], doorW: 0.75, doorGlassW: 0.22,
-  bogieCentres: 18.3, wheelR: 0.47, wheelbase: 2.5, cars: [4, 5, 6], centredBogies: true,
-  layout: {
-    // d behind the body's front end: the end car's door behind the cab, nine windows; the
-    // intermediate car's toilet window and door at its front, ten windows
-    end: { doors: [[1.3, 2.05, 1]], windows: Array.from({ length: 9 }, (_, i): [number, number] => [3.3 + i * 2.05, 4.6 + i * 2.05]) },
-    middle: { doors: [[1.45, 2.2, 1]], windows: [[0.45, 1.05], ...Array.from({ length: 10 }, (_, i): [number, number] => [3.0 + i * 2.05, 4.3 + i * 2.05])] },
-  },
-  powerCar: {
-    length: 24.43, bogieCentres: 17.0, wheelR: 0.555, axles: [-1.75, 0, 1.75], windows: [2.32, 3.25],
-    // the side corridor's windows and the louvres over them (Satigny photograph, scaled to the body)
-    layout: { doors: [], windows: [[0.67, 1.24], ...[3.6, 5.53, 7.53, 9.63, 11.88, 14.1, 16.55, 19.05].map((m): [number, number] => [m - 0.58, m + 0.58]), [21.7, 22.4]] },
-    louvres: [[0.5, 1.6, 1.02, 1.3, 2], [3.95, 7.75, 1.02, 1.3, 6], [16.5, 19.6, 1.02, 1.3, 5], [22.2, 23.4, 1.02, 1.3, 2]],
-    pantographs: [{ d: 2.5, raised: true }, { d: 4.4, lift: 0.08 }, { d: 19.5 }, { d: 21.4, lift: 0.08 }],
-    slot: (n) => (n >= 6 ? 2 : 1), weight: 93, power: 2310,
-  },
-  liveries: { tee: TEE_LIVERY, gottardo: GOTTARDO_LIVERY },
-  weight: { end: 43, middle: 40 }, power: 2310, maxspeed: 160,
-};
 
 /**
  * The Roter Pfeil's cab (the SBB works drawing L 56926, photo-sbb-historic-pl-166-00003-cle-2-4-203-206-sbb.jpg,
@@ -330,6 +217,8 @@ export const FV_DOSTO: ShinkansenSeries = {
 export { SBB_KISS, sbbKiss, sbbKissLod };
 // the Rhaetian Allegra: its own modules (rhbAllegra.ts)
 export { ALLEGRA, rhbAllegra, rhbAllegraLod };
+// the RAe TEE II: its own modules (sbbRaeTee.ts)
+export { RAE_TEE, sbbRaeTee, sbbRaeTeeLod };
 // the FLIRT: its own modules (sbbFlirt.ts)
 export { SBB_FLIRT, sbbFlirt, sbbFlirtLod };
 // the ICN: its own modules (sbbIcn.ts)
@@ -339,8 +228,6 @@ export { GIRUNO, sbbGiruno, sbbGirunoLod };
 
 const P = { tee: seriesParams(RAE_TEE), arrow: seriesParams(RED_ARROW), icn: seriesParams(ICN), giruno: seriesParams(GIRUNO), dosto: seriesParams(FV_DOSTO), flirt: seriesParams(SBB_FLIRT), kiss: seriesParams(SBB_KISS), allegra: seriesParams(ALLEGRA) };
 
-export function sbbRaeTee(v?: ParamValues): MeshBuilder { return buildSeries(RAE_TEE, P.tee, v); }
-export function sbbRaeTeeLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(RAE_TEE, P.tee, v); }
 export function sbbRoterPfeil(v?: ParamValues): MeshBuilder { return buildSeries(RED_ARROW, P.arrow, v); }
 export function sbbRoterPfeilLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(RED_ARROW, P.arrow, v); }
 export function sbbFvDosto(v?: ParamValues): MeshBuilder { return buildSeries(FV_DOSTO, P.dosto, v); }
