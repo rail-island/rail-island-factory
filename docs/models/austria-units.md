@@ -1,7 +1,7 @@
 # Austria's units and coaches
 
 **Covers** - the eleven Austrian units and coaches: what each is built on, its parameters, the measurements that matched it to its photographs, its references and what still differs.
-**Code** - `generator/atUnits.ts` (`AT_UNITS`), `generator/atRailjet.ts` (with `atRailjetSkin.ts`, `atRailjetNose.ts`, `atRailjetCar.ts`), `generator/atObb4024.ts` (with `atObb4024Nose.ts`, `atObb4024Car.ts`), `generator/atObb4744.ts` (with `atObb4744Nose.ts`, `atObb4744Car.ts`), `generator/atObb4020.ts`, `generator/atObb4010.ts`, `generator/atObb5047.ts` (with `atObb5047Body.ts`, `atObb5047Nose.ts`, `atObb5047Gear.ts`), `generator/atObb5022.ts` (with `atObb5022Nose.ts`, `atObb5022Car.ts`), `generator/atWestbahnKiss.ts`, `generator/atHimmelstreppe.ts`, `generator/atCityShuttle.ts`, `generator/atNightjet.ts` (with `atNightjetNose.ts`, `atNightjetCar.ts`, `atNightjetMarks.ts`); `assets/obb-railjet/`, `assets/obb-4024/`, `assets/obb-4744/`, `assets/obb-4020/`, `assets/obb-4010/`, `assets/obb-5047/`, `assets/obb-5022/`, `assets/westbahn-kiss/`, `assets/noevog-himmelstreppe/`, `assets/obb-cityshuttle-dd/`, `assets/obb-nightjet/`
+**Code** - `generator/atUnits.ts` (`AT_UNITS`), `generator/atRailjet.ts` (with `atRailjetSkin.ts`, `atRailjetNose.ts`, `atRailjetCar.ts`), `generator/atObb4024.ts` (with `atObb4024Nose.ts`, `atObb4024Car.ts`), `generator/atObb4744.ts` (with `atObb4744Nose.ts`, `atObb4744Car.ts`), `generator/atObb4020.ts`, `generator/atObb4010.ts`, `generator/atObb5047.ts` (with `atObb5047Body.ts`, `atObb5047Nose.ts`, `atObb5047Gear.ts`), `generator/atObb5022.ts` (with `atObb5022Nose.ts`, `atObb5022Car.ts`), `generator/atWestbahnKiss.ts`, `generator/atHimmelstreppe.ts`, `generator/atCityShuttle.ts` (with `atCityShuttleNose.ts`, `atCityShuttleCar.ts`, `atCityShuttleText.ts`), `generator/atNightjet.ts` (with `atNightjetNose.ts`, `atNightjetCar.ts`, `atNightjetMarks.ts`); `assets/obb-railjet/`, `assets/obb-4024/`, `assets/obb-4744/`, `assets/obb-4020/`, `assets/obb-4010/`, `assets/obb-5047/`, `assets/obb-5022/`, `assets/westbahn-kiss/`, `assets/noevog-himmelstreppe/`, `assets/obb-cityshuttle-dd/`, `assets/obb-nightjet/`
 **See also** - [austria-trains.md](austria-trains.md) (the overview), [austria-locos.md](austria-locos.md), [shinkansen.md](shinkansen.md) (the series kit), [switzerland-trains.md](switzerland-trains.md) (the KISS and the Allegra)
 
 ## OBB Railjet (`proc-vehicle-obb-railjet`)
@@ -188,49 +188,12 @@ Deviations: the door pictograms, "First" lettering and small inscriptions are le
 
 ## OBB CityShuttle double-deck coach (`proc-vehicle-obb-cityshuttle-dd`)
 
-- **Built on** the series kit (`generator/atCityShuttle.ts`; shinkansen.ts, seriesCab.ts), unwired
-  (`traction: "none"`) like the Railjet: the driving trailer (80-33 / 86-33, "Wiesel" Steuerwagen) is
-  the series' end car with a cab face, the coach (26-33) its intermediate car; both double-deck with the
-  lower deck in a well between the doors (`lowWell`). One small kit change (below).
-- **Parameters**: `unit` `drivingTrailer` (default), `coach`, `train`; `cars` 3 .. 5 (default 4) with
-  `train`; `livery` `cityShuttle` (default), `cityjet`.
-- **Figures** (de.wikipedia "OBB Nahverkehrs-Doppelstockwagen"): driving trailer 27.1 m, coach 26.8 m
-  over the buffers, 4.632 m high, 2.8 m wide, bogie centres 20 m (2.5 m wheelbase, 920 mm wheels),
-  140 km/h (the brief's 160 km/h is not in the sources); 49 / 48 t, 86 / 114 seats (the 4-car set 428).
-- **The train** (`wieselTrain`): the driving trailer leading, coaches behind it, every second one turned
-  so the red halves meet as on the Meidling photographs; the locomotive (its own design) couples at the
-  rear. A driving trailer and up to four coaches is the usual set, so 3 .. 5 cars.
-- **Sides** (projective fits along the coach at Moedling on its six lower windows, 86-33 033 and 102):
-  both decks on one 1.7 m pitch, six lower windows (1.15 - 1.95 m) between the 1.6 m double doors
-  5.17 m either side of the well's middle, eight upper windows (3.28 - 4.1 m) with the outer ones over
-  the doors; each end section over a bogie has a small upper window over a narrow intermediate-level
-  window, a wider one (1.97 - 2.95 m), the tall louvred locker and two intakes under the roof's edge.
-  The driving trailer's front section: the cab side window behind the mirror housing in the grey band,
-  one tall window, the destination box, the front door 4.6 m behind the face's join; its leading bogie
-  under the cab (the face's skirt cut open over it). Door leaves white, one narrow window each.
-- **The face** (head-on 86-33 100, 129 px/m; three-quarter 102, 80-33 008): the grey buffer beam to
-  1.21 m with the rectangular buffers, the red lower face (two lamp pairs at 1.70 m, the grille between,
-  the white OBB letters and number), the grey windscreen band 2.38 - 3.35 m raked about 28 degrees and
-  its glass wrapping round the corners onto the cab sides (rear edge raked) inside the grey frame that runs back round the cab side window, the red cap raked about 45 degrees with the marker lamp and two
-  grilles, its arched top (4.3 m in the middle, 3.95 m at the corners) under the grey roof, the horn on it.
-- **The red head**: the face reaches 1.8 m behind its tip (86-33 102: the red begins on the side just ahead of
-  the cab side window's grey frame, 4.5 m ahead of the front door), red from the beam to the roof except the
-  windscreen band.
-- **CityShuttle** (1997, OBB wordmark): light grey, the rear half red behind a diagonal across the
-  well's middle (1.9 m behind it at the belly, 2.2 m ahead at the shoulder), the red OBB letters ahead
-  of it, CITYSHUTTLE in white on the red end section. **Cityjet** (2019 - , 86-33 113): white over a
-  red band to 2.05 m, black window bands, dark grey doors, the anthracite cap swept back over the cab
-  sides behind a red line, the white band with the red OBB under the windscreen.
-- **Kit change** (sliceBody.ts `sliceCabin`, additive): the cabin's width is taken only from slices that
-  reach down to its floor, so a door in a double-deck well (floor 0.5 m) no longer collapses the cabin to
-  nothing over the raised end sections; every other design builds byte-identical (hash diff empty).
-- References: `assets/obb-cityshuttle-dd/` (ten Commons photographs). 15,716 triangles (driving
-  trailer, CityShuttle; Cityjet 15,872), coach 11,914, the 4-car train 49,958; distant model 100 a car.
-- Deviations: lettering in capitals (the kit fonts have no lower case "CityShuttle" / "cityjet"); the
-  first series' red front half and raised Pflatsch emblem, the Wiesel and "Wiener Szene" lettering, the
-  two blanked lower windows of the rebuilt driving trailers and the Cityjet's darker red line are not
-  drawn; the louvred locker is drawn on both sides of every end section; the upper deck has no interior
-  (the kit's cabin is the lower deck behind the doors).
+- **Built on** the series kit, unwired, for the body, doors and windows (`atCityShuttle.ts`); the cab is `atCityShuttleNose.ts`; side paint, upper windows, roof, underframe, bogies and end walls `atCityShuttleCar.ts`; the lettering and the weasel `atCityShuttleText.ts`.
+- **Parameters**: `unit` `drivingTrailer` (default), `coach`, `train` (`cars` 3 .. 5, default 4); `livery` `cityShuttle`, `cityjet`. In the train every coach stands the same way round, its red half away from the cab (Meidling, 86-33 031).
+- **Figures** (de.wikipedia "OBB Nahverkehrs-Doppelstockwagen"): 27.1 / 26.8 m over the buffers, 4.632 m high, bogie centres 20 m, 140 km/h, 49 / 48 t, 86 / 114 seats.
+- **Recognisable by** the wide face under a round dome, the recessed panel of square lamps low on it, the grey band with its mirror housings (CityShuttle) or the slanted black cab window behind a red line (cityjet), the lower deck hung between the bogies and the large lettering. The measurements stand in the modules, from cameras fitted to seven photographs.
+- **One car per livery**: CityShuttle 86-33 102 and coach 26-33 128, cityjet 86-33 113; the cityjet coach has no number, none is legible. Guessed: the cityjet coach's sides (from 113) and the undersides. Test: `test/face-obb-cityshuttle-dd.test.ts`.
+- **Triangles**: driving trailer 13,533, coach 12,146, 4-car train 47,883; distant model at most 100 a car.
 
 ## OBB Nightjet (`proc-vehicle-obb-nightjet`)
 
