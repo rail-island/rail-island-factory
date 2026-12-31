@@ -1,7 +1,7 @@
 # Switzerland's trains
 
 **Covers** - the twenty Swiss designs of the eight-country plan: the RAe TEE II, the Roter Pfeil, the ICN, the Giruno, the FV-Dosto, SBB's FLIRT and KISS and the Rhaetian Railway's Allegra; the Re 460, Re 4/4 II, Re 6/6, Ae 6/6, Ce 6/8 II Krokodil and Ae 8/14 Landi; on the metre gauge the RhB Ge 4/4 III and Ge 6/6 I Krokodil and the MGB HGe 4/4 II; the EW IV, IC 2000 and Glacier Express coaches. Their kits, figures, deviations and tests.
-**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/roterPfeil.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/sbbKiss.ts`, `generator/sbbKissNose.ts`, `generator/sbbKissCar.ts`, `generator/sbbIcn.ts`, `generator/sbbIcnNose.ts`, `generator/sbbIcnCar.ts`, `generator/sbbGiruno.ts`, `generator/sbbGirunoNose.ts`, `generator/sbbGirunoSkin.ts`, `generator/sbbGirunoCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/glacierExpress.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
+**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/roterPfeil.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/sbbKiss.ts`, `generator/sbbKissNose.ts`, `generator/sbbKissCar.ts`, `generator/sbbFvDosto.ts`, `generator/sbbFvDostoNose.ts`, `generator/sbbFvDostoCar.ts`, `generator/sbbIcn.ts`, `generator/sbbIcnNose.ts`, `generator/sbbIcnCar.ts`, `generator/sbbGiruno.ts`, `generator/sbbGirunoNose.ts`, `generator/sbbGirunoSkin.ts`, `generator/sbbGirunoCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/glacierExpress.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
 **See also** - [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md) (the FLIRT's Dutch sister)
 
 The catalog had no Swiss train before. Every design is filed under Switzerland.
@@ -14,7 +14,7 @@ The catalog had no Swiss train before. Every design is filed under Switzerland.
 | `proc-vehicle-sbb-roter-pfeil` | SBB Roter Pfeil | series, single, pantograph on the car | - | 22.4 m; 125 km/h |
 | `proc-vehicle-sbb-icn` | SBB ICN | series, own nose and sides (`sbbIcn.ts`) | `unit`, `cars` 2 - 7 | RABDe 500 001; tilting; 200 km/h |
 | `proc-vehicle-sbb-giruno` | SBB Giruno | series | `unit`, `cars` 2 - 8 | 250 km/h |
-| `proc-vehicle-sbb-fv-dosto` | SBB FV-Dosto | series, double-deck | `unit`, `cars` 2 - 8 | 200 km/h |
+| `proc-vehicle-sbb-fv-dosto` | SBB FV-Dosto | series, own cab, sides and bogies (`sbbFvDosto.ts`) | `unit`, `cars` 2 - 8 | RABe 502 405; double-deck; 200 km/h |
 | `proc-vehicle-sbb-flirt` | SBB FLIRT | series, own cab, sides and Jacobs bogies (`sbbFlirt.ts`) | `unit`, `cars` 2 - 4 | RABe 523 021; 21.03 m end cars, 16.1 m middle cars; 160 km/h |
 | `proc-vehicle-sbb-kiss` | SBB KISS | series, own cab, sides and bogies (`sbbKiss.ts`) | `unit`, `cars` 2 - 6 | RABe 511 044; double-deck, 25.0 m a car; 160 km/h |
 | `proc-vehicle-rhb-allegra` | RhB Allegra | series, metre gauge | `unit` (three cars) | 2.65 m wide; 120 km/h |
@@ -131,17 +131,13 @@ exact shapes, which end of the roof the drawing shows.
   deck's gangway door. Left out: the first class car's one side with four lower windows, the
   Bt control car, AD and dining cars, the windows' rounded corners. Numbers: A 50 85 16-94 073-3,
   B 50 85 26-94 101-0 (check digits per UIC).
-- **FV-Dosto.** Measured from a near side view of the cab end and the upper windows' 1.5 m pitch: the
-  black sweep's back edge one straight line from the white's point 1.4 m behind the tip to the shoulder
-  at 6.75 m, the red over the roof's edge (livery `endRoofEdge`) to 7.7 m; on the cab's sides the dark
-  band and the white's point are painted forward to the red. The doors stand at the low floor's ends
-  inside the bogies (series `layout`): the end car's at 9.35 m and 17.6 m behind the tip with three lower
-  windows between, the intermediate car's 5.2 m in from each end with seven; white service doors over the
-  bogies, and behind the cab the destination display and the service door with its window and grille
-  (series `sidePanels`). The pantograph stands on each end car's roof 5 m behind the tip (`pantographD`),
-  the trailing one folded (`trailingLowered`). The sides are white up to the upper deck's window tops,
-  the dark grey roof band starting at the shoulder just above them, as the photographs show. The distant model draws only the lower window
-  row's span, now short on the end car.
+- **FV-Dosto.** Its own modules (`sbbFvDosto.ts`, `sbbFvDostoNose.ts`, `sbbFvDostoCar.ts`), measured through cameras
+  solved on 502 403, 502 203 and 502 405 (the drawn unit). The nose is raked back about 45 degrees: the screen's foot
+  0.5 m behind the coupling plane at 2.2 m, the cab's roof (4.33 m) reached 3.95 m back. The upper windows bend with the
+  sides into the roof; left and right differ. The pantograph stands on each end car's lowered roof behind the cab, one
+  raised. The end car is drawn 26.8 m long, the real one 25.6 m: the 1.2 m lie between its doors' surroundings
+  (`END_AT`), nose and leading bogie are true. Guessed: the roof from above, the end walls (their gangway on the upper
+  deck). Test: `test/face-sbb-fv-dosto.test.ts`.
 - **Allegra.** Its own modules, measured with six solved cameras: a full-width windscreen between
   red pillars sweeping from the lamps up to the roof, the quarter-round cab side window under them,
   the tall silver hood with its boxed headlamp, silver fairings over a roof well. The leading end
