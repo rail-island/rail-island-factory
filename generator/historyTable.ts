@@ -408,6 +408,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cr-cr300af": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its long rounded nose, slanted lamps, curved bands and each car's own doors and windows." },
   ],
+  "proc-vehicle-cr-cr300bf": [
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it as set 5038 with its wide, low windscreen, drop-shaped cab window in a slim gold wing, slanted lamps and grey plough." },
+  ],
   "proc-vehicle-cr-cr400af": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with a large high windscreen, a thin red line round the grey panel, a round cap, one tapering red wedge, a repainted ribbon livery, and new skirts, roof and bogies." },
   ],
@@ -419,6 +422,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-cr-cr450bf": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its bounded windscreen canopy, large headlamps, forward window wedge and deep skirts." },
+  ],
+  "proc-vehicle-cr-crh1a": [
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with its steep, blunt nose, lamps in the dark mask, low plough apron and the pantographs on the second car from each end." },
   ],
   "proc-vehicle-cr-crh1e": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the short blunt nose with a split coupler cover, slanted lamp units, the CRH swirl, an unbroken window band and a smooth roof." },
@@ -558,6 +564,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with a free-standing top lamp, a lettered DB emblem, one flush window band, a creased face and each engine's own exhausts." },
     { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "The exhaust smoke lost in the redraw should come back: give it off from the exhausts again." },
   ],
+  "proc-vehicle-db-423": [
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with its sunk grey mask, oval corner lamps, open coupler recess, three wide double doors a side and S-Bahn Rhein-Main lettering." },
+  ],
   "proc-vehicle-db-470": [
     { date: "2026-12-28", kind: "created", by: "Claude Opus 5.6", prompt: "Add the DB class 470, the three-car electric unit of the Hamburg S-Bahn." },
   ],
@@ -575,6 +584,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-db-e10": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the blunt front with rounded panes and three round lamps, slatted ventilators on both sides, and a real roof, foot and bogies." },
+  ],
+  "proc-vehicle-db-ice4": [
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with its blunt nose, framed lamp panels with slats, arched bogie fairings, stepped roof and photographed sets 9026 and 9034." },
   ],
   "proc-vehicle-db-silberling": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Silberling, the silver commuter coach once seen all over Germany." },
@@ -785,6 +797,12 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-alishan-shay": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build the most iconic trains of Taiwan from photographs: the Alishan Forest Railway's geared Shay No. 25, with its three upright cylinders and moving line shaft on the right side." },
+  ],
+  "proc-vehicle-obb-cityshuttle-dd": [
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild the driving trailer's CityShuttle and cityjet fronts, both window rows, the doors, bogies and the weasel lettering." },
+  ],
+  "proc-vehicle-prr-gg1": [
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the narrow hood inside a bulging body, five separate stripes to the point, cast truck frames and spoked drivers." },
   ],
   "proc-vehicle-sbb-fv-dosto": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it from solved photographs with its raked nose, slanted lamps, rounded upper windows, doors by car side and new bogies." },
