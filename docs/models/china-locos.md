@@ -1,7 +1,7 @@
 # China's locomotives, coach and wagons: bodies
 
 **Covers** - how each of China's locomotives, its coach and its wagons is drawn, measured from photographs and drawings: the HXN5, HXD1, HXD2, HXD3D, HXD3C, SS1, SS8, SS4, DF4, DF11, DF8B and DF12, the QJ, SY and JS steam engines, the 25-series coach and the C70 / P70 wagons.
-**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b*.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs*.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/cnCoach25Body.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-25t-coach.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-df8b.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-js.test.ts`, `test/face-cr-qj.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3dGear.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b*.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs*.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/cnCoach25Body.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-25t-coach.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-df8b.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-hxd3d.test.ts`, `test/face-cr-js.test.ts`, `test/face-cr-qj.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md), [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md) (the multiple units), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md)
 
 ## The CR HXN5's body
@@ -84,33 +84,11 @@ are metres behind the section's coupler face.
 
 ## The HXD3D's body
 
-`generator/cnHxd3d.ts`, its own profile tables on the box locomotive kit, matched to the photographs in
-`assets/cr-hxd3d/` (unit HXD3D 0080, the "red orangutan" production livery every photograph shows).
-
-- **Size.** 22.989 m over the automatic couplers (the model's own centre coupler at 0.88 m, not the
-  kit's buffers), 21.9 m over the faces, 4.1 m high. The body is drawn 3.0 m wide, not the real 3.1 m,
-  so the cab doors' handrails stay inside the UIC gauge. Bogie pivots 11.4 m apart (measured; no
-  published figure found), each bogie's wheelbase 2.0 + 2.35 m with the longer pair inboard, 1.25 m wheels.
-- **Cab.** The TRAXX-derived face: upright to the grey skirt's top (1.5 m), leaning back 0.12 m to the
-  waist (2.37 m) and 0.45 m to the windscreen's head (3.44 m), the roof rounding down 1.75 m to it; the
-  corners chamfered 0.38 m back from 1.19 m out. Two windscreen panes (2.62 - 3.44 m, 2.14 m across) with
-  wipers; on the red waist band a stacked pair of round headlights in a silver housing at each side and
-  between them a dark red panel with the CR emblem, "Hexie" and the number; the double top headlight in a
-  dark housing on the roof's slope and two yellow horns behind it. Under the face the grey lower cab,
-  its rear edge slanting from 1.5 m to 1.0 m behind the face, red air-hose cocks, and a yellow plough
-  with black chevrons.
-- **Sides.** Smooth, no machine-room openings: the cab window (8.85 - 9.27 m from the centre, 2.62 -
-  3.22 m) ahead of the cab door (7.95 - 8.7 m); sixteen louvres along the cantrail's slope (3.6 - 3.95 m).
-- **Paint.** Red body and roof, a dark grey skirt to 1.5 m (the lower face too), the face maroon from
-  the waist to the roof's slope; on each side a maroon wedge behind each cab, its foot at the waist 1.9 m
-  behind the face, its head at the cantrail 5.6 m behind it. The large white "Hexie" (0.76 m, drawn as
-  simplified brush strokes) and "HXD3D0080" stand a little behind the middle of each side, read left
-  to right from either side.
-- **Roof.** Two single-arm pantographs 10 m apart (the DSA-200 drawn as the kit's), the trailing one
-  raised, the roof line between them, the main breaker's base and a hatch.
-- **Distant model.** The kit's, with the maroon wedges painted on its sides.
-- **Not drawn.** The small cab-side number and depot lettering, the face panel's grille, the brake
-  hoses and sockets.
+`generator/cnHxd3d.ts`, the lower half in `generator/cnHxd3dGear.ts`, as HXD3D 0080: measured through cameras fitted together
+to six photographs (about 5 cm). Drawn 3.0 m wide (real 3.1 m) for the UIC gauge. Bogie centres 12.44 m apart, wheelbase
+2.0 + 2.35 m, the longer half inboard. The maroon wedge's head is 0080's own: 4.87 m from the middle at the front, 6.2 m at
+the rear (other units 5.9 m at both ends). The lower lamp of each unit carries the tail role behind a clear lens, as photographed.
+Not drawn: the rear end's own differences (no photograph shows one), the inscriptions on the apron (drawn as ticks). Tests: `test/face-cr-hxd3d.test.ts`.
 
 ## The HXD3C's body
 
