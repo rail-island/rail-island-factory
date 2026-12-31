@@ -1,7 +1,7 @@
 # Spain's trains
 
 **Covers** - the twenty Spanish designs of the eight-country plan: the AVE S-100 and S-103, the Talgo S-102 "Pato", S-106 Avril and S-130 Alvia and the Talgo III coaches, the S-120, the Civia, the 446, 440 and 592, Iryo's Frecciarossa 1000; the 354 "Virgen", 252, 269, 277, 319 and 333 locomotives; the 141F and 242F steam engines. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts` (with `esS100Shape.ts`, `esS100Nose.ts`, `esS100Car.ts`), `esS103.ts` (with `esS103Nose.ts`, `esS103Car.ts`, `esS103Marks.ts`), `esS102.ts` (with `esS102Nose.ts`, `esS102Car.ts`), `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `esCiviaNose.ts`, `esCiviaCar.ts`, `es446.ts` (with `es446Nose.ts`, `es446Car.ts`), `es440.ts`, `es592.ts`, `es592Nose.ts`, `es592Car.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts` (with `es354Body.ts`, `es354Gear.ts`), `es252.ts`, `es252Nose.ts`, `es252Body.ts`, `es252Under.ts`, `es269.ts`, `es277.ts` (with `es277Body.ts`, `es277Under.ts`), `es319.ts`, `es333.ts` (with `es333Body.ts`, `es333Gear.ts`), `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/face-renfe-354.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `test/face-renfe-civia.test.ts`, `test/face-renfe-446.test.ts`, `test/face-renfe-592.test.ts`, `test/face-renfe-277.test.ts`, `test/face-renfe-252.test.ts`, `test/face-renfe-333.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
+**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts` (with `esS100Shape.ts`, `esS100Nose.ts`, `esS100Car.ts`), `esS103.ts` (with `esS103Nose.ts`, `esS103Car.ts`, `esS103Marks.ts`), `esS102.ts` (with `esS102Nose.ts`, `esS102Car.ts`), `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts` (with `esTalgoIiiShape.ts`, `esTalgoIiiTail.ts`, `esTalgoIiiCar.ts`), `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `esCiviaNose.ts`, `esCiviaCar.ts`, `es446.ts` (with `es446Nose.ts`, `es446Car.ts`), `es440.ts`, `es592.ts`, `es592Nose.ts`, `es592Car.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts` (with `es354Body.ts`, `es354Gear.ts`), `es252.ts`, `es252Nose.ts`, `es252Body.ts`, `es252Under.ts`, `es269.ts`, `es277.ts` (with `es277Body.ts`, `es277Under.ts`), `es319.ts`, `es333.ts` (with `es333Body.ts`, `es333Gear.ts`), `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/face-renfe-354.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-talgo-iii.test.ts`, `test/face-renfe-s120.test.ts`, `test/face-renfe-civia.test.ts`, `test/face-renfe-446.test.ts`, `test/face-renfe-592.test.ts`, `test/face-renfe-277.test.ts`, `test/face-renfe-252.test.ts`, `test/face-renfe-333.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [france-trains.md](france-trains.md) (the same pass for France), [netherlands-trains.md](netherlands-trains.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [germany-trains.md](germany-trains.md) (the ICE 3, whose shell the S-103 shares)
 
 The catalog had no Spanish train before. Every design is filed under Spain.
@@ -93,17 +93,14 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   a crew door that does not open, the two sides' roof panels different. Coaches 3.36 m high on single axles at the
   joints: a plug door and five windows; the one beside a power car three windows, no door, an axle of its own 3.4 m in
   and a raised roof end (`middleCarAt`); a lone coach stands on two axles (`s130Series`). `test/face-renfe-s130.test.ts`.
-- **Talgo III** (`esTalgoIii.ts`). The riveted aluminium set of 1964 - 2010: 11.1 m boxes on an
-  11.6 m pitch, 3.4 m high on a 0.4 m skirt, one wheel pair per joint shared (Jacobs on single
-  axles) and the tail car's own pair; a lone car stands on its own axles 0.85 m inside its ends
-  (`loneJointAxleInset`). Silver, ribbed above and below the smooth red window band between dark
-  lines. Intermediate car: the louvred A/C hatch, four 1.5 m windows in silver frames
-  (`windowFrameMat`), a door with a 0.72 m round window. The tail: a flattened half ellipse in
-  plan, the riveted dome with seams, the red porthole door with its bright ring, high markers,
-  low lamps, flat rectangular buffer plates 0.3 m out of the apron (`bufferHeadShape`,
-  `bufferGap`), no beam; a dark rubber shroud at each joint (`jointShroudProfile`). 160 km/h.
-  The car ends at the joints are square; the tail car stands at both ends in place of the
-  baggage van.
+- **Talgo III** (`esTalgoIii.ts`). The riveted aluminium set of 1964 - 2010, not the gauge-changing RD:
+  11.1 m boxes on an 11.6 m pitch, 3.33 m high, ribbed all round but for the smooth red band; one wheel pair
+  per joint, its top hidden by the sides, and the tail car's own; a lone car stands on its own pairs 0.85 m
+  inside its ends. The tail (Granada's TG1-26): a drum 1.5 m deep under a full riveted dome, on its centre line
+  the red door with the porthole in a flat ring and the "Talgo" script, the pocket and automatic coupler under
+  it, two red markers over a white and a red lamp, bent buffer plates 0.1 m ahead of the tip. Doors are red in
+  the band with a round-oval window, nearly as wide as high (the photographs foreshorten it). Section, plan and
+  distances come from three photographs' cameras solved together (`esTalgoIiiShape.ts`).
 - **S-120** (`esS120.ts`, `esS120Nose.ts`, `esS120Car.ts`). CAF and Alstom's dual-gauge 120/121, its nose
   one skin measured with cameras fitted to eight photographs: the bulging coupler cover 2.29 m wide in a
   thin dark outline, its lid with "renfe"; the headlight panel and the raked screen; the grey hood down
