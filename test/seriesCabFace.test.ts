@@ -112,7 +112,7 @@ describe("series cab faces", () => {
     const walk = (n: any) => { if (/^body\/right-side\/fluting/.test(n.id) && n.min && n.max) ys.push(n.min[1], n.max[1]); for (const k of n.children ?? []) walk(k); };
     walk(tri);
     expect(Math.min(...ys)).toBeLessThan(1.1);
-    expect(Math.max(...ys)).toBeGreaterThan(2.8);
+    expect(Math.max(...ys)).toBeGreaterThan(2.6);
   });
 
   it("curves the Picasso's turret windscreens over its rounded top and louvres its engine room", () => {

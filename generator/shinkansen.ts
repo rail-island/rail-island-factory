@@ -229,6 +229,8 @@ export interface ShinkansenSeries {
   drawLoneAxle?: (m: MeshBuilder, x: number, k: number) => void;
   /** The joints' bellows outline, [z, y] (default the door-sized one): the Talgo's rubber shroud closing the whole section between its cars; the DT4's coupler cover only, its cars having no gangway. */
   jointShroudProfile?: ReadonlyArray<readonly [number, number]>;
+  /** The same outline in the distant model, with fewer corners (each costs four triangles a joint of a long train's limit). */
+  lodShroudProfile?: ReadonlyArray<readonly [number, number]>;
   /** The height the body rests on the bogies' secondary springs at (default the skirt's bottom B), for a skirt reaching below the bogie frames (the Iryo S-109's, the CRH380A's). */
   bolster?: number;
   /** No gangways between the cars: no bellows over the joints and no diaphragm frame on a lone car's inner end (the DB 472's). */
@@ -1219,7 +1221,7 @@ export function buildSeriesLod(series: ShinkansenSeries, params: readonly ParamS
     pivots: slots.map((_, i): [number, number, number] => (i === 0 ? [0, 0, 0] : [slots[i - 1]!.lo, couplerOf(s), 0])),
     joints: s.noGangways ? [] : slots.slice(0, -1).map((slot, i) => ({
       sections: [i, i + 1] as [number, number], front: slot.lo + GAP, rear: slots[i + 1]!.hi - GAP,
-      profile: (s.jointShroudProfile ? s.jointShroudProfile.map(([z, y]): [number, number] => [z, y]) : [[-0.78, s.door[0]], [0.78, s.door[0]], [0.78, s.door[1] + 0.25], [-0.78, s.door[1] + 0.25]]) as Array<[number, number]>,
+      profile: (s.lodShroudProfile ? s.lodShroudProfile.map(([z, y]): [number, number] => [z, y]) : s.jointShroudProfile ? s.jointShroudProfile.map(([z, y]): [number, number] => [z, y]) : [[-0.78, s.door[0]], [0.78, s.door[0]], [0.78, s.door[1] + 0.25], [-0.78, s.door[1] + 0.25]]) as Array<[number, number]>,
     })),
     maxBendDeg: 10,
   };

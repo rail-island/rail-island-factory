@@ -69,6 +69,7 @@ const REDRAWN = [
   "emd-gp9", "sncf-bb22200", "renfe-252", "sncf-cc6500",
   "sbb-fv-dosto",
   "cr-cr300bf",
+  "talgo-iii",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {
