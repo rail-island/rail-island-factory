@@ -4,7 +4,7 @@
 **Code** - `.agents/skills/detailed-vehicle/redraw-queue.md` (the way of working), `generator/historyTable.ts` (a vehicle is done when it has a `rebuilt` entry)
 **See also** - [../site/model-history.md](../site/model-history.md), [../models/quality-score.md](../models/quality-score.md)
 
-Batches of six, one agent per vehicle, landed on the session's branch; `master` only when the user asks.
+Batches of six, one agent per vehicle, landed on the session's branch and, once tested, on `master` (the user agreed on 2026-12-31).
 
 | # | Vehicle | Title | Score |
 |---|---|---|---|
