@@ -1,4 +1,4 @@
-// The Fuxing CR300BF's nose (generator/cnCr300bf.ts, docs/models/china-units.md "The CR300BF's body"):
+// The Fuxing CR300BF's nose (generator/cnCr300bfHull.ts, docs/models/china-units-2.md "The CR300BF's body"):
 // one smooth, continuous head from the skirt over the upright snout to the canopy, the coupler hatch
 // only a seam outline flush in it - never a lump standing out at the tip (the user's complaint about
 // the CR400BF's hatch bulb, which the CR300BF's snout must not bring back).
@@ -52,8 +52,9 @@ describe("the CR300BF's nose", () => {
     // no jump: the face recedes at most 0.15 m per 5 cm of height below the canopy's chin (1.7 m)
     for (let i = 1; i < H.length; i++) if (H[i]! <= 1.7) expect(D[i]! - D[i - 1]!, `step at ${H[i]!.toFixed(2)} m`).toBeLessThan(0.15);
     // convex above the tip: it leans back ever more going up, never steep and then flat again (the
-    // bulb's neck: 0.21 m and then 0.03 m per 5 cm over its top)
-    for (let i = tipRow + 2; i < H.length; i++) {
+    // bulb's neck: 0.21 m and then 0.03 m per 5 cm over its top) - as far as the raised cowl at the
+    // windscreen's foot, which really stands up from the bonnet 2.15 m over the rail
+    for (let i = tipRow + 2; i < H.length && H[i]! <= 2.1; i++) {
       const [a, b] = [D[i - 1]! - D[i - 2]!, D[i]! - D[i - 1]!];
       expect(b, `bend at ${H[i]!.toFixed(2)} m`).toBeGreaterThanOrEqual(a - 0.03);
     }

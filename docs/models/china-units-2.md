@@ -1,7 +1,7 @@
 # China's units: bodies (2)
 
 **Covers** - how seven more of China's multiple units are drawn, measured from their photographs: the Fuxing CR300AF and CR300BF (250 km/h), the CR450AF and CR450BF prototypes (400 km/h), and the CRH380B, CRH380CL and CRH380D - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCr300af*.ts`, `generator/noseChart.ts`, `generator/cnCr300bf.ts`, `generator/cnCr450af*.ts`, `generator/cnCr450bf*.ts`, `generator/cnCrh380b*.ts`, `generator/cnCrh380cl*.ts`, `generator/cnCrh380d*.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
+**Code** - `generator/cnCr300af*.ts`, `generator/noseChart.ts`, `generator/cnCr300bf*.ts`, `generator/cnCr450af*.ts`, `generator/cnCr450bf*.ts`, `generator/cnCrh380b*.ts`, `generator/cnCrh380cl*.ts`, `generator/cnCrh380d*.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md) (the first eight units: CR400AF/BF, CRH380A, CRH2A, CRH3C, CRH5A, CR200J, CRH6A), [china-units-3.md](china-units-3.md) (the CRH1, CRH2, CRH3A, CRH5G and CRH6F variants, the DJJ1 and DJJ2), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CR300AF's body
@@ -15,41 +15,12 @@ End car 27.525 m, intermediate cars 25.65 m (eight cars 208.8 m), 4.05 m high, 3
 
 ## The CR300BF's body
 
-`generator/cnCr300bf.ts`, measured from the photographs in `assets/cr-cr300bf/` (SOURCES.md) and the
-published figures; heights over the rail, d behind the nose's tip. The 250 km/h Fuxing on the CR400BF's
-shell, with its own face and paint.
-
-- **Lengths.** As the CR400BF: end car 27.35 m and intermediate car 25.7 m over the couplers, eight cars
-  208.9 m (about 209 m published). 17.5 m bogie centres, 920 mm wheels, the leading bogie 7.05 m behind
-  the tip. Body 0.5 - 4.05 m, 3.24 m wide in the gauge (3.36 m real).
-- **The nose** is a cab face joined to the body 9.4 m behind the tip: one smooth, continuous head from the
-  skirt over a broad upright snout to the canopy (3119 near side-on). Its centre line is a single convex
-  curve with the tip 1.05 m up on the snout: 0.3 m back at the skirt (0.5 m), the snout's front nearly
-  upright from 0.75 to 1.35 m (0.06 m back), 0.16 m at its top (1.5 m), 0.75 m at the lamps (1.95 m),
-  1.24 m at the windscreen's foot (2.25 m), the crown 9.4 m back. Its plan is round at every height, the
-  snout narrower than the CR400BF's hatch (elliptic corners 1.9 - 2.1 m deep below 1.0 m, 2.6 m at 1.8 m).
-  The coupler hatch is the snout's front, no separate part: only its seam, a thin dark outline flush in
-  the surface (a rounded box 1.56 m wide from 0.56 to 1.7 m) with the leaves' joint down its middle.
-  `test/cnCr300bfNose.test.ts` holds the centre line to one convex curve.
-- **The canopy.** Charcoal over the whole face down to the snout: its lower edge a broad U dipping to
-  1.46 m on the centre line over the snout's top, its corners at the hatch's (0.73 m out at 1.72 m), then
-  up the cheeks beside the lamps to the windscreen's lower corners (1.28 m at 2.6 m) and back on the sides
-  above the wing to the crown 9.0 m behind the tip; outlined by a thin gold border (0.07 m head-on, 0.08 m
-  on the sides). The windscreen 2.26 - 3.57 m, a white roof light above it (3.66 - 3.74 m), a tall lamp
-  strip at each lower corner of the canopy (0.54 - 0.9 m out, 1.8 - 2.25 m), the gold China Railway
-  emblem between them (1.98 m), one wiper.
-- **The side's paint.** Sky blue; a charcoal window band 2.02 - 2.92 m; under it gold lines 1.875 - 1.95 m
-  and 1.66 - 1.74 m; grey below 1.0 m, the grey rising toward the snout's foot on the nose. The upper line
-  sweeps up from a point 2.6 m behind the tip to the shoulder as the "wing", holding the large teardrop
-  cab window (4.9 - 6.95 m, 2.2 - 2.84 m); the band starts behind the wing; the lower line runs on to a
-  point 2.9 m behind the tip.
-- **Windows and doors.** End car: one long first window behind the wing (7.6 - 10.0 m, its front edge
-  leaning with the wing's back), the door 10.25 - 11.2 m, eight windows 1.24 m wide at a 1.956 m pitch
-  from 11.65 m. Intermediate car: the door at its front end (0.95 - 1.9 m), eleven windows 1.25 m wide at
-  1.956 m from 2.6 m. Plug doors 0.95 m, 1.28 - 3.2 m, a tall rounded window.
-- **Pantographs.** Single arm on cars 3 and 6 (the kit's default; the real sets raise one in single-set
-  service). The prototype's white and gold livery (0002) is not drawn: one livery, no `livery` parameter.
-- **Figures.** 4M4T, 250 km/h; 48 / 46 t a car and 5,440 kW (16 YJ-305A motors) are estimates.
+`generator/cnCr300bf.ts` (series, paint) with `cnCr300bfHull.ts` (the nose's surface), `cnCr300bfNose.ts` (its paint and fittings) and `cnCr300bfCar.ts` (skirts, doors, lettering, roof): unit 5038, measured with cameras fitted together to five photographs in `assets/cr-cr300bf/` (SOURCES.md); the outlines agree within about 5 cm.
+End car 27.35 m, intermediate cars 25.7 m (eight cars 208.9 m), 4.05 m high, 3.36 m wide drawn 3.24 m; the nose joins the body 8.3 m behind the tip, the leading bogie stands 5.75 m back. Tests: `test/face-cr-cr300bf.test.ts`, `test/cnCr300bfNose.test.ts` (no lump at the tip).
+- **Nose**: the tip 1.16 m up on a round closed hatch (0.6 - 1.6 m up), a charcoal canopy in a pale gold border from a broad U on the hatch to the crown 7.7 m back; lamps 0.6 - 1.5 m back beside the emblem, a bolted cowl, a wide low windscreen 1.9 - 3.7 m back, a roof light behind it. Grey sweeps from the skirts down under the nose to a pale plough plate.
+- **Livery (`blue`, CR300BF-5038)**: a slim gold wing 1.4 - 6.3 m back with a sharp upper rear corner, all but filled by the drop-shaped cab window; the band's front slants back 4.7 - 6.3 m behind the tip; two gold lines.
+- **Cars**: the end car has one door 8.7 m back, six windows and a narrow one ahead of "CR"; an intermediate car a door at each end and nine windows, the fourth (dining) car one door; pantographs on cars 3 and 6 in a low fairing.
+- **Still differs**: both end cars have car 8's windows (car 1, first class, has six wider spaced); the dining car's far half follows the CR400BF's; weight and power are estimates.
 
 ## The CR450AF's body
 
