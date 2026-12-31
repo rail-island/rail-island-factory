@@ -62,6 +62,8 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-budd-rdc": [
     { title: "Wikipedia: Budd Rail Diesel Car", url: "https://en.wikipedia.org/wiki/Budd_Rail_Diesel_Car" },
+    { title: "Wikimedia Commons: Reading Company 9163, Reading Terminal, 1964", url: "https://commons.wikimedia.org/wiki/File:Reading_Company_Budd_Rail_Diesel_Car_no_9163_and_other_RDCs,_Reading_Terminal,_September_1964_(22262585688).jpg" },
+    { title: "Wikimedia Commons: Boston and Maine 6211", url: "https://commons.wikimedia.org/wiki/File:Boston_and_Maine_Railroad_Car.jpg" },
   ],
   "proc-vehicle-cablecar-cabin": [
     { title: "Wikipedia: Ulriksbanen", url: "https://en.wikipedia.org/wiki/Ulriksbanen" },
