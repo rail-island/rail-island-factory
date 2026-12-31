@@ -1,7 +1,7 @@
 # Coaches in a few measures
 
 **Covers** - the coach generator on the passenger car builder: the measures a coach design states, its types of car and liveries, and the designs drawn with it.
-**Code** - `generator/worldCoaches.ts` (`WorldCoach`, `buildCoach`, `buildCoachLod`, `coachDesign`, `WORLD_COACHES`), `generator/deIcCoach.ts`, `generator/deIcCoachBody.ts` (the DB Intercity coaches, drawn by their own module), `generator/nlIcrCoach.ts` (the NS ICR, laid out through `layout`), `generator/usTransit.ts` (`drawCar`, `carLod`, the `buffers` coupler)
+**Code** - `generator/worldCoaches.ts` (`WorldCoach`, `buildCoach`, `buildCoachLod`, `coachDesign`, `WORLD_COACHES`), `generator/deIcCoach.ts`, `generator/deIcCoachBody.ts` (the DB Intercity coaches, drawn by their own module), `generator/glacierCoach.ts` (the Glacier Express coach, likewise), `generator/nlIcrCoach.ts` (the NS ICR, laid out through `layout`), `generator/usTransit.ts` (`drawCar`, `carLod`, the `buffers` coupler)
 **See also** - [us-transit.md](us-transit.md) (the car builder), [germany-trains.md](germany-trains.md)
 
 A `WorldCoach` states a locomotive-hauled coach: its length over the buffers (or
@@ -22,8 +22,8 @@ the gangway diaphragms, the bogies and the couplers; the LOD is its `carLod`.
 A coach that is more than its window row reshapes the car the measures describe with
 `adapt` (the car definition: its windows, doors, paint through the car builder's `repaint`
 hook, extra shell stations through `CarbodySpec.stations`, extras) and its distant body with
-`lodBody`; without them a design builds as before. The Glacier Express's panorama car uses
-both (its glazed roof, red ends and single entrance; [switzerland-trains.md](switzerland-trains.md)).
+`lodBody`; without them a design builds as before. No design uses them now: the Glacier
+Express's panorama car draws itself (`glacierCoach.ts`; [switzerland-trains.md](switzerland-trains.md)).
 A coach whose body the measures cannot state supplies its own `layout` (the car as the
 kit laid it out, the type of car and the body's length in, the car out) and `lod` (the
 distant body, the bogies' top and extra parts). The IC 2000 uses them
