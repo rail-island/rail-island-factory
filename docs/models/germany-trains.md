@@ -1,7 +1,7 @@
 # Germany's trains
 
 **Covers** - the twenty German designs of the eight-country plan: the ICE 3, ICE 4, ICE T and ICE 2, the S-Bahn BR 423, the Desiro 642, the RegioShuttle 650, the Uerdingen railbus VT 98 and the Fliegender Hamburger; the BR 103, 101, 120, E 18, E 94, V 200 and 218 locomotives; the 01, 52 and Prussian P 8 steam engines; the Intercity coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts` (with `deIceTNose.ts`, `deIceTCar.ts`), `deBr423.ts`, `deBr642.ts` (with `deBr642Nose.ts`, `deBr642Car.ts`), `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr103Body.ts`, `deBr103Under.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE94.ts`, `deE94Gear.ts`, `deV200.ts`, `deV200Skin.ts`, `deV200Body.ts`, `deV200Under.ts`, `deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deSteamP8Parts.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `deIcCoachBody.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/iceTrains.test.ts`, `test/face-db-ice3.test.ts`, `test/face-db-ic-coach.test.ts`, `test/face-drg-svt877.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
+**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts` (with `deIceTNose.ts`, `deIceTCar.ts`), `deBr423.ts` (with `deBr423Nose.ts`, `deBr423Car.ts`), `deBr642.ts` (with `deBr642Nose.ts`, `deBr642Car.ts`), `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr103Body.ts`, `deBr103Under.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE94.ts`, `deE94Gear.ts`, `deV200.ts`, `deV200Skin.ts`, `deV200Body.ts`, `deV200Under.ts`, `deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deSteamP8Parts.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `deIcCoachBody.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/iceTrains.test.ts`, `test/face-db-ice3.test.ts`, `test/face-db-423.test.ts`, `test/face-db-ic-coach.test.ts`, `test/face-drg-svt877.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [steam-locomotives.md](steam-locomotives.md), [world-coaches.md](world-coaches.md), [foreign-units.md](foreign-units.md) (the ICE 1), [mainline-electrics.md](mainline-electrics.md)
 
 The catalog already had the DB 111, 212 and 628, the Dosto, the ICE 1, the DR 243,
@@ -16,7 +16,7 @@ design is filed under Germany (`generator/factTable.ts`).
 | `proc-vehicle-db-ice4` | ICE 4 | series, own nose (`deIce4Nose.ts`) | `unit`, `cars`, `livery` (`dbIce`, `greenStripe`) | 29.106 / 28.75 m; 250 km/h |
 | `proc-vehicle-db-ice-t` | ICE T | series, tilting section (`deIceT.ts`), own nose and car fittings (`deIceTNose.ts`, `deIceTCar.ts`) | `unit`, `cars`, `livery` (`dbIce`, `obb`) | 27.45 / 25.9 m, bogie centres 19.0 m; the end cars' pantographs; 230 km/h |
 | `proc-vehicle-db-ice2` | ICE 2 | own cars and head (`deIce2.ts`, `deIce2Car.ts`, `deIce2Nose.ts`) | `unit` (`powerCar`, `coach`, `drivingTrailer`, `train`), `cars` (`2` .. `8`, `4`, with `train`) | 402 power car and 26.40 m 808 driving trailer with one shared head, coach, the full push-pull train; 280 km/h |
-| `proc-vehicle-db-423` | DB 423 | series, cab face, Jacobs (`deBr423.ts`) | `unit`, `cars` 2 - 4, `livery` (`sBahn`) | Bo'(Bo')(2')(Bo')Bo', end cars 18.24 m to the joint, middle cars 15.46 m, 67.4 m; one pantograph; 140 km/h |
+| `proc-vehicle-db-423` | DB 423 | series, own nose, doors and bogies, Jacobs (`deBr423.ts`) | `unit`, `cars` 2 - 4, `livery` (`sBahn`) | Bo'(Bo')(2')(Bo')Bo', end cars 18.24 m to the joint, middle cars 15.46 m, 67.4 m; one pantograph; 140 km/h |
 | `proc-vehicle-db-642` | DB 642 Desiro | series, diesel, own cab, Jacobs (`deBr642.ts`) | `unit` (`endCar`, `train`), `cars` 2, `livery` (`dbRegio`, `erzgebirgsbahn`) | B'2'B', two cars, 41.7 m, 2 x 275 kW; 120 km/h |
 | `proc-vehicle-db-650` | RegioShuttle RS1 | series, diesel, single, cab face (`deBr650.ts`) | `livery` (`dbRegio`, `odeg`) | 25.5 m over buffers, 2.9 m wide; 120 km/h |
 | `proc-vehicle-db-vt98` | Uerdingen railbus VT 98 | series, diesel, single, cab face (`deVt98.ts`) | `livery` (`dbRed`, `orientRed`) | 13.95 m over buffers, 2.92 m wide, two axles 6 m apart; 90 km/h |
@@ -74,12 +74,12 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
   with a compact oval windscreen, slanted lamp clusters, a tall outlined coupler hatch and the
   stripe unbroken past the cab; one door a side about a third along each car; the end cars carry
   the pantographs in a roof well. Mark, city and number are each livery's own (`ICE_T_OBB`).
-- **BR 423** (`deBr423.ts`). Matched to the DB works drawing. A blunt face (bumper at
-  1.33 m, about 20 degrees of lean) with the big grey mask holding the windscreen and the
-  display, running over the top onto the grey cab cap; the oval lamps on the corners. Four
-  cars on five bogies (Jacobs bogies under the joints); three double plug doors a side on
-  every car; S-Bahn red with the light grey band, light grey doors; the unit's single
-  pantograph on the second car beside the middle joint; air conditioning on every car.
+- **BR 423** (`deBr423.ts`, the front in `deBr423Nose.ts`, doors, roof and bogies in `deBr423Car.ts`). Unit 423 449
+  of the S-Bahn Rhein-Main, its original front. Cameras solved on five photographs give the front: the screen sunk
+  between red pillars that stand 0.1 m ahead of it, big clear oval lamps lying round the corners, the open coupler's
+  recess. Three double doors a side on every car, 1.6 m wide, light grey from the sill into the light line; the dark
+  sill runs uncut to the nose; the round S and "Bahn Rhein-Main" under the first window. The end bogies stand on
+  2.2 m, the Jacobs bogies on 2.7 m. Test: `test/face-db-423.test.ts`.
 - **Desiro 642** (`deBr642.ts`, the cab in `deBr642Nose.ts`, sides, roof and hatch in `deBr642Car.ts`). The body
   shell, window places and bogies are the OBB 5022's (`atObb5022Nose.ts`, `atObb5022Car.ts`): cameras fitted to
   four photographs put the class on them. Its own: the grey dome, the lamp panel with the DB sign, the grey window arch,
@@ -195,9 +195,8 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
 
 ## Deviations
 
-- **Units.** The series kit has one wheel size and one wheelbase per series: the Jacobs
-  bogies of the 423, the SVT 877 and the RS1 use the end bogies' (the 423's 2.2 m instead of
-  2.7 m, the RS1's 2.2 m instead of 1.8 m).
+- **Units.** The series kit has one wheel size and one wheelbase per series: the
+  bogies of the SVT 877's joint and of the RS1 use the end bogies' (the RS1's 2.2 m instead of 1.8 m).
   Lettering uses the stroke font (capitals, thin). A lone ICE 4 middle car is always
   the pantograph car; the slogan of 9034 is set in capitals.
 - **ICE 2.** Every coach is the second-class type; the restaurant car (807) and first class are not drawn. The roof of

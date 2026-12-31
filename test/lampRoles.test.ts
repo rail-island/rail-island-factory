@@ -73,6 +73,7 @@ const REDRAWN = [
   "cr-cr300bf",
   "obb-cityshuttle-dd",
   "db-ice4",
+  "db-423",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {

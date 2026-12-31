@@ -836,3 +836,16 @@ Held by `test/face-tra-emu800.test.ts`; listed in [tra-emu800.md](tra-emu800.md#
   grey "ICE"; an arched grey fairing over both of the end car's bogies, none on the other cars.
 - **Roof**: rising 0.23 m over the end car's rear third; lowered for the pantograph on the second car.
 - **Differs**: the wifi sign, the names and the small inscriptions are left out; the seat signs are plain bars.
+
+## DB 423 (`db-423`)
+
+`generator/deBr423.ts`, `deBr423Nose.ts` and `deBr423Car.ts`; held by `test/face-db-423.test.ts`.
+
+- **Front**: nearly flat, leaning back about 22 degrees; a grey mask, wider at its head, sunk between two red corner
+  pillars; the display over the screen in one thin black frame; big clear ovals with a black ring lying round the
+  corners; the DB emblem over an open recess with the Scharfenberg coupler; the third headlight on the grey cab roof.
+- **Side**: three wide light grey double doors with tall narrow windows, reaching from the sill into the light line
+  under the roof; windows single by the car ends, paired between the doors; a dark grey sill, deeper under the first
+  door, below the light band; the green round S and "Bahn Rhein-Main"; a yellow line and a 1 behind the cab.
+- **Roof**: red flanks, a flat grey top; one louvred air-conditioning unit a car; one pantograph by the middle joint.
+- **Running gear**: Jacobs bogies on 2.7 m with two long dampers meeting at a bracket in the middle.
