@@ -1,7 +1,7 @@
 # Switzerland's trains
 
 **Covers** - the twenty Swiss designs of the eight-country plan: the RAe TEE II, the Roter Pfeil, the ICN, the Giruno, the FV-Dosto, SBB's FLIRT and KISS and the Rhaetian Railway's Allegra; the Re 460, Re 4/4 II, Re 6/6, Ae 6/6, Ce 6/8 II Krokodil and Ae 8/14 Landi; on the metre gauge the RhB Ge 4/4 III and Ge 6/6 I Krokodil and the MGB HGe 4/4 II; the EW IV, IC 2000 and Glacier Express coaches. Their kits, figures, deviations and tests.
-**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/roterPfeil.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/sbbKiss.ts`, `generator/sbbKissNose.ts`, `generator/sbbKissCar.ts`, `generator/sbbIcn.ts`, `generator/sbbIcnNose.ts`, `generator/sbbIcnCar.ts`, `generator/sbbGiruno.ts`, `generator/sbbGirunoNose.ts`, `generator/sbbGirunoSkin.ts`, `generator/sbbGirunoCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/glacierExpress.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
+**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/roterPfeil.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/sbbKiss.ts`, `generator/sbbKissNose.ts`, `generator/sbbKissCar.ts`, `generator/sbbIcn.ts`, `generator/sbbIcnNose.ts`, `generator/sbbIcnCar.ts`, `generator/sbbGiruno.ts`, `generator/sbbGirunoNose.ts`, `generator/sbbGirunoSkin.ts`, `generator/sbbGirunoCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `generator/glacierCoach.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/glacierExpress.test.ts`, `test/face-glacier-express.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
 **See also** - [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md) (the FLIRT's Dutch sister)
 
 The catalog had no Swiss train before. Every design is filed under Switzerland.
@@ -29,7 +29,7 @@ The catalog had no Swiss train before. Every design is filed under Switzerland.
 | `proc-vehicle-mgb-hge442` | MGB HGe 4/4 II | its own module, from the maker's drawing and photographs (`mgbHge442.ts`), metre gauge | - | Bo-Bo rack, 14.776 m, 64 t, 1,932 kW, 90 km/h |
 | `proc-vehicle-sbb-ew4-coach` | SBB EW IV coach | coach | `unit` (`a`, `b`), `livery` (`redGrey`, `sbb`, `greenGrey`) | 26.4 m; 200 km/h |
 | `proc-vehicle-sbb-ic2000` | SBB IC 2000 coach | coach, double-deck | `unit` (`a`, `b`) | 26.8 m; 200 km/h |
-| `proc-vehicle-glacier-express` | Glacier Express coach | coach, metre gauge | `unit` (`first`, `second`) | 18.4 m, the panorama car: glass over the roof's curve; 90 km/h |
+| `proc-vehicle-glacier-express` | Glacier Express coach | coach, metre gauge | `unit` (`first`, `second`) | 18.4 m, the panorama car: side and roof glass as one dark surface; 90 km/h |
 
 ## The Re 460's body
 
@@ -77,17 +77,14 @@ exact shapes, which end of the roof the drawing shows.
   engine is hinged at the hoods; its test is `test/face-sbb-ce68.test.ts`.
 - **Ae 8/14.** One 34 m body on its eight driving axles in four groups; the articulation
   between its two halves and the six idle guiding axles are left out.
-- **Glacier Express.** The Stadler panorama car (datasheet: body 17.7 m, 2.68 m wide, 3.695 m
-  high, pivots 12.83 m, 685 mm wheels) on the coach kit's `adapt` hook (`glacierCar`): the side glass
-  from the 1.8 m sill to the 3.0 m shoulder and the roof glass as real panes over the roof's curve
-  (`shapedCrownPane`) up to a white crown strip 0.84 m wide, one pane per side pane with dark pillars
-  (six bays first class, seven second); red ends whose edge is one slanted line from the belly over
-  the roof (side wedges and crown panes), the roof glass's ends slanted with it; a white body over a red lower
-  band; one white entrance a side at one end with its narrow window, the white flags and the class
-  digit. The photographs show one side; the other side is drawn the same (mirrored), not verified.
-  The bogie wheelbase is 2.2 m (real 1.8 m): at the kit's 2.05 m minimum the brake cylinders' ends lay on the transoms' ends and flickered; 90 km/h (the datasheet's
-  100 km/h adhesion speed is not taken over). The distant model has the red ends and a glazed roof
-  band under the white crown (`lodBody`).
+- **Glacier Express.** Stadler's panorama cars of 2006 - 2011 (not the 1993 cars, the service car or the
+  Excellence Class), in their own module `glacierCoach.ts` with the measurements in its head: Ap 4044 and
+  Bp 4064 of the MGB share one body with six panes a side. Side and roof glass are one flush dark surface over
+  the rounded shoulder; the skin is painted by convex patches cut along the section, each side its own (every
+  paint edge leans like "/" from either side, the white is half a Swiss cross). The gangway stands 0.33 m out,
+  within the coupling plane. Deviations: opaque panes, the kit's generic cabin, 90 km/h (100 on the datasheet);
+  the bogie's inner parts are inferred. Seen from afar the roof panes are plain blue paint.
+  Tests: `test/face-glacier-express.test.ts`, `test/glacierExpress.test.ts`.
 - **Roter Pfeil.** The RCe 2/4 604 of 1947 - 1956, measured on the SBB works drawing of the CLe
   2/4 203 - 206 (`assets/sbb-roter-pfeil/`): 21.5 m over the bonnets, 22.4 m over the buffers
   added in 1944, 16.3 m bogie centres. Its low bonnet is drawn apart from the cab face
