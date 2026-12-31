@@ -249,6 +249,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (half cab, bonnet, open rear platform)." },
     { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the windows should be drawn in the plain dark glass every distant model uses." },
   ],
+  "proc-vehicle-budd-rdc": [
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild the RDC-1 and RDC-2 with recessed end doors, deep steel ribs, the roof radiator housing and photographed road names." },
+  ],
   "proc-vehicle-bus-1": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it after its own drawing (dropped driver's window, unequal windows, one diagonal between blue and mint, stepped tail)." },
   ],
@@ -335,6 +338,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-cd-810": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (flat riveted face, lamp boxes, folding doors, roof ventilators)." },
+  ],
+  "proc-vehicle-cd-814": [
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it from both ends of 814 060 with the green hump and yellow bowl, narrow cab windows, bulged apron and set-back front panel." },
   ],
   "proc-vehicle-cd-841": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with a nose leaning back over a rounded bulge, a skirt wrapped round the coupling recess, roof fairings growing out of the roof, and new doors and bogies." },
@@ -476,6 +482,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cr-df4": [
     { date: "2026-12-24", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the DF4 as the photographed DF4B 2480 and 1787, with the bulging cab, the wrapped windows and the curved yellow band." },
   ],
+  "proc-vehicle-cr-df8b": [
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it as 5620 with tall louvres through the cream band, the arched roof hood, a headlamp set in the dome and lower side walls." },
+  ],
   "proc-vehicle-cr-hxd1": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it as HXD1 0151 with a folded cab, open lower front, chevron plough, large silver side panels and deep bogies." },
   ],
@@ -484,6 +493,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-cr-hxd3c": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the HXD3C with the raked flat windscreen, tall edge lamps, scoop plough and detailed bogies of engine 0736." },
+  ],
+  "proc-vehicle-cr-hxd3d": [
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it as 0080 with red roof louvres and insulators, a raised headlamp housing, the large emblem panel and measured bogies." },
   ],
   "proc-vehicle-cr-js": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the JS as engine 6500 with its bolted smokebox, spreading pilot, boiler pipes, firebox sides and a new tender." },
@@ -542,6 +554,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-csd-m296": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild two different ends as on the real cars, the big round roof lamp, paired lower lamps, slatted intakes, roof gear and bogies." },
+  ],
+  "proc-vehicle-csd-t499": [
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild the Kyklop with its arched roof, tall windscreens, single large headlamp, yellow louvres, ribbed blue sides and grey bogies." },
   ],
   "proc-vehicle-csd-t679-0": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as T 679.019, with its rounded nose, wrap-round cab windows, cream cab, curved point and brown band." },
@@ -818,6 +833,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-sncf-x73500": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with its curved cab, wide lamp panel, dark glazed bands, bogie fairings and open coupler recess." },
+  ],
+  "proc-vehicle-talgo-iii": [
+    { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the deep domed tail drum, centred red door, Talgo script, coupler and bent buffers, and ribs all round the cars." },
   ],
   "proc-vehicle-thsr-700t": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build the most iconic trains of Taiwan from photographs: the high-speed 700T in white and orange, with its own nose, four kinds of car and trains of three to eight cars." },
