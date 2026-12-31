@@ -1,14 +1,14 @@
 # The later Shinkansen series
 
 **Covers** - the THSR 700T (`proc-vehicle-thsr-700t`) and the seven later Shinkansen designs (`proc-vehicle-shinkansen-n700s`, `-e5`, `-500`, `-700`, `-e6`, `-100`, `-e4`): the series specs, their cars and trains, liveries, the gauge, deviations and tests.
-**Code** - `generator/thsr700t.ts`, `generator/thsr700tNose.ts`, `generator/thsr700tCar.ts`, `generator/seriesCab.ts`, `generator/seriesHelpers.ts`, `generator/shinkansenE4.ts`, `generator/shinkansenE4Nose.ts`, `generator/shinkansenE4Car.ts`, `generator/shinkansenE5.ts`, `generator/shinkansenE5Nose.ts`, `generator/shinkansenE5Car.ts`, `generator/shinkansenE6.ts`, `generator/shinkansenE6Nose.ts`, `generator/shinkansenE6Car.ts`, `generator/shinkansen700.ts`, `generator/shinkansen700Nose.ts`, `generator/shinkansen700Car.ts`, `generator/shinkansen.ts` (`SHINKANSEN_DESIGNS`, `SHINKANSEN_SERIES`, `shinkansenTrain`), `generator/usTransit.ts` (`drawCar`), `generator/carbodyKit.ts`, `test/shinkansen.test.ts`, `test/face-shinkansen-e5.test.ts`, `test/face-shinkansen-e4.test.ts`, `test/face-shinkansen-e6.test.ts`, `test/face-shinkansen-700.test.ts`, `test/loneJacobsCars.test.ts`, `test/bogieGaps.test.ts`, `assets/shinkansen-*/`
+**Code** - `generator/thsr700t.ts`, `generator/thsr700tNose.ts`, `generator/thsr700tCar.ts`, `generator/seriesCab.ts`, `generator/seriesHelpers.ts`, `generator/shinkansenE4.ts`, `generator/shinkansenE4Nose.ts`, `generator/shinkansenE4Car.ts`, `generator/shinkansenE5.ts`, `generator/shinkansenE5Nose.ts`, `generator/shinkansenE5Car.ts`, `generator/shinkansenE6.ts`, `generator/shinkansenE6Nose.ts`, `generator/shinkansenE6Car.ts`, `generator/shinkansenN700s.ts`, `generator/shinkansenN700sShape.ts`, `generator/shinkansenN700sNose.ts`, `generator/shinkansenN700sCar.ts`, `generator/shinkansen700.ts`, `generator/shinkansen700Nose.ts`, `generator/shinkansen700Car.ts`, `generator/shinkansen.ts` (`SHINKANSEN_DESIGNS`, `SHINKANSEN_SERIES`, `shinkansenTrain`), `generator/usTransit.ts` (`drawCar`), `generator/carbodyKit.ts`, `test/shinkansen.test.ts`, `test/face-shinkansen-e5.test.ts`, `test/face-shinkansen-e4.test.ts`, `test/face-shinkansen-e6.test.ts`, `test/face-shinkansen-700.test.ts`, `test/face-shinkansen-n700s.test.ts`, `test/loneJacobsCars.test.ts`, `test/bogieGaps.test.ts`, `assets/shinkansen-*/`
 **See also** - [shinkansen-0.md](shinkansen-0.md), [us-transit.md](us-transit.md), [us-carbodies.md](us-carbodies.md), [loading-gauge.md](loading-gauge.md)
 
 ## The designs
 
 | id | title | `livery` (default first) | end car / middle car | nose |
 |---|---|---|---|---|
-| `proc-vehicle-shinkansen-n700s` | Shinkansen N700S | `jrCentral`, `jrKyushu` | 27.35 / 25.0 m | 10.7 m "dual supreme wing", a cab face (below) |
+| `proc-vehicle-shinkansen-n700s` | Shinkansen N700S | `jrCentral`, `jrKyushu` | 27.35 / 25.0 m | 10.7 m "dual supreme wing", a chart of its own (below) |
 | `proc-vehicle-shinkansen-e5` | Shinkansen E5 / H5 | `hayabusa` (E5), `h5` | 26.5 / 25.0 m | 15 m, a chart of its own (below) |
 | `proc-vehicle-shinkansen-500` | Shinkansen 500 series | `original` (Nozomi), `kodama` | 27.0 / 25.0 m | 15 m needle on its own skin, the canopy, round body, pantograph fairings |
 | `proc-vehicle-shinkansen-700` | Shinkansen 700 / 923 | `jrCentral`, `doctorYellow` (the 923) | 27.35 / 25.0 m | 9.2 m "duck bill", a chart of its own (below) |
@@ -54,7 +54,7 @@ its sample points once its first skin is drawn, so a build of every combination 
 build caches (`generator/buildCaches.ts`): the design's JS model exports `releaseCaches()`, which empties
 them, for a host that builds many designs in one process ([js-format.md](js-format.md), "Build caches"). A face
 spec copied or made per build misses the caches and is worked out afresh. The scan's queries carry no
-model point (only drawing needs one), and the N700S's `reshape` caches its height lookups by (lat, y).
+model point (only drawing needs one).
 
 ### The series kit beyond the Shinkansen
 
@@ -211,8 +211,8 @@ combinations hashed before and after):
   span, heights, paint) after its glass, a livery's corners (the Vande Bharat's band; none by default);
 
 - a cab face's `reshape` - its depth reshaped across the face (`cabNose.ts`; the distant model keeps the
-  plain slices): the N700S's canopy, valleys and wing crests; a livery sweep's `face` paints it on the face's
-  front and corners too, not only its cab sides (the N700S's black canopy for JR Kyushu);
+  plain slices); a livery sweep's `face` paints it on the face's
+  front and corners too, not only its cab sides;
   `pantographCover` - a streamlined cover round the pantograph's base, the arm standing on its top;
   a cab face's `own` draws the whole head in the series' own module instead; the profile, plan and bands then
   shape only the distant model (the ICM Koploper's `nlIcmFace.ts`);
@@ -401,28 +401,11 @@ the campaign panel); the cars beside the end cars raise the pantographs and carr
 
 ## The N700S
 
-Measured from the photographs in `assets/shinkansen-n700s/` (SOURCES.md lists the measurements). The end is
-a cab face joined to the body 9.0 m behind the tip, where the canopy reaches the roof; its depth is
-`n7Reshape`: the farther of a broad, rounded snout (the tip 1.0 m high, a deep U in plan, the chin curving
-under to 0.3 m) and the top surface, the higher of the wing body - a shallow valley on the centre line, the
-two crests at 1.1 - 1.5 m from it rising from the headlights (1.56 m high 0.6 m behind the tip) to the body's
-shoulder at the join - and the canopy, a narrow spine out of the valley that widens into the cab's bubble
-(the windscreen's foot 2.3 m high 3.9 m behind the tip, 2.9 m at 5 m, 3.3 m at 7 m), blended by a smooth
-maximum. The windscreen (J30, J22; 1.6 m across, 2.29 - 2.98 m high) is painted on the bubble as
-outlines seen head-on, so they stay smooth on the curved canopy: a grey frame (`screenFrame`; black on the
-JR Kyushu canopy), its top nearly level under the crown and its ends rounded, holding a wide centre pane
-of lighter blue-green glass (`n7Glass`, no centre pillar, one wiper parked up it from a pivot near the
-bottom) and, behind a pillar each side, a dark D-shaped side pane wrapping round the canopy's corner, its
-outer edge leaning in toward the top; the almond headlights
-(clear covers, black rims) fields on the snout's upper corners. The leading bogie stands under the canopy
-6.1 m behind the tip, 17.5 m ahead of the rear one; the skirts hang to 0.3 m (no underfloor box), the skirt
-colour to 0.9 m. Side: the crew door 9.15 - 9.75 m behind the tip, the front passenger door, 13 windows
-0.5 m wide at the 1.04 m seat pitch, the rear door; an intermediate car a door at each end and 20 windows.
-JR Central: the wide blue line (1.80 - 2.0 m) and the thin one (1.62 - 1.70 m) under the windows, the wide
-one ending in a point just ahead of the crew door, and the blade ahead of it (from 5.45 m up to 2.14 m at
-8.1 m); silver-grey skirts. JR Kyushu ("Kamome", 2022): red below 0.9 m, a thin red line dipping along the
-nose, the canopy black: one oval round the windscreen, a livery's `faceFields` (polygons on the cab face
-seen head-on, under the face's own fields). The pantograph stands on a streamlined cover.
+Its own nose and cars on the kit's (`shinkansenN700sShape.ts`, `shinkansenN700sNose.ts`, `shinkansenN700sCar.ts`),
+measured from the photographs in `assets/shinkansen-n700s/`. The skin is a chart ([the 700](#the-700)) whose lines run
+along the crown, the bonnet's edge, the hollow and the ridge over the lamp. The two liveries are two trains: JR
+Central's J30 (front car 16, rear car 1 with the gold "N700 Supreme") and JR Kyushu's Kamome Y4 (red skirt, black
+canopy, emblems and lettering). What makes it recognisable: [recognisable-trains.md](recognisable-trains.md).
 
 ## The E4 Max
 
@@ -452,10 +435,8 @@ Every design's nose is a cab face measured from photographs (its section above, 
 `assets/shinkansen-*/SOURCES.md`). The bodies' widths are narrowed to the gauge (above). What each still
 leaves out:
 
-- **N700S** - no projective fit was possible on its side-on photograph (lengths along the nose stretched to
-  the crew door's place); the windscreen is paint, flush with the canopy (the real frame is a shallow
-  recess); the JR Kyushu canopy's thin gold edging, its emblems and lettering and the pantograph's two roof
-  fins are not drawn; the windows have square ends.
+- **N700S** - 3.27 m wide, not 3.36 (the gauge); the leading bogie 6.1 m behind the tip (the covers' opening suggests
+  5.7); the Kamome's rear car repeats car 1's side, and its smallest lettering is left out.
 - **E5** - the tail lamps' place beside the headlights is a guess (no photograph shows them lit); the hatch's
   the green hood; the pantographs lack their noise shields; the doors' green edge lines are not drawn.
 - **700 / 923** - the bill is no wider than the body (3.3 m gauge); the distant model carries the side bands on to

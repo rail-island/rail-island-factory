@@ -1,7 +1,7 @@
 # Shinkansen N700S source references
 
 **Covers** - provenance of the Shinkansen N700S model (`proc-vehicle-shinkansen-n700s`): photographs, measurements and published dimensions.
-**Code** - `generator/shinkansen.ts` (`N700S`, `N700S_FACE`, the `N7_*` tables)
+**Code** - `generator/shinkansenN700s.ts`, `shinkansenN700sShape.ts`, `shinkansenN700sNose.ts`, `shinkansenN700sCar.ts`
 **See also** - [the reference](../../docs/models/shinkansen.md)
 
 ## Photographs
@@ -19,27 +19,23 @@ also gives the JR Central nose's profile.
 | `photo-n700s-722-8102-front-side.jpg` | N700S 722-8102 Front-side.jpg | https://commons.wikimedia.org/wiki/File:N700S_722-8102_Front-side.jpg | MaedaAkihiko | CC BY-SA 4.0 | the end car side-on (set Y2): the nose's profile, the canopy's line, the headlight, the crew and passenger doors, the red skirt and line (about 125 px/m on the body's side) |
 | `photo-n700sj22.jpg` | N700S系J22編成.jpg | https://commons.wikimedia.org/wiki/File:N700S%E7%B3%BBJ22%E7%B7%A8%E6%88%90.jpg | Santetsu | CC BY 4.0 | set J22 front three-quarter: the face; cars 1 and 2: window size and pitch, 13 windows on the end car, the doors, the band heights, the blade |
 | `photo-n700s-y4-kamome-29.jpg` | N700S-Y4 Kamome-29.jpg | https://commons.wikimedia.org/wiki/File:N700S-Y4_Kamome-29.jpg | MaedaAkihiko | CC BY-SA 4.0 | JR Kyushu "Kamome" set Y4: the red lower body, the black canopy, the thin red line, the pantograph's cover |
+| `photo-n700s8000.jpg` | N700S8000番台 西九州新幹線@新大村.jpg | https://commons.wikimedia.org/wiki/File:N700S8000%E7%95%AA%E5%8F%B0_%E8%A5%BF%E4%B9%9D%E5%B7%9E%E6%96%B0%E5%B9%B9%E7%B7%9A@%E6%96%B0%E5%A4%A7%E6%9D%91.jpg | Sevenstars20 | CC BY-SA 4.0 | set Y4 at Shin-Omura, front three-quarter: the badge and the lettering on the face, the emblems and the train's name along cars 1 and 2, the shields and the cover round the pantograph |
+| `photo-jr-west-n700s-h2-hakata-station.jpg` | JR-WEST N700S H2 Hakata Station.jpg | https://commons.wikimedia.org/wiki/File:JR-WEST_N700S_H2_Hakata_Station.jpg | そそそようつべ | CC BY-SA 4.0 | the gold "N700 Supreme" in the bay behind the rear door of the JR West set H2, which the JR Central sets carry in the same place |
 
 ## Measurements
 
-- **Side photograph** (722-8102): 125 px/m on the body's side (door 243 px tall = 1.95 m; roof 3.6 m over
-  the rail at y 745); the nose's centre line lies 1.6 m further from the camera, so lengths along the nose
-  were stretched to put the crew door's front edge 9.15 m behind the tip (between the 8.6 m the photo gives
-  directly and the 9.6 m the end car's 13 seat rows leave). Measured: tip 1.0 - 1.1 m high; the snout's top
-  1.75 m at 1 m and 1.95 m at 2 m behind the tip; the windscreen's foot 2.3 m high 3.9 m behind the tip; the
-  canopy 2.9 m high at 5 m, 3.3 m at 7 m, at the roof 9 m behind the tip; headlight 0.35 - 1.2 m behind the
-  tip, 1.4 - 1.6 m high; crew door 0.6 m wide, passenger door 0.8 m, sill 1.32 m, head 3.25 m; red skirt to
-  0.9 m, its bottom 0.2 - 0.3 m; JR Kyushu's thin red line 1.70 m high, dipping to 1.41 m 5.4 m behind the tip.
-- **J22** (cars 1 - 2, about 87 px/m upright, window pitch 42 px = 1.04 m): windows 2.09 - 2.66 m high,
-  0.5 m wide, 13 on the end car, 0.87 m behind the front passenger door; wide blue line 1.80 - 2.0 m, thin
-  line 1.62 - 1.70 m; the blade from 5.45 m (1.66 m high) to its peak at 8.1 m (2.14 m) and back down to the
-  crew door (1.97 m); the wide line's pointed end 0.6 m ahead of the crew door.
+Cameras were fitted to seven of the photographs together (places every train shares: lamps, windscreen, doors,
+windows a seat row of 1.04 m apart), and outlines traced in each were laid on one surface; the same point read
+from two photographs agrees within 3 - 5 cm. Metres behind the tip (d) and over the rail (y).
 
-- **Windscreen** (J30, `photo-jr-series-n700s-j30-nozomi-4.jpg`, and a close-up crop of it the user sent):
-  a grey frame about 2.4 times as wide as it is tall, its top nearly level, its ends rounded; a centre pane a
-  little wider at the top than at the bottom, about 0.6 of the frame's width, with no centre pillar and one
-  wiper parked from a pivot right of the centre up to the left; a grey pillar each side and a D-shaped side
-  pane (about 0.2 of the width each) wrapping round the canopy's corner, darker than the centre pane.
+- **Nose**: the lamp's tip d 0.46 - 0.49, y 1.33; the hood's joint d 0.5; the coupler's hatch d 0.17 - 0.28; the
+  crew door d 7.4 - 7.95, its window y 2.23 - 2.8; the front passenger door's centre d 8.69; the roof rises from
+  3.4 m at d 8.3 to 3.6 m at d 11.3.
+- **Sides**: windows 0.5 m wide, y 2.06 - 2.62; car 16 fifteen (from d 10.7), car 1 thirteen (from d 10.38), the
+  Kamome's car 1 eleven (from d 12.45), an intermediate car twenty; blue bands y 1.62 - 1.70 and 1.795 - 2.005; the
+  Kamome's red line y 1.58 - 1.62, broken round its emblems.
+- **Pantograph** (Y4, car 2): shields 6 m long at the foot, their tops at 4.6 m; the cover's top at about 4.35 m.
+- **Leading bogie**: the opening in the covers suggests a centre about 5.7 m behind the tip; the model keeps 6.1 m.
 
 ## Published figures
 
