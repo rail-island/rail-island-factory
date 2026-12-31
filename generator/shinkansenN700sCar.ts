@@ -403,7 +403,7 @@ export function drawBogieN700s(m: MeshBuilder, xc: number): void {
     m.scope("wheelset", () => {
       m.rod("steel", [x, ay, -0.78], [x, ay, 0.78], 0.09, 8);
       for (const s of [-1, 1]) {
-        extrude(m, "tread", "z", ngon(N, r, 0, x, ay), side(s, 0.665, 0.8));
+        extrude(m, "tread", "z", ngon(N, r, Math.PI / N, x, ay), side(s, 0.665, 0.8));
         extrude(m, "brakeDisc", "z", ngon(8, r * 0.78, 0, x, ay), side(s, 0.8, 0.825));
       }
     });
