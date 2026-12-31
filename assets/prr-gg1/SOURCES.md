@@ -1,7 +1,7 @@
 # PRR GG1 source references
 
 **Covers** - provenance of the PRR GG1 model (`proc-vehicle-prr-gg1`): photographs, published dimensions, measurements and running numbers.
-**Code** - `generator/usCarbodies.ts`
+**Code** - `generator/usGg1.ts`, `generator/usGg1Body.ts`, `generator/usGg1Under.ts`
 **See also** - [the US carbodies' reference](../../docs/models/us-carbodies.md)
 
 ## Photographs
@@ -22,6 +22,10 @@ Downloaded from Wikimedia Commons and scaled to 1600 px on the long side (`pnpm 
 | `photo-rr2000-20-gg1-prr-4800.jpg` | RR2000.20 GG1 PRR 4800.jpg | https://commons.wikimedia.org/wiki/File:RR2000.20_GG1_PRR_4800.jpg | Derek Ramsey (Ram-Man) | CC BY-SA 4.0 | the riveted prototype 4800 (its body is not the one modelled) square from the side: the frames and axle spacing, the heights of the body's foot, the hoods and the cab |
 | `photo-pc-4879-dc-union-station-may-1976xrp.jpg` | PC 4879 DC Union Station May 1976xRP.jpg | https://commons.wikimedia.org/wiki/File:PC_4879_DC_Union_Station_May_1976xRP.jpg | Drew Jacksich | CC BY 2.0 | Penn Central 4879 (the livery's number): the black body, the logo and its lettering on the cab, the numbers on the hoods, no stripes |
 | `photo-the-congressional-pennsylvania-railroad.jpg` | The Congressional Pennsylvania Railroad.JPG | https://commons.wikimedia.org/wiki/File:The_Congressional_Pennsylvania_Railroad.JPG | Association of American Railroads (PRR photograph) | Public domain | the five-stripe scheme in service: the stripes and lettering from the front quarter |
+| `photo-rr83-30-no-4935-side.jpg` | RR83.30 No. 4935 Side.JPG | https://commons.wikimedia.org/wiki/File:RR83.30_No._4935_Side.JPG | Photo by and (c)2015 Derek Ramsey (Ram-Man) | CC BY-SA 4.0 | 4935 along its length from above: the roofs, the raised pantograph, the long grille with the stripes over its ribs, the hatch, the doors, louvres and keystone, where each letter stands |
+| `photo-rr83-30-no-4935-top-1.jpg` | RR83.30 No. 4935 Top 1.JPG | https://commons.wikimedia.org/wiki/File:RR83.30_No._4935_Top_1.JPG | Photo by and (c)2015 Derek Ramsey (Ram-Man) | CC BY-SA 4.0 | 4935 from above: the hoods' width inside the body, the shelf, the roof hatches, the pantographs' bases |
+| `photo-pennsylvania-railroad-4935-s-face.jpg` | Pennsylvania Railroad 4935's face.JPG | https://commons.wikimedia.org/wiki/File:Pennsylvania_Railroad_4935%27s_face.JPG | O484~enwiki | CC BY-SA 4.0 | 4935's end close up: the five stripes' courses down to the point, the marker housing with its red and white lamps, the guiding truck's cast frame, the crew window |
+| `photo-rr83-30-no-4935-front-side-2.jpg` | RR83.30 No. 4935 Front Side 2.JPG | https://commons.wikimedia.org/wiki/File:RR83.30_No._4935_Front_Side_2.JPG | Photo by and (c)2015 Derek Ramsey (Ram-Man) | CC BY-SA 4.0 | 4935 from the front quarter: the shape of the nose, the door with headlight, keystone and steps, the pilot, MU sockets and the guiding truck |
 
 ## Published figures
 
@@ -30,18 +34,20 @@ Downloaded from Wikimedia Commons and scaled to 1600 px on the long side (`pnpm 
 
 ## Measured
 
-Scales from the driver spacing (6 ft 10 in) on the prototype's side photograph (about 53 px/m in the original) and
-the coupler-to-coupler length of the N scale model (about 64 px/m); heights cross-checked on 4935's close-up.
+The cameras of seven photographs (4935 four times, 4927, 4913, 4890) were fitted at once to the published wheelbases,
+length and width (residuals of 1 to 5 px), a further one of 4879 to the result; the skin, the openings and the paint were
+then read off through them. The measurements stand as tables and comments in the three modules; the main ones:
 
-- **Axles from the centre** - drivers 1.48, 3.56, 5.64 m; guiding truck 8.05 and 10.52 m (the inner drivers 2.9 m
-  apart across the frames' hinge; the outer guiding axle fixed by the 69 ft wheelbase).
-- **Heights** - the body's foot 1.22 m, the shelf 2.85 m, the hoods' crown 3.86 m, the cab's roof 4.15 m; the five
-  stripes 2.24 - 2.56 m, 0.08 m apart, 0.045 m wide; the lettering's foot 1.62 m, 0.3 m high.
-- **Along the body** - the end's face 0.75 m behind the coupler face (the deck and pilot ahead of it), the cab's front
-  wall 5.9 m from each end; the stripes leave the level 1.55 - 2.35 m from the end and meet at its lower corner; the
-  pantographs' centres 3.4 m from each end.
+- **Axles from the centre** - drivers 1.48, 3.56, 5.64 m; guiding truck 8.05 and 10.52 m: every photograph agrees.
+- **Heights** - the body's foot 1.27 m, the hoods' roof 3.95 m, the cab's roof 4.27 m; the five stripes' middles 2.51,
+  2.60, 2.69, 2.775 and 2.86 m, each 0.033 m wide; the fine line along the foot 1.365 m.
+- **In plan** - the lower body 1.575 m half wide to 9.6 m from the centre, then half an ellipse to the tip at 11.66 m;
+  the hood 0.96 m half wide; the pantographs' centres 8.26 m from the centre.
+- **Penn Central** - the logo 2.1 m wide and 1.38 m high, the number 0.46 m high; 4879 has a twin headlight and its
+  long grille has lost the light screens. Drawn from the one photograph of its right side.
 
 ## Paint
 
-The schemes as colour fields, stripes and plain stroke letters; the keystone and the Penn Central logo are drawn as
-simple shapes.
+One photographed engine a livery: 4935 (Brunswick green, as preserved, its crew windows framed in red), 4913 (Tuscan red,
+the faded paint taken back to 4890's) and 4879. The late single-stripe paint of 4876, 4800's riveted body and 4890's
+added hood screens and twin headlight are not drawn.

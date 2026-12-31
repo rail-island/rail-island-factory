@@ -1,7 +1,7 @@
 # North American carbody locomotives and the Acela
 
 **Covers** - the streamlined North American designs (`proc-vehicle-emd-f7`, `proc-vehicle-emd-f40ph`, `proc-vehicle-ge-p42dc`, `proc-vehicle-siemens-alc42`, `proc-vehicle-prr-gg1`, `proc-vehicle-amtrak-superliner`, `proc-vehicle-amtrak-acela`): measures, liveries, the carbody kit they are lofted with, the Acela's cars and train, deviations and tests.
-**Code** - `generator/usCarbodies.ts` (`US_CARBODIES`), `generator/emdF7.ts`, `generator/emdF7Nose.ts`, `generator/usF40ph.ts`, `generator/usF40phNose.ts`, `generator/usF40phUnder.ts`, `generator/usAlc42.ts`, `generator/usAlc42Nose.ts`, `generator/usAlc42Under.ts`, `generator/carbodyKit.ts`, `generator/sliceBody.ts`, `generator/amtrakAcela.ts`, `generator/amtrakAcelaNose.ts`, `test/usCarbodies.test.ts`, `test/face-emd-f7.test.ts`, `test/face-emd-f40ph.test.ts`, `test/face-siemens-alc42.test.ts`, `test/face-amtrak-acela.test.ts`, `assets/emd-f7/`, `assets/emd-f40ph/`, `assets/ge-p42dc/`, `assets/siemens-alc42/`, `assets/prr-gg1/`, `assets/amtrak-superliner/`, `assets/amtrak-acela/`
+**Code** - `generator/usCarbodies.ts` (`US_CARBODIES`), `generator/emdF7.ts`, `generator/emdF7Nose.ts`, `generator/usF40ph.ts`, `generator/usF40phNose.ts`, `generator/usF40phUnder.ts`, `generator/usAlc42.ts`, `generator/usAlc42Nose.ts`, `generator/usAlc42Under.ts`, `generator/usGg1.ts`, `generator/usGg1Body.ts`, `generator/usGg1Under.ts`, `generator/carbodyKit.ts`, `generator/sliceBody.ts`, `generator/amtrakAcela.ts`, `generator/amtrakAcelaNose.ts`, `test/usCarbodies.test.ts`, `test/face-emd-f7.test.ts`, `test/face-emd-f40ph.test.ts`, `test/face-siemens-alc42.test.ts`, `test/face-prr-gg1.test.ts`, `test/face-amtrak-acela.test.ts`, `assets/emd-f7/`, `assets/emd-f40ph/`, `assets/ge-p42dc/`, `assets/siemens-alc42/`, `assets/prr-gg1/`, `assets/amtrak-superliner/`, `assets/amtrak-acela/`
 **See also** - [us-diesels.md](us-diesels.md), [loading-gauge.md](loading-gauge.md), [shinkansen-0.md](shinkansen-0.md), [vehicles.md](vehicles.md), [openttd-figures.md](openttd-figures.md)
 
 ## The designs
@@ -12,7 +12,7 @@
 | `proc-vehicle-emd-f40ph` | EMD F40PH (draft) | `livery`: `phaseIII`, `phaseII` | 17.12 m | about 15,100 |
 | `proc-vehicle-ge-p42dc` | GE P42DC Genesis | `livery`: `phaseV`, `phaseIII`, `via` | 21.03 m | 12,400 - 13,600 |
 | `proc-vehicle-siemens-alc42` | Siemens ALC-42 Charger | `livery`: `phaseVII`, `midwest` (an SC-44 in the Amtrak Midwest scheme) | 21.79 m | 14,800 - 16,000 |
-| `proc-vehicle-prr-gg1` | PRR GG1 | `livery`: `brunswick`, `tuscan`, `pennCentral` | 24.23 m | 12,700 - 13,700 |
+| `proc-vehicle-prr-gg1` | PRR GG1 | `livery`: `brunswick`, `tuscan`, `pennCentral` | 24.23 m | 14,400 - 15,900 |
 | `proc-vehicle-amtrak-superliner` | Amtrak Superliner | `unit`: `coach`, `sleeper` | 25.91 m | 11,500 - 11,600 |
 | `proc-vehicle-amtrak-acela` | Acela Express | `unit`: `powerCar`, `businessClass`, `firstClass`, `cafe`, `train` (`cars` 3 - 8, default 4) | 21.22 m power car, 26.64 m coach | about 15,200 the power car, 9,800 - 10,300 a coach with its cabin |
 
@@ -103,29 +103,14 @@ from the surface toward the front (`crownLamp`).
   band between mask and blue pillar, beacons, dots shrinking from both ends. The two sides differ as photographed.
   The truck is traced from a square-on photograph of an SC-44's. Phase VI and the special paints are not drawn. The
   features are listed in [recognisable-trains.md](recognisable-trains.md#siemens-alc42).
-- **PRR GG1** - Loewy's welded body on its own slice body (`gg1Body`, the carbody kit's shell and
-  painter with the GG1's own section, no kit change): the lower body upright and full width (10 ft 4 in)
-  from its foot (1.22 m) to the shelf (2.85 m) along both hoods; over the shelf each hood's upper part
-  leans in and narrows from nearly the body's width at the end to 2.0 m at the cab, its crown at 3.86 m,
-  so the crew look forward past it through the rounded windows in the cab's front corners; the shelf
-  sweeps up 0.45 m into those corners over the last 2.2 m; the raised centre cab (4.15 m, its front
-  wall 5.9 m from each end, raked and rounded over at the top). The ends stand nearly upright, blunt and
-  rounding to the full width over 1.15 m, the crown rounding over at the top; on each the door in its
-  gaps, the arched opening with the headlight, the keystone (PRR schemes, with the number), grab irons
-  and ladder rungs, and the marker housings on the hood's top corners (red and white lamps, a number
-  board with its numerals). Ahead of each end the deck and the cast pilot with the MU sockets, corner
-  steps and handrails, 0.75 m to the coupler face. On each side the crew window (red-framed on 4935),
-  the doors (gaps, a narrow window, a grab iron, the ladder under them), the louvres, the keystone at the
-  middle, and the long four-panel grille low on one hood (diagonally opposite). Two diamond pantographs
-  on the hoods 3.4 m from the ends (the rear raised, the front folded, 4.5 m folded over the rail). The
-  running gear: on each half three 57 in drivers (1.48, 3.56, 5.64 m from the centre) in the frame's
-  side plates with pedestals and axle-box covers, one bogie node, and the two-axle guiding truck
-  (8.05, 10.52 m) under its cast side frame, a bogie node of its own. **Brunswick green** (4935) and
-  **Tuscan red** (4913): the five gold pinstripes (2.24 - 2.56 m) leave the level 1.8 - 2.7 m from each
-  end and sweep down in quarter ellipses to meet at the end's lower corner (`gg1StripePath`), a fine
-  line along the foot round both ends, the teardrops behind the marker housings, the spaced
-  PENNSYLVANIA across the cab and the number on each hood. **Penn Central** (4879): black, the white
-  logo on the cab with PENN CENTRAL under it and the large numbers on the hoods, no stripes.
+- **PRR GG1** - Loewy's welded body, one measured quarter skin (`usGg1Body.ts`) mirrored to both ends and sides: the
+  lower body pointed in plan, the shelf rolling over to a hood 1.92 m wide that stands well inside it, the raised cab with
+  raked fronts growing out of both. `usGg1.ts` drapes the paint on it: on **Brunswick green** (4935) and **Tuscan red**
+  (4913) five stripes that stay separate from the cab down to the point at the door's foot; **Penn Central** (4879) is
+  black with the white logo and a twin headlight. The arched door with headlight, keystone and steps, the marker
+  housings with teardrops, the recessed cab doors, and the long grille and hatch on the right of either end as seen
+  from the cab. Running gear in `usGg1Under.ts`: 2-C+C-2, two hinged cast driving frames with spoked 57 in wheels, two
+  cast guiding trucks, decks and pilots. The rear pantograph is raised, the front one folded.
   Measurements in assets/prr-gg1/SOURCES.md.
 - **Amtrak Superliner** - the bi-level long-distance car, measured on photographs of coach 34515 and
   a sleeper side-on, the end of coach 34122 and the ends of sleepers 32112 and 32038
@@ -173,7 +158,7 @@ Running numbers are illustrative, but for the F40PH's 406 and 257 and the GG1's 
 - No free photograph shows the Charger's rear wall: its door, lamps and rails are assumed.
 - The P42DC's and ALC-42's interiors and the Acela's driving cab are not drawn. The F7 set's units
   are hinged as one articulated vehicle, not coupled loose.
-- The GG1's quill drive and cast frames are simplified to plates, pedestals and covers; the hoods' upper side screens on one side are not drawn.
+- The GG1's quill drive is hidden behind the spokes as a dark block; 4879's left side and rear are assumed like its right side and front.
 
 ## Checking
 
