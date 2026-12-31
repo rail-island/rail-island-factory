@@ -1,181 +1,90 @@
-// The DB class 423 S-Bahn unit (Munich, Stuttgart, Frankfurt, Cologne), drawn on the series kit
-// (shinkansen.ts) with its own cab face (seriesCab.ts): four aluminium cars on five bogies
-// (Bo'(Bo')(2')(Bo')Bo', Jacobs bogies under the joints), three double plug doors a side on every car,
-// the blunt front with the big grey mask round the windscreen and the destination display, the two oval
-// lamps low on the corners and the third on the grey cab roof, the single pantograph on one
-// intermediate car. Matched to the works drawing and the photographs in assets/db-423/ (SOURCES.md).
-// See docs/models/germany-trains.md.
-//
-// Heights over the rail; d behind the face's tip (the bumper's front 1.33 m up) on the face, else d
-// behind the body's front end (the face's join on the end car, the joint's gap on an intermediate car).
+// The DB class 423 S-Bahn unit (Munich, Stuttgart, Frankfurt, Cologne; 1998 on), drawn on the series kit
+// (shinkansen.ts) with a nose, doors, roof and bogies of its own (deBr423Nose.ts, deBr423Car.ts): four
+// aluminium cars on five bogies (Bo'(Bo')(2')(Bo')Bo', Jacobs bogies under the joints), three wide double
+// doors a side on every car, one single-arm pantograph by the middle joint. Unit 423 449 of the S-Bahn
+// Rhein-Main in its original front and paint, matched to assets/db-423/ (SOURCES.md).
+// Used by deUnits.ts. See docs/models/germany-trains.md.
 
-import type { MeshBuilder } from "./meshBuilder.ts";
+import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
+import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
 import type { Pt } from "./sliceLoft.ts";
-import type { ShinkansenLivery, ShinkansenSeries } from "./shinkansen.ts";
+import { buildSeries, type SeriesLayout, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
+import { NOSE_HOLE } from "./cabNose.ts";
 import { c, NO_NOSE } from "./seriesHelpers.ts";
-import { sidePanel, type SliceBody } from "./sliceBody.ts";
-import { block } from "./vehicleParts.ts";
-
-const TRAFFIC_RED = "#ec0016";
-
-/** Where the face meets the body: the crown reaches full height 1.4 m behind the tip (the works drawing). */
-const JOIN = 1.4;
-/** The crown, over the rail (the drawing: 3.79 m; 4.295 m over the air-conditioning units). */
-const C = 3.79;
+import { singleArm } from "./czElectricKit.ts";
+import { BODY, drawBr423Nose, JOIN, LINE_Y, NUMBER, REACH, ROOF } from "./deBr423Nose.ts";
+import { AC, BOGIE, carFittings, DOOR_Y, drawDoor, END_AC, END_BOGIE, END_DOORS, END_WINDOWS, endBogie, jointBogie, LEAF, loneAxle, MID_AC, MID_DOORS, MID_WINDOWS, pantographGear, WINDOW_Y } from "./deBr423Car.ts";
 
 /**
- * The face's centre line (the works drawing at 15.04 px/m): the dark foot 0.22 m back at 0.78 m, the
- * bumper's front at 1.33 m, then the face leaning back about 20 degrees past the lamps and the
- * windscreen to the display's head, rounding over into the roof 1.4 m behind the tip.
+ * The nose stands where the kit puts a cab face: the face itself is left open (a flat plane at the join, all of
+ * it a hole) and draws the nose as its fitting. The distant model keeps a face of its own.
  */
-const PROFILE: Pt[] = [
-  [0.78, 0.22], [0.95, 0.12], [1.1, 0.05], [1.22, 0.02], [1.33, 0], [1.5, 0.04], [1.66, 0.09], [1.86, 0.15], [2.1, 0.21], [2.4, 0.3],
-  [2.7, 0.4], [3.0, 0.53], [3.2, 0.62], [3.4, 0.71], [3.55, 0.8], [3.66, 0.92], [3.74, 1.06], [3.78, 1.22], [C, JOIN],
-];
-
-const ROWS = [...new Set([...PROFILE.map(([y]) => y), 1.3, 1.42, 1.55, 1.6, 1.7, 2.08, 2.13, 2.6, 3.16, 3.46, 3.5])].sort((a, b) => a - b);
-
-/** A rectangle [lat0, lat1] x [y0, y1]. */
-const box = (l0: number, l1: number, y0: number, y1: number): Pt[] => [[l0, y0], [l1, y0], [l1, y1], [l0, y1]];
-
-/** The DB logo under the mask, 0.42 by 0.28 m round (0, 1.46): its red frame and the letters D and B in bars. */
-const LOGO_Y = 1.46;
-const logo = (pts: Pt[]): Pt[] => pts.map(([l, y]): Pt => [l * 1.05, LOGO_Y + (y - 2.115) * 1.5]);
-const DB_LOGO: Pt[][] = ([
-  box(-0.2, 0.2, 2.02, 2.035), box(-0.2, 0.2, 2.195, 2.21), box(-0.2, -0.185, 2.035, 2.195), box(0.185, 0.2, 2.035, 2.195),
-  box(-0.14, -0.12, 2.065, 2.165), box(-0.12, -0.05, 2.065, 2.083), box(-0.12, -0.05, 2.147, 2.165),
-  [[-0.05, 2.065], [-0.032, 2.083], [-0.05, 2.083]], [[-0.05, 2.147], [-0.032, 2.147], [-0.05, 2.165]],
-  box(-0.05, -0.032, 2.083, 2.147),
-  box(0.02, 0.04, 2.065, 2.165), box(0.04, 0.11, 2.065, 2.083), box(0.04, 0.105, 2.106, 2.124), box(0.04, 0.105, 2.147, 2.165),
-  box(0.11, 0.128, 2.083, 2.106), box(0.105, 0.123, 2.124, 2.147),
-] as Pt[][]).map(logo);
-
 export const BR423_FACE: SeriesCabFace = {
-  dJoin: JOIN, dSide: 1.0, reach: 0.3, first: 3.9, roofFrom: 3.785, bulge: 0.06, tolerance: 0.02,
-  profile: PROFILE,
-  // the drawing's plan: the front nearly flat over 2 m, its corners rounding back 0.8 m into the sides
-  corner: [[0.78, 0.5], [1.33, 0.55], [3.2, 0.55], [3.6, 0.45], [C, 0.2]],
-  cornerDepth: PROFILE.map(([y, d]): Pt => [y, Math.max(0.05, Math.min(JOIN - d - 0.05, 0.8))]),
-  rows: ROWS,
-  // red over the light grey bumper band and the dark foot; the grey mask, the glass and the fittings below
-  bands: () => [[0, 0.95, "dark"], [0.95, 1.22, "lightG"], [1.22, 9, "red"]],
-  lodBands: [[0, 0.95, "dark"], [0.95, 1.22, "lightG"], [1.22, 1.66, "red"], [1.66, 9, "cabMask"]],
-  lodGlass: { hw: 0.9, y: [2.13, 3.46] },
-  fields: [
-    // the coupler's recess in the bumper, and the logo's white ground
-    { mat: "black", pts: box(-0.85, 0.85, 0.78, 1.3) },
-    { mat: "white", pts: box(-0.215, 0.215, LOGO_Y - 0.14, LOGO_Y + 0.14) },
-  ],
-  masks: [
-    // the big grey mask: from just above the lamps up over the face's top onto the cab roof
-    { lat: [-1.02, 1.02], y: [1.66, 4.4], r: 0.18, mat: "cabMask" },
-    // the windscreen's black surround, holding the destination display over the glass
-    { lat: [-0.93, 0.93], y: [2.08, 3.5], r: 0.08, mat: "black" },
-  ],
-  panes: [{ lat: [-0.88, 0.88], y: [2.13, 3.16], r: 0.05 }, { lat: [-0.86, 0.86], y: [3.2, 3.46], r: 0.03, mat: "display" }],
-  decals: DB_LOGO.map((pts) => ({ mat: "red", pts, fine: 1 })),
-  // the oval lamps on the corners, the headlight inside and the tail light outside
-  pods: [1, -1].map((sd) => ({ lat: sd * 1.1, y: 1.55, w: 0.4, h: 0.28, r: 0.14, proud: 0.015, depth: 0.04, mat: "black", lamps: [[-sd * 0.06, 0.1, "lampHead"], [sd * 0.11, 0.055, "lampRed"]] as const })),
-  // the third headlight on the grey cab roof over the display
-  lamps: [[0, 3.62, 0.065, "lampHead"]],
-  texts: [{ text: "423 449-8", lat: -0.45, y: 1.8, h: 0.085, mat: "white" }],
-  wipers: [[[0.05, 2.15], [0.68, 2.95]]],
+  dJoin: JOIN, dSide: JOIN, first: 3.9, reach: REACH, roofFrom: 9, cols: [1, 1, 1, 1],
+  profile: [[BODY.B, JOIN], [BODY.C, JOIN]], corner: [[BODY.B, 0.5], [BODY.C, 0.5]], rows: [BODY.B, BODY.C],
+  bands: () => [[0, 9, NOSE_HOLE]],
+  panes: [], lodGlass: { hw: 0.92, y: [2.226, 3.578] },
+  fittings: (m, n) => drawBr423Nose(m, (d) => n.s.e * (n.s.xTip - d)),
+  lodBands: [[0, BODY.A, "dark"], [BODY.A, BODY.Y, "lightG"], [BODY.Y, 1.72, "red"], [1.72, 9, "cabMask"]],
+  lod: { profile: [[BODY.B, 0.05], [1.72, 0.03], [3.6, 0.77], [BODY.C, 1.2]], corner: [[BODY.B, 0.62], [3.6, 0.45], [BODY.C, 0.2]], cornerDepth: [[BODY.B, 1.0], [1.72, 1.0], [3.6, 0.45], [BODY.C, 0.1]], rows: [BODY.B, 1.72, 3.6, BODY.C] },
 };
 
-/** The S-Bahn paint: traffic red over a light grey band at the floor and a dark grey foot, a light grey line under the roof's edge, light grey doors. */
-function sBahn(title: string, number: string): ShinkansenLivery {
-  return {
-    title, number,
-    palette: {
-      red: c(TRAFFIC_RED), roofR: c("#d8101e", 0.55), lightG: c("#d9dcdc", 0.4), dark: c("#4a4e52", 0.6), cabMask: c("#5a5f64", 0.4),
-      black: c("#141618", 0.3), display: { color: "#1b1d1f", metallic: 0.2, roughness: 0.15, glass: true }, white: c("#f4f4f2"), yellow: c("#f2c300", 0.45),
-      acGrey: c("#8d9296", 0.55), grille: c("#2e3134", 0.7),
-    },
-    bands: [[0, 0.95, "dark"], [0.95, 1.22, "lightG"], [1.22, 3.14, "red"], [3.14, 3.22, "lightG"], [3.22, 9, "red"]],
-    doors: [[0, 9, "lightG"]],
-    roof: "roofR", skirt: "dark",
-    // the first-class mark: the roof line yellow over the first window behind the cab
-    endSweeps: [{ mat: "yellow", front: [[3.14, 2.55], [3.22, 2.55]], back: [[3.14, 4.0], [3.22, 4.0]] }],
-  };
-}
-
-/** Body spans [d0, d1] of a double plug door centred at d, its two 0.75 m leaves parting. */
-const door = (d: number): Array<readonly [number, number, number]> => [[d - 0.75, d, -1], [d, d + 0.75, 1]];
-
-/** The roof, the cab door, the coupler and the underfloor of a car. */
-function br423Fittings(m: MeshBuilder, b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void {
-  const at = (mat: string, d0: number, d1: number, y0: number, y1: number, hw: number) => block(m, mat, Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1)), y0, y1, -hw, hw);
-  // an air-conditioning unit on the crown: a grey box with two grilles on each side
-  const ac = (d0: number, d1: number) => m.scope("air conditioning", () => {
-    at("acGrey", d0, d1, C - 0.06, C + 0.48, 0.78);
-    const w = (d1 - d0) / 2;
-    for (const k of [0, 1]) for (const sd of [1, -1]) {
-      const [a, e] = [d0 + k * w + 0.12, d0 + (k + 1) * w - 0.12];
-      block(m, "grille", Math.min(X(a), X(e)), Math.max(X(a), X(e)), C + 0.08, C + 0.4, sd > 0 ? 0.78 : -0.79, sd > 0 ? 0.79 : -0.78);
-    }
-  });
-  m.scope("roof equipment", () => {
-    if (car.end) {
-      // the grey cap over the cab (the third lamp's housing at its front), then the cooling unit
-      m.scope("cab cap", () => at("cabMask", -0.1, 2.0, C - 0.05, C + 0.12, 0.66));
-      ac(2.95, 6.9);
-    } else ac(car.length / 2 - 2.0, car.length / 2 + 2.0);
-  });
-  if (car.end) {
-    m.scope("cab door", () => {
-      // the red cab door behind the face, its narrow window drawn with the cab windows
-      const [d0, d1, y0, y1, k] = [0.05, 1.0, 1.0, 3.12, 0.02];
-      for (const sd of [1, -1]) {
-        sidePanel(m, b, X, sd, "rubber", d0, d0 + k, y0, y1, 0.005, 0.02);
-        sidePanel(m, b, X, sd, "rubber", d1 - k, d1, y0, y1, 0.005, 0.02);
-        sidePanel(m, b, X, sd, "rubber", d0 + k, d1 - k, y1 - k, y1, 0.005, 0.02);
-        sidePanel(m, b, X, sd, "rubber", d0 + k, d1 - k, y0, y0 + k, 0.005, 0.02);
-      }
-    });
-    m.scope("coupler", () => {
-      // the Scharfenberg coupler in its recess, its head on the coupling plane 0.3 m ahead of the tip
-      const tip = X(-JOIN), k = Math.sign(tip - X(0));
-      const out = (mat: string, a: number, e: number, y0: number, y1: number, hw: number) => block(m, mat, Math.min(tip + k * a, tip + k * e), Math.max(tip + k * a, tip + k * e), y0, y1, -hw, hw);
-      out("carbon", -0.3, 0.2, 0.93, 1.07, 0.1);
-      out("carbon", 0.2, 0.3, 0.86, 1.14, 0.19);
-    });
-  }
-  m.scope("underfloor", () => {
-    const y0 = 0.32, y1 = 0.8;
-    if (car.end) { at("under", 3.9, 5.9, y0, y1, 1.1); at("under", 6.2, 11.3, y0, y1, 1.15); }
-    else { at("under", 2.8, 4.0, 0.45, y1, 0.3); at("under", 6.2, 8.2, y0, y1, 1.1); at("under", 8.5, 10.4, y0, y1, 1.1); }
-  });
-}
-
-export const BR423: ShinkansenSeries = {
-  // 67.4 m over the couplers: end cars 18.24 m from the coupler to the joint, intermediate cars 15.46 m
-  // joint to joint; 3.02 m wide (de.wikipedia "DB-Baureihe 423", the works drawing)
-  endLength: 18.24, midLength: 15.46, W: 1.51, Y: 1.25, S: 3.22, C, lean: 0.985, B: 0.78, A: 0.95,
-  nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: BR423_FACE,
-  // the drawing's window band 1.8 - 2.88 m; double plug doors 1.5 m wide (1.3 m opening), a narrow window in each leaf
-  windows: [[1.8, 2.88]], windowW: 1.28, pitch: 1.6, door: [0.97, 3.14, 1.82, 2.88], doorW: 1.5, doorGlassW: 0.42,
-  layout: {
-    // d behind the body's front end; the works drawing's positions
-    end: {
-      doors: [...door(3.52), ...door(8.82), ...door(13.79)],
-      windows: [[1.23, 2.49], [4.55, 5.88], [6.48, 7.81], [9.87, 11.13], [11.45, 12.77], [14.86, 16.05]],
-    },
-    middle: {
-      doors: [...door(2.52), ...door(7.48), ...door(12.44)],
-      windows: [[0.2, 1.45], [3.55, 4.83], [5.15, 6.43], [8.53, 9.81], [10.13, 11.41], [13.51, 14.76]],
-    },
+const glass = (color: string): MaterialSpec => ({ color, metallic: 0.3, roughness: 0.12, glass: true });
+/** Traffic red over the light band and the dark sill, a light line under the roof's edge, light grey doors, the grey mask and roof. */
+const S_BAHN: ShinkansenLivery = {
+  title: "S-Bahn", number: NUMBER,
+  palette: {
+    glass: glass("#39434b"), cabGlass: glass("#2d3840"), screenGlass: glass("#46565f"), lampClear: glass("#96a1a6"),
+    red: c("#e3000f"), roofR: c("#d2101f", 0.55), lightG: c("#dddeda"), dark: c("#565c61", 0.6), cabMask: c("#747b80", 0.45), roofG: c("#7b8287", 0.65), railR: c("#8f1019", 0.5),
+    frameBlack: c("#17191c", 0.35), ringBlack: c("#131518", 0.4), ringLight: c("#c4c8ca", 0.35), reflector: c("#c9ced0", 0.25),
+    lampHead: { color: "#fbf6e2", roughness: 0.2, lamp: { role: "head" } }, lampTail: { color: "#b4524a", roughness: 0.25, lamp: { role: "tail" } },
+    displayG: c("#15171a", 0.35), displayLit: c("#e8a02c", 0.4), mark: c("#f6f5f1"), note: c("#b9bdbf", 0.5), blue: c("#1f5fa8"), sGreen: c("#138a45"), yellow: c("#f2c300", 0.45), button: c("#c8141c"),
+    seam: c("#26282b", 0.6), hatchG: c("#c2c4c0", 0.5), slot: c("#24272a", 0.75), rail: c("#a4a9ac", 0.45), wiper: c("#1a1c1f", 0.6),
+    recessG: c("#1a1c1f", 0.85), couplerG: c("#8b8f8e", 0.55), couplerL: c("#b5b8b6", 0.4), couplerD: c("#5b5f61", 0.6), hose: c("#1b1c1e", 0.8),
+    acG: c("#70777c", 0.6), acLight: c("#99a0a4", 0.55), insulatorR: c("#7c3228", 0.5), cable: c("#202225", 0.6),
+    endBlack: c("#33373a", 0.8), gangway: c("#a3a8aa", 0.55), bellows: c("#8e8d86", 0.9),
+    under: c("#1f2123", 0.85), box: c("#33363a", 0.8), boxLid: c("#43474b", 0.75), frameBrown: c("#3f3a34", 0.8),
+    bogieF: c("#3f3a34", 0.8), bracket: c("#4c463e", 0.7), springG: c("#33302b", 0.7), damperG: c("#524d46", 0.55), rubberS: c("#1b1c1e", 0.9), brakeDisc: c("#6f6a63", 0.6), tread: c("#5d574f", 0.55),
   },
-  // the cab door's narrow window
-  cabWindows: [[0.15, 0.55, 2.05, 3.0]],
-  // Bo'(Bo')(2')(Bo')Bo': the end bogie 3.1 m behind the coupler (15.14 m from the joint), Jacobs bogies
-  // under the joints 15.46 m apart; 850 mm wheels, the end bogies' 2.2 m wheelbase
-  jacobs: true, bogieCentres: 15.14, wheelR: 0.425, wheelbase: 2.2,
-  // one single-arm pantograph, on the second car next to the middle joint
-  onePantograph: true, pantographAt: 13.3,
-  lodRoof: { d: [JOIN + 2.95, JOIN + 6.9], hw: 0.78, y: [C - 0.05, C + 0.48], mat: "acGrey" },
-  fittings: br423Fittings,
-  cars: [4],
-  liveries: { sBahn: sBahn("S-Bahn", "423 449-8") },
-  weight: { end: 31, middle: 28 }, power: 590, maxspeed: 140,
+  bands: [[0, BODY.A, "dark"], [BODY.A, BODY.Y, "lightG"], [BODY.Y, LINE_Y[0], "red"], [LINE_Y[0], 9, "lightG"]],
+  doors: [[0, 9, "lightG"]], roof: "roofR", skirt: "dark",
 };
+
+const layoutOf = (doors: readonly number[], windows: readonly Pt[], d0: number): SeriesLayout => ({
+  doors: doors.flatMap((d): Array<[number, number, number]> => [[d - LEAF - d0, d - d0, -1], [d - d0, d + LEAF - d0, 1]]),
+  windows: windows.map(([a, b]): [number, number] => [a - d0, b - d0]),
+});
+
+/**
+ * 67.4 m over the couplers: end cars 18.24 m from the coupler to the joint, intermediate cars 15.46 m joint to
+ * joint, 3.02 m wide, 3.79 m over the roof and 4.295 m over the air-conditioning units; the end bogies 15.14 m
+ * from the joints on 2.2 m, the Jacobs bogies on 2.7 m, 850 mm wheels (the works drawing).
+ */
+export const BR423: ShinkansenSeries = {
+  endLength: 18.24, midLength: 15.46,
+  W: BODY.W, Y: BODY.Y, S: BODY.S, C: BODY.C, lean: BODY.lean, B: BODY.B, A: BODY.A, tiltSection: { wa: 1, wl: 0.985, roof: ROOF }, wholeSkirt: true, bodyStep: 5,
+  nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: BR423_FACE, ownCabCoupler: true,
+  windows: [WINDOW_Y], windowW: 1.24, pitch: 1.6, windowFrameMat: "frameBlack", windowCornerR: 0.1,
+  door: [DOOR_Y[0], DOOR_Y[1], 1.89, 2.913], doorW: 1.6, doorGlassW: 0.48, noDoorStep: true, drawDoor,
+  layout: { end: layoutOf(END_DOORS, END_WINDOWS, JOIN), middle: layoutOf(MID_DOORS, MID_WINDOWS, 0) },
+  ownNumbers: true,
+  jacobs: true, bogieCentres: 15.14, endBogies: [END_BOGIE - JOIN, 0], wheelR: BOGIE.r, wheelbase: 2 * BOGIE.half, loneJointAxleInset: BOGIE.joint - 0.25,
+  drawBogie: endBogie, drawJacobsBogie: jointBogie, drawLoneAxle: loneAxle,
+  jointShroudProfile: [[-1.24, 0.8], [1.24, 0.8], [1.42, 1.1], [1.4, 3.15], [1.18, 3.5], [-1.18, 3.5], [-1.4, 3.15], [-1.42, 1.1]],
+  // on the second car next to the middle joint, its knee toward the train's front
+  onePantograph: true, pantographAt: 13.1, pantographSeat: BODY.C,
+  drawPantograph: (m, x, _y, up) => {
+    singleArm(m, { xc: x, roofY: BODY.C - 0.02, baseY: BODY.C + 0.2, h: -1, raised: up });
+    m.scope("gear", () => pantographGear(m, x, BODY.C));
+  },
+  lodRoof: { d: END_AC, hw: AC.hw, y: [BODY.C - 0.05, AC.top], mat: "acG" },
+  lodMiddleRoofBlocks: [{ d: MID_AC, hw: AC.hw, y: [BODY.C - 0.05, AC.top], mat: "acG" }],
+  fittings: (m, _b, X, car) => { const d0 = car.end ? JOIN : 0; carFittings(m, (d) => X(d - d0), car.end); },
+  cars: [4], liveries: { sBahn: S_BAHN }, weight: { end: 31, middle: 28 }, power: 590, maxspeed: 140,
+};
+
+/** A car alone: its bellows' frame stands on its own end wall (carFittings), not in the kit's door-sized one. */
+const LONE: ShinkansenSeries = { ...BR423, noGangways: true };
+
+export function br423(p: readonly ParamSpec[], v?: ParamValues): MeshBuilder { return buildSeries(resolveParams(p, v).unit === "train" ? BR423 : LONE, p, v); }
