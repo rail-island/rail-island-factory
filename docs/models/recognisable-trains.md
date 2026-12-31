@@ -824,3 +824,9 @@ Held by `test/face-tra-emu800.test.ts`; listed in [tra-emu800.md](tra-emu800.md#
   rounded upper windows leaning into the roof; red doors with blue heads inside the bogies, rain rails over them.
 - **Roof**: dark; lowered behind the cab for the pantograph on every end car; the red's slanted end at the step.
 - **Running gear**: coil springs outboard of the axle boxes, a long bright yaw damper on an arm hanging from the body.
+
+## CD 814 Regionova (`cd-814`)
+
+`generator/cd814.ts` and `cd814Cab.ts` (the cab); held by `test/face-cd-814.test.ts`. A deep raked screen under a silver cap,
+the silver mask with four lamps and the regionova sign, a front panel set back between cheeks, a narrow round-cornered cab
+window beside the door; the 814's green hump over a bulged apron, the 914's yellow bowl between two green points.
