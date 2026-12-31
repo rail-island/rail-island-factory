@@ -10,6 +10,7 @@ const REDRAWN = [
   "ncrtc-namo-bharat", "cr-crh3a", "sbb-kiss", "sbb-rae-tee", "obb-railjet", "obb-1040", "db-ice2", "cr-cr450af", "iveco-s-way",
   "cr-crh1e", "emd-f40ph", "br-class-390", "ns-v250", "db-e10", "dr-52", "shinkansen-e5", "obb-nightjet",
   "siemens-alc42",
+  "cd-814",
   "cr-crh1a",
   "prr-gg1",
   "renfe-s106", "reefer-semi-truck", "cd-180", "br-class-158", "amtrak-acela", "sncf-regio2n", "sncf-z20500", "mack-granite-dump",

@@ -1,7 +1,7 @@
 # cd-814 references
 
 **Covers** - provenance of the `cd-814` model's references (`proc-vehicle-cd-814`, CD 814 + 914 Regionova and the Trio): photographs, published figures and the running numbers.
-**Code** - `generator/cd814.ts`
+**Code** - `generator/cd814.ts`, `generator/cd814Cab.ts`, `generator/cd814Marks.ts`
 **See also** - [docs/models/cd-814.md](../../docs/models/cd-814.md), [CD 810](../cd-810/SOURCES.md), [CD 812](../cd-812/SOURCES.md)
 
 ## Published figures
@@ -10,7 +10,7 @@ cs.wikipedia "CD rada 814" (Motorova jednotka 814): two-car unit 814 + 914 28,44
 
 ## Running numbers
 
-- Regionova yellow: 814 023-8 photographed (photo-vrane-...), with its pair 914 023-7; the Trio 814 240-8 (photographed, photo-kurim-...), 014 020-2 (named with it in the cs.wikipedia caption) and 814 239-0.
+- Regionova yellow: 814 060-0 and its pair 914 060-9, both ends of one unit photographed (photo-i09-744-..., photo-i09-746-...; the check digits agree); the Trio 814 240-8 (photographed, photo-kurim-...), 014 020-2 (named with it in the cs.wikipedia caption) and 814 239-0.
 - CD blue: 814 016-2 photographed (photo-814-016-...), its pair 914 016-1; the blue Trio's 814 213-5, 014 007-9 and 814 214-3 are illustrative.
 
 ## Photographs
@@ -31,3 +31,7 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-814-016-mlada-boleslav.jpg` | 814 016 Mlada Boleslav.jpg | https://commons.wikimedia.org/wiki/File:814_016_Mlada_Boleslav.jpg | Rainerhaufe | CC BY-SA 4.0 | CD blue 814 016-2: band heights (pixel runs at the front door), the window row by a projective fit (1.48 m pitch), door and window widths, the face measured at 170 px/m |
 | `photo-motorova-jednotka-814-zeleznice-desna.jpg` | Motorova jednotka 814 Zeleznice Desna.JPG | https://commons.wikimedia.org/wiki/File:Motorova_jednotka_814_Zeleznice_Desna.JPG | Radim Holiš | CC BY-SA 3.0 cz | 914 501-2 (GW / Desna paint, not modelled): the 914 left side by a projective fit (cab window, narrow window, window, low windows, double door, rear windows, lowered skirt), low window heights at 167 px/m |
 | `photo-kurim-nadrazi-jednotka-814-239-240.jpg` | Kuřim, nádraží, jednotka 814.239+240.jpg | https://commons.wikimedia.org/wiki/File:Ku%C5%99im,_n%C3%A1dra%C5%BE%C3%AD,_jednotka_814.239%2B240.jpg | Harold | CC BY-SA 3.0 | Regionova Trio 814 240-8: the 814 left side, the arc on the 814, the 014 middle car |
+| `photo-i09-744-bf-jindrichuv-hradec-814-060.jpg` | I09 744 Bf Jindrichuv Hradec, 814 060.jpg | https://commons.wikimedia.org/wiki/File:I09_744_Bf_Jindrichuv_Hradec,_814_060.jpg | Falk2 | CC BY-SA 4.0 | main photograph of the 814: cab, right side, the green hump, the bulged apron, the regionova sign on the mask and the side |
+| `photo-i09-746-bf-jindrichuv-hradec-914-060.jpg` | I09 746 Bf Jindrichuv Hradec, 914 060.jpg | https://commons.wikimedia.org/wiki/File:I09_746_Bf_Jindrichuv_Hradec,_914_060.jpg | Falk2 | CC BY-SA 4.0 | main photograph of the 914: cab, left side, the green field with its yellow bowl, the lowered skirt; the camera solved together with the next one (model metres on both cars) |
+| `photo-914-117-7-814-117-8-regionova-cd-32379110233.jpg` | 914.117-7 + 814.117-8 "RegioNova" (ČD) (32379110233).jpg | https://commons.wikimedia.org/wiki/File:914.117-7_%2B_814.117-8_%22RegioNova%22_(%C4%8CD)_(32379110233).jpg | Tom Danita from Decin, Czech Republic | CC BY 2.0 | 914 117-7: the cab side window, the front corner and the lower edge, the 914 left side |
+| `photo-914-156-cz-cd-nucice.jpg` | 914 156 CZ-CD Nucice.jpg | https://commons.wikimedia.org/wiki/File:914_156_CZ-CD_Nucice.jpg | Petr Štefek | CC BY-SA 3.0 cz | 914 156-5: the right side with the blank wall ahead of the door, the paint edges |

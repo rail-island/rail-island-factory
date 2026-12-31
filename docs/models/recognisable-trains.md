@@ -861,3 +861,9 @@ photographs ([SOURCES.md](../../assets/csd-t499/SOURCES.md)).
   shutters behind the +X cab; pressed ribs along the blue; a tall door window beside a large cab window, the round plate.
 - **Roof**: sloped flanks with four scoops (-X), dark grilles and finned covers; low hips down to the cab roofs.
 - **Below**: grey plate bogies with a white lower edge; an eight-sided tank, a domed air drum and a second box.
+
+## CD 814 Regionova (`cd-814`)
+
+`generator/cd814.ts` and `cd814Cab.ts` (the cab); held by `test/face-cd-814.test.ts`. A deep raked screen under a silver cap,
+the silver mask with four lamps and the regionova sign, a front panel set back between cheeks, a narrow round-cornered cab
+window beside the door; the 814's green hump over a bulged apron, the 914's yellow bowl between two green points.
