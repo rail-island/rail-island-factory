@@ -521,6 +521,21 @@ Metres behind the nose tip (0.32 behind the coupler's face) and above the rail; 
 Known differences: panes, louvres and grille mesh are flat; the emblems' lettering is plain strokes; no steam
 generator fittings or winterization hatch; the pilot's multiple-unit hoses are simplified.
 
+## siemens-alc42
+
+Held by `test/face-siemens-alc42.test.ts`; measured in `generator/usAlc42Nose.ts` (seven solved cameras).
+
+- **Front**: a black mask raked about 45 degrees from the vee over the lamps to the cab roof, two panes with the number in
+  their upper outer corners, two lamps under them; pillars curving round into the roof in one sweep. ALC-42: a white vee,
+  slanted lamp housings rising outward, a skin that bows forward. SC-44: round lamps, the mask down round the display.
+- **Side**: the arch of the cab's paint from the lamps to the crease at the joint 3.4 m back; a raked window, a tall
+  mirror, a door between long rails; the crossed radiator intake 13.5 - 15.8 m back. The left side alone has the tall
+  screen behind the wordmark and the barred filter window.
+- **Paint**: Phase VII, red pillars over a white sweep, the white swoosh, a lighter blue rear, red and white at the foot;
+  Midwest, silver over red and grey, a white band inside the blue pillars, dots shrinking from both ends.
+- **Roof**: open wells for the air conditioner and four horns, pale covers round the exhaust, two fans under mesh.
+- **Differs**: the rear wall is assumed; hoses are few; the number plates' lights are not drawn.
+
 ## iryo-s109
 
 `iryoNose.ts` (the nose), `esIryoS109.ts` (the cars), `test/face-iryo-s109.test.ts`. Measured in

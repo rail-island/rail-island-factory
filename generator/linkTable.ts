@@ -377,6 +377,10 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-siemens-alc42": [
     { title: "Wikipedia: Siemens Charger", url: "https://en.wikipedia.org/wiki/Siemens_Charger" },
+    { title: "Wikimedia Commons: Amtrak 363.jpg", url: "https://commons.wikimedia.org/wiki/File:Amtrak_363.jpg" },
+    { title: "Wikimedia Commons: Siemens ALC-42 closeup.jpg", url: "https://commons.wikimedia.org/wiki/File:Siemens_ALC-42_closeup.jpg" },
+    { title: "Wikimedia Commons: IDTX4603.jpg", url: "https://commons.wikimedia.org/wiki/File:IDTX4603.jpg" },
+    { title: "Wikimedia Commons: Pacific Surfliner Truck-SC-44.jpg", url: "https://commons.wikimedia.org/wiki/File:Pacific_Surfliner_Truck-SC-44.jpg" },
   ],
   "proc-vehicle-solaris-urbino-15": [
     { title: "Wikipedia (cs): Solaris Urbino 15", url: "https://cs.wikipedia.org/wiki/Solaris_Urbino_15" },
