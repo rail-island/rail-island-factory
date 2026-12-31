@@ -260,6 +260,8 @@ combinations hashed before and after):
   their fronts (the RAe TEE II's twin-lamp pods and its coupler cover), and `texts` - lettering
   on the face, its strokes cut finer so they follow a face curving between the grid's rows (the
   TEE emblem);
+- `powerCar.windowCornerR`, `powerCar.drawBogie`, `powerCar.ownRoof` - a power car's own window corners, bogies and roof (its
+  pantographs drawn by `fittings`); a livery's `bodyStrips(end, length)` paints over the bands by length (the RAe TEE II).
 - `windowCornerR` - every window row's frame and glass rounded at this corner radius (the car kit's
   `cornerR`; default square): the Mat '46's silver-framed windows (`nlMat46.ts`);
 - `cabWindows` take a fifth element, +1 or -1, for a window on one side only (the TEE's cab

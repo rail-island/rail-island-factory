@@ -106,6 +106,8 @@ export interface ShinkansenLivery {
    * its tip, an intermediate car's behind its +X end): a sweep's colour field that the side bands alone
    * do not show (the Class 390's red front, the Avanti cars' white and teal).
    */
+  /** Paint over the bands by d behind the body's front end and height, the roof's arc included, on a car of this length (the RAe TEE II's bellows cuffs and the cream running up to its roof's edge); a height edge on the arc is one of the section's own points. */
+  bodyStrips?: (end: boolean, length: number) => Array<{ d: readonly [number, number]; y: readonly [number, number]; mat: string }>;
   /** A stripe of paint down each door leaf's meeting edge, w wide (the MI 09's jade stripe through the door's middle); the leaf's window moved `glassShift` toward that edge. */
   leafEdgeStripe?: { w: number; mat: string; glassShift?: number };
   /** Painted polygons on the double doors' leaves (usTransit.ts `LeafShape`), sliding with them: the CP 3400's red half lenses. */
@@ -478,6 +480,10 @@ export interface SeriesPowerCar {
   pantographs: ReadonlyArray<{ d: number; raised?: boolean; lift?: number }>;
   /** Louvres on both edges of the roof: d span, half widths on the roof's arc and how many panels side by side. */
   louvres?: ReadonlyArray<readonly [number, number, number, number, number]>;
+  /** Its windows rounded at this corner radius, its own bogie at xc in place of the series' `drawBogie`, and its roof left bare for the series' `fittings` to draw, pantographs included. */
+  windowCornerR?: number;
+  drawBogie?: (m: MeshBuilder, xc: number) => void;
+  ownRoof?: boolean;
   /** Its index in a train of n cars. */
   slot: (n: number) => number;
   weight: number;
@@ -655,10 +661,10 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
     ...(s.reshape ? { reshape: (b: SliceBody): SliceBody => s.reshape!(b, end) } : {}),
     bands: (end && l.endBands) || l.bands, roof: l.roof, skirt: l.skirt, under: "under",
     ...(end && s.cabPanel ? { field: { d: s.cabPanel.d, y: s.cabPanel.y, mat: "cabPanel" } } : {}),
-    windows: power ? [{ y: power.windows, spans, frame: "rubber" }] : s.windows.map((y, r) => ({ y, spans: own?.rows?.[r] ? own.rows[r]!.map(([a, e]): [number, number] => [a, e]) : end && s.endSides && r > 0 ? [] : r > 0 && s.upperOverDoors ? row(end ? doors[0]![0] : 0.6, s.single ? L - doors[0]![0] : L - 0.6) : spans, frame: s.windowFrameMat ?? "rubber", ...(own?.rowSides?.[r] ? { onSide: own.rowSides[r]! } : {}), ...(s.windowCornerR ? { cornerR: s.windowCornerR } : s.windowCornerRadius ? { cornerR: s.windowCornerRadius } : {}) })),
+    windows: power ? [{ y: power.windows, spans, frame: "rubber", ...(power.windowCornerR ? { cornerR: power.windowCornerR } : {}) }] : s.windows.map((y, r) => ({ y, spans: own?.rows?.[r] ? own.rows[r]!.map(([a, e]): [number, number] => [a, e]) : end && s.endSides && r > 0 ? [] : r > 0 && s.upperOverDoors ? row(end ? doors[0]![0] : 0.6, s.single ? L - doors[0]![0] : L - 0.6) : spans, frame: s.windowFrameMat ?? "rubber", ...(own?.rowSides?.[r] ? { onSide: own.rowSides[r]! } : {}), ...(s.windowCornerR ? { cornerR: s.windowCornerR } : s.windowCornerRadius ? { cornerR: s.windowCornerRadius } : {}) })),
     ...(s.fluting ? { fluting: s.fluting } : {}),
     doors: { spans: doors, y: end && s.endCrewDoor ? [s.endCrewDoor[0], s.endCrewDoor[1]] : [s.door[0], s.door[1]], glass: [s.door[2], s.door[3]], ...(end && s.endCrewDoor ? { blind: true } : {}), ...(s.noDoorStep ? { noStep: true } : {}), ...(s.doorGlassW ? { glassW: s.doorGlassW } : {}), ...(s.doorGlassPair ? { glassPair: s.doorGlassPair } : {}), ...(s.doorGlassR ? { glassCornerR: s.doorGlassR } : {}), ...(l.leafEdgeStripe ? { leafEdgeStripe: l.leafEdgeStripe } : {}), ...(((end ? l.endCarLeafShapes : l.middleLeafShapes) ?? l.leafShapes) ? { leafShapes: (end ? l.endCarLeafShapes : l.middleLeafShapes) ?? l.leafShapes } : {}), ...(own && !(end && s.endSides) ? { slides: own.doors.map((o) => o[2]) } : {}) },
-    ...(s.roofWells && !power ? { strips: wellStrips(s, end, L, l.roof) } : {}),
+    ...(l.bodyStrips ? { strips: l.bodyStrips(end, L) } : s.roofWells && !power ? { strips: wellStrips(s, end, L, l.roof) } : {}),
     ...((end && l.endCarDoors) || l.doors ? { doorBands: (end && l.endCarDoors) || l.doors } : {}), ...(end && l.endCarDoorsEach ? { doorBandsEach: l.endCarDoorsEach } : {}), ...(!end && l.middleDoorsEach ? { doorBandsEach: l.middleDoorsEach } : {}), ...(end && l.front && !s.flatCab ? { front: { d: l.frontD ?? s.nose.len + 0.05, bands: l.front, ...(l.frontRoof ? { roof: l.frontRoof } : {}) } } : {}),
     // a cab face draws its own panes and lamps: an empty cab keeps the gangway frame off its end
     ...(s.flatCab ? { cab: s.flatCab } : end && s.noseCab ? { cab: s.noseCab } : end && s.cabFace ? { cab: { panes: [], lamps: [] } } : {}), cabEnds: end && (s.flatCab || s.noseCab || s.cabFace) ? (twoCabs(s) ? [1, -1] : [1]) : [], diaphragm: s.noGangways ? null : [s.door[0], s.door[1] + 0.3], ...(s.endWindows ? { endWindows: s.endWindows } : {}),
@@ -668,7 +674,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
       frameTop: s.wheelbase > 0 ? wheelR + 0.4 : s.A + 0.03, frameBottom: wheelR + 0.08,
       frameZ: [0.92, 1.04], primary: s.wheelbase > 0 ? "coil" : "leaf", secondary: [-0.42, 0.42], secondaryZ: 1.1, bolster: s.bolster ?? s.B,
     },
-    ...(s.drawBogie ? { drawTruck: s.drawBogie } : {}),
+    ...(power && power.drawBogie ? { drawTruck: power.drawBogie } : s.drawBogie ? { drawTruck: s.drawBogie } : {}),
     ...(s.drawDoor ? { drawDoor: s.drawDoor } : {}),
     coupler: s.endCoupler === "buffers" ? "buffers" : "centre", couplerY: couplerOf(s), ...(s.ownCabCoupler ? { noCabCoupler: true as const } : {}), ...(s.bufferBeam === false ? { bufferBeam: false } : {}), ...(s.bufferHeadShape ? { bufferHeadShape: s.bufferHeadShape } : {}),
     gap: [end ? frontGap(s, true) : GAP, twoCabs(s) ? frontGap(s, true) : GAP],
@@ -753,7 +759,9 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
       if (end && l.endRoofEdge) m.scope("roof edge", () => roofEdge(m, b, X, l.endRoofEdge!, s.cabFace?.dJoin ?? 0));
       const panels = s.sidePanels?.[end ? "end" : "middle"];
       if (panels) m.scope("side panels", () => sidePanels(m, b, X, l, panels, end ? (s.cabFace?.dJoin ?? 0) : 0));
-      if (power) {
+      if (power && power.ownRoof) {
+        // the series' fittings draw it
+      } else if (power) {
         m.scope("pantographs", () => power.pantographs.forEach((pg, i) => m.scope(`pantograph ${i + 1}`, () => {
           const x = X(pg.d), base = s.C + 0.35 + (pg.lift ?? 0);
           block(m, l.roof, x - 0.9, x + 0.9, s.C - 0.06, s.C + 0.05 + (pg.lift ?? 0), -0.8, 0.8);
