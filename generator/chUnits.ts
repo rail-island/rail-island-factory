@@ -8,7 +8,6 @@ import type { ParamValues, ProceduralDesign } from "./design.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
 import { c, NO_NOSE } from "./seriesHelpers.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
-import type { Pt } from "./sliceLoft.ts";
 import { arrowFittings } from "./roterPfeil.ts";
 import { ALLEGRA, rhbAllegra, rhbAllegraLod } from "./rhbAllegra.ts";
 import { SBB_FLIRT, sbbFlirt, sbbFlirtLod } from "./sbbFlirt.ts";
