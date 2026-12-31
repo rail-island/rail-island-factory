@@ -131,8 +131,9 @@ function lamps(m: MeshBuilder, e: number): void {
   });
   for (const s of [1, -1]) m.scope("class lamp", () => {
     const p = panel(e, s);
-    discOn(m, "rdcRail", p, s * 1.1, 3.17, 0.1, -0.01, 0.03, 10);
-    discOn(m, "lampRed", p, s * 1.1, 3.17, 0.072, 0.03, 0.045, 10);
+    // a 0.12 m lens in a 0.145 m bright ring (9163 at 473 px/m, 6211 at 576 px/m)
+    discOn(m, "rdcRail", p, s * 1.11, 3.16, 0.073, -0.01, 0.024, 10);
+    discOn(m, "rdcLens", p, s * 1.11, 3.16, 0.06, 0.024, 0.036, 10);
   });
 }
 

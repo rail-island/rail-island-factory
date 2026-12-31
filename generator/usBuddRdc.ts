@@ -48,23 +48,27 @@ export const HOUSING = { p: [9.67, 14.53] as const, side: 0.9, top: 1.2 };
 const HOUSING_RING: Pt[] = [[1.478, 3.4], [1.44, 3.94], [0.53, 4.445]], HOUSING_END: Pt[] = [[1.0, 3.62], [0.93, 3.79], [0.5, 3.9]];
 const RADIATORS: Pt[] = [[9.86, 11.56], [12.48, 14.16]];
 
+// The steel's tones: the plain sheets measure 168 - 175 of 255 in bright light (LV 40, 9163) and 105 - 118 in the
+// shade (9163, 6211); the brushed end sheets of 9163 82 - 108, its door leaf 0.85 of them. Drawn between the two.
 const COMMON = {
-  rdcSteel: paint("#e0e4e7", 0.25), rdcRib: paint("#f3f6f8", 0.2), rdcShade: paint("#a2a9ae", 0.4), rdcGroove: paint("#575e64", 0.5), rdcRoof: paint("#82898e", 0.45), rdcRoofRib: paint("#d6dbde", 0.28),
-  rdcEnd: paint("#d8dddf", 0.28), rdcDome: paint("#e3e7e9", 0.22), rdcJamb: paint("#8d9499", 0.45), rdcLeaf: paint("#b4babe", 0.36), rdcSeam: paint("#7f868b", 0.6),
-  rdcTrim: paint("#f4f6f7", 0.18), rdcRail: paint("#eceff0", 0.2), rdcPlate: paint("#d9dddf", 0.25), rdcTread: paint("#6f757a", 0.7), rdcWiper: paint("#aeb3b6", 0.4), rdcBezel: paint("#1b1d1f", 0.45),
+  rdcSteel: paint("#b2b7ba", 0.25), rdcRib: paint("#c8cdd0", 0.2), rdcShade: paint("#7b8287", 0.4), rdcGroove: paint("#42484d", 0.5), rdcRoof: paint("#646b70", 0.45), rdcRoofRib: paint("#b1b6b9", 0.28),
+  rdcEnd: paint("#8f9599", 0.28), rdcDome: paint("#aeb4b7", 0.22), rdcJamb: paint("#686f73", 0.45), rdcLeaf: paint("#848b8f", 0.36), rdcSeam: paint("#565c61", 0.6),
+  rdcTrim: paint("#cdd1d4", 0.18), rdcRail: paint("#d0d4d6", 0.2), rdcPlate: paint("#b4b9bb", 0.25), rdcTread: paint("#6f757a", 0.7), rdcWiper: paint("#aeb3b6", 0.4), rdcBezel: paint("#1b1d1f", 0.45),
   rdcInk: paint("#17181a", 0.5), rdcWhite: paint("#f1f2f0", 0.45), rdcKnuckle: paint("#4d4a47", 0.75), rdcMesh: paint("#3b4045", 0.7), rdcSlot: paint("#4a5055", 0.7),
   rdcFrost: { color: "#9fabb0", metallic: 0.1, roughness: 0.4, glass: true },
   rdcUnder: paint("#222427", 0.9), rdcDark: paint("#2b2d30", 0.85),
 } satisfies Record<string, MaterialSpec>;
-/** What the two cars' photographs show differently: the running gear's paint, the brow, the sill, the marks. */
+/** What the two cars' photographs show differently: the class lamps' unlit lens (clear; the game lights it red at the tail), the running gear's paint, the brow, the sill, the marks. */
 const CAR_PAINT: Record<RdcRoad, Record<string, MaterialSpec>> = {
   reading: {
+    rdcLens: { ...paint("#3b4742", 0.2), lamp: { role: "tail" } },
     rdcTruck: paint("#7b8185", 0.65), rdcTruckLight: paint("#9aa0a3", 0.6), rdcBox: paint("#8b9195", 0.6), rdcPan: paint("#53585c", 0.75), rdcSpring: paint("#a9aeb1", 0.5),
-    rdcBrow: paint("#4a514f", 0.55), rdcSill: paint("#4b4c4b", 0.8), rdcApron: paint("#8f9598", 0.55),
+    rdcBrow: paint("#4a514f", 0.55), rdcSill: paint("#4b4c4b", 0.8), rdcApron: paint("#757b7e", 0.55),
   },
   bm: {
+    rdcLens: { ...paint("#4f5b67", 0.2), lamp: { role: "tail" } },
     rdcTruck: paint("#4b4a48", 0.8), rdcTruckLight: paint("#605e5a", 0.75), rdcBox: paint("#575653", 0.8), rdcPan: paint("#3d3c3a", 0.85), rdcSpring: paint("#6b6864", 0.7),
-    rdcBrow: paint("#dfe2e4", 0.25), rdcSill: paint("#b9b6a6", 0.6), rdcApron: paint("#a9aaa5", 0.5),
+    rdcBrow: paint("#bcc1c3", 0.25), rdcSill: paint("#a5a293", 0.6), rdcApron: paint("#85867f", 0.5),
     rdcChain: paint("#6a5a50", 0.7), rdcBlue: paint("#1767b8", 0.4), rdcGold: paint("#b9b083", 0.5), rdcOutline: paint("#3f4a48", 0.5),
   },
 };
@@ -235,7 +239,7 @@ function sides(m: MeshBuilder, l: Layout): void {
         // no hatch under the baggage door
         if (l.type === "rdc2" && e > 0 && c < 4) continue;
         const [a, b] = [Math.min(e * (RDC_HALF - c), e * (RDC_HALF - c - 0.38)), Math.max(e * (RDC_HALF - c), e * (RDC_HALF - c - 0.38))];
-        plateOn(m, "rdcEnd", f, box(a, b, 1.77, 2.0), 0, 0.05);
+        plateOn(m, "rdcPlate", f, box(a, b, 1.77, 2.0), 0, 0.05);
       }
     });
     m.scope("lettering", () => {
@@ -426,5 +430,5 @@ export function buddRdcLod(params?: ParamValues): MeshBuilder {
     roofPart("rdcDome", Math.min(h0, h1), Math.max(h0, h1), 1.42, 0.6, 3.5, 4.445),
     underPart(-6.4, 6.4, 0.4, 1.0, 1.3, 50, undefined, "rdcPan"),
   ];
-  return fitUnit({ palette: { ...CARBODY_PALETTE, ...COMMON, ...CAR_PAINT[l.road], rdcLodRib: paint("#aab0b4", 0.35) }, bodies: [turn ? turnBody(body, 0) : body], parts }, 100);
+  return fitUnit({ palette: { ...CARBODY_PALETTE, ...COMMON, ...CAR_PAINT[l.road], rdcLodRib: paint("#8d9498", 0.35) }, bodies: [turn ? turnBody(body, 0) : body], parts }, 100);
 }

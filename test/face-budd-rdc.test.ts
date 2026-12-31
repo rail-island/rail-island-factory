@@ -32,15 +32,24 @@ describe("the Budd RDC", () => {
     }
   });
 
-  it.each(TYPES)("%s: twin headlights over the door, a red lamp over each window at both ends", (type) => {
+  it.each(TYPES)("%s: twin headlights over the door, a small clear class lamp, lit red at the tail, over each window at both ends", (type) => {
     for (const e of [1, -1]) {
-      const head = points(tris[type], "lampHead").filter((p) => e * p[0] > 0), red = points(tris[type], "lampRed").filter((p) => e * p[0] > 0);
+      const head = points(tris[type], "lampHead").filter((p) => e * p[0] > 0), lens = points(tris[type], "rdcLens").filter((p) => e * p[0] > 0);
       expect(Math.min(...head.map((p) => p[1]))).toBeGreaterThan(3.2);
       expect(head.some((p) => p[2] < -0.05) && head.some((p) => p[2] > 0.05)).toBe(true);
       const windows = points(tris[type], "cabGlass").filter((p) => Math.abs(p[2]) > 0.5);
-      expect(Math.min(...red.map((p) => p[1]))).toBeGreaterThan(Math.max(...windows.map((p) => p[1])));
-      expect(red.some((p) => p[2] < -0.8) && red.some((p) => p[2] > 0.8)).toBe(true);
+      expect(Math.min(...lens.map((p) => p[1]))).toBeGreaterThan(Math.max(...windows.map((p) => p[1])));
+      expect(lens.some((p) => p[2] < -0.8) && lens.some((p) => p[2] > 0.8)).toBe(true);
     }
+  });
+
+  it.each(TYPES)("%s: the class lamps' lenses are 0.12 m across and not red, and carry the tail role", (type) => {
+    const m = buddRdc({ variant: type });
+    expect(m.lamps()!.materials.rdcLens!.role).toBe("tail");
+    expect(points(tris[type], "lampRed")).toEqual([]);
+    const ys = points(tris[type], "rdcLens").map((p) => p[1]);
+    expect(Math.max(...ys) - Math.min(...ys)).toBeCloseTo(0.12, 1);
+    expect(Math.max(...ys) - Math.min(...ys)).toBeLessThan(0.13);
   });
 
   it("gives the RDC-1 eleven windows a side, a toilet window on the left of each end and no baggage door", () => {
