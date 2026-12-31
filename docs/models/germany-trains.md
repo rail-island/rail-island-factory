@@ -13,7 +13,7 @@ design is filed under Germany (`generator/factTable.ts`).
 | id | title | built on | parameters (default first) | figures (game) |
 |---|---|---|---|---|
 | `proc-vehicle-db-ice3` | ICE 3 | series, own cab face (`deIce3.ts`) | `unit`, `cars` 2 - 8, `livery` (`dbIce`, `nsInternational`) | end 25.675 m, middle 24.775 m, 3.89 m high; 330 km/h |
-| `proc-vehicle-db-ice4` | ICE 4 | series, cab face (`deIce4.ts`) | `unit`, `cars`, `livery` (`dbIce`, `greenStripe`) | 29.106 / 28.75 m; 250 km/h |
+| `proc-vehicle-db-ice4` | ICE 4 | series, own nose (`deIce4Nose.ts`) | `unit`, `cars`, `livery` (`dbIce`, `greenStripe`) | 29.106 / 28.75 m; 250 km/h |
 | `proc-vehicle-db-ice-t` | ICE T | series, tilting section (`deIceT.ts`), own nose and car fittings (`deIceTNose.ts`, `deIceTCar.ts`) | `unit`, `cars`, `livery` (`dbIce`, `obb`) | 27.45 / 25.9 m, bogie centres 19.0 m; the end cars' pantographs; 230 km/h |
 | `proc-vehicle-db-ice2` | ICE 2 | own cars and head (`deIce2.ts`, `deIce2Car.ts`, `deIce2Nose.ts`) | `unit` (`powerCar`, `coach`, `drivingTrailer`, `train`), `cars` (`2` .. `8`, `4`, with `train`) | 402 power car and 26.40 m 808 driving trailer with one shared head, coach, the full push-pull train; 280 km/h |
 | `proc-vehicle-db-423` | DB 423 | series, cab face, Jacobs (`deBr423.ts`) | `unit`, `cars` 2 - 4, `livery` (`sBahn`) | Bo'(Bo')(2')(Bo')Bo', end cars 18.24 m to the joint, middle cars 15.46 m, 67.4 m; one pantograph; 140 km/h |
@@ -64,12 +64,11 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
   Doors with an oval window; louvred skirts; dome and pantograph well on the second and next-to-last car, whose
   doors stand at both ends (the other cars have one a side). DB: 403 004-5 "Solingen"; NS: 406 051 "Amsterdam",
   4651, the NS mark. Deviation: the tail lamp is a bar under the head lamp (one lamp place in the photographs).
-- **ICE 4** (`deIce4.ts`). Measured on DB Fernverkehr's 7-car data sheet drawing. The bumper
-  upright from 0.85 to 1.4 m, the face raked to the windscreen's foot, the windscreen about
-  27 degrees to 3.45 m; the end car's 3.87 m roof rising to the middle cars' 4.1 m over its
-  rear third. The black mask between grey side bands, the leaning LED clusters, the DB logo;
-  the stripe round the bumper sweeping up to the grey "ICE", then at 1.45 - 1.68 m along
-  every car; windows in an anthracite band; the middle car is the pantograph car.
+- **ICE 4** (`deIce4Shape.ts`, `deIce4Nose.ts`, `deIce4Car.ts`; paint and formation `deIce4.ts`). One surface fitted
+  to seven photographs: the blunt hatch, the framed lamp panels under slats, the mask ending 3.4 m behind the tip under
+  a white dome with the centre lamp, the slanted joint, arched fairings over both of the end car's bogies. The end
+  car's roof rises from 3.87 to 4.1 m over its rear third. The middle car is the pantograph car, its roof lowered; a
+  train's third car is the restaurant car, the rest powered cars. Sets 9026 (red) and 9034 (its end cars green).
 - **ICE T** (`deIceT.ts`). The section tucked in under the belly and drawn in over a flatter
   roof (`tiltSection`); a short egg-shaped nose of its own, fitted to eight photographs at once,
   with a compact oval windscreen, slanted lamp clusters, a tall outlined coupler hatch and the
@@ -198,9 +197,9 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
 
 - **Units.** The series kit has one wheel size and one wheelbase per series: the Jacobs
   bogies of the 423, the SVT 877 and the RS1 use the end bogies' (the 423's 2.2 m instead of
-  2.7 m, the RS1's 2.2 m instead of 1.8 m); the ICE 4 runs on its trailer bogies everywhere.
-  Lettering uses the stroke font (capitals, thin). A 4-car ICE 4 raises both middle cars'
-  pantographs.
+  2.7 m, the RS1's 2.2 m instead of 1.8 m).
+  Lettering uses the stroke font (capitals, thin). A lone ICE 4 middle car is always
+  the pantograph car; the slogan of 9034 is set in capitals.
 - **ICE 2.** Every coach is the second-class type; the restaurant car (807) and first class are not drawn. The roof of
   the 402 behind the cab is the ICE 1's, and the 808's number is too small to read on the photographs.
 - **Locomotives.** The V 200's bogie wheelbase and the far side of its running gear are estimated. The E 94's hoods are part of

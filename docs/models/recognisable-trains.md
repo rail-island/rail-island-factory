@@ -809,3 +809,15 @@ Held by `test/face-tra-emu800.test.ts`; listed in [tra-emu800.md](tra-emu800.md#
   rounded upper windows leaning into the roof; red doors with blue heads inside the bogies, rain rails over them.
 - **Roof**: dark; lowered behind the cab for the pantograph on every end car; the red's slanted end at the step.
 - **Running gear**: coil springs outboard of the axle boxes, a long bright yaw damper on an arm hanging from the body.
+
+## DB ICE 4 (`db-ice4`)
+
+`generator/deIce4Shape.ts`, `deIce4Nose.ts` and `deIce4Car.ts`; held by `test/face-db-ice4.test.ts`.
+
+- **Front**: a blunt hatch 1.7 m wide, its ridge at 1.46 m, the stripe across it and the drawbar's slot off the middle;
+  a dark framed panel each side with a clear lamp over a lit one, five slats over them; the mask between grey-blue bands
+  ending 3.4 m behind the tip; a white dome above it to 3.87 m; one wiper parked at the screen's edge.
+- **Side**: a pointed window band; the joint slanting from the roof down to the skirt; the stripe climbing 0.55 m to the
+  grey "ICE"; an arched grey fairing over both of the end car's bogies, none on the other cars.
+- **Roof**: rising 0.23 m over the end car's rear third; lowered for the pantograph on the second car.
+- **Differs**: the wifi sign, the names and the small inscriptions are left out; the seat signs are plain bars.
