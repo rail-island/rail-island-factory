@@ -77,8 +77,8 @@ the native mapping.
   a long dipping plate frame) for a Co'Co' car; the kit's `buffers`, or a centre coupler at
   `centreCoupler`'s height in their place (the metre-gauge MGB HGe 4/4 II,
   [switzerland-trains.md](switzerland-trains.md)), with the optional `knuckle` an
-  AAR-type knuckle coupler (`usHoodKit.ts`) in place of the plain head (the CR
-  DF8B, [china-locos.md](china-locos.md)); a plough;
+  AAR-type knuckle coupler (`usHoodKit.ts`) in place of the plain head (no design uses
+  it now); a plough;
 - **roof** - trapezoidal boxes, an optional high-voltage line, and the kit's
   `diamond` or `singleArm` pantographs; a single arm's knee points toward its cab
   end unless the optional `pantograph.kneeIn` turns both toward the middle, the
