@@ -1,341 +1,168 @@
 // The SNCF X 73500 "A TER" (Alstom / De Dietrich with LHB, 1999 - 2004): a single diesel railcar on the
-// series kit (shinkansen.ts) with its own cab face (seriesCab.ts) at both ends - the face raked back
-// about 45 degrees from the lamps to the crown, its broad rounded corners, the big windscreen in its
-// black surround over the grey strip with the number, the black lamp band wrapping round the corners
-// with the white headlight and the red tail lamp at each end, the blue lip under it, the grey bumper
-// with the coupler's recess, the dark hatch on the crown; the blue cap sweeping back over the cab sides
-// to the seam, the anthracite panel with the cab's small side window on each cab side, the grey engine
-// housing under each cab (the two MAN engines sit under the cabs) with its cooling grilles. The body:
-// raised over the two bogies (two big windows each end, the silver fairing over each bogie), the low
-// floor between them (four tall windows), one single-leaf door a side at each end of the low floor, a
-// destination display beside each door, the louvre strip along the cantrail, the air conditioning on
-// the roof, an exhaust on each cab's crown. Matched to the photographs and figures in
+// series kit (shinkansen.ts) with a cab of its own at both ends (frX73500Nose.ts) and its body's own
+// glazing bands, louvres, fairings and roof (frX73500Car.ts). The two MAN engines sit under the cabs
+// behind the grilles; the body stands high over the two bogies and comes down to a low floor between
+// them, a single-leaf door a side at each end of it. Measured on the photographs in
 // assets/sncf-x73500/ (SOURCES.md). See docs/models/france-trains.md.
 //
-// Heights over the rail. On the face, d behind its tip; elsewhere "tip d" (behind the front tip) or
-// body d (behind the face's join, JOIN behind the tip). 28.90 m over the couplers, 27.9 m from tip to
-// tip (the couplers 0.5 m out), 2.90 m wide, 3.70 m high; bogie centres 17.5 m, 2.1 m wheelbase, 840 mm
-// wheels (fr.wikipedia "X 73500").
+// 28.90 m over the couplers (27.9 m from tip to tip, the couplers 0.5 m out), 2.90 m wide, 3.70 m
+// high; bogie centres 17.5 m, 2.1 m wheelbase, 840 mm wheels (fr.wikipedia "X 73500").
 //
-// Scales: the side-on photograph of the 1:87 model (photo-scalemodel-h0-x73500.jpg, 1280 px) 41.3 px/m
-// from the bogie centres, positions along the car by a projective fit over the tips and the bogie
-// centres (residual 2 px), heights 42.7 px/m (128 px/m on a 3x enlargement); the head-on photograph
-// (photo-x73585-...-cramos.jpg) 124 px/m from the 3.7 m height; the three-quarter photographs
-// (photo-x-73500-pays-de-la-loire.jpg, photo-bahnhof-offenburg-...-2024.jpg) by projective fits over
-// the seam, the windows, the display and the door (tip d 3.15 - 8.55).
+// Two schemes, each one photographed unit's: `ter` X 73529 (Chartres) - silver, the blue band and cap,
+// the number on the lip over the coupler; `alsace` X 73908 - the stripes of TER Alsace, blue doors, the
+// number on the blue corners, a fin aerial in place of the box on the cab. X 73908 is an X 73900, the
+// Alsace units fitted out for Germany; the body is the same moulding.
 
-import type { MeshBuilder } from "./meshBuilder.ts";
+import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
 import type { ParamValues } from "./design.ts";
-import { ngon } from "./meshCore.ts";
 import type { Pt } from "./sliceLoft.ts";
-import { buildSeries, buildSeriesLod, seriesParams, type SeriesSidePanel, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
+import { buildSeries, buildSeriesLod, seriesParams, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
+import { NOSE_HOLE } from "./cabNose.ts";
 import { c, NO_NOSE } from "./seriesHelpers.ts";
-import { sidePanel, type SliceBody } from "./sliceBody.ts";
-import { block } from "./vehicleParts.ts";
+import { sideDecal, type SliceBody } from "./sliceBody.ts";
+import { rect, type Field } from "./frRegiolisNose.ts";
+import { motorBogieOf } from "./frRegiolisCar.ts";
+import { BAND, drawX73500Nose, JOIN, REACH, ROOF, sncfBadge, star, terMark, word, type NoseLayer, type NosePaint } from "./frX73500Nose.ts";
+import { BODY, carFittings, DOOR, HIGH_ALL, LOW_BAND, LOW_PANES, plainStations, TIP, undersideTable, type CarPaint } from "./frX73500Car.ts";
 
-/** From tip to tip; the couplers' reach beyond each tip; the cab module's seam (the face's join) behind the tip. */
-const TIP = 27.9;
-const REACH = 0.5;
-const JOIN = 3.15;
-/** The body between the joins (body d 0 .. L) and its middle. */
+type Scheme = "ter" | "alsace";
+/** The body between the cabs. */
 const L = TIP - 2 * JOIN;
-const MID = L / 2;
-/** Half width, crown and shoulder (2.90 m wide, 3.70 m high; the side upright to 3.3 m under the roof's round). */
-const W = 1.45;
-const C = 3.7;
-const S = 3.3;
-/** Body d of a tip d. */
-const b = (tipD: number): number => tipD - JOIN;
+const spans = (list: readonly Pt[]): Array<[number, number]> => list.map((p): [number, number] => [p[0] - JOIN, p[1] - JOIN]);
 
-/** The paint heights: the bumper and engine housing's top, the cab panel's sill and head, the silver wedge's head at the seam. */
-const HOUSING = 1.17;
-const PANEL: readonly [number, number] = [1.56, 2.67];
-const WEDGE = 3.24;
+// ---------------------------------------------------------------------------
+// the liveries' paint
 
-/**
- * The face's centre line, measured on the side-on photograph: the bumper upright from 0.45 to 1.17 m
- * and rounding under to 0.2 m, the blue lip and the lamp band leaning back a little, the windscreen raked
- * about 45 degrees from 2.13 m (0.3 m behind the tip) to its head at 3.41 m (1.55 m behind), the crown
- * rounding over to the roof's 3.7 m at the seam.
- */
-const PROFILE: Pt[] = [
-  [0.2, 0.25], [0.45, 0.04], [0.7, 0], [HOUSING, 0], [1.45, 0.08], [1.9, 0.2], [2.13, 0.3],
-  [2.6, 0.62], [3.0, 1.0], [3.41, 1.55], [3.55, 1.95], [3.65, 2.45], [C, JOIN],
-];
-const ROWS = [...new Set([...PROFILE.map(([y]) => y), PANEL[0], PANEL[1], WEDGE])].sort((p, q) => p - q);
-
-/** The blue sweep's back edge on the cab side, [y, d]: along the panel's front edge, then over the silver wedge to the seam at 3.24 m. */
-const BLUE_EDGE = (() => {
-  const pts: Pt[] = [[HOUSING, 0.22], [PANEL[0], 0.5], [PANEL[1], 1.47], [WEDGE, JOIN + 0.02], [C + 0.1, JOIN + 0.1]];
-  const f = (y: number): number => {
-    for (let i = 1; i < pts.length; i++) if (y <= pts[i]![0]) { const [ya, da] = pts[i - 1]!, [yb, db] = pts[i]!; return da + ((y - ya) / (yb - ya)) * (db - da); }
-    return pts[pts.length - 1]![1];
-  };
-  return { pts, f };
-})();
-
-/** A rounded octagon [lat0, lat1] x [y0, y1], its corners cut by k. */
-const oct = (l0: number, l1: number, y0: number, y1: number, k: number): Pt[] => [
-  [l0 + k, y0], [l1 - k, y0], [l1, y0 + k], [l1, y1 - k], [l1 - k, y1], [l0 + k, y1], [l0, y1 - k], [l0, y0 + k],
-];
-
-/**
- * The cab face (Moreuil, La Chaize-le-Vicomte, Nantes and Muellheim photographs): the broad front with
- * deep rounded corners (2.58 m of its 2.9 m seen head-on at the lamps), bowed a little; its paint as
- * the photographs show it - the grey bumper and housing to 1.17 m, the blue face and cap, the anthracite
- * panel on each cab side between the blue sweep and the seam (1.56 - 2.67 m), the windscreen's black
- * surround over the grey strip (1.9 - 2.14 m) and the black lamp band (1.45 - 1.9 m).
- */
-export const X73500_FACE: SeriesCabFace = {
-  dJoin: JOIN, dSide: 1.2, reach: REACH, first: 8.55, roofFrom: C + 0.01, bulge: 0.08, tolerance: 0.045, cols: [4, 2, 1, 1],
-  profile: PROFILE,
-  corner: [[0.2, 0.45], [0.7, 0.5], [1.17, 0.5], [1.9, 0.55], [2.6, 0.62], [3.2, 0.6], [3.5, 0.45], [3.65, 0.25], [C, 0.05]],
-  cornerDepth: [[0.2, 0.8], [0.7, 0.8], [1.17, 0.8], [1.9, 0.9], [2.6, 1.0], [3.2, 0.95], [3.5, 0.7], [3.65, 0.35], [C, 0.08]],
-  rows: ROWS,
-  paint: [
-    // the engine housing's grey under each cab, its top level with the bumper's
-    { mat: "dark", front: [[0, -9], [HOUSING, -9]], back: [[0, JOIN + 0.1], [HOUSING, JOIN + 0.1]] },
-    // the anthracite panel on the cab side, its front edge raked with the blue sweep
-    { mat: "panel", front: [[PANEL[0], BLUE_EDGE.f(PANEL[0])], [PANEL[1], BLUE_EDGE.f(PANEL[1])]], back: [[PANEL[0], JOIN + 0.1], [PANEL[1], JOIN + 0.1]] },
-    // the blue face and cap: back along the cab side over the panel's front edge, then over the silver wedge to the seam at 3.24 m
-    { mat: "blue", front: [[HOUSING, -9], [C + 0.1, -9]], back: BLUE_EDGE.pts, top: 9 },
-  ],
-  fields: [
-    // the coupler's recess in the bumper
-    { mat: "recess", pts: oct(-0.76, 0.76, 0.5, 1.1, 0.1) },
-  ],
-  masks: [
-    // the lamp band, the grey strip under the windscreen, the windscreen's surround and the crown's hatch
-    { lat: [-1.02, 1.02], y: [1.45, 1.9], r: 0.07, mat: "lampPanel" },
-    { lat: [-1.04, 1.04], y: [1.9, 2.14], r: 0, mat: "strip" },
-    { lat: [-1.08, 1.08], y: [2.12, 3.44], r: 0.06, mat: "cabMask" },
-    { lat: [-0.24, 0.24], y: [3.49, 3.62], r: 0.03, mat: "hatch" },
-  ],
-  panes: [{ lat: [-1.03, 1.03], y: [2.17, 3.39], r: 0.04 }],
-  lodGlass: { hw: 1.03, y: [2.17, 3.39] },
-  // the headlight at each end of the lamp band, the tail lamp inside it (flat lenses behind the band's glass)
-  decals: ([[-0.86, 0.075, "lampHead"], [0.86, 0.075, "lampHead"], [-0.62, 0.06, "lampRed"], [0.62, 0.06, "lampRed"]] as const).map(([lat, r, mat]) => ({
-    mat, pts: Array.from({ length: 10 }, (_, i): Pt => [lat + r * Math.cos((i * Math.PI) / 5), 1.67 + r * Math.sin((i * Math.PI) / 5)]), fine: 1,
-  })),
-  number: { lat: -0.36, y: 1.965, h: 0.11, mat: "faceNo" },
-  // one wiper, parked leaning left from its pivot under the windscreen's middle
-  wipers: [[[-0.05, 2.22], [-0.62, 3.02]]],
+const TER_NOSE: NosePaint = {
+  fields: [],
+  marks: (lay) => {
+    badge(lay, 1.47, 1.88, 0.52);
+    const [letters, stroke] = terMark(-0.475, 1.24, 0.95), d = lay.side > 0 ? 2.6 : 2.55;
+    lay.flank("terBlue", letters, d); lay.flank("yellow", stroke, d, 0.008);
+    lay.front("white", word("73529", 0, 1.468, 0.095, 0.062, 0.02, 0.018));
+  },
 };
-
-/** The cab's side window behind the panel's front edge: tip d and heights. */
-const CAB_WINDOW = { d: [1.65, 2.2] as const, y: [2.2, 2.6] as const };
-/** The engine housing's two cooling grilles on each cab side: tip d spans and heights. */
-const GRILLES: ReadonlyArray<readonly [number, number]> = [[1.05, 1.78], [1.88, 2.6]];
-const GRILLE_Y: readonly [number, number] = [0.42, 0.98];
-
-/** The doors: one 1.3 m leaf a side at each end of the low floor, centred 4.55 m from the car's middle (body d, the way each slides). */
-const DOORS: ReadonlyArray<readonly [number, number, number]> = [[MID - 5.2, MID - 3.9, -1], [MID + 3.9, MID + 5.2, 1]];
-/** The raised ends' two big windows (tip d 3.47 - 4.88 and 5.2 - 6.69) and the low floor's four between the doors. */
-const END_WINDOWS: ReadonlyArray<readonly [number, number]> = (() => {
-  const front: Array<readonly [number, number]> = [[b(3.47), b(4.88)], [b(5.2), b(6.69)]];
-  return [...front, ...front.map(([p, q]): readonly [number, number] => [L - q, L - p]).reverse()];
-})();
-const MID_WINDOWS: ReadonlyArray<readonly [number, number]> = [[MID - 3.37, MID - 1.95], [MID - 1.64, MID - 0.16], [MID + 0.16, MID + 1.64], [MID + 1.95, MID + 3.37]];
-const END_WIN_Y: readonly [number, number] = [1.68, 2.58];
-const MID_WIN_Y: readonly [number, number] = [1.08, 2.62];
-
-/** The underside by body d: the engine housing low under the cab, high over the bogies (2.1 m wheelbase, the frame 0.43 - 3.67 m), low between them. */
-const HIGH = { Y: 1.1, A: 1.0, B: 0.92 };
-const CAB_LOW = { Y: 0.45, A: 0.3, B: 0.2 };
-const FLOOR_LOW = { Y: 0.6, A: 0.45, B: 0.35 };
-const underside = (k: "Y" | "A" | "B"): Pt[] => {
-  const half: Pt[] = [[0, CAB_LOW[k]], [0.15, CAB_LOW[k]], [0.3, HIGH[k]], [3.75, HIGH[k]], [4.15, FLOOR_LOW[k]]];
-  return [...half, ...half.map(([d, y]): Pt => [L - d, y]).reverse()];
-};
-
-/** The panels on the sides (tip d): a display beside each door, the louvres along the cantrail, the small grille under each display. */
-const panels = (): SeriesSidePanel[] => {
-  const one: SeriesSidePanel[] = [
-    { d: [7.25, 8.25], y: [2.3, 2.46], kind: "panel", mat: "display" },
-    { d: [7.35, 8.0], y: [1.12, 1.42], kind: "louvres", louvres: 4 },
-  ];
-  const mirrored = one.map((p): SeriesSidePanel => ({ ...p, d: [TIP - p.d[1], TIP - p.d[0]] }));
-  const louvres: SeriesSidePanel[] = [[7.4, 13.88], [14.02, 20.5]].map(([p, q]) => ({ d: [p!, q!] as const, y: [3.0, 3.2] as const, kind: "louvres" as const, louvres: 5 }));
-  return [...one, ...mirrored, ...louvres];
-};
-
-/** The cab-end fittings at both ends, the bogie fairings, the roof's air conditioning and vents. */
-function x73500Fittings(m: MeshBuilder, sb: SliceBody, X: (d: number) => number): void {
-  // body d of a tip d at the front (e 1) or the rear (e -1) end
-  const at = (e: number, tipD: number) => (e > 0 ? b(tipD) : L - b(tipD));
-  const span = (e: number, p: number, q: number): [number, number] => (e > 0 ? [at(e, p), at(e, q)] : [at(e, q), at(e, p)]);
-  for (const e of [1, -1]) m.scope(e > 0 ? "front cab" : "rear cab", () => {
-    m.scope("cab windows", () => {
-      const [d0, d1] = span(e, CAB_WINDOW.d[0], CAB_WINDOW.d[1]);
-      for (const sd of [1, -1]) {
-        sidePanel(m, sb, X, sd, "rubber", d0, d1, CAB_WINDOW.y[0], CAB_WINDOW.y[1], 0.007, 0.03);
-        sidePanel(m, sb, X, sd, "glass", d0 + 0.035, d1 - 0.035, CAB_WINDOW.y[0] + 0.035, CAB_WINDOW.y[1] - 0.035, 0.012, 0.004);
-      }
-    });
-    m.scope("cooling grilles", () => {
-      for (const sd of [1, -1]) for (const [p, q] of GRILLES) {
-        const [d0, d1] = span(e, p, q);
-        sidePanel(m, sb, X, sd, "grille", d0, d1, GRILLE_Y[0], GRILLE_Y[1], 0.006, 0.03);
-        for (let i = 1; i < 6; i++) {
-          const y = GRILLE_Y[0] + ((GRILLE_Y[1] - GRILLE_Y[0]) * i) / 6;
-          sidePanel(m, sb, X, sd, "slat", d0 + 0.03, d1 - 0.03, y - 0.012, y + 0.012, 0.014, 0.008);
-        }
-      }
-    });
-    m.scope("logo", () => {
-      // the SNCF logo on the cab panel, low at its front
-      const [d0, d1] = span(e, 1.05, 1.62);
-      for (const sd of [1, -1]) sidePanel(m, sb, X, sd, "sncfRed", d0, d1, 1.72, 1.93, 0.006, 0.004);
-    });
-    m.scope("horn", () => {
-      // the streamlined horn housing at the top of each cab side, just ahead of the seam
-      const [x0, x1] = [X(at(e, 2.5)), X(at(e, 3.02))];
-      for (const sd of [1, -1]) {
-        const ring = (r: number) => ngon(8, r, 0, sd * (W - 0.06), 3.14);
-        const xs = [x0, x0 + (x1 - x0) * 0.25, x0 + (x1 - x0) * 0.75, x1];
-        const rs = e > 0 ? [0.02, 0.07, 0.07, 0.05] : [0.05, 0.07, 0.07, 0.02];
-        for (let i = 0; i < 3; i++) m.sweep("silver", "x", ring(rs[i]!), xs[i]!, ring(rs[i + 1]!), xs[i + 1]!);
-      }
-    });
-    m.scope("exhaust stack", () => {
-      // on the cab's crown behind the hatch, off the centre line: the engine is under the cab
-      const x = X(at(e, 2.75)), z = e * -0.35;
-      m.emit("smoke", [x, C + 0.09, z], 0.05);
-      block(m, "exhaustPipe", x - 0.12, x + 0.12, C - 0.08, C + 0.09, z - 0.08, z + 0.08);
-    });
-  });
-  m.scope("bogie fairings", () => {
-    // the silver fairing along the body's foot over each bogie, rounded at its ends
-    for (const [p, q] of [[0.1, 3.55], [L - 3.55, L - 0.1]] as const)
-      for (const sd of [1, -1]) {
-        const [x0, x1] = [X(q), X(p)], r = 0.09, zc = sd * (W - 0.05);
-        const outline: Array<[number, number]> = [];
-        for (let i = 0; i <= 4; i++) { const a = -Math.PI / 2 + (i / 4) * Math.PI; outline.push([x1 - r + r * Math.cos(a), zc + r * Math.sin(a)]); }
-        for (let i = 0; i <= 4; i++) { const a = Math.PI / 2 + (i / 4) * Math.PI; outline.push([x0 + r + r * Math.cos(a), zc + r * Math.sin(a)]); }
-        m.loft("silver", outline, 0.86, outline, 1.07);
-      }
-  });
-  m.scope("roof equipment", () => {
-    // the air conditioning: a low housing over the low floor, grilles along its sides
-    const [d0, d1] = [b(10.5), b(17.4)];
-    block(m, "roofBox", X(d1), X(d0), C - 0.08, C + 0.14, -0.78, 0.78);
-    block(m, "roofBox", X(d1 - 0.35), X(d0 + 0.35), C + 0.14, C + 0.19, -0.6, 0.6);
-    for (const sd of [1, -1]) for (let k = 0; k < 4; k++) {
-      const [p, q] = [d0 + 0.4 + k * ((d1 - d0 - 0.8) / 4) + 0.08, d0 + 0.4 + (k + 1) * ((d1 - d0 - 0.8) / 4) - 0.08];
-      block(m, "grille", X(q), X(p), C - 0.02, C + 0.1, sd > 0 ? 0.78 : -0.79, sd > 0 ? 0.79 : -0.78);
-    }
-    // the round vents over the raised ends' passenger saloons
-    for (const tipD of [8.6, TIP - 8.6]) {
-      const x = X(b(tipD));
-      m.loft("roofBox", ngon(12, 0.22, 0, x, 0), C - 0.04, ngon(12, 0.18, 0, x, 0), C + 0.08);
-    }
-  });
+function badge(lay: NoseLayer, d: number, y: number, w: number): void {
+  const [plate, letters] = sncfBadge(0, y, w);
+  lay.flank("sncfRed", plate, d); lay.flank("white", letters, d, 0.009);
 }
+const TER_CAR: CarPaint = { fields: [], slope: [], crownBox: true, marks: () => undefined };
 
-/** The colours both liveries share. */
-const COMMON = {
-  silver: c("#b2b7bc", 0.3), blue: c("#2747b4", 0.3), panel: c("#4f545a", 0.32), dark: c("#5a5e63", 0.45), roofG: c("#c4c8cb", 0.5),
-  lampPanel: { color: "#0e1013", metallic: 0.2, roughness: 0.12, glass: true }, strip: c("#484c51", 0.4), cabMask: c("#16181b", 0.2),
-  hatch: c("#27303b", 0.15), recess: c("#1a1b1d", 0.8), faceNo: c("#f2f2f2", 0.4), terBlue: c("#24399c", 0.4), sncfRed: c("#c4134f", 0.4),
-  display: { color: "#1b1d1f", metallic: 0.2, roughness: 0.15, glass: true }, grille: c("#26282b", 0.7), slat: c("#55595e", 0.5),
-  roofBox: c("#cdd0d2", 0.45), exhaustPipe: c("#2b2c2e", 0.6),
+/** The stripes of TER Alsace under the glazing and over it, [paint, d from, to], read off X 73908. */
+const LOW_STRIPES: ReadonlyArray<readonly [string, number, number]> = [
+  ["olive", 2.66, 3.18], ["brown", 3.18, 3.34], ["beige", 3.34, 3.485], ["brown", 3.52, 3.74], ["yellow", 3.74, 4.13], ["green", 4.39, 4.75], ["greyGreen", 5.3, 5.55],
+];
+const HIGH_STRIPES: ReadonlyArray<readonly [string, number, number]> = [["brown", 2.88, 3.12], ["yellow", 3.12, 3.485], ["lightGreen", 3.7, 4.15]];
+const zone = (list: ReadonlyArray<readonly [string, number, number]>, y0: number, y1: number): Field[] => list.filter((q) => q[1] < JOIN).map((q): Field => ({ mat: q[0], polys: [rect(q[1], q[2], y0, y1)] }));
+const ALSACE_NOSE: NosePaint = {
+  fields: [
+    { mat: "magenta", polys: [rect(2.26, 2.41, 0.9, BAND[0] - 0.004)] },
+    ...zone(LOW_STRIPES, 0.9, BAND[0] - 0.004),
+    { mat: "lightGreen", polys: [rect(0.5, 2.66, 0.9, 1.823)] },
+    ...zone(HIGH_STRIPES, BAND[1], 3.46),
+    { mat: "lightGreen", polys: [rect(1.6, 1.98, 2.905, 3.3)] },
+    { mat: "beige", polys: [rect(1.98, 2.88, BAND[1], 3.46)] },
+  ],
+  marks: (lay) => {
+    badge(lay, 1.47, 1.92, 0.5);
+    const [letters, stroke] = terMark(-0.42, 1.98, 0.48);
+    lay.flank("white", letters, 2.44); lay.flank("yellow", stroke, 2.44, 0.008);
+    lay.flank("white", word("ALSACE", 0.24, 2.01, 0.085, 0.045, 0.014, 0.013), 2.44);
+    // the region's plate
+    lay.flank("white", [rect(-0.21, 0.21, 1.93, 2.54)], 3.27);
+    lay.flank("terBlue", star(-0.02, 2.37, 0.15), 3.27, 0.009);
+    lay.flank("yellow", [[[0.06, 2.41], [0.18, 2.47], [0.09, 2.36]]], 3.27, 0.009);
+    lay.flank("print", [rect(-0.13, 0.14, 2.1, 2.135), rect(-0.15, 0.16, 1.985, 2.04)], 3.27, 0.009);
+    // the number on the blue corners
+    const u = 1.015;
+    for (const k of [-1, 1]) lay.front("white", word("908", k * u, 1.52, 0.125, 0.058, 0.016, 0.017, 0.1));
+  },
+};
+const ALSACE_CAR: CarPaint = {
+  fields: LOW_STRIPES.filter((q) => q[1] > JOIN).map((q) => ({ mat: q[0], d: [q[1], q[2]] as Pt, y: [0.93, BAND[0]] as Pt })),
+  slope: HIGH_STRIPES.filter((q) => q[1] > JOIN).map((q) => ({ mat: q[0], d: [q[1], q[2]] as Pt })),
+  crownBox: false,
+  marks: (m: MeshBuilder, sb: SliceBody, X: (d: number) => number, s: number) => {
+    // the wordmark high on the low floor's glazing
+    const t: Pt[] = [];
+    for (const p of terMark(-0.45, 2.45, 0.7)[0]) for (let k = 1; k + 1 < p.length; k++) for (const q of [p[0]!, p[k]!, p[k + 1]!]) t.push([L / 2 - s * q[0], q[1]]);
+    sideDecal(m, sb, X, s, "white", t, 0.015);
+  },
 };
 
-/** The TER scheme both carry: silver, the blue face and cap, the grey bumper and housings, the dark skirt. */
-const terBase = (title: string, number: string): ShinkansenLivery => ({
-  title, number,
-  palette: { ...COMMON },
-  bands: [[0, 0.55, "dark"], [0.55, 9, "silver"]],
-  front: [[0, HOUSING, "dark"], [HOUSING, 9, "blue"]],
-  roof: "roofG", skirt: "dark",
-  // the distant model's cab sides: the grey housing and the blue over it (the panel and the wedge too small to show)
-  lodSideFields: { end: [{ d: [0, JOIN], bands: [[0, HOUSING, "dark"], [HOUSING, 9, "blue"]] }, { d: [TIP - JOIN, TIP], bands: [[0, HOUSING, "dark"], [HOUSING, 9, "blue"]] }] },
-  // the "ter" wordmark on each cab side's silver under the panel (body d ahead of the join: on the cab face's side)
-  endLettering: [{ text: "ter", d: b(2.2), y: 1.2, h: 0.3, mat: "terBlue", letterStroke: 0.17 }, { text: "ter", d: L - b(2.2), y: 1.2, h: 0.3, mat: "terBlue", letterStroke: 0.17 }],
+// ---------------------------------------------------------------------------
+// colours
+
+const pane = (color: string): MaterialSpec => ({ color, metallic: 0.3, roughness: 0.1, glass: true });
+const COMMON: Record<string, MaterialSpec> = {
+  silver: c("#b9bec1", 0.3), sill: c("#a4a9ac", 0.32), fairing: c("#b3b8bb", 0.28), cowl: c("#c6cacc", 0.28), louvre: c("#b0b5b8", 0.35), blue: c("#2545b0", 0.28), housing: c("#777b7e", 0.4), housingSlat: c("#8b8f91", 0.4), ploughGrey: c("#808487", 0.45),
+  panel: c("#3a3f44", 0.18), bandDark: c("#32373c", 0.2), maskBlack: c("#1f2327", 0.2), strip: c("#5c6165", 0.35), hatchDark: c("#1c2d6c", 0.3), paneEdge: c("#969b9e", 0.35), hatchEdge: c("#a5aaac", 0.4), blind: c("#8c9aa0", 0.4),
+  glass: pane("#22282d"), cabGlass: pane("#22282d"), screenGlass: pane("#2c363d"), lampPanel: pane("#33383d"), domeGlass: pane("#a9b4bb"), display: pane("#1b1d1f"),
+  lampField: c("#9fa4a6", 0.35), lampRing: c("#5a6064", 0.35), lampHead: { color: "#f7f4e8", roughness: 0.2, lamp: { role: "head" } }, lampRed: { color: "#a4504a", roughness: 0.3, lamp: { role: "tail" } },
+  white: c("#f2f3f3", 0.4), print: c("#33383c", 0.5), terBlue: c("#2440a6", 0.4), sncfRed: c("#c4184a", 0.4), yellow: c("#e2c52f", 0.4),
+  seamDark: c("#2a2d30", 0.7), slotGrey: c("#54595d", 0.7), grille: c("#1e2022", 0.75), recessDark: c("#121315", 0.9), rim: c("#606467", 0.5), cheek: c("#8d9193", 0.5), stepLight: c("#c9cccd", 0.4), wiper: c("#0e0f11", 0.6),
+  couplerSteel: c("#4c4d4a", 0.6), couplerDark: c("#1e2022", 0.75), couplerPale: c("#8f9395", 0.45), contactBox: c("#7d7266", 0.6), plateYellow: c("#e3b51f", 0.5), hose: c("#17181a", 0.8),
+  roofG: c("#c4c8ca", 0.5), roofCase: c("#aeb3b5", 0.5), roofRib: c("#b7bbbd", 0.5), roofBrown: c("#5b4d42", 0.7), exhaustPipe: c("#6a5140", 0.65), roofPipe: c("#6f7274", 0.5),
+  under: c("#232528", 0.85), caseDark: c("#33373a", 0.75), caseGrey: c("#4d5255", 0.7), damper: c("#777a78", 0.5),
+  bogieFrame: c("#4b4640", 0.75), bogieLight: c("#615b53", 0.7), rubberSpring: c("#1a1b1d", 0.9), spring: c("#6b6862", 0.6), tread: c("#4a4745", 0.6), wheelPlate: c("#4b4a47", 0.65), wheel: c("#3e3d3b", 0.65),
+};
+/** What the two schemes share in paint. */
+const livery = (title: string, number: string, own: Partial<ShinkansenLivery>, more: Record<string, MaterialSpec> = {}): ShinkansenLivery => ({
+  title, number, palette: { ...COMMON, ...more },
+  bands: [[0, BODY.Y, "sill"], [BODY.Y, 9, "silver"]],
+  roof: "roofG", skirt: "sill",
+  lodSides: [[0, 9, "silver"]],
+  ...own,
+});
+const TER = livery("TER", "X 73529", { doors: [[0, BODY.Y, "sill"], [BODY.Y, LOW_BAND[0], "silver"], [LOW_BAND[0], 9, "bandDark"]] });
+const ALSACE = livery("TER Alsace", "X 73908", { doors: [[0, BODY.Y, "doorBlue"], [BODY.Y, 9, "doorBlue"]] }, {
+  doorBlue: c("#263f86", 0.35), lightGreen: c("#a9cf96", 0.4), greyGreen: c("#a3aca2", 0.35), green: c("#4fae3c", 0.4), brown: c("#8f6b35", 0.45), beige: c("#c2bb8c", 0.4), olive: c("#8c8468", 0.4), magenta: c("#b81f4c", 0.4),
 });
 
-/**
- * TER Alsace (the X 73900's later paint, Offenburg and Haguenau photographs): the TER scheme with blue
- * door leaves and bands of colour standing up the sides at each end, below the windows and over them -
- * a light green field under the cab panel and a beige wedge over it, magenta, beige and brown stripes
- * at the seam, yellow and light green on the body, a thin green one further back. [mat, tip d from, to]
- * of the stripes over the fields (the fields themselves are the cab face's sweeps).
- */
-const ALSACE_LOW: ReadonlyArray<readonly [string, number, number]> = [
-  ["magenta", 2.1, 2.3], ["beige", 2.3, 2.89], ["brown", 2.89, 3.08], ["beige", 3.08, 3.43], ["brown", 3.43, 3.64], ["yellow", 3.64, 4.0], ["lightGreen", 4.11, 4.67], ["green", 5.55, 5.66],
-];
-const ALSACE_HIGH: ReadonlyArray<readonly [string, number, number]> = [
-  ["brown", 2.45, 2.55], ["yellow", 2.55, 3.13], ["lightGreen", 3.13, 3.8], ["green", 4.55, 4.68],
-];
-/** The cab side's lower zone (over the housing, under the panel), the body's under the windows, and the upper zone over both (the wedge on the cab). */
-const LOW_CAB: readonly [number, number] = [HOUSING, PANEL[0]];
-const LOW_BODY: readonly [number, number] = [1.07, 1.62];
-const HIGH_ZONE: readonly [number, number] = [2.62, WEDGE];
-/** The blue sweep's edge over the wedge: its height at tip d (from the panel's head at 1.47 m to the seam at 3.24 m). */
-const wedgeTop = (d: number): number => Math.min(WEDGE, PANEL[1] + ((d - 1.47) / (JOIN - 1.47)) * (WEDGE - PANEL[1]));
-function alsace(title: string, number: string): ShinkansenLivery {
-  const base = terBase(title, number);
-  // the fields on the cab sides: the face's sweeps (both ends, each face its own)
-  // (along the blue sweep's edge and back to the seam, the stripes laid over them: no new edges on the face)
-  const field = (mat: string, y0: number, y1: number) => ({ mat, front: [[y0, BLUE_EDGE.f(y0)], [y1, BLUE_EDGE.f(y1)]] as Pt[], back: [[y0, JOIN + 0.1], [y1, JOIN + 0.1]] as Pt[], top: y1 });
-  // the stripes: decals on the cab sides and the body (body d), at both ends; split at the seam, the cab's lower zone over the housing, the wedge's under the blue
-  const fields: Array<{ mat: string; pts: Pt[] }> = [];
-  const quad = (mat: string, p: number, q: number, y0: number, y1a: number, y1b: number) => {
-    for (const e of [1, -1]) {
-      const [d0, d1] = e > 0 ? [b(p), b(q)] : [L - b(q), L - b(p)];
-      const [ya, yb] = e > 0 ? [y1a, y1b] : [y1b, y1a];
-      fields.push({ mat, pts: [[d0, y0], [d1, y0], [d1, yb], [d0, ya]] });
-    }
-  };
-  for (const [mat, p, q] of ALSACE_LOW) {
-    if (p < JOIN - 0.03) quad(mat, p, Math.min(q, JOIN - 0.03), LOW_CAB[0], LOW_CAB[1], LOW_CAB[1]);
-    if (q > JOIN + 0.1) quad(mat, Math.max(p, JOIN + 0.1), q, LOW_BODY[0], LOW_BODY[1], LOW_BODY[1]);
-  }
-  for (const [mat, p, q] of ALSACE_HIGH) {
-    if (p < JOIN) quad(mat, p, Math.min(q, JOIN), HIGH_ZONE[0], wedgeTop(p), wedgeTop(Math.min(q, JOIN)));
-    if (q > JOIN + 0.1) quad(mat, Math.max(p, JOIN + 0.1), q, HIGH_ZONE[0], HIGH_ZONE[1], HIGH_ZONE[1]);
-  }
-  return {
-    ...base,
-    palette: {
-      ...base.palette, lightGreen: c("#b8d48c", 0.4), green: c("#4fae4a", 0.4), yellow: c("#efc22e", 0.4), brown: c("#9b6b3c", 0.45),
-      beige: c("#d9c99c", 0.4), magenta: c("#d2246c", 0.4),
-    },
-    doors: [[0, 9, "blue"]],
-    // the "ter" wordmark in white on the cab panel, the stripes' field under it
-    endLettering: [{ text: "ter", d: b(2.25), y: 2.0, h: 0.22, mat: "faceNo", letterStroke: 0.17 }, { text: "ter", d: L - b(2.25), y: 2.0, h: 0.22, mat: "faceNo", letterStroke: 0.17 }],
-    endSweeps: [field("lightGreen", HOUSING, PANEL[0]), field("beige", PANEL[1], WEDGE)],
-    sideFields: { end: fields },
-  };
-}
+// ---------------------------------------------------------------------------
+// the series
 
-export const X73500: ShinkansenSeries = {
-  endLength: TIP + 2 * REACH, midLength: TIP + 2 * REACH, W, Y: HIGH.Y, S, C, lean: 0.97, B: HIGH.B, A: HIGH.A,
-  nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: X73500_FACE,
-  railcarUnderside: { Y: underside("Y"), A: underside("A"), B: underside("B") },
-  // the end windows over the raised floor, the taller ones over the low floor; the single-leaf doors' big window
-  windows: [END_WIN_Y, MID_WIN_Y], windowW: 1.4, pitch: 1.6, door: [0.4, 2.72, 1.05, 2.38], doorW: 1.3, doorGlassW: 1.0,
-  layout: {
-    end: { doors: DOORS, windows: END_WINDOWS, rows: [END_WINDOWS, MID_WINDOWS] },
-    middle: { doors: [], windows: [] },
-  },
-  sidePanels: { end: panels() },
-  couplerY: 0.85,
-  // B'B' (2'B' in service: one powered axle a bogie), bogie centres 17.5 m, 2.1 m wheelbase, 840 mm wheels
-  bogieCentres: 17.5, wheelR: 0.42, wheelbase: 2.1, traction: "diesel", single: true, exhaustInFittings: true,
-  fittings: (m, sb, X) => x73500Fittings(m, sb, X),
-  // the distant model: the engine housings under the cabs, the low floor's body between the bogies, the air conditioning
-  lodRoof: { d: [10.5, 17.4], hw: 0.78, y: [C - 0.08, C + 0.14], mat: "roofBox" },
-  lodEndPatches: [
-    { d: [0.35, JOIN + 0.1], hw: 1.25, y: [0.2, 0.92], mat: "dark" },
-    { d: [JOIN + 4.15, TIP - JOIN - 4.15], hw: 1.4, y: [0.35, 0.92], mat: "silver" },
-    { d: [TIP - JOIN - 0.1, TIP - 0.35], hw: 1.25, y: [0.2, 0.92], mat: "dark" },
-  ],
-  liveries: { ter: terBase("TER", "X 73595"), alsace: alsace("TER Alsace", "X 73908") },
-  weight: { end: 50, middle: 50 }, power: 514, maxspeed: 140,
+/** The kit's cab face left open: it draws the cab as its fitting. The distant model keeps a face of its own. */
+const faceOf = (paint: NosePaint): SeriesCabFace => ({
+  dJoin: JOIN, dSide: JOIN, first: 8.81, reach: REACH, roofFrom: 9, cols: [1, 1, 1, 1],
+  profile: [[0.5, JOIN], [3.3, JOIN]], corner: [[0.5, 0.5], [3.3, 0.5]], rows: [0.5, 3.3],
+  bands: () => [[0, 9, NOSE_HOLE]],
+  panes: [], lodGlass: { hw: 0.84, y: [2.2, 3.38] },
+  fittings: (m, n) => drawX73500Nose(m, (d) => n.s.e * (n.s.xTip - d), paint),
+  lodBands: [[0, 9, "blue"]],
+  lod: { profile: [[0.5, 0.1], [2.2, 0.57], [3.39, 1.93], [3.73, 3.4]], corner: [[0.5, 0.4], [2.2, 0.42], [3.73, 0.4]], cornerDepth: [[0.5, 0.6], [2.2, 0.7], [3.73, 0.1]], rows: [0.5, 2.2, 3.39, 3.73] },
+});
+const seriesOf = (scheme: Scheme): ShinkansenSeries => {
+  const nose = scheme === "ter" ? TER_NOSE : ALSACE_NOSE, car = scheme === "ter" ? TER_CAR : ALSACE_CAR, over = BODY.over;
+  return {
+    endLength: TIP + 2 * REACH, midLength: TIP + 2 * REACH, W: BODY.W, Y: BODY.Y, S: BODY.S, C: BODY.C, lean: BODY.lean, B: over[1], A: over[0], arc: 2,
+    tiltSection: { wa: 0.95, wl: 0.86, foldLower: true, roof: ROOF.slice(0, -1) },
+    nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: faceOf(nose),
+    railcarUnderside: { Y: [[0, BODY.Y], [L, BODY.Y]], A: undersideTable(0), B: undersideTable(1) },
+    windows: [BAND, LOW_BAND], windowW: 1.6, pitch: 1.6, windowFrameMat: "bandDark",
+    door: [DOOR.y[0], DOOR.y[1], DOOR.glass[0], DOOR.glass[1]], doorW: DOOR.d[1] - DOOR.d[0], doorGlassW: scheme === "ter" ? 1.36 : 0.86, noDoorStep: true,
+    layout: {
+      end: { doors: [[DOOR.d[0] - JOIN, DOOR.d[1] - JOIN, -1], [L - (DOOR.d[1] - JOIN), L - (DOOR.d[0] - JOIN), 1]], windows: [], rows: [spans(HIGH_ALL), spans(LOW_PANES)] },
+      middle: { doors: [], windows: [] },
+    },
+    couplerY: 0.85, ownCabCoupler: true, ownNumbers: true,
+    // B'2' + 2'B' in service: one powered axle a bogie, under the engines' ends
+    bogieCentres: 17.5, wheelR: 0.42, wheelbase: 2.1, drawBogie: (m, xc) => motorBogieOf(m, xc, 2.1), traction: "diesel", single: true, exhaustInFittings: true, wholeSkirt: true,
+    reshape: plainStations,
+    fittings: (m, sb, X) => carFittings(m, sb, X, car),
+    // the distant model: the low floor's body between the bogies
+    lodEndPatches: [{ d: [6.92, TIP - 6.92], hw: 1.3, y: [0.38, BODY.over[1]], mat: "sill" }],
+    liveries: { ter: TER, alsace: ALSACE },
+    weight: { end: 50, middle: 50 }, power: 514, maxspeed: 140,
+  };
 };
+export const X73500: ShinkansenSeries = seriesOf("ter");
+const STRIPED: ShinkansenSeries = seriesOf("alsace");
+const built = (v?: ParamValues): ShinkansenSeries => (v?.livery === "alsace" ? STRIPED : X73500);
 
 export const X73500_PARAMS = seriesParams(X73500);
-export function sncfX73500(v?: ParamValues): MeshBuilder { return buildSeries(X73500, X73500_PARAMS, v); }
-export function sncfX73500Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(X73500, X73500_PARAMS, v); }
+export function sncfX73500(v?: ParamValues): MeshBuilder { return buildSeries(built(v), X73500_PARAMS, v); }
+/** The distant model: a plain section and a straight face, so that its triangles go to the blue round the windscreen and the low floor. */
+const farOf = (s: ShinkansenSeries): ShinkansenSeries => ({ ...s, lean: 1, tiltSection: { wa: 1, wl: 1, roof: [[1.0, 3.7]] } });
+export function sncfX73500Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(farOf(built(v)), X73500_PARAMS, v); }
