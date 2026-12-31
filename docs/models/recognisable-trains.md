@@ -849,3 +849,15 @@ Held by `test/face-tra-emu800.test.ts`; listed in [tra-emu800.md](tra-emu800.md#
   door, below the light band; the green round S and "Bahn Rhein-Main"; a yellow line and a 1 behind the cab.
 - **Roof**: red flanks, a flat grey top; one louvred air-conditioning unit a car; one pantograph by the middle joint.
 - **Running gear**: Jacobs bogies on 2.7 m with two long dampers meeting at a bracket in the middle.
+
+## CSD T 499.0 Kyklop (`csd-t499`)
+
+`csdT499.ts` (paint, far level), `csdT499Body.ts`, `csdT499Under.ts`; measured through the solved cameras of four
+photographs ([SOURCES.md](../../assets/csd-t499/SOURCES.md)).
+
+- **Face**: two upright halves in a blunt vee under a smooth arched roof with a thin dark edge; panes 0.77 m deep, 0.2 m
+  over the one big headlight; lamp pairs in the blue band; oblong white-edged buffer heads; a plough cut up at its sides.
+- **Sides**: yellow running back from each cab to a point; two doors of open louvres behind the -X cab, three closed
+  shutters behind the +X cab; pressed ribs along the blue; a tall door window beside a large cab window, the round plate.
+- **Roof**: sloped flanks with four scoops (-X), dark grilles and finned covers; low hips down to the cab roofs.
+- **Below**: grey plate bogies with a white lower edge; an eight-sided tank, a domed air drum and a second box.

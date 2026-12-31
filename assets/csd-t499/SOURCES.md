@@ -1,7 +1,7 @@
 # CSD T 499.0 / CD 759 source references
 
 **Covers** - provenance of the T 499.0 "Kyklop": native files, photographs, dimensions, coordinate conversion and reconstruction choices.
-**Code** - `generator/csdT499.ts`, `generator/dieselParts.ts`, `generator/dieselComparison.ts`, `native/landmarks.json`.
+**Code** - `generator/csdT499.ts`, `generator/csdT499Body.ts`, `generator/csdT499Under.ts`, `generator/dieselParts.ts`, `generator/dieselComparison.ts`, `native/landmarks.json`.
 **See also** - [comparison](COMPARISON.md), [photographs](PHOTOS.md), [the models' reference](../../docs/models/diesel-locos.md).
 
 ## Original evidence
@@ -43,5 +43,32 @@ T 499.0002 (photographed in this livery); CD 759 002-9 from 1988.
 ## Deviations
 
 - Standard 1.75 m buffer spacing (the BMP agrees within a pixel).
-- The yellow louvred bays' leaning edges are painted on the flat side.
-- Not modelled: the side's red emblem disc and data panels.
+- The photographs win over the native drawing: windscreen panes 0.77 m deep, not 0.7;
+  belt at 2.12 m, not 2.0; the end windows of the machine room up to 0.65 m further
+  out; fuel tank, air drum and a second box in place of one tank. The landmarks carry
+  these as `photoBox`.
+- Livery and gear as restored in 2015: grey bogies edged in white, a red star.
+- Guessed: the fans on the +X roof (no photograph from above; the native roof bitmap
+  only), the two exhausts' openings, the bogies' inner parts.
+
+## Measured on photographs
+
+The cameras of P1, P2, P3 and `photo-t499-0002-three-quarter.jpg` (P4) were solved
+together (28 shared points; residuals 2.5 to 4.9 px, about 2 to 4 cm) with the
+published length, pivots and wheelbase as the scale. The heights and lengths in
+`csdT499Body.ts` and `csdT499Under.ts` are read through them.
+
+## Photographs
+
+From Wikimedia Commons, 1280 px thumbnails; two more are in [PHOTOS.md](PHOTOS.md).
+
+| File | Title | Page | Author | Licence | Use |
+| --- | --- | --- | --- | --- | --- |
+| `photo-locomotive-t-499.jpg` | Locomotive T 499.jpg | https://commons.wikimedia.org/wiki/File:Locomotive_T_499.jpg | Rainerhaufe at German Wikipedia | CC BY-SA 3.0 | measured (P1): face, -X end bay, tanks, plough |
+| `photo-t-499-0002-kyklop.jpg` | T 499 0002 Kyklop.jpg | https://commons.wikimedia.org/wiki/File:T_499_0002_Kyklop.jpg | Plutowiki | CC0 | measured (P2): +X end, right side, running gear |
+| `photo-t-499-0002.jpg` | T 499 0002.jpg | https://commons.wikimedia.org/wiki/File:T_499_0002.jpg | Plutowiki | CC0 | measured (P3): left side, roof line, low grilles |
+| `photo-czech-raildays-2015-cd-759-kyklop-02.jpg` | Czech Raildays 2015, ČD 759 Kyklop (02).jpg | https://commons.wikimedia.org/wiki/File:Czech_Raildays_2015,_%C4%8CD_759_Kyklop_(02).jpg | Miďonek | CC BY-SA 3.0 | +X face and buffer beam |
+| `photo-muzeum-cd-luzna-u-rakovnika-panoramio-8.jpg` | Muzeum ČD Lužná u Rakovníka - panoramio (8).jpg | https://commons.wikimedia.org/wiki/File:Muzeum_%C4%8CD_Lu%C5%BEn%C3%A1_u_Rakovn%C3%ADka_-_panoramio_(8).jpg | Jiří Bernard | CC BY-SA 3.0 | -X end, roof scoops, bogie |
+| `photo-muzeum-cd-luzna-u-rakovnika-panoramio-124.jpg` | Muzeum ČD Lužná u Rakovníka - panoramio (124).jpg | https://commons.wikimedia.org/wiki/File:Muzeum_%C4%8CD_Lu%C5%BEn%C3%A1_u_Rakovn%C3%ADka_-_panoramio_(124).jpg | Jiří Bernard | CC BY-SA 3.0 | left side nearly square-on: paint, louvres, roof |
+| `photo-czech-raildays-2015-cd-759-kyklop-05.jpg` | Czech Raildays 2015, ČD 759 Kyklop (05).jpg | https://commons.wikimedia.org/wiki/File:Czech_Raildays_2015,_%C4%8CD_759_Kyklop_(05).jpg | Miďonek | CC BY-SA 3.0 | -X face nearly head-on |
+| `photo-czech-raildays-2015-cd-759-kyklop-07.jpg` | Czech Raildays 2015, ČD 759 Kyklop (07).jpg | https://commons.wikimedia.org/wiki/File:Czech_Raildays_2015,_%C4%8CD_759_Kyklop_(07).jpg | Miďonek | CC BY-SA 3.0 | -X face, windscreen and lamps |

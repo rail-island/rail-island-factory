@@ -15,7 +15,14 @@
         "front-cab/face/windscreen/left-pane"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Photo: the panes are 0.77 m deep, not 0.7, and end 0.2 m over the headlight.",
+      "photoBox": [
+        1.6,
+        14.2,
+        14.2,
+        21.9
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "B01",
@@ -30,7 +37,14 @@
         "rear-cab/face/windscreen/left-pane"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Photo: the panes are 0.77 m deep, not 0.7, and end 0.2 m over the headlight.",
+      "photoBox": [
+        1.6,
+        14.2,
+        14.2,
+        21.9
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "F02",
@@ -45,7 +59,14 @@
         "front-cab/face/windscreen/right-pane"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Photo: the panes are 0.77 m deep, not 0.7, and end 0.2 m over the headlight.",
+      "photoBox": [
+        15.8,
+        14.2,
+        28.4,
+        21.9
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "B02",
@@ -60,7 +81,14 @@
         "rear-cab/face/windscreen/right-pane"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Photo: the panes are 0.77 m deep, not 0.7, and end 0.2 m over the headlight.",
+      "photoBox": [
+        15.8,
+        14.2,
+        28.4,
+        21.9
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "F03",
@@ -75,7 +103,14 @@
         "front-cab/face/headlight/rim"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The central 'Kyklop' headlight."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. The central 'Kyklop' headlight. Photo: the headlight sits 0.1 m higher.",
+      "photoBox": [
+        12.9,
+        24.2,
+        17.1,
+        28.2
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "B03",
@@ -90,7 +125,14 @@
         "rear-cab/face/headlight/rim"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The central 'Kyklop' headlight."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. The central 'Kyklop' headlight. Photo: the headlight sits 0.1 m higher.",
+      "photoBox": [
+        12.9,
+        24.2,
+        17.1,
+        28.2
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "F04",
@@ -105,7 +147,14 @@
         "front-cab/face/grab-bars/left"
       ],
       "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The grab bar under the left pane."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. The grab bar under the left pane. Photo: the grab bar runs 0.1 m higher.",
+      "photoBox": [
+        2,
+        24,
+        11,
+        24.4
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "B04",
@@ -120,7 +169,14 @@
         "rear-cab/face/grab-bars/left"
       ],
       "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The grab bar under the left pane."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. The grab bar under the left pane. Photo: the grab bar runs 0.1 m higher.",
+      "photoBox": [
+        2,
+        24,
+        11,
+        24.4
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "F05",
@@ -132,10 +188,17 @@
         35
       ],
       "nodes": [
-        "body/shell/front/band-1"
+        "body/shell/front/band-0"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Livery band 1.5 .. 2.0 m (navy)."
+      "uncertainty": "Livery band 1.5 .. 2.0 m (navy). Photo: the lower band lies 1.6 .. 2.12 m, on a frame 0.1 m higher.",
+      "photoBox": [
+        0,
+        28.8,
+        30,
+        34
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "B05",
@@ -147,10 +210,17 @@
         35
       ],
       "nodes": [
-        "body/shell/rear/band-1"
+        "body/shell/rear/band-0"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Livery band 1.5 .. 2.0 m (navy)."
+      "uncertainty": "Livery band 1.5 .. 2.0 m (navy). Photo: the lower band lies 1.6 .. 2.12 m, on a frame 0.1 m higher.",
+      "photoBox": [
+        0,
+        28.8,
+        30,
+        34
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "F06",
@@ -165,7 +235,14 @@
         "front-cab/face/lamps/tail-lamp"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Red lamp."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Red lamp. Photo: the lamps stand 0.12 m higher.",
+      "photoBox": [
+        2.2,
+        30.8,
+        4.6,
+        33.2
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "B06",
@@ -180,7 +257,14 @@
         "rear-cab/face/lamps/tail-lamp"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Red lamp."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Red lamp. Photo: the lamps stand 0.12 m higher.",
+      "photoBox": [
+        2.2,
+        30.8,
+        4.6,
+        33.2
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "F07",
@@ -195,7 +279,14 @@
         "front-cab/face/lamps/head-lamp"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. White lamp."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. White lamp. Photo: the lamps stand 0.12 m higher.",
+      "photoBox": [
+        4.9,
+        30.8,
+        7.3,
+        33.2
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "B07",
@@ -210,7 +301,14 @@
         "rear-cab/face/lamps/head-lamp"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. White lamp."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. White lamp. Photo: the lamps stand 0.12 m higher.",
+      "photoBox": [
+        4.9,
+        30.8,
+        7.3,
+        33.2
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "F08",
@@ -225,7 +323,14 @@
         "front-cab/face/number-plate"
       ],
       "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Photo: the plate hangs 0.1 m higher.",
+      "photoBox": [
+        11.3,
+        34.5,
+        18.7,
+        36.5
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "B08",
@@ -240,7 +345,14 @@
         "rear-cab/face/number-plate"
       ],
       "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Photo: the plate hangs 0.1 m higher.",
+      "photoBox": [
+        11.3,
+        34.5,
+        18.7,
+        36.5
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "F09",
@@ -285,7 +397,14 @@
         "front-cab/lower-end/plough"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Photo: the plough reaches from 0.18 m up under the end box.",
+      "photoBox": [
+        0,
+        42,
+        30,
+        48.2
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "B10",
@@ -300,7 +419,14 @@
         "rear-cab/lower-end/plough"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Photo: the plough reaches from 0.18 m up under the end box.",
+      "photoBox": [
+        0,
+        42,
+        30,
+        48.2
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "R01",
@@ -315,7 +441,14 @@
         "sides/right-side/left-cab/cab-window"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Photo: the pane is about 0.6 m deep and wider, not 0.5 m.",
+      "photoBox": [
+        6.3,
+        15.3,
+        12.5,
+        21.7
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "R02",
@@ -330,7 +463,14 @@
         "sides/right-side/left-cab/door/window"
       ],
       "tolerancePixels": 1.2,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The door's window."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. The door's window. Photo: the pane is about 0.6 m deep and wider, not 0.5 m.",
+      "photoBox": [
+        15.3,
+        15.6,
+        20,
+        21.1
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "R03",
@@ -342,10 +482,18 @@
         30
       ],
       "nodes": [
-        "sides/right-side/left-cab/yellow-bay/frame"
+        "sides/right-side/left-cab/yellow-bay/door",
+        "sides/right-side/left-cab/yellow-bay/door-2"
       ],
       "tolerancePixels": 1.2,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The louvred bay behind the cab."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. The louvred bay behind the cab. Photo: the louvres are 2.25 m long and end 0.3 m short of the belt.",
+      "photoBox": [
+        23.7,
+        15.8,
+        46.2,
+        27.3
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "R04",
@@ -360,7 +508,14 @@
         "sides/right-side/windows/window-1"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window. Photo: the four windows stand up to 0.65 m from their drawn places.",
+      "photoBox": [
+        53.9,
+        16.2,
+        59.5,
+        21
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "R05",
@@ -375,7 +530,14 @@
         "sides/right-side/windows/window-2"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window. Photo: the four windows stand up to 0.65 m from their drawn places.",
+      "photoBox": [
+        75.6,
+        16.2,
+        81.4,
+        21
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "R06",
@@ -390,7 +552,14 @@
         "sides/right-side/windows/window-3"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window. Photo: the four windows stand up to 0.65 m from their drawn places.",
+      "photoBox": [
+        86.8,
+        16.2,
+        92.5,
+        21
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "R07",
@@ -405,7 +574,14 @@
         "sides/right-side/windows/window-4"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window. Photo: the four windows stand up to 0.65 m from their drawn places.",
+      "photoBox": [
+        108.6,
+        16.2,
+        114.3,
+        21
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "R08",
@@ -417,13 +593,20 @@
         35
       ],
       "nodes": [
-        "body/shell/side-right/band-1",
-        "body/shell/cab-right/band-1",
-        "body/shell/front/band-1",
-        "body/shell/rear/band-1"
+        "body/shell/side-right/band-0",
+        "body/shell/cab-right/band-0",
+        "body/shell/front/band-0",
+        "body/shell/rear/band-0"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Livery band 1.5 .. 2.0 m (navy)."
+      "uncertainty": "Livery band 1.5 .. 2.0 m (navy). Photo: the band lies 1.6 .. 2.12 m and the face stands forward at the belt.",
+      "photoBox": [
+        2.2,
+        28.8,
+        172.8,
+        34
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     },
     {
       "id": "R09",
@@ -435,10 +618,19 @@
         47
       ],
       "nodes": [
-        "underframe/fuel-tank"
+        "underframe/fuel-tank",
+        "underframe/air-drum",
+        "underframe/equipment-box"
       ],
       "tolerancePixels": 1.3,
-      "uncertainty": "XML 'box' clip 6.3 .. 11.2, 0.3 .. 1.0 m."
+      "uncertainty": "XML 'box' clip 6.3 .. 11.2, 0.3 .. 1.0 m. Photo: a tank, an air drum and a box, 5.3 m together.",
+      "photoBox": [
+        61.5,
+        40.3,
+        114.7,
+        47.6
+      ],
+      "photoNote": "measured with the solved cameras of four photographs of T 499.0002 (SOURCES.md)"
     }
   ]
 }
