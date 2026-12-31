@@ -372,6 +372,8 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-shinkansen-n700s": [
     { title: "Wikipedia: N700S Series Shinkansen", url: "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen" },
+    { title: "Wikimedia Commons: N700S 8000 (Kamome) at Shin-Omura", url: "https://commons.wikimedia.org/wiki/File:N700S8000%E7%95%AA%E5%8F%B0_%E8%A5%BF%E4%B9%9D%E5%B7%9E%E6%96%B0%E5%B9%B9%E7%B7%9A@%E6%96%B0%E5%A4%A7%E6%9D%91.jpg" },
+    { title: "Wikimedia Commons: JR-WEST N700S H2 Hakata Station.jpg", url: "https://commons.wikimedia.org/wiki/File:JR-WEST_N700S_H2_Hakata_Station.jpg" },
   ],
   "proc-vehicle-siemens-alc42": [
     { title: "Wikipedia: Siemens Charger", url: "https://en.wikipedia.org/wiki/Siemens_Charger" },

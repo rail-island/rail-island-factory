@@ -26,6 +26,7 @@ import { METRO_CATALOG } from "./metro.ts";
 import { articulate } from "./tramKit.ts";
 import { E5, E5_DISTANT, e5Of } from "./shinkansenE5.ts";
 import { E6, E6_DISTANT, e6Of } from "./shinkansenE6.ts";
+import { N700S, n700sDistantOf, n700sOf } from "./shinkansenN700s.ts";
 import { S700, s700DistantOf, s700Of } from "./shinkansen700.ts";
 import { LOD_GLASS, lodBlock, type LodBand, type LodPart, type LodSections } from "./lodKit.ts";
 import { bogieParts, fitUnit, roofPart, turnBody, type UnitBody } from "./lodUnits.ts";
@@ -1256,177 +1257,6 @@ function gameOf(s: ShinkansenSeries, params: readonly ParamSpec[]): GameProperti
 const c = (hex: string, r = 0.4) => paint(hex, r);
 const nose = (len: number, tip: number, power: number, C: Pt[], S: Pt[], Y: Pt[], A: Pt[], B: Pt[]): NoseShape => ({ len, tip, power, C, S, Y, A, B });
 
-// N700S (assets/shinkansen-n700s/SOURCES.md): the "dual supreme wing" nose as a cab face whose depth
-// is reshaped across it (`n7Reshape`): a broad, rounded snout; above it the wing body, whose two
-// crests run from the headlights back and up to the body's shoulder with a shallow valley between
-// them; and the canopy, a narrow spine rising out of the valley ahead of the windscreen and widening
-// into the cab's bubble, which merges into the roof at the join. Heights above the rail, d behind
-// the tip, lat from the centre line; the side photograph at about 125 px/m on the body's side.
-
-/** Where the nose meets the body's section (the canopy reaches the roof), and the side's half width. */
-const N7_JOIN = 9.0;
-const N7_HW = 1.62;
-type N7Tab = readonly Pt[];
-const n7 = (t: N7Tab, x: number) => edgeAt(t, x);
-/** The snout's centre line [y, d]: the chin curving under, the tip at 1.0 m, the top rounding back to the upper nose. */
-const N7_SNOUT: N7Tab = [[0.3, 2.6], [0.36, 1.8], [0.44, 1.25], [0.52, 0.9], [0.6, 0.62], [0.7, 0.38], [0.78, 0.22], [0.86, 0.1], [0.94, 0.03], [1.02, 0], [1.1, 0.01], [1.18, 0.06], [1.26, 0.14], [1.34, 0.25], [1.42, 0.4], [1.5, 0.58], [1.58, 0.8], [1.66, 1.0], [2.0, 1.4], [3.6, 2.0]];
-/** The snout's plan: its corner radius and the corner's depth back along the car by height (a broad, deep U). */
-const N7_CORNER: N7Tab = [[0.3, 1.25], [0.5, 1.2], [0.9, 1.1], [1.3, 1.05], [1.6, 1.1], [3.6, 1.1]];
-const N7_DEPTH: N7Tab = [[0.3, 1.5], [0.5, 1.6], [0.9, 2.1], [1.3, 2.4], [1.6, 2.6], [1.9, 1.5], [2.2, 0.6], [3.6, 0.3]];
-/** The wing body by d: the valley's height on the centre line, the crests' height and lat, the side's top at the body's half width. */
-const N7_H0: N7Tab = [[0.6, 1.52], [1.0, 1.58], [2.0, 1.68], [3.0, 1.75], [4.0, 1.85], [5.0, 1.95], [6.0, 2.08], [7.0, 2.25], [8.0, 2.55], [9.0, 2.95]];
-const N7_HC: N7Tab = [[0.6, 1.56], [1.0, 1.64], [2.0, 1.76], [3.0, 1.85], [4.0, 1.95], [5.0, 2.07], [6.0, 2.22], [7.0, 2.45], [8.0, 2.82], [9.0, 3.3]];
-const N7_LR: N7Tab = [[0.6, 1.1], [1.0, 1.18], [2.0, 1.28], [4.0, 1.36], [6.0, 1.42], [8.0, 1.48], [9.0, 1.5]];
-const N7_HS: N7Tab = [[0.6, 1.15], [1.0, 1.25], [2.0, 1.38], [3.0, 1.48], [4.0, 1.58], [5.0, 1.7], [6.0, 1.85], [7.0, 2.08], [8.0, 2.5], [9.0, 3.05]];
-/** The spine and canopy by d: the centre's height, the half width and how far its edge drops below the centre. */
-const N7_HB: N7Tab = [[0.8, 1.68], [1.5, 1.8], [2.5, 1.97], [3.3, 2.1], [3.7, 2.2], [3.95, 2.32], [4.35, 2.55], [4.7, 2.7], [5.1, 2.88], [5.5, 3.0], [6.1, 3.14], [7.0, 3.3], [8.0, 3.45], [9.0, 3.62]];
-const N7_WB: N7Tab = [[0.8, 0.32], [2.0, 0.42], [3.3, 0.55], [3.8, 0.72], [4.5, 0.82], [6.0, 0.86], [7.0, 0.97], [7.8, 1.2], [8.4, 1.45], [9.0, 1.7]];
-const N7_DROP: N7Tab = [[0.8, 0.16], [2.5, 0.18], [3.3, 0.25], [3.8, 0.55], [4.5, 0.9], [5.5, 1.1], [7.0, 1.1], [8.0, 0.8], [8.6, 0.62], [9.0, 0.5]];
-
-/** The nose's top surface height at (d, lat): the wing body or the canopy over it. */
-function n7Height(d: number, lat: number): number {
-  const [h0, hc, lr, hs] = [n7(N7_H0, d), n7(N7_HC, d), n7(N7_LR, d), n7(N7_HS, d)];
-  // the valley between the crests, then the crest rounding down to the side
-  const t = Math.min(1, Math.max(0, (lat - lr) / (N7_HW - lr)));
-  const wing = lat <= lr ? h0 + (hc - h0) * (lat / lr) ** 2 : hc - (hc - hs) * t * t;
-  // the canopy blended into the wing body (a smooth maximum, no crease the grid cannot follow)
-  const canopy = n7(N7_HB, d) - n7(N7_DROP, d) * (lat / n7(N7_WB, d)) ** 2.4;
-  const k = 0.07, h = Math.min(1, Math.max(0, 0.5 + (canopy - wing) / (2 * k)));
-  return wing + (canopy - wing) * h + k * h * (1 - h);
-}
-
-/** The first d at which the top surface reaches height y at lat (bisection; the surface rises toward the join). */
-function n7Top(lat: number, y: number): number {
-  if (n7Height(0, lat) >= y) return 0;
-  if (n7Height(N7_JOIN, lat) < y) return N7_JOIN;
-  let [a, b] = [0, N7_JOIN];
-  for (let i = 0; i < 18; i++) { const m = (a + b) / 2; if (n7Height(m, lat) >= y) b = m; else a = m; }
-  return (a + b) / 2;
-}
-
-/** The grid's rows (the paint's and the shape's heights). */
-const N7_ROWS = [0.3, 0.36, 0.44, 0.52, 0.6, 0.7, 0.78, 0.86, 0.9, 0.95, 1.0, 1.05, 1.12, 1.2, 1.28, 1.36, 1.42, 1.48, 1.54, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2.0, 2.06, 2.12, 2.18, 2.25, 2.32, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3.0, 3.1, 3.2, 3.3, 3.4, 3.48, 3.55, 3.6];
-/** The face's centre line, the snout's or the top's (the distant model's tip by height too). */
-const N7_PROFILE: Pt[] = N7_ROWS.map((y): Pt => [y, Math.round(Math.max(n7(N7_SNOUT, y), n7Top(0, y)) * 1e4) / 1e4]);
-/** The face's depth: behind both the snout's rounded front and the top surface. */
-/** n7Top by (lat, y): the face's grid and its paint query the same points many times; a pure function, so cached (same bytes). */
-const N7_TOP = new Map<number, Map<number, number>>();
-const n7TopCached = (lat: number, y: number): number => {
-  let row = N7_TOP.get(y);
-  if (!row) N7_TOP.set(y, (row = new Map()));
-  let v = row.get(lat);
-  if (v === undefined) { v = n7Top(lat, y); row.set(lat, v); }
-  return v;
-};
-const N7_SN = new Map<number, readonly [number, number]>();
-const n7SnoutAt = (y: number): readonly [number, number] => {
-  let v = N7_SN.get(y);
-  if (!v) N7_SN.set(y, (v = [n7(N7_SNOUT, y), n7(N7_PROFILE, y)]));
-  return v;
-};
-const n7Reshape = (lat: number, y: number, d: number): number => {
-  const [sn, pr] = n7SnoutAt(y);
-  return Math.max(sn + d - pr, n7TopCached(lat, y));
-};
-
-/** An almond headlight on viewer's side sd: [lat, y], the inner end low, the outer end high under the crest. */
-const n7Lamp = (sd: number, grow: number): Pt[] =>
-  ([[0.93, 1.43], [1.04, 1.385], [1.2, 1.4], [1.33, 1.48], [1.4, 1.6], [1.3, 1.635], [1.15, 1.585], [1.0, 1.515]] as Pt[]).map(([l, y]): Pt => {
-    const [cl, cy] = [1.16, 1.5];
-    return [sd * (cl - 0.08 + (l - cl) * (1 + grow)), cy + (y - cy) * (1 + grow * 1.6)];
-  });
-/** A rounded oval seen head-on, [lat, y]: half width hw, from y0 to y1, the top narrower by `taper`, the corners squarer for a larger exponent. */
-const n7Oval = (hw: number, y0: number, y1: number, taper: number, ex: number, n = 40): Pt[] => {
-  const [cy, hy] = [(y0 + y1) / 2, (y1 - y0) / 2];
-  return Array.from({ length: n }, (_, i): Pt => {
-    const a = (2 * Math.PI * i) / n, c = Math.cos(a), s = Math.sin(a);
-    const x = Math.sign(c) * Math.abs(c) ** (2 / ex), y = Math.sign(s) * Math.abs(s) ** (2 / ex);
-    return [Math.round(hw * x * (1 - taper * Math.max(0, y)) * 1e4) / 1e4, Math.round((cy + hy * y) * 1e4) / 1e4];
-  });
-};
-/**
- * The windscreen seen head-on (J30 at Nozomi, J22, Kyoto; the user's close-up of J30): a wide, low
- * opening in a grey frame on the canopy's front - its top nearly level under the canopy's crown, its
- * ends rounded - holding a wide centre pane (a little wider at its top, no centre pillar) and, behind
- * a grey pillar each side, a D-shaped side pane wrapping round the canopy's corner, its outer edge
- * leaning in toward the top. [lat, y]; the side panes for the viewer's side sd.
- */
-/** A symmetric outline from its right half (bottom centre round to top centre). */
-const n7Mirror = (half: Pt[]): Pt[] => [...half, ...half.slice(1, -1).reverse().map(([l, y]): Pt => [-l, y])];
-const N7_FRAME: Pt[] = n7Mirror([[0, 2.285], [0.5, 2.285], [0.7, 2.29], [0.77, 2.32], [0.795, 2.38], [0.79, 2.48], [0.76, 2.6], [0.71, 2.72], [0.64, 2.83], [0.57, 2.91], [0.48, 2.955], [0.3, 2.97], [0, 2.975]]);
-const N7_CENTRE: Pt[] = n7Mirror([[0, 2.335], [0.39, 2.335], [0.42, 2.35], [0.435, 2.4], [0.455, 2.85], [0.44, 2.9], [0.4, 2.92], [0, 2.925]]);
-const n7SidePane = (sd: number): Pt[] =>
-  ([[0.495, 2.345], [0.69, 2.34], [0.74, 2.37], [0.752, 2.45], [0.735, 2.56], [0.695, 2.67], [0.64, 2.77], [0.585, 2.85], [0.53, 2.89], [0.51, 2.88]] as Pt[]).map(([l, y]): Pt => [sd * l, y]);
-/** The single wiper parked up the centre pane from its pivot near the bottom, as short pieces (a decal follows the curved glass only at its corners). */
-const N7_WIPER: Array<[Pt, Pt]> = Array.from({ length: 6 }, (_, i): [Pt, Pt] => {
-  const at = (t: number): Pt => [0.06 - 0.36 * t, 2.37 + 0.36 * t];
-  return [at(i / 6), at((i + 1) / 6)];
-});
-/** The centre pane's lighter, blue-green glass (the photographs); the side panes, seen at a slant, are dark. */
-const N7_GLASS: MaterialSpec = { color: "#3d6b74", metallic: 0.4, roughness: 0.08, glass: true };
-
-const N700S_FACE: SeriesCabFace = {
-  dJoin: N7_JOIN, dSide: 6.0, first: N7_JOIN + 1.3, reach: 0, roofFrom: 9, wrap: true, cols: [10, 10, 1, 2], tolerance: 0.03,
-  profile: N7_PROFILE, corner: [...N7_CORNER], cornerDepth: [...N7_DEPTH], rows: N7_ROWS, reshape: n7Reshape,
-  // the lower snout in the skirt's colour (silver grey, JR Kyushu's red), white above
-  bands: (l) => [[0, 0.9, l.bands[0]![2]], [0.9, 9, "white"]],
-  // the windscreen: the grey frame, the centre pane (no centre pillar) and the two side panes, a single wiper
-  fields: [{ mat: "screenFrame", pts: N7_FRAME }, { mat: "n7Glass", pts: N7_CENTRE }, { mat: "cabGlass", pts: n7SidePane(1) }, { mat: "cabGlass", pts: n7SidePane(-1) }, { mat: "cabMask", pts: n7Lamp(1, 0.14) }, { mat: "cabMask", pts: n7Lamp(-1, 0.14) }, { mat: "cabGlass", pts: n7Lamp(1, 0) }, { mat: "cabGlass", pts: n7Lamp(-1, 0) }, { mat: "lampHead", pts: n7Lamp(1, -0.35) }, { mat: "lampHead", pts: n7Lamp(-1, -0.35) }],
-  // the windscreen is paint; the distant model's glass inside its outline
-  panes: [], lodGlass: { hw: 0.74, y: [2.33, 2.92] },
-  wipers: N7_WIPER,
-};
-
-/** A thin line of paint along a centre line (d, y; y ascending) as a sweep's front and back edges by height. */
-function n7Line(pts: ReadonlyArray<readonly [number, number]>, t: number): { front: Pt[]; back: Pt[] } {
-  const dAt = (y: number) => edgeAt(pts.map(([d, yy]): Pt => [yy, d]), y);
-  const [y0, y1] = [pts[0]![1], pts[pts.length - 1]![1]];
-  const ys = Array.from({ length: 13 }, (_, i) => y0 + ((y1 - y0) * i) / 12);
-  return { front: ys.map((y): Pt => [y, dAt(y - t / 2)]), back: ys.map((y): Pt => [y, dAt(y + t / 2)]) };
-}
-
-const N7_PALETTE = { white: c("#f3f3f0"), roofG: c("#e8e8e5", 0.6), cabMask: c("#1b1d20", 0.3), screenFrame: c("#9ca3aa", 0.35), n7Glass: N7_GLASS };
-
-export const N700S: ShinkansenSeries = {
-  endLength: 27.35, midLength: 25.0, W: N7_HW, Y: 1.45, S: 3.0, C: 3.6, lean: 0.96, B: 0.3, A: 0.9,
-  nose: nose(0.1, 1, 2, [[0, 3.6]], [[0, 3.3]], [[0, 1.3]], [[0, 1.1]], [[0, 1.0]]), windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: N700S_FACE,
-  // small windows with rounded ends, one a seat row (1.04 m); single-leaf plug doors, a narrow window high in the leaf
-  windows: [[2.09, 2.66]], windowW: 0.5, pitch: 1.04, door: [1.32, 3.25, 2.3, 2.9], doorW: 0.8, doorGlassW: 0.3,
-  layout: {
-    // the crew door just behind the canopy, the front passenger door, 13 seat rows, the rear door 0.75 m from the end
-    end: { doors: [[0.15, 0.75, -1], [1.15, 1.95, -1], [16.48, 17.28, 1]], windows: Array.from({ length: 13 }, (_, i): [number, number] => [2.85 + 1.04 * i, 3.35 + 1.04 * i]) },
-    // a door at each end, 20 seat rows between them
-    middle: { doors: [[0.35, 1.15, -1], [23.35, 24.15, 1]], windows: Array.from({ length: 20 }, (_, i): [number, number] => [2.12 + 1.04 * i, 2.62 + 1.04 * i]) },
-  },
-  // the leading bogie under the canopy's rear, 17.5 m ahead of the rear one; the skirts hang low: no underfloor box below them
-  endBogies: [6.1 - N7_JOIN, 23.6 - N7_JOIN], bogieCentres: 17.5, wheelR: 0.43, wheelbase: 2.5, fittings: () => {},
-  pantographCover: { len: 3.6, hw: 0.72, top: [2.5, 0.52], h: 0.42, mat: "white" },
-  liveries: {
-    jrCentral: {
-      title: "JR Central", palette: { ...N7_PALETTE, blue: c("#123c96"), skirtG: c("#ccd0d3", 0.35) },
-      // the wide blue line under the windows, the thin one under it
-      bands: [[0, 0.9, "skirtG"], [0.9, 1.62, "white"], [1.62, 1.7, "blue"], [1.7, 1.8, "white"], [1.8, 2.0, "blue"], [2.0, 9, "white"]], roof: "roofG", skirt: "skirtG", number: "783-1",
-      endSweeps: [
-        // the wide line's pointed front end just ahead of the crew door, and the blade ahead of it rising to the door
-        { mat: "blue", front: [[1.8, 9.0], [2.0, 8.45]], back: [[1.8, 9.0], [2.0, 9.0]] },
-        { mat: "blue", front: [[1.66, 5.45], [2.14, 8.1]], back: [[1.66, 5.45], [1.97, 9.1], [2.14, 8.1]] },
-      ],
-    },
-    jrKyushu: {
-      title: "JR Kyushu", palette: { ...N7_PALETTE, red: c("#c8102e", 0.45), kBlack: c("#141517", 0.35), screenFrame: c("#202226", 0.3) },
-      // Nishi Kyushu Shinkansen "Kamome": red below 0.9 m, a thin red line under the windows
-      bands: [[0, 0.9, "red"], [0.9, 1.7, "white"], [1.7, 1.74, "red"], [1.74, 9, "white"]], roof: "roofG", skirt: "red", number: "Y1",
-      endSweeps: [
-        // the thin line dipping along the nose's side ahead of the crew door
-        { mat: "red", ...n7Line([[5.4, 1.41], [6.3, 1.44], [7.2, 1.53], [8.0, 1.62], [8.7, 1.68], [9.0, 1.7]], 0.04) },
-      ],
-      // the black canopy round the windscreen, one oval seen head-on (its thin gold edging is left out)
-      faceFields: [{ mat: "kBlack", pts: n7Oval(0.9, 2.17, 3.5, 0.25, 2.8) }],
-    },
-  },
-  weight: { end: 44, middle: 42 }, power: 1220, maxspeed: 300,
-};
-
 /**
  * The 100 series (1985, JNR), measured on photo-100-x1-hamamatsu-19981020.jpg (set X1 near side-on; a
  * projective fit along the car from the tip, the rear body end and the vertical scale at six columns,
@@ -1593,8 +1423,8 @@ export const S100: ShinkansenSeries = {
 
 const P = { n700s: seriesParams(N700S), e5: seriesParams(E5), s500: seriesParams(S500), s700: seriesParams(S700), e6: seriesParams(E6), s100: seriesParams(S100), e4: seriesParams(E4) };
 
-export function shinkansenN700s(v?: ParamValues): MeshBuilder { return buildSeries(N700S, P.n700s, v); }
-export function shinkansenN700sLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(N700S, P.n700s, v); }
+export function shinkansenN700s(v?: ParamValues): MeshBuilder { return buildSeries(n700sOf(v), P.n700s, v); }
+export function shinkansenN700sLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(n700sDistantOf(v), P.n700s, v); }
 export function shinkansenE5(v?: ParamValues): MeshBuilder { return buildSeries(e5Of(v), P.e5, v); }
 export function shinkansenE5Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(E5_DISTANT, P.e5, v); }
 export function shinkansen500(v?: ParamValues): MeshBuilder { return buildSeries(S500, P.s500, v); }
@@ -1608,7 +1438,7 @@ export function shinkansen100Lod(v?: ParamValues): MeshBuilder { return buildSer
 export function shinkansenE4(v?: ParamValues): MeshBuilder { return buildSeries(E4, P.e4, v); }
 export function shinkansenE4Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(E4, P.e4, v); }
 
-export { E6 };
+export { E6, N700S };
 
 export const SHINKANSEN_SERIES: Record<string, ShinkansenSeries> = {
   "proc-vehicle-shinkansen-n700s": N700S, "proc-vehicle-shinkansen-e5": E5, "proc-vehicle-shinkansen-500": S500, "proc-vehicle-shinkansen-700": S700,

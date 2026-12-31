@@ -706,6 +706,19 @@ Held by `test/face-cr-blue-arrow.test.ts`; listed in [china-units-3.md](china-un
 - **Roof**: two dark walkways; on cars 4 and 9 a single-arm pantograph between tall shields, long covers before and behind.
 - **Differs**: 3.25 m wide, not 3.38 (the gauge); car 6's side is inferred from its published seat pitch.
 
+## Shinkansen N700S (`proc-vehicle-shinkansen-n700s`)
+
+`generator/shinkansenN700s.ts` and its `Shape`, `Nose` and `Car`; photographs in `assets/shinkansen-n700s/`; held by
+`test/face-shinkansen-n700s.test.ts`. Metres behind the tip (d) and over the rail (y).
+
+- **Front**: a ridge over each lamp, a hollow between it and the centre bonnet, a wide blunt tip; short pointed lamps with
+  two round headlamps; a windscreen of a centre pane and two D-shaped side panes, one wiper, the set's number in it.
+- **J30**: a blue blade on the flank ahead of the crew door, a wide band over a thin one, a grey skirt.
+- **Y4**: a gloss black canopy lettered in gold, a shield badge, a red skirt, a thin red line falling along the nose, the
+  emblem of three rings and a gull, the name in brush strokes ahead of car 1's windows.
+- **Side**: tall rounded windows, fifteen, thirteen, eleven or twenty a car; round-topped doors; covers low over the bogies.
+- **Roof**: a pale strip, a fin near the end car's rear, the pantograph on a sloped cover between two long shields.
+
 ## TRA TEMU1000 Taroko (`tra-temu1000`)
 
 Held by `test/face-tra-temu1000.test.ts`; listed in [tra-temu1000.md](tra-temu1000.md#the-nose).
