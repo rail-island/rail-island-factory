@@ -121,13 +121,13 @@ export function obb4020(v?: ParamValues): MeshBuilder { return buildSeries(serie
 export function obb4020Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(seriesOf(v), OBB4020_PARAMS, v); }
 
 /**
- * The game's figures: the motor car (the default unit) 62.4 t with all four motors, 1,200 kW, 0.7 m/s2;
+ * The game's figures: the motor car (the default unit) 62.4 t with all four motors, 1,200 kW;
  * the intermediate trailer 32 t and unpowered; the trains 95.4 t (motor car and driving trailer) and
  * 127.4 t (three cars) with the motor car's 1,200 kW (de.wikipedia).
  */
 export function obb4020Game(g: GameProperties): GameProperties {
   return {
-    ...g, weight: 62.4, power: 1200, accel: 0.7,
+    ...g, weight: 62.4, power: 1200, accel: null,
     variants: g.variants?.map((v) => (v.params.unit === "middleCar" ? { ...v, weight: 32, power: 0 } : v.params.unit === "train" ? { ...v, weight: v.params.cars === "2" ? 95.4 : 127.4, power: 1200 } : v)),
   };
 }

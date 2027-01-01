@@ -369,7 +369,7 @@ function mtrGame(): GameProperties {
     const cars = mtrDrlFormation(n);
     variants.push({ params: { ...(n === 4 ? {} : { cars: String(n) }), unit: "train", livery: "disneyland" }, weight: sum(cars, CAR_WEIGHT), power: sum(cars, CAR_POWER) });
   }
-  return { weight: CAR_WEIGHT.aCar, power: CAR_POWER.aCar, maxspeed: 80, accel: 1.0, variants };
+  return { weight: CAR_WEIGHT.aCar, power: CAR_POWER.aCar, maxspeed: 80, accel: null, variants };
 }
 
 export const MTR_M_TRAIN_DESIGNS: ProceduralDesign[] = [

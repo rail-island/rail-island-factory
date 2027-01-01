@@ -131,7 +131,7 @@ function gameOf(): GameProperties {
     params: { ...(n === 4 ? {} : { cars: String(n) }), unit: "train" },
     weight: MIDDLES[n]!.reduce((t, p) => t + WEIGHT[p.car], WEIGHT.ep + WEIGHT.ed), power: SET_POWER,
   });
-  return { weight: WEIGHT.ep, power: SET_POWER / 5, maxspeed: 120, accel: 0.39, variants };
+  return { weight: WEIGHT.ep, power: SET_POWER / 5, maxspeed: 120, accel: null, variants };
 }
 
 export const TRA_EMU100: ProceduralDesign[] = [

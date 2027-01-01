@@ -144,7 +144,7 @@ export function db474Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(s
 /** Only the end cars are motored: the middle car draws nothing, the unit 920 kW; the 474.3 weighs 106 t. */
 export function db474Game(g: GameProperties): GameProperties {
   return {
-    ...g, weight: 35, power: 460, accel: 1.0,
+    ...g, weight: 35, power: 460, accel: null,
     variants: [
       { params: { unit: "middleCar", system: "dual" }, weight: 36, power: 0 },
       { params: { unit: "middleCar" }, weight: 30, power: 0 },

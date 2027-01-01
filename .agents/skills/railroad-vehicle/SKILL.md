@@ -38,7 +38,7 @@ documentation in English.
   (`COACH_CATALOG`), the freight wagons `wagon` (`WAGON_CATALOG`). A wagon's
   load variants are one design with a `cargo` parameter (docs/models/wagons.md).
 - State the vehicle's **game properties** on the design: `game: { weight, power,
-  maxspeed, accel }` (tonnes, kW, km/h, m/s2; `null` where none, a coach's power
+  maxspeed, accel }` (tonnes, kW, km/h; `accel` always `null`, the game derives it; `null` where none, a coach's power
   0), plus `variants` for liveries or units whose figures differ. The build fails
   without them (docs/models/game-properties.md). Take real figures from the
   vehicle's sources, as the existing designs do.

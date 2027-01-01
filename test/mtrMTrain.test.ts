@@ -42,7 +42,7 @@ describe("the MTR M-Train", () => {
     expect(MTR_PARAMS[2]!.values.map((v) => v.value)).toEqual(MTR_CARS.map(String));
     expect(MTR_PARAMS[2]!.when).toEqual({ name: "unit", values: ["train"] });
     for (const p of MTR_PARAMS) for (const v of p.values) expect(v.title.length, v.title).toBeLessThanOrEqual(16);
-    expect(d!.game).toMatchObject({ weight: 37, power: 340, maxspeed: 80, accel: 1.0 });
+    expect(d!.game).toMatchObject({ weight: 37, power: 340, maxspeed: 80, accel: null });
     // the D trailer has no power; the 8-car train's six motor cars 2,040 kW
     expect(d!.game!.variants).toContainEqual({ params: { unit: "dCar" }, weight: 27, power: 0 });
     expect(d!.game!.variants).toContainEqual({ params: { cars: "8", unit: "train" }, weight: 2 * 37 + 3 * 37 + 36 + 2 * 27, power: 6 * 340 });
