@@ -13,6 +13,7 @@ const REDRAWN = [
   "cr-crh1e", "emd-f40ph", "br-class-390", "ns-v250", "db-e10", "dr-52", "shinkansen-e5", "obb-nightjet",
   "siemens-alc42",
   "sncf-x3800",
+  "sncf-bb67400",
   "cd-814",
   "cr-crh1a",
   "prr-gg1",
