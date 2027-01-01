@@ -32,8 +32,10 @@ const FAMILIES = [...DESIGNS.values()].filter((d) => KIT_FAMILY_MODULES.has(desi
 const COVERED = new Set([
   // the cab doors' ladders and steps over the outer wheels
   "proc-vehicle-sncf-cc6500", "proc-vehicle-sncf-bb22200", "proc-vehicle-sncf-bb27000", "proc-vehicle-sncf-bb67400", "proc-vehicle-sncf-cc72000",
-  "proc-vehicle-br-class-47", "proc-vehicle-cr-hxd1", "proc-vehicle-cr-hxd2", "proc-vehicle-ir-icf-coach", "proc-vehicle-ir-memu", "proc-vehicle-ns-plan-v",
+  "proc-vehicle-br-class-47", "proc-vehicle-cr-hxd1", "proc-vehicle-cr-hxd2", "proc-vehicle-ir-icf-coach", "proc-vehicle-ns-plan-v",
   "proc-vehicle-cr-ss4", "proc-vehicle-db-218",
+  // the ladders under its doorways: ahead of the leading axle and over both bogies (photo-ernakulam-quilon-memu-at-kottayam, 13029)
+  "proc-vehicle-ir-memu",
   // the ladders under its cab doors and the truss beside the wheels (photograph of 1099.011, Mariazell 2004)
   "proc-vehicle-obb-1099",
   // the walkway's ladder hangs from the side sill over the front bogie, between its second and third axle (photographs of 0096, 0433 and 0408)
@@ -42,6 +44,8 @@ const COVERED = new Set([
   "proc-vehicle-ns-mat54",
   // the steps under the door behind its cab hang over the leading bogie (photographs of 2140 and 2976)
   "proc-vehicle-ns-sgm",
+  // the treads under its cab doors and the boards under its wide doors hang over the bogies (photographs of 7526, 7515 and 7632)
+  "proc-vehicle-ns-ddz",
   // the white brackets of its yaw dampers hang over each bogie's inner half (InnoTrans 2024, Decin)
   "proc-vehicle-cd-comfortjet",
   // the A4's valance hangs over its coupled wheels as far as the cab, whose steps stand over the trailing truck
@@ -63,6 +67,8 @@ const COVERED = new Set([
   "proc-vehicle-cr-crh5g",
   // the CR450AF's enclosed bogies, the leading one under the nose's skirt
   "proc-vehicle-cr-cr450af",
+  // the Sggmrss's step at the articulation hangs off one unit, 0.2 m beside the Jacobs bogie's middle (photo-sggmrss-liben-2011-3)
+  "proc-vehicle-metrans-sggmrss",
 ]);
 
 /** The length (m) each default build spans over its buffers or couplers, where the design states one. */

@@ -1,256 +1,126 @@
-// DB class 472 / 473 (LHB, MBB, WMD, Siemens; 1974 - 1976 and 1982 - 1984): the three-car electric
-// unit of the Hamburg S-Bahn, fed at 1,200 V DC from a side-contact conductor rail, so no pantograph.
-// Drawn on the series kit (shinkansen.ts) with its own cab face (seriesCab.ts): a boxy welded
-// light-alloy body and an almost upright glass-fibre cab front with one big window, the driver's
-// desk behind it in the middle. The formation is end car 472 - middle car 473 - end car 472, every
-// car motored (Bo'Bo' + Bo'Bo' + Bo'Bo'); the end cars have four double plug doors a side, the shorter
-// middle car (once first class) three. No gangways between the cars.
+// DB class 472 / 473 (LHB, MBB, WMD, Siemens; 1974 - 1976 and 1982 - 1984): the three-car electric unit of the
+// Hamburg S-Bahn, fed at 1,200 V DC from a side-contact conductor rail, so no pantograph. Drawn on the series
+// kit (shinkansen.ts) with a cab face, doors, fittings and bogies of its own (db472Nose.ts, db472Car.ts). The
+// formation is end car 472 0xx - middle car 473 0xx - end car 472 5xx, every car motored (Bo'Bo' + Bo'Bo' +
+// Bo'Bo'); the end cars have four double doors a side, the shorter middle car three. No gangways.
 //
-// One design `proc-vehicle-db-472`: the end car (the default), the middle car, or the whole unit
-// (2 .. 3 cars); two liveries:
-// - `original`: ocean blue and beige as delivered (photo-db-baureihe-472-iii, 1975; photo-db-472-062,
-//   the restored 472 062 at Dammtor): beige body, ocean blue window band and a big ocean blue panel on
-//   the face holding the window, the destination blind, the two lamps and the DB emblem; the middle
-//   car's yellow first-class stripe under the roof.
-// - `red`: traffic red from the 1997 - 2005 redesign (photo-baureihe472-hbf, photo-2022-03-04-472-014):
-//   red body, a light grey face panel in a red frame, light grey doors, a white stripe and a grey band
-//   along the bottom, light grey roof.
+// One design `proc-vehicle-db-472`: the end car (the default), the middle car, or the whole unit (2 .. 3 cars);
+// two liveries, each after one photographed unit:
+// - `original`: the restored 472 062 at Dammtor: beige to the foot, the ocean blue face panel, the blue window
+//   band beginning behind the cab door, a thin blue line along the gutter, the middle car's orange first-class
+//   stripe over its windows, a dark grey roof.
+// - `red`: 472 028 / 528 at Hauptbahnhof: traffic red, the light grey face panel, light grey doors, a white
+//   band over the grey foot, a white line along the gutter.
 //
-// Published figures (assets/db-472/SOURCES.md): 65.82 m over the couplers for the unit, the middle
-// car 19.04 m (so 23.39 m an end car), 3,020 mm wide, 3,800 mm high, floor 1,120 mm, bogie centres
-// 16.19 m and wheelbase 2.5 m (end car), wheels 850 mm, 12 x 125 kW = 1,500 kW, 100 km/h, 114.4 t
-// empty, 196 seats (65 + 66 + 65). The face from photo-db-baureihe-472-iii head-on (about 135 px/m
-// across the 3.02 m body): the panel 2.5 m wide from 1.55 to 3.56 m, the window 1.7 m wide from 2.25
-// to 3.1 m, the lamps 1.07 m either side of the centre at 1.74 m, the coupler's recess 1.62 m wide.
+// Published figures (assets/db-472/SOURCES.md): 65.82 m over the couplers for the unit, the middle car 19.04 m
+// (so 23.39 m an end car), 3,020 mm wide, 3,800 mm high, bogie centres 16.19 m and wheelbase 2.5 m (end car),
+// wheels 850 mm, 12 x 125 kW = 1,500 kW, 100 km/h, 114.4 t empty, 196 seats (65 + 66 + 65).
 // See docs/models/db-472.md.
 
-import type { MeshBuilder } from "./meshBuilder.ts";
-import type { ProceduralDesign } from "./design.ts";
+import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
+import type { ParamValues, ProceduralDesign } from "./design.ts";
 import type { Pt } from "./sliceLoft.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams, type SeriesLayout, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
-import type { SeriesCabFace } from "./seriesCab.ts";
 import { c, NO_NOSE } from "./seriesHelpers.ts";
-import type { SliceBody } from "./sliceBody.ts";
-import { block } from "./vehicleParts.ts";
-import type { ParamValues } from "./design.ts";
+import { DB472_BODY, db472Face, DB472_ROOF, JOIN, ROOF_EDGE, WHITE } from "./db472Nose.ts";
+import { BAND_FROM, carFittings, db472Bogie, DB472_END_DOORS, DB472_MID_DOORS, DB472_WINDOWS, doorOf, DOOR_Y, END_BOGIES, END_WINDOWS, LEAF, LEAF_GLASS, MID_BOGIES, MID_WINDOWS } from "./db472Car.ts";
+
+export { DB472_END_DOORS, DB472_MID_DOORS, DB472_WINDOWS };
 
 /** Lengths over the couplers: 65.82 m for the unit, 19.04 m the middle car. */
 export const DB472_MID_LENGTH = 19.04;
 export const DB472_END_LENGTH = (65.82 - DB472_MID_LENGTH) / 2;
-/** Where the face meets the body: the cab roof's roll has reached the crown. */
-const JOIN = 0.4;
-/** Crown (3,800 mm), shoulder, belly, skirt bottom and top over the rail; half width (3,020 mm). */
-const C = 3.8;
-const S = 3.5;
-const [B, A, Y] = [0.72, 0.95, 1.02];
-export const DB472_W = 1.51;
-/** The coupler's head ahead of the face's tip. */
-const REACH = 0.25;
+export const DB472_W = DB472_BODY.W;
 
-/** The passenger windows' sill and head; the ocean blue band round them (original livery). */
-export const DB472_WINDOWS: readonly [number, number] = [1.92, 2.88];
-const BLUE_BAND: readonly [number, number] = [1.78, 3.02];
-/** The red livery's bottom: a white stripe over a grey band, from the skirt's bottom. */
-const WHITE_STRIPE: readonly [number, number] = [1.0, 1.1];
-/** The red livery's white stripe along the top of the side, between the windows' head and the roof. */
-const TOP_STRIPE: readonly [number, number] = [3.12, 3.24];
-/** The red livery's end-wall window on every inner end (d span across the wall, sill and head). */
-const END_WINDOW: readonly [number, number, number] = [0.42, 1.95, 2.85];
+const { B, A, Y, S, C, W } = DB472_BODY;
+/** The ocean blue window band, and the thin line along the gutter (white on the red cars, blue on the beige ones). */
+const BAND: Pt = [1.9, 3.03];
+const GUTTER: Pt = [3.2, S];
 
-/** Face heights: the coupler's recess top, the face panel, the window, the destination blind. */
-const RECESS_TOP = 1.32;
-const PANEL: readonly [number, number] = [1.55, 3.56];
-const WINDOW: readonly [number, number] = [2.25, 3.1];
-const BLIND: readonly [number, number] = [3.22, 3.42];
+type Band = readonly [number, number, string];
 
-/**
- * The face's centre line [y, d behind the tip] (photo-db-472-062 and photo-baureihe472-hbf): the
- * skirt upright under the face, the face itself leaning back a few centimetres up to the panel's
- * top, the cab roof rolling over to the crown 0.4 m behind the tip.
- */
-const PROFILE: Pt[] = [
-  [B, 0.03], [A, 0.01], [RECESS_TOP, 0], [PANEL[0], 0], [WINDOW[0], 0.02], [WINDOW[1], 0.04], [PANEL[1], 0.06], [3.66, 0.11],
-  [3.73, 0.18], [3.77, 0.26], [C, JOIN],
-];
-const ROWS = [...new Set([...PROFILE.map(([y]) => y), WHITE_STRIPE[0], WHITE_STRIPE[1], TOP_STRIPE[0], TOP_STRIPE[1], 1.74, BLIND[0], BLIND[1]])].sort((a, b) => a - b);
-
-/** The DB emblem's frame on the face, its centre's height: a rounded frame with the panel's colour inside, the letters over it. */
-const EMBLEM_Y = 1.93;
-
-export function db472Face(red: boolean): SeriesCabFace {
-  return {
-    dJoin: JOIN, reach: REACH, first: 3.25, roofFrom: C + 1, bulge: 0.02, tolerance: 0.03, cols: [4, 3, 1, 1],
-    profile: PROFILE,
-    // square in plan with well rounded corners, the corners widening into the cab roof's roll
-    corner: [[B, 0.22], [PANEL[0], 0.24], [PANEL[1], 0.26], [3.7, 0.3], [C, 0.05]],
-    rows: ROWS,
-    // the body's own colour from the skirt up; the panel, the recess and the bottom bands painted over it
-    bands: () => red
-      ? [[0, WHITE_STRIPE[0], "skirtG"], [WHITE_STRIPE[0], WHITE_STRIPE[1], "stripe"], [WHITE_STRIPE[1], TOP_STRIPE[0], "body"], [TOP_STRIPE[0], TOP_STRIPE[1], "stripe"], [TOP_STRIPE[1], 9, "body"]]
-      : [[0, A, "skirtG"], [A, 9, "body"]],
-    wrap: true,
-    lodGlass: { hw: 0.85, y: WINDOW },
-    lodPaint: [{ lat: [-1.25, 1.25], y: PANEL, mat: "panel" }],
-    masks: [
-      // the coupler's recess under the face
-      { lat: [-0.81, 0.81], y: [B, RECESS_TOP], r: 0.04, mat: "recess" },
-      // the big panel holding the window, the blind, the lamps and the emblem
-      { lat: [-1.25, 1.25], y: PANEL, r: 0.16, mat: "panel" },
-      // the window's black rubber surround
-      { lat: [-0.89, 0.89], y: [WINDOW[0] - 0.04, WINDOW[1] + 0.04], r: 0.14, mat: "rubber" },
-      // the DB emblem's frame and the ground inside it
-      { lat: [-0.25, 0.25], y: [EMBLEM_Y - 0.16, EMBLEM_Y + 0.16], r: 0.06, mat: red ? "dbRed" : "white" },
-      { lat: [-0.21, 0.21], y: [EMBLEM_Y - 0.12, EMBLEM_Y + 0.12], r: 0.04, mat: "panel" },
-    ],
-    panes: [
-      // the one big front window, rounded at its corners
-      { lat: [-0.85, 0.85], y: WINDOW, r: 0.11 },
-      // the destination blind over it
-      { lat: [-0.6, 0.6], y: BLIND, r: 0.03, mat: red ? "display" : "blind" },
-    ],
-    texts: [{ text: "DB", lat: 0, y: EMBLEM_Y - 0.07, h: 0.14, mat: red ? "dbRed" : "white" }],
-    // the two round head lamps low on the panel
-    lamps: [[-1.07, 1.74, 0.12, "lampHead"], [1.07, 1.74, 0.12, "lampHead"]],
-    // the roof lamp over the face
-    roofLamp: [0, 3.74, 0.07],
-    wipers: [[[0.1, 2.3], [-0.55, 2.95]]],
-  };
-}
-
-/** Body spans of a 1.3 m double plug door centred at d, its two leaves parting. */
-const door = (d: number): Array<readonly [number, number, number]> => [[d - 0.65, d, -1], [d, d + 0.65, 1]];
-/** n windows 1.2 m wide at a 1.4 m pitch, centred in [a, e]. */
-const group = (a: number, e: number, n: number): Array<readonly [number, number]> => {
-  const m = (a + e) / 2, first = m - ((n - 1) * 1.4) / 2;
-  return Array.from({ length: n }, (_, i) => [first + i * 1.4 - 0.6, first + i * 1.4 + 0.6] as const);
+const glass = (color: string): MaterialSpec => ({ color, metallic: 0.3, roughness: 0.12, glass: true });
+const common: Record<string, MaterialSpec> = {
+  glass: glass("#2c343a"), cabGlass: glass("#323b40"),
+  lampHead: { color: "#fbf3d8", roughness: 0.2, lamp: { role: "head" } }, lampTail: { color: "#6e2a25", roughness: 0.3, lamp: { role: "tail" } },
+  chrome: c("#d3d6d7", 0.3), frameAl: c("#c3c9cc", 0.35), rubberB: c("#17191b", 0.55), dbWhite: c("#f4f3ee", 0.4), dbRed: c("#c4161f", 0.4), sGreen: c("#138a45", 0.45), ink: c("#2b2c2d", 0.5),
+  lining: c("#2a2725", 0.85), steelC: c("#8d9295", 0.5), steelD: c("#595d60", 0.6), hose: c("#1b1c1e", 0.8), grille: c("#2f3234", 0.7), lampRim: c("#aeb4b7", 0.3), roofLid: c("#b9bfc2", 0.6),
+  vent: c("#50575d", 0.65), casing: c("#5b5147", 0.8), casingLid: c("#665c51", 0.75), endDark: c("#4a4742", 0.75),
+  under: c("#232527", 0.85), box: c("#36383a", 0.8), boxLid: c("#877c6b", 0.7), axleBox: c("#756a5a", 0.75), bogieF: c("#4a443c", 0.8), rubberS: c("#1b1c1e", 0.9), damperG: c("#5d5850", 0.6), tread: c("#6f6a64", 0.5), wheelDisc: c("#57504a", 0.65), shoeRed: c("#b8202a", 0.5),
 };
 
-/** Door centres d behind the tip on the end car, behind the +X end on the middle car. */
-export const DB472_END_DOORS = [3.95, 9.05, 14.15, 19.25];
-export const DB472_MID_DOORS = [3.4, 9.52, 15.64];
-const END_BODY = DB472_END_LENGTH - JOIN - REACH - 0.15;
-const MID_BODY = DB472_MID_LENGTH - 0.3;
-/** The crew door just behind the face (d behind the tip). */
-const CREW: readonly [number, number] = [0.62, 1.22];
-
-const ed = DB472_END_DOORS.map((d) => d - JOIN);
-/** The end car (d behind the face's join): a window between the crew door and the first door, two between the doors, two behind the last. */
-const END: SeriesLayout = {
-  doors: ed.flatMap(door),
-  windows: [...group(CREW[1] - JOIN + 0.15, ed[0]! - 0.8, 1), ...group(ed[0]! + 0.8, ed[1]! - 0.8, 2), ...group(ed[1]! + 0.8, ed[2]! - 0.8, 2), ...group(ed[2]! + 0.8, ed[3]! - 0.8, 2), ...group(ed[3]! + 0.8, END_BODY - 0.2, 2)],
-};
-const md = DB472_MID_DOORS;
-/** The middle car (d behind its +X end): one window at each end, three between the doors. */
-const MIDDLE: SeriesLayout = {
-  doors: md.flatMap(door),
-  windows: [...group(0.2, md[0]! - 0.8, 1), ...group(md[0]! + 0.8, md[1]! - 0.8, 3), ...group(md[1]! + 0.8, md[2]! - 0.8, 3), ...group(md[2]! + 0.8, MID_BODY - 0.2, 1)],
-};
-
-const common = {
-  recess: c("#1d1f21", 0.8), rubber: c("#141516", 0.6), display: { color: "#16181a", metallic: 0.2, roughness: 0.15, glass: true },
-  white: c("#f1f0ea", 0.4), vent: c("#55595c", 0.6),
-};
-
-/** Ocean blue and beige as delivered (1974; photo-db-baureihe-472-iii, photo-db-472-062). */
+const BEIGE = "#ddd1b2";
+const ORIGINAL_BANDS: readonly Band[] = [[0, BAND[0], "body"], [BAND[0], BAND[1], "panel"], [BAND[1], GUTTER[0], "body"], [GUTTER[0], GUTTER[1], "line"], [GUTTER[1], 9, "body"]];
+const ORIGINAL_MIDDLE: readonly Band[] = [[0, BAND[0], "body"], [BAND[0], BAND[1], "panel"], [BAND[1], GUTTER[0], "orange"], [GUTTER[0], 9, "line"]];
 const ORIGINAL: ShinkansenLivery = {
-  title: "Original", number: "472 062",
-  palette: { ...common, body: c("#ddd3b2", 0.4), blue: c("#24477a", 0.35), panel: c("#24477a", 0.35), skirtG: c("#2a2b2c", 0.75), roofG: c("#b9b39f", 0.6), yellow: c("#e2b52a", 0.4), blind: { color: "#e8e6dc", metallic: 0, roughness: 0.2, glass: true }, numInk: c("#2a2b2c", 0.5), dbRed: c("#f1f0ea", 0.4) },
-  bands: [[0, A, "skirtG"], [A, BLUE_BAND[0], "body"], [BLUE_BAND[0], BLUE_BAND[1], "blue"], [BLUE_BAND[1], 9, "body"]],
-  // the ocean blue window band runs on over the door leaves (photo-db-472-062)
-  doors: [[0, A, "skirtG"], [A, BLUE_BAND[0], "body"], [BLUE_BAND[0], BLUE_BAND[1], "blue"], [BLUE_BAND[1], 9, "body"]],
-  roof: "roofG", skirt: "skirtG",
-  // the first-class stripe under the middle car's roof
-  sideFields: { middle: [{ mat: "yellow", pts: [[0.1, 3.1], [MID_BODY - 0.1, 3.1], [MID_BODY - 0.1, 3.2], [0.1, 3.2]] }] },
-  lodSides: [[0, A, "skirtG"], [A, BLUE_BAND[0], "body"], [BLUE_BAND[0], BLUE_BAND[1], "blue"], [BLUE_BAND[1], 9, "body"]],
+  title: "Original", number: "472 062-9",
+  palette: {
+    ...common, body: c(BEIGE, 0.4), panel: c("#103f6d", 0.35), line: c("#103f6d", 0.4), panelLine: c("#eeeadb", 0.4), orange: c("#ec7a1d", 0.4), roofG: c("#697075", 0.65),
+    hornMesh: c("#8f8770", 0.7), endPaint: c("#cabfa2", 0.5), grilleRim: c("#c9bd97", 0.5), speakerRim: c("#0b2f54", 0.5), blind: glass("#dfe3dc"), blindRim: c("#c9ced0", 0.35), doorRim: c("#b9c0c4", 0.35), seam: c("#6e664f", 0.6), board: c("#70777b", 0.6),
+  },
+  bands: ORIGINAL_BANDS, roof: "roofG", skirt: "body",
+  // the round flank over the gutter in the body's paint; the cab ahead of the window band all beige
+  bodyStrips: (end, L) => [
+    { d: [0, L], y: [S, ROOF_EDGE], mat: "body" },
+    ...(end ? [{ d: [0, BAND_FROM - JOIN] as Pt, y: BAND, mat: "body" }] : [{ d: [0, L] as Pt, y: [BAND[1], GUTTER[0]] as Pt, mat: "orange" }]),
+  ],
+  lodSides: [[0, BAND[0], "body"], [BAND[0], BAND[1], "panel"], [BAND[1], 9, "body"]],
+  lodSideFields: { end: [{ d: [0, BAND_FROM], bands: [[0, 9, "body"]] }] },
 };
 
-/** Traffic red after the redesign (1997 - 2005; photo-baureihe472-hbf, photo-2022-03-04-472-014). */
+const RED_BANDS: readonly Band[] = [[0, WHITE[0], "skirtG"], [WHITE[0], WHITE[1], "stripe"], [WHITE[1], GUTTER[0], "body"], [GUTTER[0], GUTTER[1], "stripe"], [GUTTER[1], 9, "body"]];
 const RED: ShinkansenLivery = {
-  title: "Traffic red", number: "472 028",
-  palette: { ...common, body: c("#c8161d", 0.4), panel: c("#d9dad5", 0.4), stripe: c("#e9e9e4", 0.4), skirtG: c("#6b6e70", 0.6), roofG: c("#c4c6c6", 0.6), doorG: c("#dcddd8", 0.4), numInk: c("#2a2b2c", 0.5), dbRed: c("#d0141c", 0.4) },
-  bands: [[0, WHITE_STRIPE[0], "skirtG"], [WHITE_STRIPE[0], WHITE_STRIPE[1], "stripe"], [WHITE_STRIPE[1], TOP_STRIPE[0], "body"], [TOP_STRIPE[0], TOP_STRIPE[1], "stripe"], [TOP_STRIPE[1], 9, "body"]],
-  doors: [[0, WHITE_STRIPE[0], "skirtG"], [WHITE_STRIPE[0], 9, "doorG"]],
-  roof: "roofG", skirt: "skirtG",
-  lodSides: [[0, WHITE_STRIPE[0], "skirtG"], [WHITE_STRIPE[0], WHITE_STRIPE[1], "stripe"], [WHITE_STRIPE[1], TOP_STRIPE[0], "body"], [TOP_STRIPE[0], TOP_STRIPE[1], "stripe"], [TOP_STRIPE[1], 9, "body"]],
+  title: "Traffic red", number: "472 528-9",
+  palette: {
+    ...common, body: c("#dc1f17", 0.4), panel: c("#dcdeda", 0.4), stripe: c("#dfe0db", 0.4), line: c("#8d9295", 0.5), skirtG: c("#62696d", 0.6), roofG: c("#9aa1a6", 0.6), doorG: c("#cfd2cf", 0.4),
+    hornMesh: c("#97130e", 0.7), endPaint: c("#c01c15", 0.5), ventPad: c("#dd8f84", 0.5), ventRib: c("#c65248", 0.5), grilleRim: c("#c92a20", 0.5), speakerRim: c("#82888b", 0.35), display: glass("#1a1c1a"), ledText: c("#c9dc2e", 0.4), doorRim: c("#22262a", 0.5), seam: c("#8c120d", 0.6), board: c("#a9a69d", 0.65), louvre: c("#701411", 0.7), louvreRib: c("#a01a15", 0.6),
+  },
+  bands: RED_BANDS, roof: "roofG", skirt: "skirtG",
+  bodyStrips: (_end, L) => [{ d: [0, L], y: [S, ROOF_EDGE], mat: "body" }],
 };
 
-/**
- * The crew door, the coupler, the roof vents, the collector shoes' beams and the underfloor cases; on
- * the red cars also the window in every inner end wall (no gangways: the cars look into each other).
- */
-const db472Fittings = (red: boolean) => (m: MeshBuilder, _b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void => {
-  const blk = (mat: string, d0: number, d1: number, y0: number, y1: number, z0: number, z1: number) => block(m, mat, Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1)), y0, y1, z0, z1);
-  const vents = (ds: readonly number[]) => {
-    // low ventilation hoods along the crown
-    for (const d of ds) blk("vent", d - 0.45, d + 0.45, C - 0.04, C + 0.07, -0.35, 0.35);
+const layoutOf = (doors: readonly number[], windows: readonly Pt[], d0: number): SeriesLayout => ({
+  doors: doors.flatMap((d): Array<[number, number, number]> => [[d - LEAF - d0, d - d0, -1], [d - d0, d + LEAF - d0, 1]]),
+  windows: windows.map(([a, b]): [number, number] => [a - d0, b - d0]),
+});
+
+/** The running numbers by place: the leading end car (also the lone one), the middle car, the rear end car. */
+const NUMBERS = { original: ["472 062-9", "473 062-8", "472 562-8"], red: ["472 528-9", "473 028-9", "472 028-0"] } as const;
+
+const seriesOf = (red: boolean): ShinkansenSeries => {
+  const layout = { end: layoutOf(DB472_END_DOORS, END_WINDOWS, JOIN), middle: layoutOf(DB472_MID_DOORS, MID_WINDOWS, 0) };
+  const numbers = red ? NUMBERS.red : NUMBERS.original;
+  return {
+    endLength: DB472_END_LENGTH, midLength: DB472_MID_LENGTH,
+    W, Y, S, C, lean: 1, B, A, tiltSection: { wa: 1, wl: 1, roof: DB472_ROOF }, wholeSkirt: true, bodyStep: 6,
+    nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: db472Face(red), ownCabCoupler: true,
+    windows: [DB472_WINDOWS], windowW: 1.15, pitch: 1.47, windowCornerR: 0.07, windowFrameMat: "frameAl",
+    door: [DOOR_Y[0], DOOR_Y[1], LEAF_GLASS.y[0], LEAF_GLASS.y[1]], doorW: 2 * LEAF, doorGlassW: LEAF_GLASS.w, noDoorStep: true,
+    drawDoor: doorOf((end) => (red ? [[0, 9, "doorG"]] : end ? ORIGINAL_BANDS : ORIGINAL_MIDDLE)),
+    // the rear end car has the leading one's layout, and its own number
+    layout, rearEnd: { layout: layout.end }, ownNumbers: true,
+    // Bo'Bo' under every car, 850 mm wheels; the end car's bogies 16.19 m apart
+    bogieCentres: 16.19, wheelR: 0.425, wheelbase: 2.5, endBogies: [END_BOGIES[0] - JOIN, END_BOGIES[1] - JOIN], midBogies: MID_BOGIES, drawBogie: db472Bogie,
+    // fed from the conductor rail: no pantograph; no gangways between the cars
+    metro: true, noGangways: true,
+    fittings: (m, _b, X, car) => { const d0 = car.end ? JOIN : 0; carFittings(m, (d) => X(d - d0), car.end, red, !car.end ? numbers[1] : car.rearEndCar ? numbers[2] : numbers[0], BAND); },
+    cars: [3],
+    liveries: { original: ORIGINAL, red: RED },
+    // 114.4 t empty for the unit (39 t an end car, 36.4 t the middle car); every car 500 kW
+    weight: { end: 39, middle: 36.4 }, power: 500, maxspeed: 100,
   };
-  if (car.end) {
-    m.scope("crew door", () => {
-      // the cab's hinged door on both sides, its window in the upper half
-      const [d0, d1] = [CREW[0] - JOIN, CREW[1] - JOIN];
-      for (const sd of [1, -1]) {
-        const z = sd * (DB472_W + 0.006);
-        const zz = (a: number, e: number) => (sd > 0 ? [z - a, z + e] : [z - e, z + a]) as [number, number];
-        const [p0, p1] = zz(0.004, 0.006);
-        blk("rubber", d0, d0 + 0.025, 1.05, 3.05, p0, p1);
-        blk("rubber", d1 - 0.025, d1, 1.05, 3.05, p0, p1);
-        blk("rubber", d0, d1, 3.025, 3.05, p0, p1);
-        blk("rubber", d0, d1, 1.05, 1.075, p0, p1);
-        blk("glass", d0 + 0.08, d1 - 0.08, 2.0, 2.85, p0, p1 + 0.002);
-      }
-    });
-    m.scope("coupler", () => {
-      // the Scharfenberg coupler in its recess, its head on the coupling plane REACH ahead of the tip
-      const tip = X(-JOIN), k = Math.sign(tip - X(0));
-      const out = (mat: string, a: number, e: number, y0: number, y1: number, hw: number) => block(m, mat, Math.min(tip + k * a, tip + k * e), Math.max(tip + k * a, tip + k * e), y0, y1, -hw, hw);
-      out("under", -0.3, REACH - 0.1, 0.88, 1.0, 0.09);
-      out("under", REACH - 0.1, REACH, 0.8, 1.08, 0.2);
-    });
-    m.scope("roof equipment", () => vents([3.0, 8.5, 14.0, 19.0].map((d) => d - JOIN)));
-  } else {
-    m.scope("roof equipment", () => vents([3.0, 9.4, 15.8]));
-  }
-  m.scope("underfloor", () => {
-    // the cam switchgear and resistor cases between the bogies, and the collector shoes' beams on the bogies' ends
-    const [t0, t1] = [car.trucks[0]!, car.trucks[1]!];
-    blk("under", t0 + 2.0, t1 - 2.0, B - 0.42, B, -1.2, 1.2);
-  });
-  if (red) m.scope("end windows", () => {
-    // one window in the middle of every inner end wall, in its black rubber frame, standing just proud of the wall
-    const [hw, y0, y1] = END_WINDOW;
-    for (const [wall, out] of car.end ? [[car.length, 1]] : [[0, -1], [car.length, 1]]) {
-      blk("rubber", wall - out * 0.02, wall + out * 0.01, y0 - 0.05, y1 + 0.05, -hw - 0.05, hw + 0.05);
-      blk("glass", wall - out * 0.015, wall + out * 0.016, y0, y1, -hw, hw);
-    }
-  });
 };
 
-export const DB472: ShinkansenSeries = {
-  endLength: DB472_END_LENGTH, midLength: DB472_MID_LENGTH, W: DB472_W, Y, S, C, lean: 1.0, B, A,
-  nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: db472Face(false),
-  // the windows in their rubber frames; the plug doors drawn leaf by leaf (layout), each leaf with one
-  // window centred on it, rounded at its corners (photo-2022-03-04-472-014: 0.4 m wide, 1.93 - 2.75 m)
-  windows: [DB472_WINDOWS], windowW: 1.2, pitch: 1.4, windowCornerR: 0.08, door: [1.02, 3.02, 1.93, 2.75], doorW: 1.3, doorGlassW: 0.4, doorGlassR: 0.1,
-  layout: { end: END, middle: MIDDLE },
-  // Bo'Bo' under every car, 850 mm wheels; the end car's bogies 16.19 m apart
-  bogieCentres: 16.19, wheelR: 0.425, wheelbase: 2.5, endBogies: [3.4 - JOIN, 19.59 - JOIN], midBogies: [2.9, MID_BODY - 2.9],
-  // fed from the conductor rail: no pantograph; no gangways between the cars
-  metro: true, noGangways: true,
-  fittings: db472Fittings(false),
-  cars: [3],
-  liveries: { original: ORIGINAL, red: RED },
-  // 114.4 t empty for the unit (39 t an end car, 36.4 t the middle car); every car 500 kW
-  weight: { end: 39, middle: 36.4 }, power: 500, maxspeed: 100,
-};
-
+export const DB472: ShinkansenSeries = seriesOf(false);
+const RED_SERIES: ShinkansenSeries = seriesOf(true);
 const P = seriesParams(DB472);
-
-// the red livery's own face: its panel light grey in a red frame, the emblem red
-const RED_SERIES: ShinkansenSeries = { ...DB472, cabFace: db472Face(true), fittings: db472Fittings(true) };
-const series = (v?: ParamValues): ShinkansenSeries => ((v?.livery ?? "original") === "red" ? RED_SERIES : DB472);
+const isRed = (v?: ParamValues): boolean => (v?.livery ?? "original") === "red";
+/** The distant model's section: the shoulder where the grey roof begins, so the flank keeps the body's paint; its nose ends below the crown. */
+const far = (s: ShinkansenSeries): ShinkansenSeries => ({ ...s, cabFace: { ...s.cabFace!, roofFrom: C - 0.005 }, S: 3.52, tiltSection: { wa: 1, wl: 1, roof: [[1.0, 3.62], [0.7, 3.72]] } });
+const FAR = far(DB472), FAR_RED = far(RED_SERIES);
 
 // the bundle of a design imports its build functions from the module that lists it (jsModel.ts)
-export function db472(v?: ParamValues): MeshBuilder { return buildSeries(series(v), P, v); }
-export function db472Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(series(v), P, v); }
+export function db472(v?: ParamValues): MeshBuilder { return buildSeries(isRed(v) ? RED_SERIES : DB472, P, v); }
+export function db472Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(isRed(v) ? FAR_RED : FAR, P, v); }
 
 export const DB472_DESIGNS: ProceduralDesign[] = [seriesDesign("proc-vehicle-db-472", "DB 472/473", DB472, P, db472, db472Lod, "db-472", "uic")];
