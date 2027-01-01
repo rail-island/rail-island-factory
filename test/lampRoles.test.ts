@@ -40,6 +40,7 @@ const REDRAWN = [
   "shinkansen-n700s",
   "shinkansen-100",
   "ns-virm",
+  "ns-sgm",
   "renfe-s102",
   "renfe-s100",
   "ir-wam4",
