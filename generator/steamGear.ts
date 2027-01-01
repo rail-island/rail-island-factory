@@ -171,6 +171,12 @@ export interface SteamEngine {
   returnCrank?: { r: number; lead: number; half?: [number, number] };
   /** How far the union link's pin hangs below the crosshead's (0.3 m by default); under 0.1 it sits on the crosshead itself, without a drop arm. */
   unionDrop?: number;
+  /**
+   * A lever hanging from a fixed pivot (source x, height) ahead of the crosshead and worked by it
+   * through a link: what shows outside of a valve gear inside the frames (the NS 3700's). `length`
+   * is the lever's, `link` the link's, `z` their inner and outer planes. None by default.
+   */
+  swing?: { x: number; y: number; length: number; link: number; z: [number, number] };
   /** A suffix telling the engines of an articulated locomotive apart ("front", "rear"). */
   name?: string;
 }
@@ -854,6 +860,13 @@ export class RunningGear {
           pin(m, "steel", s, [ux, uy], 0.035, this.Z.union0 - 0.04, this.Z.union1 + 0.006);
         }
       }, false);
+      const w = engine.swing;
+      if (w) {
+        const pivot: P2 = [this.X(w.x), w.y];
+        const foot = (p: EnginePose): P2 => circleIntersect(pivot, w.length, p.crosshead, w.link, [p.crosshead[0] + es.d * w.link, p.crosshead[1]]);
+        link("swing-lever", () => pivot, foot, () => bar(m, "rod", s, pivot, foot(rest), 0.026, 0.026, w.z[0], w.z[1], true, flat));
+        link("swing-link", (p) => p.crosshead, foot, () => bar(m, "rod", s, rest.crosshead, foot(rest), 0.03, 0.03, w.z[1] + 0.006, w.z[1] + 0.03, true, flat));
+      }
       link("main-rod", (p) => p.crosshead, (p) => p.crank, () => {
         if (spec.rodShape) return spec.rodShape(m, s, "main-rod", [rest.crosshead, rest.crank], this.Z.main0, this.Z.main1);
         bar(m, spec.mainMat ?? "rod", s, rest.crosshead, rest.crank, spec.rodHalf?.main[0] ?? 0.055, spec.rodHalf?.main[1] ?? 0.08, this.Z.main0, this.Z.main1, true, flat);
