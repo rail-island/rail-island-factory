@@ -40,6 +40,8 @@ const COVERED = new Set([
   "proc-vehicle-obb-1099",
   // the walkway's ladder hangs from the side sill over the front bogie, between its second and third axle (photographs of 0096, 0433 and 0408)
   "proc-vehicle-cr-hxn5",
+  // the step under its cab door and the open step box on the frame beside the leading axle (photo-cdt-cc-7107, photo-cc-7121-miramas)
+  "proc-vehicle-sncf-cc7100",
   // the footstep under its cab door and the step boxes under its inner doors hang over the bogies (HUA-151721, HUA-151723)
   "proc-vehicle-ns-mat54",
   // its apron runs down to a slope over each outer wheel, the door's steps beside it (photo-a3rtu-cite-du-train, photo-gc-a8tu)

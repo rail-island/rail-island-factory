@@ -30,6 +30,7 @@ const REDRAWN = [
   "ns-1200",
   "peterbilt-379",
   "sncf-bb9200",
+  "sncf-cc7100",
   "cd-749",
   "ns-1100",
   "drg-svt877",
