@@ -3,9 +3,11 @@
 // three-quarter, 427167 and 427002 nearly head-on, scaled by the 19.52 m over the buffers, the
 // pivots' 10.06 m and the 2.857 m body; 1 - 4 px rms, about 3 cm on the faces:
 //
-// - the green nose is a bulging bumper under the cab front: upright at 9.14 m (1.46 - 2.0 m high), it
-//   rounds over a shoulder back to the cab front's foot, 0.28 m behind at 2.49 m; its corners
-//   are rounded in plan from 0.85 m out, and end on the side wall at 8.64 m;
+// - the green nose is a bulging bumper under the cab front, a dark seam all round between them (2.49 m).
+//   From the seam a shelf runs 0.28 m forward, falling to 2.34 m, where a tight round turns it down by
+//   2.2 m into a lip standing out a little over the upright face at 9.14 m (427094's outline, the two
+//   slots of 427020). Its corner is a full round from 1.1 m out, up to 8 cm outside the chord, that
+//   stands out past the pillars and ends on the side wall at 8.64 m;
 // - over the joint the cab front leans back 30 degrees between two green pillars that run into the
 //   sides: the windscreen nearly a rectangle, 1.95 m wide, 2.76 - 3.57 m, one pane in a grey panel
 //   with a grab bar on its foot; over 3.47 m everything is roof grey, the roof's edge at 3.74 m;
@@ -55,10 +57,10 @@ const PANEL_COLS = 2;
 const PANEL_W = 0.985;
 
 /** The nose's foremost plan and the plan of its joint, a hair in front of the cab front's foot: [u, x]. */
-const BULGE: Table = [[0, 9.145], [0.6, 9.14], [0.85, 9.1], [1.02, 9.05], [1.15, 8.985], [1.255, 8.905], [1.335, 8.82], [1.395, 8.73], [W, 8.64]];
-const SEAM: Table = [[0, 8.868], [0.6, 8.857], [0.85, 8.844], [1.02, 8.828], [1.15, 8.807], [1.255, 8.769], [1.335, 8.731], [1.395, 8.685], [W, 8.64]];
-/** How far the nose stands out between the two [y, share]: the foot's recessed strip, the lip, the upright, the round shoulder. */
-const SWELL: Table = [[NOSE_FOOT, 0.72], [1.4, 0.76], [1.415, 0.97], [1.46, 1], [1.95, 1], [2.12, 0.95], [2.25, 0.83], [2.35, 0.66], [2.43, 0.4], [JOINT, 0]];
+const BULGE: Table = [[0, 9.145], [0.6, 9.14], [0.85, 9.1], [1.01, 9.062], [1.13, 9.02], [1.23, 8.965], [1.32, 8.885], [1.385, 8.795], [1.418, 8.71], [W, 8.64]];
+const SEAM: Table = [[0, 8.868], [0.6, 8.857], [0.85, 8.844], [1.01, 8.83], [1.13, 8.813], [1.23, 8.785], [1.32, 8.742], [1.385, 8.695], [1.418, 8.66], [W, 8.64]];
+/** How far the nose stands out between the two [y, share]: the foot's recessed strip, the upright, the lip, the tight round, the shelf. */
+const SWELL: Table = [[NOSE_FOOT, 0.72], [1.4, 0.76], [1.42, 1], [1.9, 1], [2.15, 1.07], [2.235, 1.03], [2.29, 0.93], [2.345, 0.74], [2.42, 0.41], [JOINT, 0]];
 
 /** The side wall's end, |x| at height y. */
 export const wallEnd = (y: number): number => (y <= JOINT ? 8.64 : lerpTable(FRONT, y) - 0.225);
@@ -117,6 +119,13 @@ function cabs(m: MeshBuilder): void {
         m.scope("cap", () => corner(m, "roofGrey", [quad(PAINT_TOP, ROOF)], n));
       });
     }
+    m.scope("seam", () => {
+      for (let k = 1; k < PLAN.length; k++) {
+        const n: Vec3 = [PLAN[k]![0] - PLAN[k - 1]![0], 0, PLAN[k]![1] - PLAN[k - 1]![1]], l = Math.hypot(n[0], n[2]);
+        const p = (j: number, y: number): Vec3 => { const q = at(j, y); return [q[0] + (0.005 * n[0]) / l, q[1], q[2] + (0.005 * n[2]) / l]; };
+        corner(m, "groove", [[p(k - 1, JOINT + 0.002), p(k, JOINT + 0.002), p(k, JOINT + 0.016), p(k - 1, JOINT + 0.016)]], n);
+      }
+    });
     m.scope("cab roof", () => corner(m, "roofGrey", [[[WELL_X, ROOF, 0], ...PLAN.map((_, k) => at(k, ROOF)), [WELL_X, ROOF, ROOF_W]]], [0, 1, 0]));
   });
 }
@@ -187,7 +196,7 @@ const NOSE_U = columns(BULGE);
 
 /** A panel on end e in the reader's (u, y). */
 function nosePanel(m: MeshBuilder, mat: string, e: number, poly: Ring, d0: number, d1: number): void {
-  surfacePanel(m, mat, onFace(e, noseX), [e, 0, 0], poly, d0, d1, NOSE_U, [1.95]);
+  surfacePanel(m, mat, onFace(e, noseX), [e, 0, 0], poly, d0, d1, NOSE_U, [1.9]);
 }
 
 /** One pane in its black frame, the grab bar on the grey panel under it, the wiper on its arm from the roof's edge. */
@@ -210,32 +219,66 @@ function windscreen(m: MeshBuilder, e: number): void {
   });
 }
 
-/** Rows of round holes, staggered, over a dark green field: the nose's perforated sheets. */
-function perforated(m: MeshBuilder, e: number, u0: number, u1: number, y0: number, y1: number, nu: number, ny: number): void {
-  const at = onFace(e, noseX), n: Vec3 = [e, 0, 0];
-  surfaceDecal(m, "mesh", at, n, u1 - u0 > 1 ? [rect(u0, y0, 0, y1), rect(0, y0, u1, y1)] : [rect(u0, y0, (u0 + u1) / 2, y1), rect((u0 + u1) / 2, y0, u1, y1)], 0.004);
-  const holes: Ring[] = [];
-  const du = (u1 - u0) / nu, dy = (y1 - y0) / ny, r = Math.min(du, dy) * 0.4;
-  for (let j = 0; j < ny; j++)
-    for (let i = 0; i < nu - (j % 2); i++) {
-      const u = u0 + (i + 0.5 + (j % 2) * 0.5) * du, y = y0 + (j + 0.5) * dy;
-      holes.push([[u - r, y - r * 0.55], [u, y - r * 1.1], [u + r, y - r * 0.55], [u + r, y + r * 0.55], [u, y + r * 1.1], [u - r, y + r * 0.55]]);
-    }
-  m.scope("holes", () => surfaceDecal(m, "meshHole", at, n, holes, 0.009));
+/** The convex outline `q` cut to the near (or far) side of a line across axis k. */
+function cutAt(q: Ring, k: 0 | 1, v: number, keepBelow: boolean): Ring {
+  const out: Ring = [], f = (p: readonly [number, number]): number => (keepBelow ? v - p[k] : p[k] - v);
+  for (let i = 0; i < q.length; i++) {
+    const a = q[i]!, b = q[(i + 1) % q.length]!, fa = f(a), fb = f(b);
+    if (fa >= -1e-6) out.push(a);
+    if ((fa > 1e-6 && fb < -1e-6) || (fa < -1e-6 && fb > 1e-6)) { const t = fa / (fa - fb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
+  }
+  return out;
 }
+
+/** A perforated sheet: a dark field under green wires crossing at 45 degrees, cut at the surface's columns `us`. */
+function perforated(m: MeshBuilder, at: Place, n: Vec3, us: readonly number[], y0: number, y1: number, pitch: number): void {
+  const u0 = us[0]!, u1 = us[us.length - 1]!, h = y1 - y0, half = pitch * 0.2;
+  const field: Ring[] = [], rim: Ring[] = [], wires: Ring[] = [];
+  const t = 0.014;
+  for (let i = 1; i < us.length; i++) {
+    field.push(rect(us[i - 1]!, y0, us[i]!, y1));
+    rim.push(rect(us[i - 1]!, y0 - t, us[i]!, y0), rect(us[i - 1]!, y1, us[i]!, y1 + t));
+  }
+  rim.push(rect(u0 - t, y0, u0, y1), rect(u1, y0, u1 + t, y1));
+  for (let u = u0 - h + pitch / 2; u < u1; u += pitch)
+    for (const d of [1, -1]) {
+      const a = d > 0 ? u : u + h, b = d > 0 ? u + h : u;
+      const wire = cutAt(cutAt([[a - half, y0], [a + half, y0], [b + half, y1], [b - half, y1]], 0, u0, false), 0, u1, true);
+      for (let i = 1; i < us.length; i++) {
+        const q = cutAt(cutAt(wire, 0, us[i - 1]!, false), 0, us[i]!, true);
+        if (q.length > 2) wires.push(q);
+      }
+    }
+  m.scope("field", () => surfaceDecal(m, "meshHole", at, n, field, 0.004));
+  m.scope("rim", () => surfaceDecal(m, "greenShade", at, n, rim, 0.004));
+  m.scope("wires", () => surfaceDecal(m, "mesh", at, n, wires, 0.01));
+}
+
+/** The corner's plan as a length along its round, from 1.01 m out to the side wall: [length, u]. */
+const ROUND: Table = (() => {
+  const out: Array<readonly [number, number]> = [];
+  let l = 0;
+  for (let i = 3; i < BULGE.length; i++) {
+    if (i > 3) l += Math.hypot(BULGE[i]![0] - BULGE[i - 1]![0], BULGE[i]![1] - BULGE[i - 1]![1]);
+    out.push([l, BULGE[i]![0]]);
+  }
+  return out;
+})();
 
 /** The grilles, the lamps, the number and the emblem on the nose. */
 function noseFittings(m: MeshBuilder, e: number, number: string): void {
   const at = onFace(e, noseX), n: Vec3 = [e, 0, 0];
-  m.scope("middle grille", () => perforated(m, e, -0.598, 0.598, 1.47, 1.835, 14, 4));
+  m.scope("middle grille", () => perforated(m, at, n, [-0.6, 0, 0.6], 1.47, 1.835, 0.041));
   for (const s of [1, -1])
     m.scope(s > 0 ? "right corner" : "left corner", () => {
-      const a = s > 0 ? 1.135 : -1.385, b = s > 0 ? 1.385 : -1.135;
-      m.scope("grille", () => perforated(m, e, a, b, 1.48, 1.815, 3, 4));
+      // one curved sheet round the corner, drawn by its length along the round
+      const round: Place = (l, y, d) => at(s * lerpTable(ROUND, l), y, d);
+      m.scope("grille", () => perforated(m, round, [e, 0, -e * s], [ROUND[1]![0] + 0.03, ROUND[2]![0], ROUND[3]![0], ROUND[4]![0], ROUND[5]![0]], 1.48, 1.815, 0.044));
       // the tubular step rail over the grille, turning down beside the lamp
       m.scope("rail", () => {
-        const p: Vec3[] = [at(s * 1.415, 1.85, -0.03), at(s * 1.4, 1.85, 0.05), at(s * 1.255, 1.85, 0.05), at(s * 1.12, 1.84, 0.05), at(s * 1.1, 1.8, 0.05), at(s * 1.1, 1.5, 0.05), at(s * 1.1, 1.46, -0.03)];
-        for (let i = 1; i < p.length; i++) m.rod("green", p[i - 1]!, p[i]!, 0.015, 4, false);
+        const r0 = ROUND[1]![0] - 0.012, r1 = ROUND[5]![0] + 0.075;
+        const p: Vec3[] = [round(r1, 1.85, -0.03), round(r1, 1.85, 0.05), round(ROUND[4]![0], 1.85, 0.05), round(ROUND[3]![0], 1.85, 0.05), round(r0 + 0.03, 1.85, 0.05), round(r0, 1.82, 0.05), round(r0, 1.5, 0.05), round(r0, 1.46, -0.03)];
+        for (let i = 1; i < p.length; i++) m.rod("green", p[i - 1]!, p[i]!, 0.015, 4, i < 5);
       });
       m.scope("headlight", () => {
         nosePanel(m, "rubber", e, ngon(12, 0.118, 0, s * 0.985, 1.713), -0.005, 0.014);
@@ -246,22 +289,31 @@ function noseFittings(m: MeshBuilder, e: number, number: string): void {
         nosePanel(m, "rubber", e, ngon(12, 0.105, 0, s * 0.755, 1.6), -0.005, 0.012);
         nosePanel(m, "lampRed", e, ngon(10, 0.088, 0, s * 0.755, 1.6), 0.01, 0.02);
       });
-      // the hollow beside the shoulder lamp
-      const slot: Ring[] = [[[0.14, 2.35], [0.2, 2.35], [0.345, 2.43], [0.235, 2.43]], [[0.235, 2.43], [0.345, 2.43], [0.4, 2.465], [0.275, 2.465]]];
-      m.scope("hollow", () => surfaceDecal(m, "greenShade", at, [e, 0.5, 0], slot.map((q) => (s > 0 ? q : mirrorU(q))), 0.008));
+      // the straight slot beside the shoulder lamp, running fore and aft up the shelf
+      const strip = (a: number, b: number, v0: number, v1: number): Ring => (s > 0 ? rect(a, v0, b, v1) : rect(-b, v0, -a, v1));
+      m.scope("slot", () => {
+        surfaceDecal(m, "greenShade", at, [e, 0.5, 0], [strip(0.215, 0.305, 2.345, 2.42), strip(0.215, 0.305, 2.42, 2.478)], 0.006);
+        surfaceDecal(m, "meshHole", at, [e, 0.5, 0], [strip(0.2, 0.235, 2.345, 2.42), strip(0.2, 0.235, 2.42, 2.478)], 0.01);
+      });
+      // the hatch's joint, an arch across the shelf round both slots
+      m.scope("hatch", () => {
+        const arch: Table = [[0.33, 2.345], [0.55, 2.372], [0.78, 2.42], [0.93, 2.478]];
+        const q = arch.slice(1).map(([u, y], i): Ring => [[arch[i]![0], arch[i]![1]], [u, y], [u, y + 0.007], [arch[i]![0], arch[i]![1] + 0.007]]);
+        surfaceDecal(m, "greenShade", at, [e, 0.5, 0], s > 0 ? q : q.map(mirrorU), 0.006);
+      });
       // the joints of the nose's corner mouldings
-      m.scope("joint", () => surfaceDecal(m, "greenShade", at, [e, 0.2, -e * s * 0.5], [rect(s * 0.9 - 0.004, 1.855, s * 0.9 + 0.004, 1.95), rect(s * 0.9 - 0.004, 1.95, s * 0.9 + 0.004, 2.12), rect(s * 0.9 - 0.004, 2.12, s * 0.9 + 0.004, 2.25)], 0.005));
+      m.scope("joint", () => surfaceDecal(m, "greenShade", at, [e, 0.2, -e * s * 0.5], [rect(s * 0.9 - 0.004, 1.855, s * 0.9 + 0.004, 1.9), rect(s * 0.9 - 0.004, 1.9, s * 0.9 + 0.004, 2.15), rect(s * 0.9 - 0.004, 2.15, s * 0.9 + 0.004, 2.235), rect(s * 0.9 - 0.004, 2.235, s * 0.9 + 0.004, 2.29)], 0.005));
     });
   m.scope("grille joint", () => nosePanel(m, "greenShade", e, rect(-1.09, 1.85, 1.09, 1.857), -0.002, 0.003));
   m.scope("shoulder lamp", () => {
     const tube = (mat: string, r: number, a: number, b: number) => {
-      const q = ngon(10, r, 0, 0, 2.385);
+      const q = ngon(10, r, 0, 0, 2.39);
       m.sweep(mat, "x", q, Math.min(e * a, e * b), q, Math.max(e * a, e * b));
     };
-    tube("green", 0.1, 8.86, 9.035);
-    tube("rubber", 0.1, 9.035, 9.055);
-    tube("chrome", 0.082, 9.05, 9.062);
-    tube("lampHead", 0.066, 9.06, 9.07);
+    tube("green", 0.1, 8.86, 9.09);
+    tube("rubber", 0.1, 9.09, 9.105);
+    tube("chrome", 0.082, 9.1, 9.112);
+    tube("lampHead", 0.066, 9.11, 9.12);
   });
   m.scope("number", () => {
     const h = 0.155, w = wordWidth(number, h, NUMBER);
@@ -270,6 +322,8 @@ function noseFittings(m: MeshBuilder, e: number, number: string): void {
   m.scope("emblem", () => emblem(m, at, n, 0.645, 1.885, 0.345, 0.25, false));
 }
 
+/** The emblem's close steps from violet to red, materials emblem0 ... */
+export const EMBLEM_STEPS = 10;
 export const NUMBER = { weight: 0.17, width: 0.62, gap: 0.13 };
 
 /**
@@ -279,12 +333,11 @@ export const NUMBER = { weight: 0.17, width: 0.62, gap: 0.13 };
 export function emblem(m: MeshBuilder, at: Place, n: Vec3, u: number, y: number, w: number, h: number, flip: boolean): void {
   const d = flip ? -1 : 1;
   const top = (t: number): number => lerpTable([[0, 0.98], [0.25, 1], [0.5, 0.95], [0.75, 0.84], [1, 0.68]], t);
-  const fields = ["emblemViolet", "emblemPurple", "emblemCrimson", "emblemRed"];
-  fields.forEach((mat, i) => {
-    const a = i / 4, b = (i + 1) / 4, foot = i === 3 ? 0.94 : b;
+  for (let i = 0; i < EMBLEM_STEPS; i++) {
+    const a = i / EMBLEM_STEPS, b = (i + 1) / EMBLEM_STEPS, foot = i === EMBLEM_STEPS - 1 ? 0.94 : b;
     const q: Ring = [[u + d * a * w, y], [u + d * foot * w, y], [u + d * b * w, y + top(b) * h], [u + d * a * w, y + top(a) * h]];
-    surfaceDecal(m, mat, at, n, [q], 0.008);
-  });
+    surfaceDecal(m, `emblem${i}`, at, n, [q], 0.008);
+  }
   const style = { weight: 0.17, width: 0.66, gap: 0.05, slant: 0.14 };
   const th = h * 0.42, tw = wordWidth("SNCF", th, style), k = (w * 0.84) / tw;
   m.facets("white", letters("SNCF", 0, 0, th, false, style).map(([a, b]) => at(u + d * (w * 0.06 + a * k), y + h * 0.2 + b, 0.013)), n);
@@ -347,7 +400,7 @@ function underNose(m: MeshBuilder, e: number): void {
       m.scope("hoses", () => {
         for (const [w, r] of [[0.36, 9.42], [0.47, 9.5]] as const) {
           const p: Vec3[] = [[9.08, 1.08, w], [r - 0.12, 1.12, w], [r + 0.02, 0.9, w + 0.02], [r - 0.06, 0.6, w], [r - 0.24, 0.56, w - 0.05], [9.05, 0.72, w - 0.08]];
-          for (let i = 1; i < p.length; i++) m.rod(i === 1 ? "steel" : "hose", [e * p[i - 1]![0], p[i - 1]![1], s * p[i - 1]![2]], [e * p[i]![0], p[i]![1], s * p[i]![2]], 0.027, 5, false);
+          for (let i = 1; i < p.length; i++) m.rod(i === 1 ? "steel" : "hose", [e * p[i - 1]![0], p[i - 1]![1], s * p[i - 1]![2]], [e * p[i]![0], p[i]![1], s * p[i]![2]], 0.027, 4, false);
           block(m, "cock", ...x(9.14, 9.2), 1.14, 1.22, ...z(w - 0.015, w + 0.015));
         }
       });

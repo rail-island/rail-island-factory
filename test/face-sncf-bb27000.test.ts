@@ -35,13 +35,38 @@ describe("SNCF BB 27000", () => {
   });
 
   it("bulges the nose 0.28 m out under the cab front, rounded at its corners", () => {
-    const nose = box(/^body\/nose\/course-1\/front\//), corner = box(/^body\/nose\/course-8\/front\//), front = box(/^body\/cab-front\/course-1\/front\//);
+    const nose = box(/^body\/nose\/course-1\/front\//), corner = box(/^body\/nose\/course-9\/front\//), front = box(/^body\/cab-front\/course-1\/front\//);
     expect(nose.max[0]! - front.max[0]!).toBeGreaterThan(0.25);
     expect(nose.max[0]! - corner.min[0]!).toBeGreaterThan(0.45);
     // the windscreen's one pane leans back 0.4 m and more
     const pane = box(/^ends\/front-end\/windscreen\/pane\//);
     expect(pane.max[0]! - pane.min[0]!).toBeGreaterThan(0.4);
     expect(pane.max[2]! - pane.min[2]!).toBeGreaterThan(1.8);
+  });
+
+  it("runs a shelf forward from the seam, full round to the corner, before the nose turns down", () => {
+    const { json, bin } = parseGlb(glb);
+    const tris = collectTriangles(json, bin).map((t) => t.p as unknown as number[][]);
+    // the foremost surface met by a line along x at z, y: the front end, +x
+    const face = (z: number, y: number): number => {
+      let x = -Infinity;
+      for (const [a, b, c] of tris) {
+        const d = (b![1]! - c![1]!) * (a![2]! - c![2]!) + (c![2]! - b![2]!) * (a![1]! - c![1]!);
+        if (Math.abs(d) < 1e-12) continue;
+        const u = ((b![1]! - c![1]!) * (z - c![2]!) + (c![2]! - b![2]!) * (y - c![1]!)) / d;
+        const v = ((c![1]! - a![1]!) * (z - c![2]!) + (a![2]! - c![2]!) * (y - c![1]!)) / d;
+        if (u >= 0 && v >= 0 && u + v <= 1) x = Math.max(x, u * a![0]! + v * b![0]! + (1 - u - v) * c![0]!);
+      }
+      return x;
+    };
+    // the shelf's depth from the cab front's foot over the seam to the lip, between lamp and slot, over the headlight, at the corner
+    for (const [z, depth] of [[0.16, 0.27], [1.0, 0.22], [1.25, 0.18]] as const)
+      for (const s of [1, -1]) expect(face(s * z, 2.22) - face(s * z, 2.52), `z ${s * z}`).toBeGreaterThan(depth);
+    // most of it is run before 2.34 m, and the face below the lip stands upright
+    expect(face(0.16, 2.34) - face(0.16, 2.52)).toBeGreaterThan(0.2);
+    expect(Math.abs(face(0.16, 2.2) - face(0.16, 1.88))).toBeLessThan(0.04);
+    // the corner's full round stands far outside the chord from the lamp to the side wall
+    expect(face(-1.25, 1.95)).toBeGreaterThan(8.93);
   });
 
   it("keeps the buffer beam open: steps, hoses, coupling and corner boxes, the low guard clear of them", () => {
@@ -79,6 +104,6 @@ describe("SNCF BB 27000", () => {
     expect(findCoplanarOverlaps(low)).toEqual([]);
     const g = parseGlb(low);
     const at = (y0: number, y1: number) => Math.max(...collectTriangles(g.json, g.bin).flatMap((t) => t.p as unknown as number[][]).filter((p) => p[1]! > y0 && p[1]! < y1).map((p) => p[0]!));
-    expect(at(2.1, 2.2) - at(2.45, 2.55)).toBeGreaterThan(0.2);
+    expect(at(2.1, 2.25) - at(2.45, 2.55)).toBeGreaterThan(0.2);
   });
 });

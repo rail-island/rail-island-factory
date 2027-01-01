@@ -144,12 +144,12 @@ The Regio 2N adds two `unit` values, `singleDeckCar` and `singleDeckEnd`, with t
   green beam, diamonds; `capitole` BB 9291: the gris dauphin band, curved corner glass, the CAPITOLE shield, a grey
   beam over the red skirt, single arms, 4,240 kW, 200 km/h. The red lamps on the Capitole's beam are added (the real
   one hangs them on); the roof between the pantographs is simplified.
-- **BB 27000 Prima** (`frBb27000.ts`, `frBb27000Nose.ts`, `frBb27000Car.ts`; `test/face-sncf-bb27000.test.ts`).
-  Five cameras fitted together over the photographs: a bulging green nose stepping out 0.28 m under the raked
-  cab front, one nearly rectangular pane in a grey panel, perforated grilles; the open buffer beam with corner
-  boxes, steps, hoses and a low rail guard. The roof's edge is at 3.74 m (the published 4.31 m is over the
-  folded pantographs), the deck sunk behind it, two staggered louvred housings. Corrugated sides, unlike each
-  other; `fret` (427020) turns about the vertical axis. Guessed: the deck's equipment behind the roof's rim.
+- **BB 27000 Prima** (`frBb27000.ts`, `frBb27000Nose.ts`, `frBb27000Car.ts`; `test/face-sncf-bb27000.test.ts`). Five
+  cameras fitted together over the photographs: a green nose whose shelf runs 0.28 m out from the seam under the raked
+  cab front, turns down in a tight round and is full round in plan; mesh grilles; the open buffer beam with corner
+  boxes, steps, hoses and a low rail guard. The roof's edge is at 3.74 m (the published 4.31 m is over the folded
+  pantographs), the deck sunk behind it, two staggered louvred housings. Corrugated sides, unlike each other; `fret`
+  (427020) turns about the vertical axis. Guessed: the deck's equipment behind the roof's rim.
 - **BB 67400** (`frBb67400.ts`). The two-cab B'B' measured on 67587, 67579, 67628 and 67517: 17.09 m,
   4.14 m high, bogie centres 9.8 m; the face upright to a sill at 2.62 m, the windscreen frame
   leaning back under a visor, the roof headlight box; the full-length skirt; the radiator grille

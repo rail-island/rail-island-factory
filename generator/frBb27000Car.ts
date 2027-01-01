@@ -21,7 +21,7 @@ import { rect, roundRect, singleArm, surfaceDecal, surfacePanel, sweepZ, type Pl
 import { coil } from "./cd163.ts";
 import { block, side } from "./vehicleParts.ts";
 import { letters, wordWidth, type LetterStyle } from "./letters.ts";
-import { BEND, DECK, DEEP, NUMBER, PAINT_TOP, ROOF, ROOF_W, SILL, TOP_W, W, WHITE_W, emblem, greenEdge, greenEnd, paintAt, wallW } from "./frBb27000Nose.ts";
+import { BEND, DECK, DEEP, JOINT, NOSE_FOOT, NUMBER, PAINT_TOP, ROOF, ROOF_W, SILL, TOP_W, W, WHITE_W, emblem, greenEdge, greenEnd, paintAt, wallW } from "./frBb27000Nose.ts";
 
 /** The bogies' centres (pivots 10.06 m), half the wheelbase (2.6 m), the wheels' radius (1,150 mm). */
 export const BOGIE_X = 5.03;
@@ -103,7 +103,7 @@ function cabDoor(m: MeshBuilder, s: number, e: number): void {
   m.scope("handrails", () => {
     const Z = W + 0.05;
     for (const x of [a - 0.07, b + 0.17]) {
-      m.rod("steel", [e * x, 1.24, s * Z], [e * x, 2.78, s * Z], 0.017, 5);
+      m.rod("steel", [e * x, 1.24, s * Z], [e * x, 2.78, s * Z], 0.017, 4);
       m.rod("steel", [e * x, 2.78, s * Z], [e * (x + 0.02), 2.83, s * (W - 0.01)], 0.017, 4, false);
       m.rod("steel", [e * x, 1.24, s * Z], [e * (x + 0.02), 1.19, s * (W - 0.01)], 0.017, 4, false);
     }
@@ -144,7 +144,7 @@ function filter(m: MeshBuilder, s: number, x: readonly [number, number], inner: 
 /** The joints, the lifting rings, the little boxes; the small window of the left side. */
 function panels(m: MeshBuilder, s: number): void {
   const at = wall(s), n: Vec3 = [0, 0, s], e = greenEnd(s);
-  const lines: Ring[] = [rect(-4.22, 1.455, 3.95, 1.463), rect(-4.226, SILL + 0.01, -4.218, 1.455), rect(3.95, SILL + 0.01, 3.958, 1.455)];
+  const lines: Ring[] = [rect(8.628, NOSE_FOOT, 8.637, JOINT), rect(-8.637, NOSE_FOOT, -8.628, JOINT), rect(-4.22, 1.455, 3.95, 1.463), rect(-4.226, SILL + 0.01, -4.218, 1.455), rect(3.95, SILL + 0.01, 3.958, 1.455)];
   for (const k of [1, -1]) {
     const q = span(k, 6.2, 8.62), v = span(k, 7.376, 7.386);
     lines.push(rect(q[0], 1.474, q[1], 1.486), rect(v[0], SILL + 0.01, v[1], 1.474));
@@ -367,8 +367,8 @@ function bogie(m: MeshBuilder, e: number): void {
           const web: Ring = [[xc - 0.92, 0.845], [xc - 0.78, 0.6], [xc - 0.52, 0.4], [xc + 0.52, 0.4], [xc + 0.78, 0.6], [xc + 0.92, 0.845]];
           sweepZ(m, "bogieLight", web, side(s, 0.9, 1.1));
           const at: Place = (x, y, d) => [x, y, s * (1.1 + d)];
-          m.scope("rims", () => surfaceDecal(m, "bogie", at, [0, 0, s], [-0.42, 0.42].map((d) => ngon(12, 0.155, 0, xc + d, 0.61)), 0.005));
-          m.scope("holes", () => surfaceDecal(m, "hole", at, [0, 0, s], [-0.42, 0.42].map((d) => ngon(12, 0.12, 0, xc + d, 0.61)), 0.01));
+          m.scope("rims", () => surfaceDecal(m, "bogie", at, [0, 0, s], [-0.42, 0.42].map((d) => ngon(8, 0.155, 0, xc + d, 0.61)), 0.005));
+          m.scope("holes", () => surfaceDecal(m, "hole", at, [0, 0, s], [-0.42, 0.42].map((d) => ngon(8, 0.12, 0, xc + d, 0.61)), 0.01));
         });
         for (const d of [-HALF_BASE, HALF_BASE])
           m.scope(d > 0 ? "front axle box" : "rear axle box", () => {
@@ -386,9 +386,8 @@ function bogie(m: MeshBuilder, e: number): void {
             m.rod("gear", [o, 0.36, s * 1.16], [o, 0.66, s * 1.16], 0.045, 5);
             m.rod("steel", [o, 0.64, s * 1.16], [o, 0.92, s * 1.16], 0.024, 4, false);
           });
-        m.scope("body springs", () => {
-          for (const d of [-0.28, 0.28]) coil(m, "spring", xc + d, s * 1.0, 0.99, 1.066, 0.15, 1, 6);
-          m.rod("gear", [xc - 0.62, 0.93, s * 1.2], [xc + 0.1, 0.93, s * 1.2], 0.045, 6);
+        m.scope("dampers", () => {
+          m.rod("gear", [xc - 0.62, 0.93, s * 1.2], [xc + 0.1, 0.93, s * 1.2], 0.045, 5);
           m.rod("steel", [xc + 0.08, 0.93, s * 1.2], [xc + 0.5, 0.93, s * 1.2], 0.024, 5);
           for (const d of [-0.64, 0.5]) block(m, "bogie", xc + d - 0.04, xc + d + 0.04, 0.85, 0.99, ...side(s, 1.12, 1.25));
         });
@@ -398,8 +397,8 @@ function bogie(m: MeshBuilder, e: number): void {
           block(m, "bogie", a + 0.06, b - 0.06, 0.83, 0.9, ...side(s, 1.05, 1.3));
         });
         m.scope("sand pipe", () => {
-          m.rod("hose", [xc + e * 2.35, 0.82, s * 1.1], [xc + e * 2.15, 0.45, s * 0.95], 0.028, 4, false);
-          m.rod("hose", [xc + e * 2.15, 0.45, s * 0.95], [xc + e * 1.95, 0.16, s * 0.76], 0.022, 4);
+          m.rod("hose", [xc + e * 2.35, 0.82, s * 1.1], [xc + e * 2.15, 0.45, s * 0.95], 0.028, 3, false);
+          m.rod("hose", [xc + e * 2.15, 0.45, s * 0.95], [xc + e * 1.95, 0.16, s * 0.76], 0.022, 3, false);
         });
       });
   });
