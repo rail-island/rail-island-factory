@@ -157,7 +157,7 @@ function gameOf(): GameProperties {
     params: (n === "4" ? { unit: "train" } : { unit: "train", cars: n }) as ParamValues,
     weight: round(2 * LOCO_T + (Number(n) - 2) * COACH_T), power: 2 * POWER,
   }));
-  return { weight: LOCO_T, power: POWER, maxspeed: 130, accel: 0.6, variants: [{ params: { unit: "middleCar" }, weight: COACH_T, power: 0 }, ...train] };
+  return { weight: LOCO_T, power: POWER, maxspeed: 130, accel: null, variants: [{ params: { unit: "middleCar" }, weight: COACH_T, power: 0 }, ...train] };
 }
 
 export const TRA_E1000_DESIGNS: ProceduralDesign[] = [{

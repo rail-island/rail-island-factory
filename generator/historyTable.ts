@@ -593,9 +593,11 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-db-470": [
     { date: "2026-12-28", kind: "created", by: "Claude Opus 5.6", prompt: "Add the DB class 470, the three-car electric unit of the Hamburg S-Bahn." },
+    { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "It starts too slowly and struggles on gentle hills: let the game work out its acceleration from its power and weight." },
   ],
   "proc-vehicle-db-474": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the sloping silver apron, the red hump with the DB logo rising into the windscreen, a round top headlight, and new sides and roof." },
+    { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "It starts too slowly and struggles on gentle hills: let the game work out its acceleration from its power and weight." },
   ],
   "proc-vehicle-db-628": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (raked one-piece windscreen, lamp band, low skirt, wide doors)." },
@@ -848,6 +850,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-obb-4020": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with open mesh roof cages, the lower edge stepping round the doors, and each livery's own photographed face and numbers." },
+    { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "It starts too slowly and struggles on gentle hills: let the game work out its acceleration from its power and weight." },
   ],
   "proc-vehicle-obb-cityshuttle-dd": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild the driving trailer's CityShuttle and cityjet fronts, both window rows, the doors, bogies and the weasel lettering." },
@@ -893,12 +896,14 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-thsr-700t": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build the most iconic trains of Taiwan from photographs: the high-speed 700T in white and orange, with its own nose, four kinds of car and trains of three to eight cars." },
+    { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "It starts too slowly and struggles on gentle hills: let the game work out its acceleration from its power and weight." },
   ],
   "proc-vehicle-tra-dt650": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build the most iconic trains of Taiwan from photographs: DT668, the preserved DT650 steam locomotive, with its red plates, white-edged deflectors and tender." },
   ],
   "proc-vehicle-tra-emu500": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the stainless EMU500 commuter train with its blue gangway front, three kinds of car and trains of three or four cars." },
+    { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "It starts too slowly and struggles on gentle hills: let the game work out its acceleration from its power and weight." },
   ],
   "proc-vehicle-fs-etr300": [
     { date: "2026-12-29", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Italian FS ETR 300 Settebello, the luxury train with a lounge at its front." },
@@ -917,15 +922,18 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-tra-emu900": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the silver EMU900 commuter train with its green stripe and black face, three kinds of car and trains of three to eight cars." },
+    { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "It starts too slowly and struggles on gentle hills: let the game work out its acceleration from its power and weight." },
   ],
   "proc-vehicle-tra-emu800": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the EMU800 commuter train with its blue face and yellow smile, three kinds of car and trains of three to eight cars." },
+    { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "It starts too slowly and struggles on gentle hills: let the game work out its acceleration from its power and weight." },
   ],
   "proc-vehicle-tra-chu-kuang": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the orange and cream Chu-Kuang express coaches: the automatic-door coach, the folding-door coach and the generator van." },
   ],
   "proc-vehicle-taipei-c301": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the Taipei Metro C301 of the Tamsui line, with its dark arched face, three kinds of car and trains of three to six cars." },
+    { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "It starts too slowly and struggles on gentle hills: let the game work out its acceleration from its power and weight." },
   ],
   "proc-vehicle-tra-ct270": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the preserved steam locomotive CT273 with its red plates, white-edged running board and tender." },
@@ -935,12 +943,15 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-tra-e1000": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the E1000 push-pull express with its sloping silver and orange power car, its coach and trains of three to eight cars." },
+    { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "It starts too slowly and struggles on gentle hills: let the game work out its acceleration from its power and weight." },
   ],
   "proc-vehicle-tra-emu100": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the British-built EMU100 express in cream and caramel with its orange and yellow front, four kinds of car and trains of three to five cars." },
+    { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "It starts too slowly and struggles on gentle hills: let the game work out its acceleration from its power and weight." },
   ],
   "proc-vehicle-tra-emu3000": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build the most iconic trains of Taiwan from photographs: the EMU3000 intercity train, with its black canopy, four kinds of car, two strip colours and trains of three to eight cars." },
+    { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "It starts too slowly and struggles on gentle hills: let the game work out its acceleration from its power and weight." },
   ],
   "proc-vehicle-tra-r100": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the orange R100 diesel locomotive with its low pointed nose and white V." },
@@ -950,9 +961,11 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-tra-temu1000": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the tilting Taroko express with its rounded white nose and curving orange stripe, three kinds of car and trains of three to eight cars." },
+    { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "It starts too slowly and struggles on gentle hills: let the game work out its acceleration from its power and weight." },
   ],
   "proc-vehicle-tra-temu2000": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build the most iconic trains of Taiwan from photographs: the tilting Puyuma express with its red face, brush script and stripes, three kinds of car and trains of three to eight cars." },
+    { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "It starts too slowly and struggles on gentle hills: let the game work out its acceleration from its power and weight." },
   ],
   "proc-vehicle-jr-e259": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its domed cab, arched side windows, five-sided lamps, own layout for each car, and the 2009 and 2023 paints kept apart." },
@@ -1065,6 +1078,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-mtr-m-train": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the wide dark mask, the 1979 front's stripes, the Disneyland front with its navy ribbon sides, folded sides and new roofs." },
+    { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "It starts too slowly and struggles on gentle hills: let the game work out its acceleration from its power and weight." },
   ],
   "proc-vehicle-muv-69": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it after a photographed trolley, with its crane and its own cab, deck and running gear." },
@@ -1086,6 +1100,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-noevog-himmelstreppe": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with the brush script name, an octagonal windscreen in a gold frame, a wide slanted cab window with its mirror, low ribbed crash boxes and the coupler." },
+    { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "It starts too slowly and struggles on gentle hills: let the game work out its acceleration from its power and weight." },
   ],
   "proc-vehicle-ns-1100": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the NS 1100 with the creased bevelled nose, deep ringed headlamps, open NS arrows and sprung bogies." },

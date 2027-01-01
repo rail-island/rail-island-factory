@@ -42,7 +42,16 @@ has none (a coach's or wagon's power is 0, a cable car cabin's weight is null):
 | `weight` | t | mass |
 | `power` | kW | traction power |
 | `maxspeed` | km/h | top speed |
-| `accel` | m/s2 | acceleration; null lets the game derive it |
+| `accel` | studs/s2 | acceleration of a ship or an aircraft; null lets the game derive it from power and weight, as it always does on land ([below](#acceleration)) |
+
+### Acceleration
+
+The game holds a stated `accel` at every speed and takes the grade off it (9.8 studs/s2
+times the slope): a train stating its real 1 m/s2 creeps away and comes almost to a stop on the
+steepest track the game lays (10 %). With null the game derives it from power and weight - strong
+at low speed, falling as the speed rises - so a train slows on a climb but keeps going. So only
+ships and aircraft may state one, and the build refuses it on any other vehicle; a real train's
+published acceleration belongs in its document, not in `game`.
 
 The fields below are set only where they apply:
 

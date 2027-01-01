@@ -267,11 +267,11 @@ export function noevogHimmelstreppeLod(v?: ParamValues): MeshBuilder { return bu
 
 /**
  * The game's figures (de.wikipedia): 75 t in service, 1,200 kW from four motors on the end cars' two
- * motor bogies, 80 km/h, 0.9 m/s2; an end car taken as 26 t with half the power, the middle car 23 t.
+ * motor bogies, 80 km/h; an end car taken as 26 t with half the power, the middle car 23 t.
  */
 export function himmelstreppeGame(g: GameProperties): GameProperties {
   return {
-    ...g, weight: 26, power: 600, accel: 0.9,
+    ...g, weight: 26, power: 600, accel: null,
     variants: g.variants?.map((v) => (v.params.unit === "middleCar" ? { ...v, weight: 23, power: 0 } : v.params.unit === "train" ? { ...v, weight: 75, power: 1200 } : v)),
   };
 }

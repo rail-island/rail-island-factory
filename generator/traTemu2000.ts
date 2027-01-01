@@ -165,7 +165,7 @@ function gameOf(): GameProperties {
   });
   // 1.84 km/h/s
   return {
-    weight: WEIGHT.ted, power: 0, maxspeed: 130, accel: 0.51,
+    weight: WEIGHT.ted, power: 0, maxspeed: 130, accel: null,
     variants: [{ params: { unit: "middleCar" }, weight: WEIGHT.tema, power: POWER }, { params: { unit: "pantographCar" }, weight: WEIGHT.tep }, ...train],
   };
 }
