@@ -68,8 +68,8 @@ function sides(m: MeshBuilder, X: At, e: number): void {
   const [near, far] = [JOIN, LENGTH - JOIN], jamb = 0.05;
   for (const s of [1, -1]) m.scope(s > 0 ? "right" : "left", () => {
     m.scope("mouldings", () => {
-      for (const y of [CREASE, HEM]) {
-        const proud = y === CREASE ? 0.018 : 0.016;
+      for (const k of [0, 1]) {
+        const y = k === 0 ? CREASE : HEM, proud = k === 0 ? 0.018 : 0.016;
         moulding(m, X, s, near, DOORS[0]![0] - jamb, y, proud);
         moulding(m, X, s, DOORS[0]![1] + jamb, DOORS[1]![0] - jamb, y, proud);
         moulding(m, X, s, DOORS[1]![1] + jamb, far, y, proud);
@@ -96,7 +96,7 @@ function surround(m: MeshBuilder, X: At, s: number, d: Pt): void {
   // the kick plate, splayed out to the step board
   const p = (k: number, y: number, z: number): Vec3 => [X(d[k]!), y, s * z];
   m.facets("stepPlate", [p(0, 0.69, BODY.W + 0.004), p(1, 0.69, BODY.W + 0.004), p(1, 0.37, BODY.W + 0.012), p(0, 0.69, BODY.W + 0.004), p(1, 0.37, BODY.W + 0.012), p(0, 0.37, BODY.W + 0.012)], [0, 0, s]);
-  cube(m, X, "stepPlate", d[0] - 0.04, d[1] + 0.04, 0.335, 0.368, side(s, 1.24, 1.57));
+  cube(m, X, "stepPlate", d[0] - 0.04, d[1] + 0.04, 0.335, 0.368, side(s, 1.24, 1.545));
   for (const k of [d[0] - 0.02, d[1] + 0.02]) m.rod("under", [X(k), 0.345, s * 1.27], [X(k), 0.52, s * 1.2], 0.018, 4, false);
   for (const k of [d[0] - 0.1, d[1] + 0.1]) {
     const z = s * (BODY.W + 0.075);
@@ -118,7 +118,8 @@ export function drawArrowDoor(m: MeshBuilder, X: At, s: number, d0: number, d1: 
   openable(m, (mm, o) => leaves.forEach((l, k) => mm.moved(l.move(o, s * z), () => {
     mm.scope("leaf", () => {
       block(mm, "alu", l.x0, l.x1, y0, y1, ...side(s, z - 0.022, z));
-      if (k === 0) block(mm, "rubber", l.x1 - 0.004, l.x1 + 0.0115, y0, y1, ...side(s, z - 0.018, z - 0.006));
+      // a strip behind the joint of the two leaves: no light through it
+      if (k === 0) block(mm, "rubber", l.x1 - 0.004, l.x1 + 0.016, y0 + 0.002, y1 - 0.002, ...side(s, z - 0.027, z - 0.0235));
       const xm = (l.x0 + l.x1) / 2, face = (mat: string, w: number, v0: number, v1: number, r: number, proud: number): void => {
         const p = rounded(xm - w, xm + w, v0, v1, r), pts: Vec3[] = [];
         for (let j = 1; j + 1 < p.length; j++) for (const q of [0, j, j + 1]) pts.push([p[q]![0], p[q]![1], s * (z + proud)]);
@@ -243,7 +244,7 @@ function disc(m: MeshBuilder, mat: string, x: number, y: number, r: number, n: n
 }
 /** A bogie at xc: what shows under the skirt - wheels, axle boxes, the spring plank, brakes, sand pipes and rail guards (the kit's `drawBogie`). */
 export function arrowBogie(m: MeshBuilder, xc: number): void {
-  const N = 20, r = BOGIE.r, ay = r * Math.cos(Math.PI / N);
+  const N = 18, r = BOGIE.r, ay = r * Math.cos(Math.PI / N);
   for (const k of [-1, 1]) {
     const x = xc + k * BOGIE.half;
     m.scope("wheelset", () => {
