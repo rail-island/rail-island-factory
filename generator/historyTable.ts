@@ -900,6 +900,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-tra-emu500": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the stainless EMU500 commuter train with its blue gangway front, three kinds of car and trains of three or four cars." },
   ],
+  "proc-vehicle-fs-etr300": [
+    { date: "2026-12-29", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Italian FS ETR 300 Settebello, the luxury train with a lounge at its front." },
+  ],
   "proc-vehicle-fs-e656": [
     { date: "2026-12-28", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Italian FS E.656 Caimano, the articulated electric locomotive." },
   ],

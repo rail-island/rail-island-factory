@@ -1271,6 +1271,10 @@
   "proc-vehicle-fs-e656": [
     "livery"
   ],
+  "proc-vehicle-fs-etr300": [
+    "unit",
+    "cars"
+  ],
   "proc-vehicle-fuso-aero-queen": [
     "livery"
   ],
