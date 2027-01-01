@@ -150,8 +150,9 @@ The Regio 2N adds two `unit` values, `singleDeckCar` and `singleDeckEnd`, with t
   turns about the vertical axis: metallic grey, green faces, one whole cab green to a leaning edge
   on each side, the white band with green italic FRET (the draft's stripes were wrong). 427020.
 - **BB 67400** (`frBb67400.ts`, `frBb67400Body.ts`, `frBb67400Gear.ts`). Five cameras fitted together over 67587, 67579,
-  67611, 67628 and 67517: the rounded upright face under a ledge, big panes leaning back beneath the overhanging edge
-  of a domed cab roof, the lamp box let into the dome; the skirt cut up over the Y 217 bogies (round axle boxes,
+  67611, 67628 and 67517: the rounded upright face under a ledge, big panes leaning back beneath the domed cab roof's
+  deep rim, which stands out 0.19 m at the front, 0.1 m round the corners and 0.05 m over the cab side windows (a dark
+  underside, its shadow on the frame; the distant model keeps it); the lamp box let into the dome; the skirt cut up over the Y 217 bogies (round axle boxes,
   coils, laminated rubber blocks) and deep between them; the radiator grille with its front upper corner cut off, at
   cab 2 (+x) on both sides. `blueWhite` is 67587 (two bands at cab 1, one with a pointed end at cab 2, the white-edged
   navy arrow), `fret` 467579 (the leaning white field close behind the grille, a snow plough).

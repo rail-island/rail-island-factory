@@ -1,6 +1,6 @@
 // What makes the SNCF BB 67400 recognisable, measured on photographs (generator/frBb67400.ts, frBb67400Body.ts,
 // frBb67400Gear.ts, assets/sncf-bb67400/SOURCES.md): the lamp box let into the domed cab roof, big panes under its
-// overhanging edge, the skirt cut up over the bogies, the grille with its front upper corner cut off.
+// rim standing out over them, the skirt cut up over the bogies, the grille with its front upper corner cut off.
 import { beforeAll, describe, expect, it } from "vitest";
 import { sncfBb67400, sncfBb67400Lod } from "../generator/frBb67400.ts";
 import { findCoplanarOverlaps } from "../generator/coplanar.ts";
@@ -56,6 +56,37 @@ for (const livery of ["blueWhite", "fret"])
       expect(reach(3.17, 3.3)).toBeGreaterThan(reach(3.08, 3.16));
     });
 
+    it("stands the roof's rim out over the panes, round the corners and over the side windows, both ends", () => {
+      const { json, bin } = parseGlb(glb);
+      const tris = collectTriangles(json, bin);
+      const glass = tris.filter((t) => t.material === "glass").flatMap((t) => t.p as unknown as number[][]).filter((p) => p[1]! > 3.1);
+      const shade = tris.filter((t) => t.material === "shade").flatMap((t) => t.p as unknown as number[][]).filter((p) => p[1]! > 3.18);
+      const max = (q: number[][], f: (p: number[]) => number) => Math.max(...q.map(f));
+      for (const e of [1, -1])
+        for (const s of [1, -1]) {
+          const here = (p: number[]) => p[0]! * e > 6.4 && p[2]! * s >= -1e-6;
+          // the rim's foot, and the head of the screen frame it stands over
+          const lip = points.filter((p) => here(p) && p[1]! > 3.18 && p[1]! < 3.19);
+          const head = shade.filter(here);
+          expect(head.length).toBeGreaterThan(0);
+          const panes = glass.filter(here);
+          // at the front past the panes' heads
+          const mid = (p: number[]) => Math.abs(p[2]!) < 0.75;
+          expect(max(lip.filter(mid), (p) => p[0]! * e) - max(panes.filter(mid), (p) => p[0]! * e)).toBeGreaterThan(0.13);
+          // across the corner, along its diagonal
+          const diagonal = (p: number[]) => (p[0]! * e + p[2]! * s) / Math.SQRT2;
+          expect(max(lip, diagonal) - max(head, diagonal)).toBeGreaterThan(0.06);
+          // over the cab's side window, past the wall and past the pane
+          const beside = (p: number[]) => p[0]! * e < 7.15;
+          expect(max(lip.filter(beside), (p) => p[2]! * s)).toBeGreaterThan(1.495);
+          expect(max(lip.filter(beside), (p) => p[2]! * s) - max(panes.filter(beside), (p) => p[2]! * s)).toBeGreaterThan(0.025);
+        }
+      // a dark underside of its own, facing straight down
+      const under = tris.filter((t) => t.material === "soffit");
+      expect(under.length).toBeGreaterThan(50);
+      for (const t of under) expect(t.n[0][1]).toBeLessThan(-0.999);
+    });
+
     it("cuts the skirt up over the bogies and brings it down between them", () => {
       const side = /^body\/right-side\/skirt\//;
       expect(box(side).min[1]!).toBeCloseTo(0.5, 2);
@@ -97,6 +128,8 @@ for (const livery of ["blueWhite", "fret"])
       for (const dir of [[0, 0.4, 1], [0, 0.4, -1], [0.6, 0.4, 1], [-0.6, 0.6, 1], [1, 0.1, 0.05], [-1, 0.1, 0.05]] as const)
         expect(insideSeen(tris as never, dir as never, 0.06).filter((p) => p[1]! > 1.4 && p[1]! < 3.4 && Math.abs(p[0]!) < 8 && Math.abs(p[2]!) < 1.4), dir.join()).toEqual([]);
       const far = sncfBb67400Lod({ livery });
+      const rim = far.sourceTree("x", "x").root;
+      expect(leaves(rim).some((n) => /^rim\//.test(n.id))).toBe(true);
       expect(far.triangleCount()).toBeLessThanOrEqual(100);
       expect(findCoplanarOverlaps(far.toGlb("low"))).toEqual([]);
     });

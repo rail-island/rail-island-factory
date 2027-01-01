@@ -5,7 +5,8 @@
 // - the cab in plan rings: the bowed face (8.175 at the centre, 8.01 at 1.0 m out) rounding into sides that draw in from
 //   the door on; a ledge at 2.47 m; the screen frame set back 0.22 m on it, leaning back 0.2 m to the roof's edge, its
 //   corners a wide sweep back to the door; the panes 0.13 - 1.035 m out, 2.52 - 3.15 m high;
-// - the roof's deep edge 3.19 - 3.42 m, standing 0.16 m out over the panes, and the dome from it up to 3.92 m at the arch
+// - the roof's deep rim 3.19 - 3.42 m, its sharp foot standing out past the head of the screen frame: 0.19 m at the front,
+//   0.1 m round the corners, 0.05 m along the cab's sides to its end at 6.45 m, with a dark underside; and the dome from it up to 3.92 m at the arch
 //   (6.45 m), where the machine room's roof stands 0.15 m higher; the headlight box let into the dome's front;
 // - the sides: 1.455 m out, the skirt plate proud of them below a fold at 1.49 m that falls to 1.365 m at the cab's front;
 //   the skirt's foot at 0.89 m over the bogies and 0.5 m between them, drawn in below the cutouts' heads;
@@ -27,8 +28,10 @@ export type Scheme = "blue" | "fret";
 export const WALL = 1.455;
 export const SKIRT_Z = 1.47;
 export const LEDGE = 2.47;
-const HEAD = 3.2;
+const HEAD = 3.185;
 const CANT = 3.4;
+/** Where the shadow of the roof's rim ends on the screen frame. */
+const SHADE = 3.11;
 export const ARCH = 6.45;
 export const CROWN = 4.14;
 /** The fold over the skirt, the face's foot, the skirt's front end, the cutouts' heads, the foot between the bogies. */
@@ -44,18 +47,18 @@ export const FOOT = 0.5;
 interface CabRing { y: number; p: ReadonlyArray<Pt> }
 const LOWER: ReadonlyArray<Pt> = [[0, 8.175], [0.35, 8.155], [0.7, 8.1], [1.0, 8.01], [1.18, 7.92], [1.31, 7.81], [1.39, 7.67], [1.435, 7.42], [WALL, 7.12]];
 const LEDGE_RING: ReadonlyArray<Pt> = [[0, 8.145], [0.35, 8.125], [0.7, 8.07], [0.99, 7.98], [1.165, 7.895], [1.295, 7.785], [1.38, 7.65], [1.43, 7.41], [WALL, 7.12]];
-const SCREEN_FOOT: ReadonlyArray<Pt> = [[0, 7.95], [0.13, 7.946], [0.58, 7.915], [1.035, 7.865], [1.19, 7.78], [1.31, 7.63], [1.39, 7.46], [1.435, 7.27], [WALL, 7.12]];
-const SCREEN_HEAD: ReadonlyArray<Pt> = [[0, 7.725], [0.13, 7.72], [0.58, 7.69], [1.035, 7.64], [1.19, 7.57], [1.31, 7.45], [1.39, 7.32], [1.435, 7.2], [WALL, 7.12]];
+const SCREEN_FOOT: ReadonlyArray<Pt> = [[0, 7.95], [0.13, 7.946], [0.58, 7.915], [1.036, 7.87], [1.2, 7.791], [1.327, 7.641], [1.404, 7.465], [1.44, 7.271], [WALL, 7.12]];
+const SCREEN_HEAD: ReadonlyArray<Pt> = [[0, 7.725], [0.13, 7.72], [0.58, 7.69], [1.035, 7.64], [1.187, 7.565], [1.302, 7.444], [1.377, 7.313], [1.425, 7.197], [WALL, 7.12]];
 const RINGS: ReadonlyArray<CabRing> = [
   { y: FACE_FOOT, p: LOWER },
   { y: 2.44, p: LOWER },
   { y: LEDGE, p: LEDGE_RING },
   { y: 2.5, p: SCREEN_FOOT },
   { y: HEAD, p: SCREEN_HEAD },
-  { y: 3.185, p: [[0, 7.895], [0.35, 7.88], [0.7, 7.83], [1.0, 7.73], [1.18, 7.61], [1.31, 7.45], [1.4, 7.27], [1.45, 7.05], [1.468, ARCH]] },
-  { y: 3.42, p: [[0, 7.83], [0.35, 7.815], [0.7, 7.76], [0.98, 7.66], [1.15, 7.54], [1.28, 7.38], [1.365, 7.2], [1.415, 7.0], [1.42, ARCH]] },
-  { y: 3.5, p: [[0, 7.74], [0.34, 7.72], [0.67, 7.66], [0.93, 7.56], [1.1, 7.43], [1.22, 7.27], [1.3, 7.09], [1.35, 6.85], [1.365, ARCH]] },
-  { y: 3.6, p: [[0, 7.6], [0.32, 7.58], [0.63, 7.52], [0.87, 7.41], [1.03, 7.28], [1.14, 7.12], [1.215, 6.94], [1.255, 6.71], [1.27, ARCH]] },
+  { y: HEAD, p: [[0, 7.915], [0.352, 7.9], [0.706, 7.854], [1.021, 7.775], [1.227, 7.662], [1.373, 7.491], [1.475, 7.291], [1.505, 6.76], [1.49, ARCH]] },
+  { y: 3.42, p: [[0, 7.845], [0.351, 7.83], [0.705, 7.779], [0.995, 7.691], [1.181, 7.573], [1.322, 7.407], [1.407, 7.215], [1.44, 6.76], [1.42, ARCH]] },
+  { y: 3.5, p: [[0, 7.75], [0.341, 7.73], [0.673, 7.67], [0.939, 7.578], [1.121, 7.451], [1.246, 7.285], [1.324, 7.097], [1.36, 6.851], [1.365, ARCH]] },
+  { y: 3.6, p: [[0, 7.605], [0.321, 7.585], [0.631, 7.525], [0.875, 7.419], [1.041, 7.29], [1.153, 7.127], [1.225, 6.943], [1.26, 6.711], [1.27, ARCH]] },
   { y: 3.7, p: [[0, 7.4], [0.3, 7.38], [0.57, 7.32], [0.79, 7.22], [0.94, 7.1], [1.04, 6.95], [1.1, 6.79], [1.135, 6.62], [1.145, ARCH]] },
   { y: 3.8, p: [[0, 7.15], [0.25, 7.13], [0.48, 7.07], [0.67, 6.98], [0.8, 6.88], [0.88, 6.77], [0.94, 6.66], [0.97, 6.55], [0.98, ARCH]] },
   { y: 3.87, p: [[0, 6.95], [0.18, 6.94], [0.35, 6.9], [0.5, 6.83], [0.6, 6.76], [0.67, 6.69], [0.71, 6.61], [0.73, 6.53], [0.74, ARCH]] },
@@ -137,25 +140,43 @@ export interface CabPaint { face: string; frame: string; edge: string; dome: str
 
 function cabSkin(m: MeshBuilder, e: number, c: CabPaint): void {
   const P = (r: CabRing, k: number, s: number): Vec3 => [e * r.p[k]![1], r.y, s * r.p[k]![0]];
-  const zone = (i: number): string => (i <= 3 ? c.face : i === 4 ? c.frame : i === 5 ? "arch" : i <= 6 ? c.edge : c.dome);
+  const zone = (i: number): string => (i <= 3 ? c.face : i === 4 ? c.frame : i === 5 ? "soffit" : i <= 6 ? c.edge : c.dome);
   for (let i = 1; i < RINGS.length; i++) {
     const a = RINGS[i - 1]!, b = RINGS[i]!;
     for (const s of [1, -1])
       for (let k = 1; k < a.p.length; k++) {
         const q: Vec3[] = [P(a, k - 1, s), P(a, k, s), P(b, k, s), P(b, k - 1, s)];
         // the roof's edge looks down where it stands out over the screens, the dome and the ledge look up
-        const dy = i === 5 ? -4 : i === 3 ? 1.5 : i > 6 ? 1 : 0;
+        const dy = i === 3 ? 1.5 : i > 6 ? 1 : 0;
         const dx = a.p[k - 1]![1] - a.p[k]![1], dz = a.p[k]![0] - a.p[k - 1]![0], l = Math.hypot(dx, dz);
-        m.facets(zone(i), [q[0]!, q[1]!, q[2]!, q[0]!, q[2]!, q[3]!], [(e * dz) / l, dy, (s * dx) / l]);
+        const n: Vec3 = i === 5 ? [0, -1, 0] : [(e * dz) / l, dy, (s * dx) / l];
+        const quad = (mat: string, p0: Vec3, p1: Vec3, p2: Vec3, p3: Vec3): void => m.facets(mat, [p0, p1, p2, p0, p2, p3], n);
+        if (i !== 4) { quad(zone(i), q[0]!, q[1]!, q[2]!, q[3]!); continue; }
+        // the rim's shadow on the head of the screen frame
+        const f = (SHADE - a.y) / (b.y - a.y), mid = (u: Vec3, v: Vec3): Vec3 => [u[0] + f * (v[0] - u[0]), SHADE, u[2] + f * (v[2] - u[2])];
+        const h0 = mid(q[0]!, q[3]!), h1 = mid(q[1]!, q[2]!);
+        quad(zone(i), q[0]!, q[1]!, h1, h0);
+        quad("shade", h0, h1, q[2]!, q[3]!);
       }
   }
+  // the joint between the rim and the dome
+  const rim = RINGS[6]!, out = 0.004;
+  for (const s of [1, -1])
+    for (let k = 1; k < rim.p.length; k++) {
+      const at = (i: number, y: number): Vec3 => [e * (rim.p[i]![1] + (i < 8 ? out : 0)), y, s * (rim.p[i]![0] + out)];
+      const dx = rim.p[k - 1]![1] - rim.p[k]![1], dz = rim.p[k]![0] - rim.p[k - 1]![0], l = Math.hypot(dx, dz), y0 = rim.y - 0.009, y1 = rim.y + 0.003;
+      m.facets("joint", [at(k - 1, y0), at(k, y0), at(k, y1), at(k - 1, y0), at(k, y1), at(k - 1, y1)], [(e * dz) / l, 0, (s * dx) / l]);
+    }
   // the floor under the face, ahead of the headstock
   const f = RINGS[0]!, floor: Vec3[] = [];
   for (let k = 1; k < f.p.length; k++) floor.push(P(f, k - 1, 1), P(f, k, 1), P(f, k, -1), P(f, k - 1, 1), P(f, k, -1), P(f, k - 1, -1));
   m.facets("underframe", floor, [0, -1, 0]);
-  // the edge's end where it runs out on the side wall
-  const [lo, hi] = [RINGS[5]!, RINGS[6]!], X = e * ARCH;
-  for (const s of [1, -1]) m.facets(c.edge, [[X, lo.y, s * 1.468], [X, hi.y, s * 1.42], [X, hi.y, s * 1.38], [X, lo.y, s * 1.468], [X, hi.y, s * 1.38], [X, lo.y, s * 1.38]], [-e, 0, 0]);
+  // the rim's end where it runs out on the side wall, its underside there
+  const [lo, hi] = [RINGS[5]!, RINGS[6]!], X = e * ARCH, [zl, zh] = [lo.p[8]![0], hi.p[8]![0]];
+  for (const s of [1, -1]) {
+    m.facets(c.edge, [[X, lo.y, s * zl], [X, hi.y, s * zh], [X, hi.y, s * 1.38], [X, lo.y, s * zl], [X, hi.y, s * 1.38], [X, lo.y, s * 1.38]], [-e, 0, 0]);
+    m.facets("soffit", [[e * 7.12, HEAD, s * WALL], [X, lo.y, s * zl], [X, HEAD, s * WALL]], [0, -1, 0]);
+  }
   const top = RINGS[RINGS.length - 1]!;
   const cap: Vec3[] = [];
   for (let k = 1; k < top.p.length; k++) cap.push(P(top, k - 1, 1), P(top, k, 1), P(top, k, -1), P(top, k - 1, 1), P(top, k, -1), P(top, k - 1, -1));
@@ -338,7 +359,8 @@ function sideFittings(m: MeshBuilder, s: number): void {
       const R = (x0: number, x1: number, y0: number, y1: number): Ring => (e > 0 ? rect(x0, y0, x1, y1) : rect(-x1, y0, -x0, y1));
       for (const q of [R(6.585, 6.599, 1.53, 2.5), R(7.08, 7.094, 1.53, 2.5), R(6.585, 7.094, 1.515, 1.532), R(6.58, 7.17, LEDGE - 0.006, LEDGE + 0.012)]) paint(m, "seam", at, n, q, 0.012, SIDE_U, []);
       m.scope("window", () => {
-        surfacePanel(m, "doorFrame", at, n, R(6.59, 7.17, 2.515, 3.185), -0.004, 0.014, SIDE_U, []);
+        surfacePanel(m, "doorFrame", at, n, R(6.59, 7.17, 2.515, 3.17), -0.004, 0.014, SIDE_U, []);
+        paint(m, "shade", at, n, R(6.45, 7.12, 3.17, HEAD), 0.012, [], []);
         surfacePanel(m, "glass", at, n, R(6.665, 7.115, 2.55, 3.155), 0, 0.019, [], []);
         paint(m, "doorFrame", at, n, R(6.665, 7.115, 2.55, 2.575), 0.022, [], []);
       });

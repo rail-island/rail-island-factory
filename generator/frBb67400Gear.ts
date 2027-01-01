@@ -71,9 +71,9 @@ function bogie(m: MeshBuilder, e: number): void {
         m.scope(k > 0 ? "outer axle" : "inner axle", () => {
           const r = k * HALF_BASE, c = X(r);
           m.scope("axle box", () => {
-            sweepZ(m, "casting", ngon(14, 0.285, 0, c, AY), side(s, 0.83, 1.13));
-            sweepZ(m, "castingLight", ngon(12, 0.225, 0, c, AY), side(s, 1.13, 1.2));
-            sweepZ(m, "casting", ngon(10, 0.13, 0, c, AY), side(s, 1.2, 1.25));
+            sweepZ(m, "casting", ngon(12, 0.285, 0, c, AY), side(s, 0.83, 1.13));
+            sweepZ(m, "castingLight", ngon(10, 0.225, 0, c, AY), side(s, 1.13, 1.2));
+            sweepZ(m, "casting", ngon(8, 0.13, 0, c, AY), side(s, 1.2, 1.25));
             // the arm under the box reaching out below both coils
             sweepZ(m, "casting", ring([[r - 0.58, 0.31], [r - 0.4, 0.22], [r + 0.4, 0.22], [r + 0.58, 0.31], [r + 0.58, 0.39], [r - 0.58, 0.39]]), side(s, 0.94, 1.22));
           });
@@ -87,9 +87,9 @@ function bogie(m: MeshBuilder, e: number): void {
           for (const d of [-0.68, 0.68]) box("bogie", r + d - 0.045, r + d + 0.045, 0.42, 0.84, s, 0.68, 0.79);
           m.scope("cables", () => {
             const z = s * 1.27;
-            m.rod("hose", [X(r), AY, z], [X(r - 0.26), 0.56, s * 1.3], 0.018, 5, false);
-            m.rod("hose", [X(r - 0.26), 0.56, s * 1.3], [X(r - 0.33), 0.74, s * 1.3], 0.018, 5, false);
-            m.rod("hose", [X(r - 0.33), 0.74, s * 1.3], [X(r - 0.2), 0.89, s * 1.28], 0.018, 5, false);
+            m.rod("hose", [X(r), AY, z], [X(r - 0.26), 0.56, s * 1.3], 0.018, 4, false);
+            m.rod("hose", [X(r - 0.26), 0.56, s * 1.3], [X(r - 0.33), 0.74, s * 1.3], 0.018, 4, false);
+            m.rod("hose", [X(r - 0.33), 0.74, s * 1.3], [X(r - 0.2), 0.89, s * 1.28], 0.018, 4, false);
           });
         });
       // the guard iron and the sand pipe ahead of the leading wheel
@@ -131,7 +131,7 @@ function underframe(m: MeshBuilder): void {
 
 function headstock(m: MeshBuilder, e: number, k: Scheme): void {
   const x = (a: number, b: number): [number, number] => (e > 0 ? [a, b] : [-b, -a]);
-  const path = (mat: string, r: number, pts: ReadonlyArray<Vec3>): void => { for (let i = 1; i < pts.length; i++) m.rod(mat, [e * pts[i - 1]![0], pts[i - 1]![1], pts[i - 1]![2]], [e * pts[i]![0], pts[i]![1], pts[i]![2]], r, 5, false); };
+  const path = (mat: string, r: number, pts: ReadonlyArray<Vec3>): void => { for (let i = 1; i < pts.length; i++) m.rod(mat, [e * pts[i - 1]![0], pts[i - 1]![1], pts[i - 1]![2]], [e * pts[i]![0], pts[i]![1], pts[i]![2]], r, 4, false); };
   m.scope("beam", () => {
     const q: Ring = [[-1.3, 0.86], [1.3, 0.86], [1.3, FACE_FOOT - 0.006], [-1.3, FACE_FOOT - 0.006]];
     m.sweep("headstock", "x", q, e * 7.74, q, e * 8.03);
