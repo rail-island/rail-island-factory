@@ -37,7 +37,8 @@ describe("the DB 472 / 473 unit", () => {
         expect(st.triangles).toBeLessThanOrEqual(16000);
         expect(st.max[2] - st.min[2]).toBeLessThanOrEqual(3.1 + 1e-6);
         expect(st.max[2] - st.min[2]).toBeGreaterThan(3.0);
-        expect(st.max[1]).toBeLessThanOrEqual(3.9);
+        // the roof at 3.8 m, the red cab's aerial over it
+        expect(st.max[1]).toBeLessThanOrEqual(4.0);
         expect(findCoplanarOverlaps(glb)).toEqual([]);
       }
     }
@@ -51,7 +52,7 @@ describe("the DB 472 / 473 unit", () => {
     }
   });
   it("puts one window on each door leaf, inside the leaf (the doors are drawn leaf by leaf)", () => {
-    // a window pair per span would put two windows on each 0.65 m leaf and spill them past its edges
+    // a window pair per span would put two windows on each leaf and spill them past its edges
     expect(DB472.doorGlassPair).toBeUndefined();
     const leaves = DB472.layout!.end.doors.concat(DB472.layout!.middle.doors);
     for (const [a, e] of leaves) {
@@ -93,9 +94,9 @@ describe("the DB 472 / 473 unit", () => {
     for (const dc of DB472_MID_DOORS) {
       const x = DB472_MID_LENGTH / 2 - dc;
       // the door leaves' outer face stands proud of the body side
-      const onDoor = (t: (typeof tris)[number]) => t.p.every((p) => Math.abs(p[0] - x) < 0.66 && Math.abs(p[2]) > 1.515);
+      const onDoor = (t: (typeof tris)[number]) => t.p.every((p) => Math.abs(p[0] - x) < DB472.doorW / 2 + 0.01 && Math.abs(p[2]) > 1.515);
       const ys = (t: (typeof tris)[number]) => t.p.map((p) => p[1]);
-      expect(tris.some((t) => onDoor(t) && t.material === "blue" && Math.min(...ys(t)) < 2.4 && Math.max(...ys(t)) > 2.4)).toBe(true);
+      expect(tris.some((t) => onDoor(t) && t.material === "panel" && Math.min(...ys(t)) < 2.4 && Math.max(...ys(t)) > 2.4)).toBe(true);
       expect(tris.some((t) => onDoor(t) && t.material === "body" && Math.min(...ys(t)) < 2.4 && Math.max(...ys(t)) > 2.4)).toBe(false);
     }
   });
