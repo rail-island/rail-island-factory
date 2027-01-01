@@ -1,7 +1,7 @@
 # The later Shinkansen series
 
 **Covers** - the THSR 700T (`proc-vehicle-thsr-700t`) and the seven later Shinkansen designs (`proc-vehicle-shinkansen-n700s`, `-e5`, `-500`, `-700`, `-e6`, `-100`, `-e4`): the series specs, their cars and trains, liveries, the gauge, deviations and tests.
-**Code** - `generator/thsr700t.ts`, `generator/thsr700tNose.ts`, `generator/thsr700tCar.ts`, `generator/seriesCab.ts`, `generator/seriesHelpers.ts`, `generator/shinkansenE4.ts`, `generator/shinkansenE4Nose.ts`, `generator/shinkansenE4Car.ts`, `generator/shinkansenE5.ts`, `generator/shinkansenE5Nose.ts`, `generator/shinkansenE5Car.ts`, `generator/shinkansenE6.ts`, `generator/shinkansenE6Nose.ts`, `generator/shinkansenE6Car.ts`, `generator/shinkansenN700s.ts`, `generator/shinkansenN700sShape.ts`, `generator/shinkansenN700sNose.ts`, `generator/shinkansenN700sCar.ts`, `generator/shinkansen700.ts`, `generator/shinkansen700Nose.ts`, `generator/shinkansen700Car.ts`, `generator/shinkansen.ts` (`SHINKANSEN_DESIGNS`, `SHINKANSEN_SERIES`, `shinkansenTrain`), `generator/usTransit.ts` (`drawCar`), `generator/carbodyKit.ts`, `test/shinkansen.test.ts`, `test/face-shinkansen-e5.test.ts`, `test/face-shinkansen-e4.test.ts`, `test/face-shinkansen-e6.test.ts`, `test/face-shinkansen-700.test.ts`, `test/face-shinkansen-n700s.test.ts`, `test/loneJacobsCars.test.ts`, `test/bogieGaps.test.ts`, `assets/shinkansen-*/`
+**Code** - `generator/thsr700t.ts`, `generator/thsr700tNose.ts`, `generator/thsr700tCar.ts`, `generator/seriesCab.ts`, `generator/seriesHelpers.ts`, `generator/shinkansen100.ts`, `generator/shinkansen100Shape.ts`, `generator/shinkansen100Nose.ts`, `generator/shinkansen100Car.ts`, `generator/shinkansenE4.ts`, `generator/shinkansenE4Nose.ts`, `generator/shinkansenE4Car.ts`, `generator/shinkansenE5.ts`, `generator/shinkansenE5Nose.ts`, `generator/shinkansenE5Car.ts`, `generator/shinkansenE6.ts`, `generator/shinkansenE6Nose.ts`, `generator/shinkansenE6Car.ts`, `generator/shinkansenN700s.ts`, `generator/shinkansenN700sShape.ts`, `generator/shinkansenN700sNose.ts`, `generator/shinkansenN700sCar.ts`, `generator/shinkansen700.ts`, `generator/shinkansen700Nose.ts`, `generator/shinkansen700Car.ts`, `generator/shinkansen.ts` (`SHINKANSEN_DESIGNS`, `SHINKANSEN_SERIES`, `shinkansenTrain`), `generator/usTransit.ts` (`drawCar`), `generator/carbodyKit.ts`, `test/shinkansen.test.ts`, `test/face-shinkansen-e5.test.ts`, `test/face-shinkansen-e4.test.ts`, `test/face-shinkansen-e6.test.ts`, `test/face-shinkansen-700.test.ts`, `test/face-shinkansen-n700s.test.ts`, `test/loneJacobsCars.test.ts`, `test/bogieGaps.test.ts`, `assets/shinkansen-*/`
 **See also** - [shinkansen-0.md](shinkansen-0.md), [us-transit.md](us-transit.md), [us-carbodies.md](us-carbodies.md), [loading-gauge.md](loading-gauge.md)
 
 ## The designs
@@ -13,7 +13,7 @@
 | `proc-vehicle-shinkansen-500` | Shinkansen 500 series | `original` (Nozomi), `kodama` | 27.0 / 25.0 m | 15 m needle on its own skin, the canopy, round body, pantograph fairings |
 | `proc-vehicle-shinkansen-700` | Shinkansen 700 / 923 | `jrCentral`, `doctorYellow` (the 923) | 27.35 / 25.0 m | 9.2 m "duck bill", a chart of its own (below) |
 | `proc-vehicle-shinkansen-e6` | Shinkansen E6 | `komachi`, `akita` | 23.075 / 20.5 m | 13 m nose ([The E6](#the-e6)), a mini-shinkansen 2.945 m wide |
-| `proc-vehicle-shinkansen-100` | Shinkansen 100 series | `jnr`, `jrWest` | 26.05 / 25.0 m | the "shark" cab face, 5.9 m to the join |
+| `proc-vehicle-shinkansen-100` | Shinkansen 100 series | `jnr`, `jrWest` | 26.05 / 25.0 m | 6.4 m rounded cone, a chart of its own ([The 100 series](#the-100-series)) |
 | `proc-vehicle-shinkansen-e4` | Shinkansen E4 Max | `max`, `toki` | 25.7 / 25.0 m | 11.5 m own skin: round snout, canopy, double-deck wall, 4.485 m high |
 | `proc-vehicle-thsr-700t` | THSR 700T | none | 27.0 / 25.0 m | 7.3 m, a chart of its own ([The THSR 700T](#the-thsr-700t)) |
 
@@ -333,38 +333,12 @@ are E514 in front and E523 behind; two tall screens stand by the pantograph.
 
 ## The 100 series
 
-Measured on the near side-on photograph of set X1 (`assets/shinkansen-100/`, a projective fit
-along the car from the tip, the rear body end and the vertical scale at six columns, 35 - 80 px/m,
-which returns the 1.04 m window pitch) and checked against the three-quarter and head-on
-photographs of 123-1 and G49. Drawn as a cab face (`S100_FACE`, `cabFace`), d behind the tip:
-
-- **Nose**: an oval cap, its tip at 1.67 m, a seam round it 0.62 m half wide; the top line rising
-  nearly straight to the windscreen's foot (3.24 m at d 2.54); the flat windscreen raked about 42
-  degrees to the cab roof (3.91 m at d 3.29); in plan a wedge reaching the body's width about 4.4 m
-  back. The slit headlights (chrome rim, lamp ahead, dark glass behind) at d 1.1 - 2.0, 1.63 - 1.87
-  m. The cab side window back to d 5.0 - 5.45; the radio fin on the cab roof.
-- **Skirt** (`s100Fittings`): from 0.3 m up to the face's foot at 1.04 m, its front upright under
-  the cap (d 0.6 - 0.66), boxier toward the bottom, its rear edge slanted from d 3.2 to 2.4 ahead of
-  the leading bogie (centre d 4.73), two boxes on its front corners; the dark underside over the
-  bogie; the distant model draws it as a block (`lodRoof`). The apron (the skirt's colour, from the
-  body's bottom at 0.72 m to 1.04 m) runs under every car, cut over the bogies, and on the end car
-  carries on over the leading bogie to the skirt (blue, JR West grey as in the K55 photograph).
-- **Body**: 3.24 m wide (real 3.38), a high shoulder (3.6 m) under a flat roof, 4.0 m. The face's
-  grid is fine (rows every 6 - 8 cm where it curves, 16 columns round each corner) so the glossy nose
-  shows no facets; the end car stays under 15,300 triangles.
-- **End car**: the crew door (a seam, d 6.08 - 6.68), the passenger door 6.84 - 7.62, 13 windows
-  0.78 m wide at 1.04 m from d 8.42 (the 65 seats' rows), the rear door 21.95 - 22.7 over the rear
-  bogie as photographed, the toilets behind it blank. **Middle car**: a door at each end, 20 windows.
-  Doors 0.78 m, 1.35 - 3.15 m, a narrow window. **Pantograph**: a PS202 diamond near the car's rear.
-- **Liveries**: JNR ivory, the blue window band 2.14 - 2.95 m and a blue line 1.98 - 2.06 m; JR
-  West's renewal light grey, a dark grey band 2.11 - 2.95 m over a yellow-green stripe 1.88 - 2.11 m;
-  both end on the end car in one edge slanted forward at its foot (d 4.4 - 5.33, `endSweeps`),
-  the skirts blue or grey. Numbers 123-1 and 121-5055.
-- **Deviations**: the cab canopy is not inset from the nose's sides (the face's rows are horizontal,
-  so the canopy's side panes sit on the nose's corners); the pantograph's shroud, the end car's small
-  toilet windows and the JR West Grand Hikari sets' own scheme are not drawn; the middle car's
-  layout is the 100-seat ordinary car's for every intermediate car.
-
+Drawn by its own modules: the nose's surface `shinkansen100Shape.ts` and its drawing `shinkansen100Nose.ts` (a chart
+with its measurements), doors, aprons, roof and bogies `shinkansen100Car.ts`, paints and series `shinkansen100.ts`; tested
+in `test/face-shinkansen-100.test.ts`. Cameras fitted together to seven photographs give a rounded cone with a round cap,
+slanted lamps in chrome rims, a cab of flat panes on thin posts and a flared skirt with a bevelled rear edge. `jnr` is
+set X2 (123-1, 124-1 at the rear), `jrWest` set K55 (121-5055, 122-5055): one narrow and six wide windows, seven at the
+rear, ten in a middle car. A PS202 stands between side shields on the car next to each end car.
 
 ## The 700
 
@@ -445,9 +419,8 @@ leaves out:
   the nose's tip; the 923's measurement dome is not drawn, and its middle car is car 2 for every car.
 - **E6** - the undersides behind the lip, the plough's back, the pantograph housing's far side and the doors of
   E611 are guesses; both pantograph cars face forward; the campaign panel's small lettering is left out.
-- **100** - the cab canopy's side panes sit on the nose's corners (the real canopy is set in from the sides);
-  the blue apron along the cars is shallower than the real one; the pantograph shroud, the small toilet
-  windows and the Grand Hikari scheme are not drawn (`jrWest` is the Kodama renewal).
+- **100** - the rear end car's doors, the underfloor boxes' order and the middle cars' drop panel are guesses; the middle
+  cars are all the 100-seat ordinary car without a running number; the double-deck and Grand Hikari cars are not drawn.
 - **E4** - see its section above (the guessed cars and numbers).
 
 ## Checking

@@ -38,6 +38,7 @@ const REDRAWN = [
   "db-ice-t",
   "shinkansen-e6",
   "shinkansen-n700s",
+  "shinkansen-100",
   "ns-virm",
   "renfe-s102",
   "renfe-s100",
