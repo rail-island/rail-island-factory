@@ -116,4 +116,11 @@ describe("NS Mat '54", () => {
     const all = box("", green);
     expect(all.max[2]! + all.min[2]!).toBeCloseTo(0, 3);
   });
+
+  it("names no painted frame like glass", () => {
+    for (const livery of ["green", "yellowGrey"]) for (const unit of ["endCar", "middleCar"]) {
+      const m = DESIGNS.get(ID)!.build({ unit, livery }) as unknown as { groups: Map<string, unknown>; palette: Record<string, { glass?: boolean }> };
+      expect([...m.groups.keys()].filter((k) => !m.palette[k]!.glass && /glass|windscreen|window|visor/i.test(k)), `${livery} ${unit}`).toEqual([]);
+    }
+  });
 });

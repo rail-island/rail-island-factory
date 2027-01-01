@@ -114,7 +114,7 @@ export function sideFittings(m: MeshBuilder, b: SliceBody, X: At, s: 1 | -1, car
       const p = (k: number, q: number): Pt => { const t = a0 + (k * Math.PI) / 8; return [cd + q * Math.cos(t), top - r + q * Math.sin(t)]; };
       put("seam", [p(i, r - 0.014), p(i, r), p(i + 1, r), p(i + 1, r - 0.014)], 0.005);
     }
-    put("windowRim", round(3.1, 3.545, 2.05, 3.02, 0.13), 0.0065);
+    put("sashRim", round(3.1, 3.545, 2.05, 3.02, 0.13), 0.0065);
     put("glass", round(3.13, 3.515, 2.08, 2.99, 0.105), 0.012);
     // the recessed step under it, behind the sill
     panel("recess", a, e, FOOT, DOOR_Y[0], 0.0065, 0.03);

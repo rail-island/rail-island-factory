@@ -23,7 +23,7 @@ const NUMBERS: Record<Kind, string> = { green: "766", yellowGrey: "790" };
 const LEAF = { w: 0.44, y: [2.03, 2.94] as const, pair: 0.68 };
 const LEAF_FRAMES = [true, false].flatMap((inner) => [-1, 1].map((k) => {
   const q = DOOR_W / 2 + (k * LEAF.pair) / 2, h = LEAF.w / 2, t = 0.026;
-  return { mat: "windowRim", inner, pts: rounded([[q - h - t, LEAF.y[0] - t], [q + h + t, LEAF.y[0] - t], [q + h + t, LEAF.y[1] + t], [q - h - t, LEAF.y[1] + t]], 0.11) };
+  return { mat: "sashRim", inner, pts: rounded([[q - h - t, LEAF.y[0] - t], [q + h + t, LEAF.y[0] - t], [q + h + t, LEAF.y[1] + t], [q - h - t, LEAF.y[1] + t]], 0.11) };
 }));
 
 function mat54Livery(kind: Kind, car: Mat54Car): ShinkansenLivery {
@@ -34,7 +34,7 @@ function mat54Livery(kind: Kind, car: Mat54Car): ShinkansenLivery {
       green: c("#17704a", 0.32), yellow: c("#ffc917", 0.4), cream: c("#e9dcae", 0.4), band: c("#1d3d63", 0.4), doorBlue: c("#24384f", 0.45), snor: c("#4a4e52", 0.45),
       roofG: c(museum ? "#74797a" : "#3a3e41", 0.6), roofSheet: c(museum ? "#8a8f90" : "#4a4e51", 0.6), roofEdge: c(museum ? "#5f6465" : "#2d3032", 0.65), busbar: c("#8b7f6d", 0.5), cable: c("#1f2123", 0.7),
       chinG: c(museum ? "#5d6263" : "#3c4043", 0.6), skirtG: c(museum ? "#6f716c" : "#2f3133", 0.75), skirtDark: c(museum ? "#4f514d" : "#1f2122", 0.8), under: c("#222222", 0.85), recess: c("#141516", 0.9), stepBox: c(museum ? "#5a5c58" : "#7d8285", 0.7), stepTread: c("#4b4d4b", 0.75),
-      paneRim: c(museum ? "#d8d9ce" : "#2b2d2f", 0.4), paneFrame: c("#c3c8ca", 0.3), windowRim: c(museum ? "#c9cbc0" : "#8f969a", 0.35), windowFrame: c(museum ? "#c9cbc0" : "#15181b", 0.4), lightBar: c("#d5d8d6", 0.35), rubber: c("#1b1d1f", 0.6), gutter: c("#1c2321", 0.6),
+      paneRim: c(museum ? "#d8d9ce" : "#2b2d2f", 0.4), paneFrame: c("#c3c8ca", 0.3), sashRim: c(museum ? "#c9cbc0" : "#8f969a", 0.35), sashFrame: c(museum ? "#c9cbc0" : "#15181b", 0.4), lightBar: c("#d5d8d6", 0.35), rubber: c("#1b1d1f", 0.6), gutter: c("#1c2321", 0.6),
       cabGlass: { color: "#2a3338", metallic: 0.35, roughness: 0.08, glass: true }, glass: { color: "#2a3338", metallic: 0.35, roughness: 0.08, glass: true },
       seam: c(museum ? "#0c3f2a" : "#6a560f", 0.6), hinge: c(museum ? "#13603f" : "#3a3a34", 0.5), handle: c("#b9bdbe", 0.35), rail: c(museum ? "#1a7a51" : "#2b2c2c", 0.45), ladder: c("#125a3b", 0.45), boxPaint: c(museum ? "#156a46" : "#f2bd12", 0.45),
       lampFairing: c(museum ? "#e9dcae" : "#4a4e52", 0.4), lampRim: c(museum ? "#0f5a39" : "#2b2e31", 0.4), lampRim2: c("#2a2c2e", 0.5), lampRing: c("#cfd2d2", 0.3), bolt: c("#7f8380", 0.6),
@@ -88,7 +88,7 @@ function mat54(kind: Kind): ShinkansenSeries {
     // over the couplers: the ElD-2 51.12 m, the ElD-4 99.26 m (de.wikipedia "NS-Baureihe Mat '54")
     endLength: TIP_TO_END + REACH + 0.25, midLength: MID_BODY + 0.5, W: HALF_W, Y: 0.95, S: SHOULDER, C: CROWN, lean: LEAN, B: FOOT, A: FOOT + 0.01, tiltSection: { wa: 1, wl: 1 }, bodyStep: 4, arc: 6,
     nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: mat54Face(museum, number),
-    windows: [WINDOW_Y], windowW: 1.22, pitch: 1.65, windowCornerR: 0.15, windowFrameMat: "windowFrame",
+    windows: [WINDOW_Y], windowW: 1.22, pitch: 1.65, windowCornerR: 0.15, windowFrameMat: "sashFrame",
     door: [DOOR_Y[0], DOOR_Y[1], LEAF.y[0], LEAF.y[1]], doorW: DOOR_W, doorGlassW: LEAF.w, doorGlassPair: LEAF.pair, doorGlassR: 0.085,
     layout: { end: layoutOf("BDk"), middle: layoutOf("B") },
     rearEnd: { layout: layoutOf("Bk") },
