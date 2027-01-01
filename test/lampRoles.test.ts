@@ -73,7 +73,7 @@ const REDRAWN = [
   "ns-slt",
   "prague-metro-m1",
   "ratp-mi09",
-  "emd-gp9", "sncf-bb22200", "renfe-252", "sncf-cc6500",
+  "emd-gp9", "sncf-bb22200", "renfe-252", "sncf-cc6500", "sncf-cc40100",
   "sbb-fv-dosto",
   "cr-cr300bf",
   "obb-cityshuttle-dd",
