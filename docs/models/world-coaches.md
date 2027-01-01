@@ -39,7 +39,7 @@ as boxes beside a shell from the white up.
 |---|---|---|---|---|
 | `proc-vehicle-db-ic-coach` | Germany | 26.4 m | `avmz` (first class), `bpmz` (second class) | `tee`, `oceanBlue`, `intercity` |
 | `proc-vehicle-sncf-corail-coach` | France | 26.4 m | `a10tu`, `b11tu` | `corail`, `teoz` |
-| `proc-vehicle-sncf-grand-confort` | France | 24.5 m | `a8u` (compartments), `a7d` (bar car) | `capitole`, `tee` |
+| `proc-vehicle-sncf-grand-confort` | France | 25.5 m | `a8u` (compartments), `a7d` (bar car) | `capitole`, `tee` |
 | `proc-vehicle-ciwl-car` | France | 23.45 m | `pullman`, `sleeping` | `pullman`, `ciwlBlue` |
 | `proc-vehicle-ns-icr-coach` | the Netherlands | 26.4 m | `a`, `b` | `yellowGrey`, `yellowBlue` |
 | `proc-vehicle-sbb-ew4-coach` | Switzerland | 26.4 m | `a`, `b` | `redGrey`, `sbb`, `greenGrey` |
