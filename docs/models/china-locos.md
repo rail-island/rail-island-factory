@@ -1,7 +1,7 @@
 # China's locomotives, coach and wagons: bodies
 
 **Covers** - how each of China's locomotives, its coach and its wagons is drawn, measured from photographs and drawings: the HXN5, HXD1, HXD2, HXD3D, HXD3C, SS1, SS8, SS4, DF4, DF11, DF8B and DF12, the QJ, SY and JS steam engines, the 25-series coach and the C70 / P70 wagons.
-**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3dGear.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b*.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs*.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/cnCoach25Body.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-25t-coach.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-df8b.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-hxd3d.test.ts`, `test/face-cr-js.test.ts`, `test/face-cr-qj.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3dGear.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b*.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs*.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/cnCoach25Body.ts`, `generator/worldCoaches.ts`, `generator/cnC70*.ts`, `generator/cnP70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-25t-coach.test.ts`, `test/face-cr-c70-wagon.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-df8b.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-hxd3d.test.ts`, `test/face-cr-js.test.ts`, `test/face-cr-qj.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md), [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md) (the multiple units), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md)
 
 ## The CR HXN5's body
@@ -346,39 +346,11 @@ its shell, roof units, ends and bogies, with the measurements as comments. The b
 
 ## The C70 / P70 wagons' bodies
 
-`generator/cnC70.ts`, matched to the photographs in `assets/cr-c70-wagon/` (C70 1658252 and
-1618678, P70 3817696, 3808323 and 0201654). The design no longer uses the few-measures wagon kit
-of `worldWagons.ts` (India's BOXN / BCNA keep it); it is drawn to the US loading gauge, 3.3 m,
-for the C70's real 3.242 m.
+`generator/cnC70.ts` (the C70, the palette, both distant models), `cnP70.ts`, `cnC70Parts.ts` (the K6 bogie, couplers, ladders, brake
+gear, pressings) and `cnC70Marks.ts` (stencil digits, Chinese marks, the emblem), measured through cameras fitted to `assets/cr-c70-wagon/`;
+the measures stand in the modules' heads. Both are drawn to the US gauge, for the C70's real 3.242 m.
 
-- **C70 size.** 13.976 m over the couplers, a 13.5 m body (13.48 m measured by a projective fit on
-  the wheel centres of the square-on photo), 3.242 m over the stakes and top chord, 3.143 m high,
-  side sill 0.82 m, floor 1.09 m; K6 bogies 9.21 m apart, 1.83 m wheelbase, 840 mm wheels.
-- **C70 side.** Seven bays between slim hat-section stakes at +-0.91, +-2.80 and +-4.67 m (the end
-  bays 2.07 m, the others about 1.88 m), the top chord over them (3.03 - 3.143 m), the side sill
-  below. The middle bay holds the two side door leaves with their pressed panels, outer hinges
-  and the locking bar; every other bay a bottom door 1.33 m wide, 0.93 - 2.0 m, with its rim, the
-  two straps hinged at the top, their lugs and latches (the end bays' door next to the inner
-  stake), and an A of two pressed braces from beside the door up to the chord. A ladder at each
-  side's right-hand corner (the sides are alike turned end for end).
-- **C70 ends and load.** Four horizontal ribs over each end, corner posts, the chord across; the
-  hand brake wheel on end 1 (+X). The coal heaped to a ridge 0.22 m over the chord.
-- **P70 size and body.** 17.0 m over the couplers, a 16.6 m body, the eaves at 4.0 m and an arched
-  roof 0.6 m higher (estimates from the inside 16.1 x 2.8 x 2.8 m and 145 m3 of its load marks),
-  bogie centres 12.0 m (estimated). Seven bays of 0.95 m each side of the 3.3 m door frame,
-  hat-section posts, four pressed ribs in every panel; a top-hinged vent hatch with its oval
-  emboss in the second and fifth bays from each end; the sliding door's horizontal corrugations
-  between its top and bottom tracks, the lock bars at the leaves' meeting edges; the ladder in the
-  end bay.
-- **P70 roof and ends.** A transverse rib over every post pitch, four round caps on the ridge (at
-  -4.2, -1.25, 5.1 and 7.75 m, as on P70 3817696), the roof handrail over end 1; the arched end
-  walls with four vertical posts between the corner posts, the hand brake wheel high on end 1 and
-  its step.
-- **Paint.** The C70 weathered dark brownish grey, the P70 black, each with white lettering:
-  "C70", the CR emblem, the number split "16 58252" around the brace, the load marks (70 t,
-  23.6 t, 77 m3, 1.3) and the number on the sill; "P70", the emblem, "3817 696" split by a post,
-  the load marks (70 t, 24.6 t, 145 m3, 1.6), the low number, the end numbers 1 and 2. The
-  stakes, braces, chord, ribs and door rims take the same paint a shade lighter, as their worn
-  edges catch the light; without it the relief vanishes in the game's side light.
-- **LOD.** One box per unit with the C70's coal ridge or the P70's arched roof and the two bogies:
-  42 and 50 triangles. The full models: about 7,300 (C70) and 10,200 (P70) triangles.
+- **C70** 1658252: seven bays, sunken bottom doors on straps with two braces over each, a wide and a narrow door leaf, three deep end ribs.
+- **P70** 3817696: six bays and a wider end bay each side of the door, four long pressings a bay, four framed hatches with an oval a side,
+  21 roof ribs, four domed ventilators, four deep end posts. Lettering lies between the pressings and clear of the posts.
+- **Guessed**: the C70's hand brake (placed as on the P70), its brake gear's layout, the P70's bogie centres (12.0 m) and height.
