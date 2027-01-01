@@ -512,6 +512,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cr-qj": [
     { date: "2026-12-24", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the QJ with the open deflectors, the set-back smokebox, the slotted pilot and full running gear, as QJ 7161." },
   ],
+  "proc-vehicle-cr-sy": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild the engine and tender from measured photographs, with its own boiler, cab, smokebox front, running gear and number." },
+  ],
   "proc-vehicle-cruise-ferry": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as M/S Amorella, with one raked front, a full-width bridge, grouped windows and a raked funnel." },
   ],
@@ -593,6 +596,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-db-470": [
     { date: "2026-12-28", kind: "created", by: "Claude Opus 5.6", prompt: "Add the DB class 470, the three-car electric unit of the Hamburg S-Bahn." },
+  ],
+  "proc-vehicle-db-472": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the sharp-edged face, large third lamp, cut-out coupler bay, framed windows and new bogies with collector shoes." },
   ],
   "proc-vehicle-db-474": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the sloping silver apron, the red hump with the DB logo rising into the windscreen, a round top headlight, and new sides and roof." },
@@ -761,6 +767,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-ir-icf-coach": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the photographed sleeper, general and maroon coaches' own windows, doors and lettering, coil-spring bogies and real ends." },
   ],
+  "proc-vehicle-ir-memu": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with a steep V front, standing window cages, a cattle guard, recessed doorways with ladders and sprung bogies." },
+  ],
   "proc-vehicle-ir-mumbai-emu": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with broad rounded white corners, single oval lamps far out, two panes round a wide pillar, a deep slatted guard and a second front for the newer train." },
   ],
@@ -831,8 +840,17 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-alishan-shay": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build the most iconic trains of Taiwan from photographs: the Alishan Forest Railway's geared Shay No. 25, with its three upright cylinders and moving line shaft on the right side." },
   ],
+  "proc-vehicle-jr-e235": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the recessed panel in a round-cornered frame, the dotted fade, line signs and a different train for each livery." },
+  ],
+  "proc-vehicle-metrans-sggmrss": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with curved sills, sprung bogies, a real middle joint, crash buffers and a 45 ft container." },
+  ],
   "proc-vehicle-ns-3700": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild 3737 with the flared copper-capped chimney, swept smokebox sides, pumps and reversing rod, fluted rods and its own tender." },
+  ],
+  "proc-vehicle-ns-ddz": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the domed angular front, open coupler bay, stepped blue field, curved upper windows and a DD-AR front in yellow and grey." },
   ],
   "proc-vehicle-ns-mat54": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the blunt dog-head nose, wrapped windscreens, framed windows, two pantographs a cab car and each car's own layout." },
