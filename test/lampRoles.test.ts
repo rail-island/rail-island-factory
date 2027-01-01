@@ -5,6 +5,7 @@ import { DESIGNS } from "../generator/generate.ts";
 // (docs/models/lamps.md). Every driving vehicle here must offer both.
 const REDRAWN = [
   "csd-t499",
+  "odakyu-gse",
   "pioneer-zephyr",
   "budd-rdc",
   "cd-742", "csd-t679-0", "db-212", "obb-1012", "obb-1116", "cr-cr200j", "csd-m131", "cd-704", "muv-69", "cd-710",
