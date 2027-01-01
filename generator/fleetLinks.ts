@@ -1711,6 +1711,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Northeast View of the Cutty Sark in Greenwich.jpg", url: "https://commons.wikimedia.org/wiki/File:Northeast_View_of_the_Cutty_Sark_in_Greenwich.jpg" },
     { title: "Wikimedia Commons: Cutty Sark 2012 landscaping.JPG", url: "https://commons.wikimedia.org/wiki/File:Cutty_Sark_2012_landscaping.JPG" },
     { title: "Wikimedia Commons: Cutty Sark stern.jpg", url: "https://commons.wikimedia.org/wiki/File:Cutty_Sark_stern.jpg" },
+    { title: "Wikimedia Commons: Cutty sark stern.jpg", url: "https://commons.wikimedia.org/wiki/File:Cutty_sark_stern.jpg" },
+    { title: "Wikimedia Commons: Cutty Sark Figurehead.jpg", url: "https://commons.wikimedia.org/wiki/File:Cutty_Sark_Figurehead.jpg" },
+    { title: "Wikimedia Commons: Cutty sark detail.jpg", url: "https://commons.wikimedia.org/wiki/File:Cutty_sark_detail.jpg" },
+    { title: "Wikimedia Commons: Cutty Sark (ship, 1869) - SLV H91.250-164.jpg", url: "https://commons.wikimedia.org/wiki/File:Cutty_Sark_(ship,_1869)_-_SLV_H91.250-164.jpg" },
+    { title: "Wikimedia Commons: Cutty Sark June 2012.jpg", url: "https://commons.wikimedia.org/wiki/File:Cutty_Sark_June_2012.jpg" },
   ],
   "proc-vehicle-ship-dhow": [
     { title: "Wikipedia: Dhow", url: "https://en.wikipedia.org/wiki/Dhow" },

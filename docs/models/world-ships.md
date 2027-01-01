@@ -1,7 +1,7 @@
 # World ships
 
 **Covers** - the hull kit the 100 ships of the world fleet are built on: the spec record, the hull forms (bows, sterns, sections, sheer, raised decks, twin hulls, a lifted hydrofoil hull), the paint bands and the waterline, the deck furniture, the detail items and the sailing rigs, the distant model, budgets, axes and datums, game properties, OpenTTD cargo, sounds, references and checks. The designs themselves are listed in [world-ships-cargo.md](world-ships-cargo.md) and [world-ships-passenger.md](world-ships-passenger.md).
-**Code** - `generator/hullKit.ts`, `generator/worldShips.ts`, `generator/worldShipsCargo.ts`, `generator/feederShip.ts`, `generator/productTanker.ts`, `generator/cableLayer.ts`, `generator/harbourTug.ts`, `generator/craneVessel.ts`, `generator/worldShipsService.ts`, `generator/worldShipsPassenger.ts`, `generator/elbePaddle.ts`, `generator/worldShipsSmall.ts`, `test/worldShips.test.ts`, the ships' blocks of `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts`
+**Code** - `generator/hullKit.ts`, `generator/worldShips.ts`, `generator/worldShipsCargo.ts`, `generator/feederShip.ts`, `generator/productTanker.ts`, `generator/cableLayer.ts`, `generator/harbourTug.ts`, `generator/craneVessel.ts`, `generator/worldShipsService.ts`, `generator/worldShipsPassenger.ts`, `generator/elbePaddle.ts`, `generator/worldShipsSmall.ts`, `generator/cuttySark.ts`, `generator/ssGreatBritain.ts`, `test/worldShips.test.ts`, the ships' blocks of `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts`
 **See also** - `.agents/skills/ship/SKILL.md` (the checklist), [ships.md](ships.md) (the three older ships and the station-and-band hull the kit copies), [world-fleet.md](world-fleet.md) (the harness), [game-properties.md](game-properties.md) (`draftFrac`), [sounds.md](sounds.md), [lod.md](lod.md), [../specs/2026-11-05-world-vehicle-fleet.md](../specs/2026-11-05-world-vehicle-fleet.md)
 
 ## The family
@@ -155,7 +155,7 @@ tack on the bow or bowsprit to the mast), `lateen` and `crabclaw` (on their long
 `junk` (battened panels fanning aft). The stays run from each masthead to the next mast
 forward, the foremost to the bow or bowsprit, and shrouds to the sides. A square sail's
 optional `off` sets its plane ahead of the mast's axis (default the mast's radius + 0.15):
-a ship that draws its own stepped mast over a thin kit core (the Cutty Sark) hangs each
+a ship that draws its own stepped mast over a thin kit core hangs each
 sail just ahead of the section it covers. A `bulwark`'s optional `inner` and `cap` colour
 its inner face and its top (default its `mat`): white inside, a teak cap rail.
 

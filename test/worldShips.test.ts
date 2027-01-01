@@ -196,8 +196,8 @@ describe("the world ships", () => {
       expect(built(s, combos(s)[0]).triangleCount(), s.id).toBeGreaterThan(shipBudget(spec) * (spec.small ? 0.4 : spec.hull ? 0.15 : 0.12));
     }
     // the last batch (the list's 76th to 100th): cruise ships and liners, river boats, tall ships, traditional and small craft;
-    // SS Great Britain draws her whole ship in her own module (test/face-ship-ss-great-britain.test.ts)
-    const fourth = ["nile-cruiser", "kettuvallam", "amazon-riverboat", "hurtigruten", "oasis", "icon", "queen-mary-2", "olympic", "ss-united-states", "normandie", "expedition-cruise", "river-cruise", "sedov", "cutty-sark", "bluenose", "viking-longship", "voyaging-canoe", "gondola", "longtail", "superyacht", "sailing-yacht", "riva-aquarama", "fishing-cutter", "sampan"];
+    // SS Great Britain and the Cutty Sark draw the whole ship in their own modules (test/face-ship-ss-great-britain.test.ts, face-ship-cutty-sark.test.ts)
+    const fourth = ["nile-cruiser", "kettuvallam", "amazon-riverboat", "hurtigruten", "oasis", "icon", "queen-mary-2", "olympic", "ss-united-states", "normandie", "expedition-cruise", "river-cruise", "sedov", "bluenose", "viking-longship", "voyaging-canoe", "gondola", "longtail", "superyacht", "sailing-yacht", "riva-aquarama", "fishing-cutter", "sampan"];
     for (const name of fourth) {
       const s = ALL.find((x) => x.id === `veh-ship-${name}`)!;
       const spec = s.spec();

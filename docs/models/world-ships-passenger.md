@@ -1,7 +1,7 @@
 # World ships: passenger ships and small craft
 
 **Covers** - the 51 passenger ships, sailing ships and small craft of the world fleet: city and car ferries, fast craft, paddle steamers and river boats, coastal and cruise ships, liners, tall ships, traditional craft, yachts and runabouts; their sizes, datums, parameters and deviations.
-**Code** - `generator/worldShipsPassenger.ts`, `generator/elbePaddle.ts`, `generator/rmsOlympic.ts`, `generator/worldShipsSmall.ts` (on `generator/hullKit.ts`)
+**Code** - `generator/worldShipsPassenger.ts`, `generator/elbePaddle.ts`, `generator/rmsOlympic.ts`, `generator/cuttySark.ts`, `generator/worldShipsSmall.ts` (on `generator/hullKit.ts`)
 **See also** - [world-ships.md](world-ships.md) (the kit, datums, budgets, OpenTTD and checks), [world-ships-cargo.md](world-ships-cargo.md), [world-fleet.md](world-fleet.md)
 
 Sizes are the built model's: length over the hull (a bowsprit or a stern wheel aside), the
@@ -102,7 +102,7 @@ radomes; the liners' rows of portholes, boat-deck davits and rails; the Amazon b
 | `veh-ship-felucca` | Felucca | 9.0 x 3.0 x 13.4 | 0.6 (0.0447) | clipper / transom | 2305 (100) | - |
 | `veh-ship-kettuvallam` | Kerala Houseboat | 20.0 x 4.5 x 4.3 | 0.8 (0.186) | canoe / canoe | 1568 (98) | - |
 | `veh-ship-sedov` | Sedov | 108.0 x 14.6 x 58.0 | 6.3 (0.1086) | clipper / cruiser | 6107 (100) | - |
-| `veh-ship-cutty-sark` | Cutty Sark | 64.7 x 11.0 x 46.8 | 6.1 (0.1305) | clipper / cruiser | 8590 (98) | - |
+| `veh-ship-cutty-sark` | Cutty Sark | 64.7 x 11.0 x 46.8 | 6.1 (0.1305) | clipper / cruiser | 12879 (94) | - |
 | `veh-ship-bluenose` | Bluenose | 43.6 x 8.2 x 40.2 | 4.8 (0.1194) | clipper / transom | 3977 (81) | - |
 | `veh-ship-ss-great-britain` | SS Great Britain | 98.0 x 15.4 x 44.8 | 5.5 (0.1228) | clipper / gallery | 14984 (99) | - |
 | `veh-ship-viking-longship` | Viking Longship | 23.0 x 5.2 x 12.6 | 1.0 (0.0794) | canoe / canoe | 1872 (96) | - |
@@ -118,18 +118,15 @@ radomes; the liners' rows of portholes, boat-deck davits and rails; the Amazon b
 Notes:
 
 - **Tall ships**: Sedov's four masts (three square-rigged with six sails each, the jigger
-  gaff-rigged), Cutty Sark's three (measured off the side photographs: fore, main and mizzen
-  at 0.34, 0.59 and 0.81 of the hull from the stem; white lower masts and topmasts over
-  varnished poles, black tops and yards slung on their masts; fore and main with course,
-  double topsails, topgallant and royal, the main a skysail, the mizzen a bare crossjack yard
-  under its topsails and the spanker; shrouds with ratlines to deadeyes on the hull side,
-  topmast and topgallant shrouds to the tops and crosstrees, backstays, the stays mast to
-  mast; bowsprit, jib-boom and flying jib-boom out over the stem head with dolphin striker,
-  martingale, bobstays and four jibs on their stays; the Muntz metal bottom, the gilt sheer
-  line, the bow and counter scrollwork, Nannie; white-lined bulwarks with a teak cap, open
-  rails on the forecastle and the short poop, two teak deckhouses, the boats on the after one
-  under davits), Bluenose's
+  gaff-rigged), the Cutty Sark's three (below), Bluenose's
   two gaff masts with topsails and jibs, and SS Great Britain (below).
+- **Cutty Sark** under sail in her Greenwich paint, in a module of its own (`cuttySark.ts`): one sweep of
+  teak cap rail over the black hull, the thin teak moulding, the white line 1.4 m under the rail, Muntz
+  metal to the water; the round counter overhanging the sternpost by 4.3 m, white underneath, gilded with a
+  rope arch, scrolls and the star; the tall rudder on its post with pintle straps; the knee of the head with
+  its trailboards and Nannie; white lower masts and doublings over varnished spars, black yards, 15 bellied
+  square sails (the mizzen's crossjack bare), the spanker on white gaff and boom, four head sails. The
+  Greenwich photographs show bare yards; the sails follow the photograph of her at sea.
 - **SS Great Britain** as preserved in Bristol, in a module of its own (`ssGreatBritain.ts`): a black
   hull over red oxide with the white band of painted ports, the overhanging stern with its glazed and
   gilded gallery, the lion, the unicorn and the arms at the bow before white and gold trailboards,
