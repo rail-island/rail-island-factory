@@ -7,6 +7,7 @@ import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
 import type { ParamValues } from "./design.ts";
 import { buildSeries, buildSeriesLod, seriesParams, type SeriesLayout, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
 import { NOSE_HOLE } from "./cabNose.ts";
+import { LOD_GLASS } from "./lodKit.ts";
 import { c, NO_NOSE } from "./seriesHelpers.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
 import { BODY, drawNose, JOIN, REACH, ROOF } from "./kintetsuHinotoriNose.ts";
@@ -47,7 +48,7 @@ const LIVERIES: Record<string, ShinkansenLivery> = {
   // metallic red under clear coat (published #ad2320; the photographs show it a deep wine red in flat
   // light), the gold line and phoenix, clear black with fine red lines round and under the windows
   hinotori: {
-    title: "Hinotori red", number: "80152", bands: [[0, 9, "body"]], roof: "roofG", skirt: "body", bodyStrips: strips, lodSides: [[0, 9, "body"]], lodSideFields: farSaloon("body", "glass", "edge"),
+    title: "Hinotori red", number: "80152", bands: [[0, 9, "body"]], roof: "roofG", skirt: "body", bodyStrips: strips, lodSides: [[0, 9, "body"]], lodSideFields: farSaloon("body", LOD_GLASS, "edge"),
     palette: {
       ...COMMON, body: c("#8c131f", 0.25), bodyShade: c("#6a0d17", 0.3), edge: c("#9b1a28", 0.22), frame: c("#a01722", 0.22), faceDark: c("#3a3638", 0.3), field: c("#2a2527", 0.22),
       lineGround: c("#4f0c15", 0.3), lineRed: c("#9a1f2b", 0.35), gold: c("#cfa264", 0.35), roofG: c("#3f3c3e", 0.45), raised: c("#454245", 0.35),
@@ -55,7 +56,7 @@ const LIVERIES: Record<string, ShinkansenLivery> = {
   },
   // the blue and orange of Kintetsu's other limited expresses (a livery the Hinotori never carried)
   ace: {
-    title: "Ace orange", number: "HV02", bands: [[0, 1.585, "body"], [1.585, 9, "edge"]], roof: "roofG", skirt: "body", bodyStrips: strips, lodSides: [[0, 1.585, "body"], [1.585, 9, "edge"]], lodSideFields: farSaloon("body", "glass", "edge"),
+    title: "Ace orange", number: "HV02", bands: [[0, 1.585, "body"], [1.585, 9, "edge"]], roof: "roofG", skirt: "body", bodyStrips: strips, lodSides: [[0, 1.585, "body"], [1.585, 9, "edge"]], lodSideFields: farSaloon("body", LOD_GLASS, "edge"),
     palette: {
       ...COMMON, body: c("#1d2a4a"), bodyShade: c("#141d35"), edge: c("#e46c1d"), frame: c("#e46c1d"), faceDark: c("#1d2a4a", 0.3), field: c("#1d2a4a", 0.3), strip: c("#8a3f0f"), seam: c("#10182b", 0.6),
       lineGround: c("#1d2a4a"), lineRed: c("#e46c1d"), gold: c("#efefea", 0.35), roofG: c("#d9d9d5", 0.5), raised: c("#d9d9d5", 0.45), housing: c("#8f9294", 0.55),

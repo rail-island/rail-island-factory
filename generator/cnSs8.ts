@@ -7,6 +7,7 @@
 import { MeshBuilder, type MaterialSpec } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { boxLocoLod, type LocoSpec } from "./boxLocoKit.ts";
+import { LOD_GLASS } from "./lodKit.ts";
 import { KIT_PALETTE, c } from "./czElectricKit.ts";
 import { BLUE, CAB_BLUE, CREAM, CREASE, EDGE, FACE, SS8_HALF, SS8_NUMBER, W, WALL, body, wallEnd } from "./cnSs8Body.ts";
 import { BOGIE_X, HALF_BASE, WHEEL_R, gear } from "./cnSs8Gear.ts";
@@ -106,7 +107,7 @@ export function buildSs8Lod(): MeshBuilder {
       fan("panel", [[-5.87, CREAM, z], [5.87, CREAM, z], [5.4, 2.97, z], [-5.4, 2.97, z]], [0, 0, s]);
       for (const e of [-1, 1]) {
         fan("lightBlue", [[e * 6.6, CAB_BLUE, z], [e * (wallEnd(CAB_BLUE) - 0.03), CAB_BLUE, z], [e * (wallEnd(WALL) - 0.03), WALL, z], [e * 6.1, WALL, z]], [0, 0, s]);
-        fan("glass", [[e * 6.85, 2.6, z + s * 0.012], [e * 7.9, 2.6, z + s * 0.012], [e * 7.55, 3.36, z + s * 0.012], [e * 6.85, 3.36, z + s * 0.012]], [0, 0, s]);
+        fan(LOD_GLASS, [[e * 6.85, 2.6, z + s * 0.012], [e * 7.9, 2.6, z + s * 0.012], [e * 7.55, 3.36, z + s * 0.012], [e * 6.85, 3.36, z + s * 0.012]], [0, 0, s]);
       }
     }
   });
