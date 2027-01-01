@@ -317,6 +317,8 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-odakyu-gse": [
     { title: "Wikipedia: Odakyu 70000 series GSE", url: "https://en.wikipedia.org/wiki/Odakyu_70000_series_GSE" },
+    { title: "Wikimedia Commons: Odakyu Series70000 Hakone-7.jpg", url: "https://commons.wikimedia.org/wiki/File:Odakyu_Series70000_Hakone-7.jpg" },
+    { title: "Wikimedia Commons: 70000 Series GSE EMU Odakyu Electric Railway.jpg", url: "https://commons.wikimedia.org/wiki/File:70000_Series_GSE_EMU_Odakyu_Electric_Railway.jpg" },
   ],
   "proc-vehicle-pioneer-zephyr": [
     { title: "Wikipedia: Pioneer Zephyr", url: "https://en.wikipedia.org/wiki/Pioneer_Zephyr" },
