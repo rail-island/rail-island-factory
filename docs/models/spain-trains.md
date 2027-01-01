@@ -26,7 +26,7 @@ The catalog had no Spanish train before. Every design is filed under Spain.
 | `proc-vehicle-renfe-252` | Renfe 252 | measured from photographs (`es252.ts`) | `livery` (`ave`, `mercancias`) | Bo'Bo', 20.38 m, 5,600 kW, 220 km/h |
 | `proc-vehicle-renfe-269` | Renfe 269 | box locomotive, own profile (`es269.ts`) | `livery` (`taxi`, `estrella`) | B'B', 17.27 m, 3,100 kW, 140 km/h |
 | `proc-vehicle-renfe-277` | Renfe 277 | own shell, double-ended (`es277.ts`) | `livery` (`green`, `blue`) | Co'Co', 20.567 m, 120 t, 2,208 kW, 110 km/h |
-| `proc-vehicle-renfe-319` | Renfe 319 | box locomotive, hood, diesel (`es319.ts`) | `livery` (`estrella`, `mercancias`) | Co'Co', 19.50 m, 116 t, 1,500 kW, 120 km/h |
+| `proc-vehicle-renfe-319` | Renfe 319 | measured from photographs, diesel (`es319.ts`) | `livery` (`estrella`, `mercancias`) | Co'Co', 19.50 m, 116 t, 1,500 kW, 120 km/h |
 | `proc-vehicle-renfe-333` | Renfe 333 | own shell, double-ended, diesel (`es333.ts`) | `livery` (`mercancias`, `talgo`, `operadora`) | Co'Co', 22.33 m, 120 t, 2,460 kW, 120 km/h (160 in `talgo`) |
 | `proc-vehicle-renfe-141f` | Renfe 141F Mikado | steam, own spec (`es141f.ts`) | `unit` | 1'D1', 1.56 m drivers, 19.57 m with tender; 103 + 63.5 t, 1,460 kW, 90 km/h |
 | `proc-vehicle-renfe-242f` | Renfe 242F | steam, own spec (`es242f.ts`) | `unit` | 2'D1', 1.9 m drivers; 142.5 + 70.2 t, 1,990 kW, 135 km/h |
@@ -175,14 +175,12 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   them; pivots 10.4 m, axles 2.4 m apart, wheels on the game's standard gauge (the prototype's is 1,668 mm), equalising arms and
   hanging leaf springs. `green` is 277-047-7 (old 7747) at
   Gijon; `blue` (the stored value, titled "Light green") is the museum engine 7702.
-- **319** (`es319.ts`). The GM-EMD Co'Co' as the rebuilt 319.2 / .3 carbody of 1984 - 92 (the draft
-  was a streamlined GM nose), measured on 319.254 side-on and 319.310 head-on: 19.50 m, 4.145 m
-  high, drawn 3.0 m wide (3.08 real). The flat face with chamfered corners, the brow sloping back
-  to the twin headlight box, two windscreens, 2.1 m yellow cabs with raked sliding windows; the
-  hood with the intake grille, two rows of louvres and the radiator housing with two fans; GM
-  three-axle bogies. `mercancias` is 319.254 (grey, yellow cabs, big number), `estrella` 319.310
-  that hauled the Estrella trains (dark hood, yellow "319.3"); no photograph of the brown and
-  cream Estrella 319.2 was found.
+- **319** (`es319.ts`, `es319Body.ts`, `es319Gear.ts`, `es319Marks.ts`, `test/face-renfe-319.test.ts`). The GM-EMD Co'Co' as
+  rebuilt into the two-windscreen 319.2 / .3, redrawn from six photographs solved together: a face upright to 2.96 m, then one
+  plane leaning back to the roof, and under its foot an apron raked in, so the yellow overhangs the beam plate by 0.28 m; a small
+  framed twin headlight; a hipped roof on each cab; intake grilles behind the -x cab, louvres before the +x cab; cast bogies, the
+  tank as wide as the body. The roof comes out at 4.34 m, not the published 4.145 m. `mercancias` is 319.254, `estrella` 319.310,
+  which hauled the Estrella trains (ribbed panel, yellow "319.3"); no photograph of the brown and cream 319.2 was found.
 - **333** (`es333.ts`, `es333Body.ts`, `es333Gear.ts`). The rebuilt 333.3 / .4 (new cabs, 2002 - 06), measured with
   cameras fitted together to eight photographs: a face with a crease at 2.42 m, broad corner facets from 3.5 m up to a
   1.72 m roof, one trapezoid windscreen; a cab window and a separate door; twelve ribs broken by a blank panel at the
