@@ -82,6 +82,7 @@ const REDRAWN = [
   "hha-dt4",
   "jnr-485",
   "jnr-103",
+  "jr-e235",
   "ns-slt",
   "prague-metro-m1",
   "ratp-mi09",
