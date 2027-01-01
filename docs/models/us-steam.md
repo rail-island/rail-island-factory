@@ -1,7 +1,7 @@
 # North American steam locomotives
 
 **Covers** - the five North American steam designs (`proc-vehicle-up-big-boy`, `proc-vehicle-prr-k4s`, `proc-vehicle-nyc-hudson`, `proc-vehicle-nyc-hudson-j1`, `proc-vehicle-american-440`): their specs on the steam kit, the US pilots and couplers, liveries, deviations and tests.
-**Code** - `generator/usSteam.ts` (`US_STEAM`, `usSteamSpec`), `generator/upBigBoy.ts`, `generator/upBigBoyTender.ts`, `generator/upBigBoyParts.ts`, `generator/nycHudson.ts`, `generator/nycHudsonJ1.ts`, `generator/nycPtTender.ts`, `generator/usK4s.ts`, `generator/steamLoco.ts`, `generator/steamGear.ts`, `test/usSteam.test.ts`, `test/face-nyc-hudson.test.ts`, `test/face-nyc-hudson-j1.test.ts`, `test/face-prr-k4s.test.ts`, `test/face-up-big-boy.test.ts`, `assets/up-big-boy/`, `assets/prr-k4s/`, `assets/nyc-hudson/`, `assets/nyc-hudson-j1/`, `assets/american-440/`
+**Code** - `generator/usSteam.ts` (`US_STEAM`, `usSteamSpec`), `generator/upBigBoy.ts`, `generator/upBigBoyTender.ts`, `generator/upBigBoyParts.ts`, `generator/nycHudson.ts`, `generator/nycHudsonJ1.ts`, `generator/nycPtTender.ts`, `generator/usK4s.ts`, `generator/american440.ts` (with `american440Parts.ts`, `american440Boiler.ts`, `american440Cab.ts`, `american440Tender.ts`), `generator/steamLoco.ts`, `generator/steamGear.ts`, `test/usSteam.test.ts`, `test/face-nyc-hudson.test.ts`, `test/face-nyc-hudson-j1.test.ts`, `test/face-prr-k4s.test.ts`, `test/face-up-big-boy.test.ts`, `test/face-american-440.test.ts`, `assets/up-big-boy/`, `assets/prr-k4s/`, `assets/nyc-hudson/`, `assets/nyc-hudson-j1/`, `assets/american-440/`
 **See also** - [steam-locomotives.md](steam-locomotives.md), [loading-gauge.md](loading-gauge.md), [us-diesels.md](us-diesels.md), [openttd-figures.md](openttd-figures.md)
 
 ## The designs
@@ -12,7 +12,7 @@
 | `proc-vehicle-prr-k4s` | PRR K4s | 4-6-2, Belpaire firebox | 80 in | `unit` | 15,900 / 4,300 |
 | `proc-vehicle-nyc-hudson` | NYC J-3a Hudson | 4-6-4, Dreyfuss streamlining | 79 in | `unit` | 14,900 / 5,200 |
 | `proc-vehicle-nyc-hudson-j1` | NYC J-1 / J-3a Hudson | 4-6-4 | 79 in | `unit`, `version` (`j1b`, `j1d`, `j1c`, `j1e`, `commodore`, `j3a`, `j3late`) | 15,300 / 5,200 (`j1c`, `j1e`, `j3late` 7,700; `j3a` 6,000) |
-| `proc-vehicle-american-440` | Golden Spike 4-4-0 | 4-4-0 American | 60 in | `unit`, `livery` (`jupiter`, `no119`) | 9,400 / 4,000 |
+| `proc-vehicle-american-440` | Golden Spike 4-4-0 | 4-4-0 American | 60 in | `unit`, `livery` (`jupiter`, `no119`) | 15,700 / 5,500 |
 
 Each is a `LocoSpec` drawn by `buildLoco` (steamLoco.ts) in source x from the front coupler
 face, the locomotive and its tender as the `unit` parameter (`UNIT_PARAM`), animated by the
@@ -123,29 +123,15 @@ to its axles (`assets/nyc-hudson-j1/SOURCES.md`, "Measurements"). Features: [rec
 
 ## The 4-4-0's shape
 
-Measured on the replicas at Promontory Summit, scaled by the 60 in drivers (`assets/american-440/SOURCES.md`,
-"Measurements"): a low boiler (centre 2.0 m, r 0.58) with the running board and cab floor at 1.78 m, the
-cab roof at 3.2 m, Jupiter's funnel to 4.7 m and No. 119's stack to 4.25 m; the leading truck's axles at
-2.0 and 3.9 m with the cylinders (2.5 - 3.5 m, axis 0.88 m) between its wheels, the drivers at 6.6 and
-8.75 m, the cab 8.0 - 10.25 m.
-
-- **Front** - the cowcatcher: a beam 2.5 m wide over slats raked down to a vee whose prow nearly meets the
-  rail, the coupler's head on a bar over the prow; braces up to the smokebox; the headlamp box (lens in a
-  brass ring, painted side panels, Jupiter's chimney or No. 119's hood and finials) on its bracket ahead
-  of the stack; the round number plate on the smokebox door; flag staffs (Jupiter's on the bracket, No.
-  119's on the beam).
-- **Top** - the bell on its yoke behind the stack, the sand dome mid-boiler (Jupiter) or just ahead of
-  the steam dome (No. 119), the brass steam dome and whistle ahead of the cab, brass handrails on
-  stanchions, the brass-edged running board.
-- **Cab** - a doorway-like opening ahead and the window behind (Jupiter: one red-framed window, the name
-  board under it; No. 119: two narrow arched windows, an arched opening, the number plate and a red
-  oval), the overhanging roof, the steps behind the rear driver.
-- **Cylinders** - brass lagging and front covers and the steam chests (Jupiter's with a blue band) are
-  drawn through the gear kit's `cylinderDressing`, so they turn with the engine unit.
-- **Tender** - the tank with its coping (the road's name on it), a lower front well with the wood or
-  coal, the tank's black top and hatch, the trucks' journal boxes in the trucks' paint.
-- **Distant model** - 200 triangles (`lodTriangles`): the kit's model with both domes, the funnel, the
-  headlamp box, the cowcatcher and brass cylinders.
+Two engines of one wheel arrangement, each measured through cameras fitted to its own photographs
+(`assets/american-440/SOURCES.md`, "Measurements"; its modules `generator/american440*.ts`, the two engines' figures in `ENGINES`).
+- **Jupiter** - a short smokebox with the number 60 on a blue disc, the funnel, a blue lamp on a brass-edged shelf over open scroll brackets, bell
+  on two turned posts, a brass bottle of a steam dome, a cab with one red-framed window (sash forward) over the JUPITER board.
+- **No. 119** - a long smokebox with a broad brass number ring, a straight stack, a maroon lamp with urns on a shelf over short posts, a scrolled bell yoke, a
+  taller steam dome between mouldings, a wooden cab with two arched lights, white tyres and fender edges, ROGERS on the steam chests.
+- **Both** - a slatted cowcatcher to a prow at the rail with the link bar lying on its ridge (no coupler stands over it; the coupling point stays at the prow's tip),
+  one flat smokebox front, open spoked wheels under fenders, strapped rods, a tender with a flared coping, lockers and painted panels.
+- **Distant model** - the kit's adapter with domes, funnel or stack, lamp, cowcatcher and brass cylinders.
 
 ## Deviations
 
@@ -154,9 +140,8 @@ cab roof at 3.2 m, Jupiter's funnel to 4.7 m and No. 119's stack to 4.25 m; the 
   are reduced to a few cylinders.
 - The Big Boy's drop coupler is folded behind its cover, and it has no smoke deflectors (4014 has none).
 - The tenders' lengths are their published lengths over the drawbar end and rear coupler;
-  the 4-4-0's tender carries no tool boxes. The 4-4-0's ornate scrollwork, painted vignettes and the
-  bell's cast scroll yoke are reduced to gold ovals and plain rods; its Stephenson gear is inside and
-  not drawn.
+  the 4-4-0's tender body is about 1.5 m longer than the photographs show. The 4-4-0's leaf scrollwork and
+  painted vignettes are reduced to a few flat shapes; its Stephenson gear is inside and not drawn.
 
 ## Checking
 

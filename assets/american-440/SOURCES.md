@@ -1,7 +1,7 @@
 # Golden Spike 4-4-0 source references
 
 **Covers** - provenance of the Golden Spike 4-4-0 model (`proc-vehicle-american-440`): photographs, published dimensions and running numbers.
-**Code** - `generator/usSteam.ts`
+**Code** - `generator/american440.ts` (with `american440Parts.ts`, `american440Boiler.ts`, `american440Cab.ts`, `american440Tender.ts`)
 **See also** - [the reference](../../docs/models/us-steam.md)
 
 ## Photographs
@@ -28,23 +28,18 @@ Used for: The National Park Service's replicas of Jupiter (Central Pacific 60) a
 
 ## Measurements
 
-Scaled by the 60 in drivers (the model's published figure; the replicas' own may differ by a few inches):
-`photo-jupiter-side34.jpg` gives 102 px/m vertically at the rear driver (156 px over 1.524 m), 110 at the
-front driver and 121 at the leading truck's 30 in wheels; along the engine the local scale was taken from
-each wheel's width and integrated between them.
+A pinhole camera was fitted to each of `photo-jupiter-replica.jpg`, `photo-jupiter-front34.jpg`, `photo-jupiter-side34.jpg` and
+`photo-119-replica.jpg` from the wheel centres, tyre edges and rails (60 in drivers and 30 in truck wheels, 4 ft 8 1/2 in gauge; the
+fits agree with the picked points to a few pixels), and the other points read on known planes (the cab side, the
+centre line, the smokebox front). Metres, x from the front coupler face, heights from the rail. Small details are judged by eye.
 
-- **Heights** (rail = 0) - running board and cab floor 1.78 m; boiler centre 2.0 m, barrel top 2.58 m
-  (r 0.58), smokebox r 0.62; cab eave 3.0 m, roof 3.2 m; window 2.27 - 2.9 m; steam dome 3.42 m, its
-  whistle 3.8 m; sand dome 3.3 m; bell 3.0 - 3.4 m; headlamp box 2.78 - 3.62 m, its chimney to 4.0 m;
-  Jupiter's funnel from 3.3 m (r 0.3) to 4.7 m (r 0.78, 1.5 - 1.6 m across in both Jupiter photos); No. 119's
-  stack 4.25 m, r 0.21 (a third of the smokebox's width head-on); cylinder axis 0.88 m, r 0.27, steam chest
-  top 1.5 m; pilot beam 1.0 - 1.22 m, 2.5 m wide (2.1 smokebox widths head-on), the vee's outer corners 0.42 m
-  and its prow 0.09 m above the rail.
-- **Along the engine** (from the front coupler face) - pilot prow 0.2 m; leading truck axles 2.0 and 3.9 m
-  (1.9 m: 237 px at 122 px/m in `photo-60-and-119-replicas.jpg`); cylinders 2.5 - 3.5 m between the truck
-  wheels; smokebox front 2.0 m with the headlamp ahead of it at 1.3 - 2.0 m; stack 2.7 m; bell 3.5 m
-  (No. 119 4.0 m); sand dome 5.1 m (No. 119 5.9 m, just ahead of the steam dome); drivers 6.6 and 8.75 m
-  (2.15 m apart, the same in `photo-jupiter-replica.jpg`); steam dome 7.2 m; cab 8.0 - 10.25 m; drawbar 10.7 m.
-- **Tender** - about 6.3 m long over its body, 2.6 m wide, sides to 2.38 m, coping to 2.7 m; 33 in wheels on
-  two trucks.
-
+- **Both** - truck axles 2.0 and 3.9, drivers 6.6 and 8.75; cylinder 2.42 - 3.5, axis 0.88, r 0.28; pilot beam 1.15 - 1.68, top 1.12, 2.5 wide, the
+  cowcatcher's foot bar level at 0.09 - 0.2 from its corners (x 1.2) to the prow (x 0 - 0.06); running board 1.8; cab side 8.3 - 9.95, 2.4 wide,
+  its roof 8.1 - 10.6.
+- **Jupiter** - smokebox 2.32 - 3.5, r 0.64, centre 1.97, barrel r 0.59; funnel at 3.08, neck r 0.31, cone to r 0.76 at 4.08, rim
+  to 4.6; lamp box 1.63 - 2.12, 2.82 - 3.55, 0.74 wide, its shelf from 1.45; bell 4.0; sand dome 5.7, to 3.42; steam dome 7.66, r 0.37, to
+  3.5, whistle 3.9; cab window 2.28 - 2.94, eave 3.03, roof 3.25; 14 spokes.
+- **No. 119** - smokebox 1.66 - 3.34, r 0.66, centre 1.98, barrel r 0.62 rising to 0.72; stack at 2.8, r 0.225, cap to 4.56 (the photographs give 4.4 - 4.7); lamp box 1.75 - 2.33,
+  2.8 - 3.56; bell 3.95; sand dome 5.45 - 5.6, to 3.6; steam dome 7.5, r 0.4, to 3.7, whistle 4.25; arched lights from 2.27; roof 3.4; 12 spokes.
+- **Tender** - deck 0.95 - 1.14, 2.65 wide; tank to 1.93 - 1.95, 2.34 wide; coping to 2.3, leaning out. The photographs give a body only 4.3 - 5 m
+  long against the 6.3 m drawn: the model keeps its earlier length, since its coupling points are fixed.
