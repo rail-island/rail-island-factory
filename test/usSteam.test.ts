@@ -34,10 +34,11 @@ const FIGURES: Record<string, { driver: number; leading: number; drivers: number
   "proc-vehicle-nyc-hudson": { driver: ft(0, 79), leading: 2, drivers: [3], trailing: 2 },
   "proc-vehicle-american-440": { driver: ft(0, 60), leading: 2, drivers: [2], trailing: 0 },
   "proc-vehicle-nyc-hudson-j1": { driver: ft(0, 79), leading: 2, drivers: [3], trailing: 2 },
+  "proc-vehicle-up-fef-3": { driver: ft(0, 80), leading: 2, drivers: [4], trailing: 2 },
 };
 
 describe("the US steam locomotives", () => {
-  it("are five steam designs with a locomotive and a tender, on the US gauge", () => {
+  it("are six steam designs with a locomotive and a tender, on the US gauge", () => {
     expect(US_STEAM.map((d) => d.id)).toEqual(Object.keys(FIGURES));
     for (const d of US_STEAM) {
       expect(d.catalog).toMatchObject({ traction: "steam", group: "loco" });

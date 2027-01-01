@@ -151,13 +151,13 @@ export function taipeiC301Lod(params?: ParamValues): MeshBuilder {
 
 // ---------------------------------------------------------------------------
 
-/** 39.5 t a motor car with four 145 kW motors, 34 t a trailer; 80 km/h in service, 1 m/s2. */
+/** 39.5 t a motor car with four 145 kW motors, 34 t a trailer; 80 km/h in service. */
 const WEIGHT: Record<C301Car, number> = { dm1: 39.5, t: 34, m2: 39.5 };
 const POWER: Record<C301Car, number> = { dm1: 580, t: 0, m2: 580 };
 function game(): GameProperties {
   const sum = (cars: C301Place[], t: Record<C301Car, number>): number => cars.reduce((a, p) => a + t[p.car], 0);
   return {
-    weight: WEIGHT.dm1, power: POWER.dm1, maxspeed: 80, accel: 1,
+    weight: WEIGHT.dm1, power: POWER.dm1, maxspeed: 80, accel: null,
     variants: [{ params: { unit: "middleCar" }, weight: WEIGHT.t, power: POWER.t }, ...C301_CARS.map((n) => ({ params: { unit: "train", ...(n === 3 ? {} : { cars: String(n) }) }, weight: sum(c301Formation(n), WEIGHT), power: sum(c301Formation(n), POWER) }))],
   };
 }
