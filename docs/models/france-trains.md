@@ -1,7 +1,7 @@
 # France's trains
 
 **Covers** - the twenty French designs of the eight-country plan: the TGV M, the Z 20500, the RER MI 09, the Regio 2N and the Regiolis, the X 3800 "Picasso" and X 73500 railcars; Paul Arzens's "nez casse" CC 6500, CC 40100, BB 22200 and CC 72000, the CC 7100 and BB 9200, the BB 27000 Prima and the BB 67400; the 241 P and 141 R steam engines; the Corail, Grand Confort and Wagons-Lits coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts` (with `frTgvMNose.ts`, `frTgvMCar.ts`), `frZ20500.ts` (with `frZ20500Nose.ts`, `frZ20500Car.ts`), `frMi09.ts` (with `frMi09Nose.ts`, `frMi09Car.ts`), `frRegio2n.ts`, `frRegio2nNose.ts`, `frRegio2nCar.ts`, `frRegiolis.ts` (with `frRegiolisNose.ts`, `frRegiolisCar.ts`), `frX3800.ts`, `frX73500.ts` (with `frX73500Nose.ts`, `frX73500Car.ts`), `frCc6500.ts`, `frCc6500Nose.ts`, `frCc6500Car.ts`, `frCc40100.ts`, `frBb22200.ts`, `frCc7100.ts`, `frBb9200.ts`, `frBb9200Body.ts`, `frBb9200Under.ts`, `frBb27000.ts`, `frBb67400.ts`, `frCc72000.ts`, `fr241p.ts` (with `fr241pParts.ts`, `fr241pTender.ts`), `fr141r.ts` (with `fr141rBody.ts`, `fr141rGear.ts`, `fr141rTender.ts`), `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `test/face-sncf-cc6500.test.ts`, `test/face-sncf-241p.test.ts`, `test/face-sncf-141r.test.ts`, `test/face-sncf-tgv-m.test.ts`, `test/face-sncf-regiolis.test.ts`, `test/face-sncf-z20500.test.ts`, `test/face-sncf-bb9200.test.ts`, `test/face-sncf-regio2n.test.ts`, `test/face-sncf-bb22200.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
+**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts` (with `frTgvMNose.ts`, `frTgvMCar.ts`), `frZ20500.ts` (with `frZ20500Nose.ts`, `frZ20500Car.ts`), `frMi09.ts` (with `frMi09Nose.ts`, `frMi09Car.ts`), `frRegio2n.ts`, `frRegio2nNose.ts`, `frRegio2nCar.ts`, `frRegiolis.ts` (with `frRegiolisNose.ts`, `frRegiolisCar.ts`), `frX3800.ts`, `frX73500.ts` (with `frX73500Nose.ts`, `frX73500Car.ts`), `frCc6500.ts`, `frCc6500Nose.ts`, `frCc6500Car.ts`, `frCc40100.ts`, `frBb22200.ts`, `frCc7100.ts`, `frBb9200.ts`, `frBb9200Body.ts`, `frBb9200Under.ts`, `frBb27000.ts`, `frBb67400.ts`, `frCc72000.ts` (with `frCc72000Nose.ts`, `frCc72000Car.ts`), `fr241p.ts` (with `fr241pParts.ts`, `fr241pTender.ts`), `fr141r.ts` (with `fr141rBody.ts`, `fr141rGear.ts`, `fr141rTender.ts`), `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `test/face-sncf-cc6500.test.ts`, `test/face-sncf-cc72000.test.ts`, `test/face-sncf-241p.test.ts`, `test/face-sncf-141r.test.ts`, `test/face-sncf-tgv-m.test.ts`, `test/face-sncf-regiolis.test.ts`, `test/face-sncf-z20500.test.ts`, `test/face-sncf-bb9200.test.ts`, `test/face-sncf-regio2n.test.ts`, `test/face-sncf-bb22200.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [spain-trains.md](spain-trains.md) (the same pass for Spain), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md), [tgv-duplex.md](tgv-duplex.md)
 
 The catalog already had the TGV (PSE, Atlantique) and the TGV Duplex; neither is
@@ -25,7 +25,7 @@ repeated. Every design is filed under France (`generator/factTable.ts`).
 | `proc-vehicle-sncf-bb9200` | SNCF BB 9200 | box locomotive, own profile (`frBb9200.ts`) | `livery` (`blue`, `capitole`) | B-B, 16.2 m, 83 t, 3,850 kW, 160 km/h (`capitole` 4,240 kW, 200 km/h) |
 | `proc-vehicle-sncf-bb27000` | SNCF BB 27000 Prima | box locomotive, raked (`frBb27000.ts`) | - | Bo-Bo, 19.52 m, 90 t, 4,200 kW, 140 km/h |
 | `proc-vehicle-sncf-bb67400` | SNCF BB 67400 | box locomotive, diesel (`frBb67400.ts`) | `livery` (`blueWhite`, `fret`) | B-B, 17.09 m, 1,765 kW, 140 km/h |
-| `proc-vehicle-sncf-cc72000` | SNCF CC 72000 | box locomotive, nez casse, diesel (`frCc72000.ts`) | `livery` (`blueWhite`, `multiservice`) | C-C, 20.19 m, 2,650 kW, 160 km/h |
+| `proc-vehicle-sncf-cc72000` | SNCF CC 72000 | own faceted body, nez casse, diesel (`frCc72000.ts`) | `livery` (`blueWhite`, `multiservice`) | C-C, 20.19 m, 2,650 kW, 160 km/h |
 | `proc-vehicle-sncf-241p` | SNCF 241 P | steam, own spec (`fr241p.ts`) | `unit` | 2'D1', 2.02 m drivers; 131.4 + 84.8 t, 2,940 kW, 120 km/h |
 | `proc-vehicle-sncf-141r` | SNCF 141 R | steam, own spec (`fr141r.ts`) | `unit` | 1'D1', 1.651 m drivers, 24.13 m with tender; 116 + 75 t, 2,150 kW, 100 km/h |
 | `proc-vehicle-sncf-corail-coach` | SNCF Corail coach | coach, own layout (`frCorail.ts`) | `unit` (`a10tu`, `b11tu`), `livery` (`corail`, `teoz`) | 26.4 m, bogie centres 18.306 m; 200 km/h |
@@ -154,11 +154,12 @@ The Regio 2N adds two `unit` values, `singleDeckCar` and `singleDeckEnd`, with t
   leaning back under a visor, the roof headlight box; the full-length skirt; the radiator grille
   at the +x end on both sides. `blueWhite` (67401: steel blue, the white bands, the white-edged navy
   arrow round the grille) and `fret` (467579).
-- **CC 72000** (`frCc72000.ts`). Measured mainly on 72163 side-on: the nez casse face upright to
-  2.45 m rounding into the 0.63 m bonnet, the windscreens leaning forward to a visor at 3.42 m, the
-  long cab roof rising to the 4.29 m crown, the radiator louvres and the L-shaped ribbed grille
-  behind cab 2, monomotor bogies 11.99 m apart. `blueWhite` is the 1967 "bleue diesel" (72084),
-  `multiservice` (72068) follows the BB 22200's scheme (no CC photograph).
+- **CC 72000** (`frCc72000.ts`, `frCc72000Nose.ts`, `frCc72000Car.ts`). Five cameras fitted together over 72084, 72064
+  and 72163: the CC 6500's faceted nose (its facets, buffers, hoses and disc are shared from `frCc6500Nose.ts`)
+  under a visor and a domed cab roof curving back to the 4.29 m crown; louvred roof slopes, silver cover with the
+  exhaust outlets, arched fan hatch; the L-shaped ribbed grille behind cab 2; monomotor bogies with two coils an
+  axle, a full-width tank between lockers. `blueWhite` is 72084 as restored (the stripe at cab 1 leans twice as far
+  as the one at cab 2); `multiservice` (72068) follows the scheme on BB 22387: no free photograph of a CC 72000 in it was found.
 
 ### Steam
 
