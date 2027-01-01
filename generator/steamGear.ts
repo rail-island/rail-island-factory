@@ -115,6 +115,8 @@ export interface SteamWheel {
   ovals?: { r0: number; r1: number; width: number };
   /** Facets round the tyre (two a spoke by default). */
   sides?: number;
+  /** The centre's material where it differs from its kind's (`wheelMaterial`, `driverMaterial`): the CR SY's black trailing wheels. */
+  mat?: string;
 }
 
 /** One engine: a cylinder per side driving a group of coupled wheels. */
@@ -916,7 +918,7 @@ export class RunningGear {
     const R = w.d / 2;
     const n = tyreSides(w);
     const ri = R - Math.max(0.065, R * 0.085);
-    const mat = phi !== null && this.spec.driverMaterial ? this.spec.driverMaterial : this.spec.wheelMaterial;
+    const mat = w.mat ?? (phi !== null && this.spec.driverMaterial ? this.spec.driverMaterial : this.spec.wheelMaterial);
     const outer = this.spec.outerFacesOnly === true;
     m.scope("tyre", () => {
       const tread = this.spec.treadMat ?? "tyre";
