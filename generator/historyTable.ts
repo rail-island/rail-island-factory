@@ -749,6 +749,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-ir-boxn-wagon": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the BOXN and covered wagons with full doors and hinge beams, a rounded roof, wrapped stripes and cast bogies." },
   ],
+  "proc-vehicle-ir-icf-coach": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the photographed sleeper, general and maroon coaches' own windows, doors and lettering, coil-spring bogies and real ends." },
+  ],
   "proc-vehicle-ir-mumbai-emu": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with broad rounded white corners, single oval lamps far out, two panes round a wide pillar, a deep slatted guard and a second front for the newer train." },
   ],
@@ -813,8 +816,17 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-alishan-shay": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build the most iconic trains of Taiwan from photographs: the Alishan Forest Railway's geared Shay No. 25, with its three upright cylinders and moving line shaft on the right side." },
   ],
+  "proc-vehicle-ns-mat54": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the blunt dog-head nose, wrapped windscreens, framed windows, two pantographs a cab car and each car's own layout." },
+  ],
+  "proc-vehicle-ns-sgm": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the curved face, the open coupler bay, the blue sweep to the roof and the photographed doors and windows." },
+  ],
   "proc-vehicle-obb-cityshuttle-dd": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild the driving trailer's CityShuttle and cityjet fronts, both window rows, the doors, bogies and the weasel lettering." },
+  ],
+  "proc-vehicle-odakyu-gse": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the arched cab on the roof, the orange front panel, the real window rows and the real order of the cars." },
   ],
   "proc-vehicle-prr-gg1": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the narrow hood inside a bulging body, five separate stripes to the point, cast truck frames and spoked drivers." },
@@ -825,11 +837,17 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-sbb-rae-tee": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the round top lamp, three windscreens, lamp pods, drum coupler cover and the machine car with four pantographs." },
   ],
+  "proc-vehicle-shinkansen-100": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the long rounded nose, slanted lamps, narrower skirt, the production trains' wide windows and new bogies." },
+  ],
   "proc-vehicle-shinkansen-n700s": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the ridged, blunt nose, twin-lamp units, rounded windows and the photographed J30 and Kamome Y4 liveries." },
   ],
   "proc-vehicle-siemens-alc42": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with a smooth cab, slanted lamp housings, its sprung trucks and the separate long-distance and Midwest fronts." },
+  ],
+  "proc-vehicle-sncf-cc40100": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the creased nose, wide windscreens, ribbed silver sides, coil-spring bogies and four pantographs." },
   ],
   "proc-vehicle-sncf-x73500": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with its curved cab, wide lamp panel, dark glazed bands, bogie fairings and open coupler recess." },
