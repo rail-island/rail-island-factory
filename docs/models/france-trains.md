@@ -16,7 +16,7 @@ repeated. Every design is filed under France (`generator/factTable.ts`).
 | `proc-vehicle-ratp-mi09` | RER MI 09 | series, double-deck, own nose (`frMi09.ts`) | `unit`, `cars` 2 - 5 | 24.5 / 21.0 m (112.0 m for five); 288 t, 3,900 kW, 120 km/h |
 | `proc-vehicle-sncf-regio2n` | Regio 2N | four kinds of series car on Jacobs bogies (`frRegio2n.ts`) | `unit` (`endCar`, `middleCar`, `singleDeckCar`, `singleDeckEnd`, `train`), `cars` 2 - 8, `livery` (`ter`, `transilien`) | 19.215 / 15.445 / 10.02 / 14.3 m (109.9 m for eight); 160 km/h |
 | `proc-vehicle-sncf-regiolis` | Regiolis | series, cab face, Jacobs (`frRegiolis.ts`) | `unit`, `cars` 2 - 6, `livery` (`ter`, `grandEst`) | 20.1 / 15.8 m (71.8 m for four); 160 km/h |
-| `proc-vehicle-sncf-x3800` | SNCF X 3800 Picasso | series, diesel, single, cab faces, roof turret (`frX3800.ts`) | - | 21.85 m over buffers; 31.5 t, 120 km/h |
+| `proc-vehicle-sncf-x3800` | SNCF X 3800 Picasso | series, diesel, single: two different ends (`frX3800Ends.ts`), the driver's turret right of the roof's middle (`frX3800Turret.ts`), sides, roof and inside-framed bogies (`frX3800Car.ts`) | - | 21.85 m over buffers; 31.5 t, 120 km/h |
 | `proc-vehicle-sncf-x73500` | SNCF X 73500 | series, diesel, single, own cab at both ends (`frX73500.ts`) | `livery` (`ter`, `alsace`) | 28.9 m; 50 t, 140 km/h |
 | `proc-vehicle-sncf-cc6500` | SNCF CC 6500 | own faceted body, nez casse (`frCc6500.ts`) | `livery` (`capitole`, `maurienne`, `beton`) | C-C, 20.19 m, 5,900 kW, 200 km/h |
 | `proc-vehicle-sncf-cc40100` | SNCF CC 40100 | box locomotive, nez casse (`frCc40100.ts`) | - | C-C, 22.03 m, 4,480 kW, 160 km/h |
