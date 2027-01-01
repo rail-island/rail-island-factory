@@ -67,6 +67,8 @@ const COVERED = new Set([
   "proc-vehicle-cr-crh5g",
   // the CR450AF's enclosed bogies, the leading one under the nose's skirt
   "proc-vehicle-cr-cr450af",
+  // the Sggmrss's step at the articulation hangs off one unit, 0.2 m beside the Jacobs bogie's middle (photo-sggmrss-liben-2011-3)
+  "proc-vehicle-metrans-sggmrss",
 ]);
 
 /** The length (m) each default build spans over its buffers or couplers, where the design states one. */
