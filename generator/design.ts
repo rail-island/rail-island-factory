@@ -373,8 +373,8 @@ export function checkOpenttdProperties(design: ProceduralDesign, vehicle: boolea
 
 /**
  * A vehicle's running figures, in the game's units: weight in tonnes, power in
- * kW, top speed in km/h, acceleration in studs/s2 (ships and aircraft only). null where
- * the game has no figure (a coach's power, a cable car cabin's weight) or derives it. Every key is required, so a
+ * kW, top speed in km/h, acceleration in m/s2. null where the game has no figure
+ * (a coach's power, a cable car cabin's weight). Every key is required, so a
  * vehicle states each one, even as null.
  */
 export interface VehiclePhysics {
@@ -556,11 +556,6 @@ export function checkGameProperties(design: ProceduralDesign, vehicle: boolean):
     const v = game[k];
     if (v === undefined) fail(`lack "${k}" (use null for none)`);
     if (v !== null && (typeof v !== "number" || !Number.isFinite(v) || v < 0)) fail(`have an invalid "${k}": ${String(v)}`);
-  }
-  // the game holds a stated acceleration at every speed and takes the grade off it: a train
-  // stating its real one stalls on a climb, so a land vehicle leaves it to its power and weight
-  if (design.catalog?.category !== "Ships" && design.catalog?.category !== "Aircraft" && [game, ...(game.variants ?? [])].some((g) => typeof g.accel === "number")) {
-    fail('hold an "accel", which is for ships and aircraft only (null: the game derives it from power and weight)');
   }
   if (game.ropeFrac !== undefined) {
     if (!game.ropes?.length) fail('of a cable car cabin lack "ropes" (the ropes the game draws for it)');

@@ -50,7 +50,7 @@ The game holds a stated `accel` at every speed and takes the grade off it (9.8 s
 times the slope): a train stating its real 1 m/s2 creeps away and comes almost to a stop on the
 steepest track the game lays (10 %). With null the game derives it from power and weight - strong
 at low speed, falling as the speed rises - so a train slows on a climb but keeps going. So only
-ships and aircraft may state one, and the build refuses it on any other vehicle; a real train's
+ships and aircraft may state one, and the build refuses it on any other vehicle (`checkAccel`, `generator/catalog.ts`); a real train's
 published acceleration belongs in its document, not in `game`.
 
 The fields below are set only where they apply:
