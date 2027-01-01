@@ -273,6 +273,14 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-kintetsu-hinotori": [
     { title: "Wikipedia: Kintetsu 80000 series", url: "https://en.wikipedia.org/wiki/Kintetsu_80000_series" },
+    { title: "Wikimedia Commons: Kintetsu 80000 series, side view", url: "https://commons.wikimedia.org/wiki/File:%E8%BF%91%E7%95%BF%E6%97%A5%E6%9C%AC%E9%89%84%E9%81%9380000%E7%B3%BB%E9%9B%BB%E8%BB%8A.jpg" },
+    { title: "Wikimedia Commons: Kintetsu Series80000 Hinotori-10.jpg", url: "https://commons.wikimedia.org/wiki/File:Kintetsu_Series80000_Hinotori-10.jpg" },
+    { title: "Wikimedia Commons: KINTETSU80000-Hinotori side2.jpg", url: "https://commons.wikimedia.org/wiki/File:KINTETSU80000-Hinotori_side2.jpg" },
+    { title: "Wikimedia Commons: KINTETSU80000-Hinotori side3.jpg", url: "https://commons.wikimedia.org/wiki/File:KINTETSU80000-Hinotori_side3.jpg" },
+    { title: "Wikimedia Commons: KINTETSU80000-Hinotori side4.jpg", url: "https://commons.wikimedia.org/wiki/File:KINTETSU80000-Hinotori_side4.jpg" },
+    { title: "Wikimedia Commons: KD323 bogie", url: "https://commons.wikimedia.org/wiki/File:KD323%E5%8F%B0%E8%BB%8A.jpg" },
+    { title: "Wikimedia Commons: Kintetsu80000-20200202-Ishikiri~Ikoma.jpg", url: "https://commons.wikimedia.org/wiki/File:Kintetsu80000-20200202-Ishikiri~Ikoma.jpg" },
+    { title: "Wikimedia Commons: Kintetsu Series80000-HV52 Hinotori-65.jpg", url: "https://commons.wikimedia.org/wiki/File:Kintetsu_Series80000-HV52_Hinotori-65.jpg" },
   ],
   "proc-vehicle-nyc-hudson": [
     { title: "Wikipedia: New York Central Hudson", url: "https://en.wikipedia.org/wiki/New_York_Central_Hudson" },
