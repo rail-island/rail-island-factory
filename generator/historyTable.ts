@@ -830,6 +830,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-jnr-c57": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the JNR C57, Japan's express Pacific; build it with its tender as C57 180 and C57 1." },
   ],
+  "proc-vehicle-jnr-dd51": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with corrected hood and cab proportions, lamps in square housings, fitted end beams and frames and tanks below the walkway." },
+  ],
   "proc-vehicle-jnr-ohafu33": [
     { date: "2026-12-29", kind: "created", by: "Claude Opus 5.6", prompt: "Add the JNR OHaFu 33, Japan's steel passenger coach with a guard's compartment." },
   ],
@@ -880,6 +883,12 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-prr-gg1": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the narrow hood inside a bulging body, five separate stripes to the point, cast truck frames and spoked drivers." },
   ],
+  "proc-vehicle-renfe-269": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the jumper cable, wide low plough, sprung bogies in their measured place and a different locomotive for each livery." },
+  ],
+  "proc-vehicle-sbb-ew4-coach": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with tall door windows, the grille inside the end window, a ribbed roof with its intake and a photographed coach per livery and class." },
+  ],
   "proc-vehicle-sbb-fv-dosto": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it from solved photographs with its raked nose, slanted lamps, rounded upper windows, doors by car side and new bogies." },
   ],
@@ -898,11 +907,20 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-siemens-alc42": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with a smooth cab, slanted lamp housings, its sprung trucks and the separate long-distance and Midwest fronts." },
   ],
+  "proc-vehicle-sncf-bb27000": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the bulging nose and its ledge, an open buffer beam, fine lamp grilles, the real roof equipment and a corrected height." },
+  ],
+  "proc-vehicle-sncf-bb67400": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the roof rim standing out over the windscreens, a skirt cut up over the bogies and a photographed locomotive per livery." },
+  ],
   "proc-vehicle-sncf-cc40100": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the creased nose, wide windscreens, ribbed silver sides, coil-spring bogies and four pantographs." },
   ],
   "proc-vehicle-sncf-cc72000": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the faceted nose, large windscreens under a visor, petrol blue paint, deep sprung bogies and a full-width tank." },
+  ],
+  "proc-vehicle-sncf-grand-confort": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with a smooth roof to the red end wall, taller windows, raised TRANS EUROP EXPRESS letters and new bogies." },
   ],
   "proc-vehicle-sncf-x3800": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the cupola flush with its side, two different ends, lamps in red fairings and a measured window and door layout." },
