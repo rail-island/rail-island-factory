@@ -39,6 +39,8 @@ export const DOOR_Y: readonly [number, number, number, number] = [0.64, 2.68, WI
 const LEAF_GLASS = 0.36;
 /** How deep the leaves stand in the side. */
 const RECESS = 0.034;
+/** How far the leaves come out before they slide: clear of the grab rails beside the doorway (0.048 off the side). */
+const LEAF_OUT = 0.1;
 
 type Side = { m: MeshBuilder; b: SliceBody; X: (d: number) => number };
 
@@ -158,7 +160,7 @@ function picassoSides(m: MeshBuilder, b: SliceBody, X: (d: number) => number): v
 export const platformLeaf: NonNullable<CarDef["drawDoor"]> = (m, b, X, sd, d0, d1, i) => {
   const s: Side = { m, b, X }, slide = i === 0 ? -1 : 1, dx = X(d0 + slide * (d1 - d0)) - X(d0);
   const [y0, y1] = [DOOR_Y[0] + 0.004, DOOR_Y[1] - 0.004];
-  openable(m, (mm, o) => mm.moved(plugMove(o, sd, dx), () => {
+  openable(m, (mm, o) => mm.moved(plugMove(o, sd, dx, LEAF_OUT), () => {
     const P = (mat: string, a: number, e: number, ya: number, yb: number, proud: number, depth: number) => sidePanel(mm, b, X, sd, mat, a, e, ya, yb, proud - RECESS, depth);
     mm.scope("leaf", () => {
       P("red", d0 + 0.002, d1 - 0.002, y0, EDGE, 0, 0.008);

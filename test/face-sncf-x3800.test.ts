@@ -4,7 +4,10 @@
 
 import { describe, expect, it } from "vitest";
 import { collectTriangles, parseGlb, type Tri } from "../generator/glbTriangles";
+import { findCoplanarOverlaps } from "../generator/coplanar";
+import { DOOR_SAMPLES } from "../generator/doors";
 import { FR_UNITS } from "../generator/frUnits";
+import { poseGlb } from "../generator/glbPose";
 
 const d = FR_UNITS.find((x) => x.id === "proc-vehicle-sncf-x3800")!;
 const m = d.build({});
@@ -69,5 +72,14 @@ describe("the SNCF X 3800 Picasso", () => {
     const pipe = find(/exhaust$/)[0]!;
     expect(TIP - pipe.max![0]!).toBeLessThan(2);
     expect(pipe.max![1]!).toBeGreaterThan(3.4);
+  });
+  it("slides its doors outside the grab rails, never in their plane", () => {
+    const doors = m.animations().map((c, i) => ({ c, i })).filter(({ c }) => c.drive.drive === "door");
+    expect(doors.length).toBeGreaterThan(0);
+    for (const k of [DOOR_SAMPLES / 2, DOOR_SAMPLES]) {
+      let posed = m.toGlb("t");
+      for (const { i } of doors) posed = poseGlb(posed, k, i);
+      expect(findCoplanarOverlaps(posed, undefined, { interiors: true })).toEqual([]);
+    }
   });
 });
