@@ -168,7 +168,7 @@ function gameOf(): GameProperties {
   });
   // 1.88 km/h/s up to 50 km/h
   return {
-    weight: WEIGHT.ted, power: 0, maxspeed: 130, accel: 0.52,
+    weight: WEIGHT.ted, power: 0, maxspeed: 130, accel: null,
     variants: [{ params: { unit: "middleCar" }, weight: WEIGHT.tem, power: POWER }, { params: { unit: "pantographCar" }, weight: WEIGHT.tep }, ...train],
   };
 }

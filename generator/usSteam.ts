@@ -1,4 +1,4 @@
-// North American steam: the Union Pacific Big Boy 4-8-8-4 (1941), the
+// North American steam: the Union Pacific Big Boy 4-8-8-4 (1941) and FEF-3 4-8-4 (1944), the
 // Pennsylvania Railroad K4s 4-6-2 (1914), the New York Central's Dreyfuss
 // streamlined J-3a Hudson 4-6-4 (1938) and a Golden Spike 4-4-0 American (1869:
 // the Central Pacific's Jupiter and Union Pacific No. 119). Drawn by the steam
@@ -16,6 +16,7 @@ import { HUDSON_J1_PALETTES, hasPtTender, hudsonJ1Lod, hudsonJ1Spec, hudsonJ1Ten
 import { j3TenderSpec, ptTenderLod, ptTenderSpec } from "./nycPtTender.ts";
 import { american440Distant, american440Spec, type AmericanLivery } from "./american440.ts";
 import { bigBoyLod, bigBoyUnit } from "./upBigBoy.ts";
+import { fef3Lod, fef3Unit } from "./upFef3.ts";
 import { k4sLod, k4sSpec, k4sTenderSpec } from "./usK4s.ts";
 
 type Spec = () => LocoSpec;
@@ -27,6 +28,7 @@ const unitOf = (params?: ParamValues) => resolveParams([UNIT_PARAM], params).uni
 const pair = (loco: Spec, tender: Spec) => (params?: ParamValues): LocoSpec => (unitOf(params) === "tender" ? tender() : loco());
 
 const bigBoy = (params?: ParamValues): LocoSpec => bigBoyUnit(unitOf(params));
+const fef3 = (params?: ParamValues): LocoSpec => fef3Unit(unitOf(params));
 const k4s = pair(k4sSpec, k4sTenderSpec);
 const hudson = pair(hudsonSpec, hudsonTenderSpec);
 const HUDSON_J1_PARAMS: ParamSpec[] = [UNIT_PARAM, {
@@ -52,6 +54,8 @@ const american = (params?: ParamValues): LocoSpec => {
 
 export function upBigBoy(params?: ParamValues): MeshBuilder { return buildLoco(bigBoy(params)); }
 export function upBigBoyLod(params?: ParamValues): MeshBuilder { return bigBoyLod(unitOf(params), 200); }
+export function upFef3(params?: ParamValues): MeshBuilder { return buildLoco(fef3(params)); }
+export function upFef3Lod(params?: ParamValues): MeshBuilder { return fef3Lod(unitOf(params), 200); }
 export function prrK4s(params?: ParamValues): MeshBuilder { return buildLoco(k4s(params)); }
 export function prrK4sLod(params?: ParamValues): MeshBuilder {
   return k4sLod(unitOf(params) === "tender", 200);
@@ -78,6 +82,7 @@ export function usSteamSpec(id: string, params?: ParamValues): LocoSpec {
     case "proc-vehicle-prr-k4s": return k4s(params);
     case "proc-vehicle-nyc-hudson": return hudson(params);
     case "proc-vehicle-nyc-hudson-j1": return hudsonJ1(params);
+    case "proc-vehicle-up-fef-3": return fef3(params);
     case "proc-vehicle-american-440": return american(params);
     default: throw new Error(`no US steam design ${id}`);
   }
@@ -104,4 +109,6 @@ export const US_STEAM: ProceduralDesign[] = [
   { id: "proc-vehicle-nyc-hudson", title: "NYC J-3a Hudson", build: nycHudson, buildLod: nycHudsonLod, params: [UNIT_PARAM], game: withTender(163, 3500, 161, 130), lodTriangles: 200, catalog: STEAM_CATALOG, loadingGauge: "us", references: "nyc-hudson" },
   { id: "proc-vehicle-american-440", title: "Golden Spike 4-4-0", build: american440, buildLod: american440Lod, params: AMERICAN_PARAMS, game: AMERICAN_GAME, lodTriangles: 200, catalog: STEAM_CATALOG, loadingGauge: "us", references: "american-440" },
   { id: "proc-vehicle-nyc-hudson-j1", title: "NYC J-1 / J-3a Hudson", build: nycHudsonJ1, buildLod: nycHudsonJ1Lod, params: HUDSON_J1_PARAMS, game: HUDSON_J1_GAME, lodTriangles: 200, catalog: STEAM_CATALOG, loadingGauge: "us", references: "nyc-hudson-j1" },
+  // 490,700 lb and 4,027 kW as loco-info.com gives the class; the loaded tender is the published total less the engine
+  { id: "proc-vehicle-up-fef-3", title: "UP FEF-3", build: upFef3, buildLod: upFef3Lod, params: [UNIT_PARAM], game: withTender(223, 4027, 193, 191), lodTriangles: 200, catalog: STEAM_CATALOG, loadingGauge: "us", references: "up-fef-3" },
 ];

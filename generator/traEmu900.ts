@@ -125,7 +125,7 @@ function gameOf(): GameProperties {
     weight: Math.round(100 * middlesOf(n).reduce((t, k) => t + WEIGHT[k], WEIGHT[1] + WEIGHT[10])) / 100, power: CAR_POWER * n,
   }));
   // 2.52 km/h/s up to 50 km/h
-  return { weight: WEIGHT[1], power: CAR_POWER, maxspeed: 130, accel: 0.7, variants: [{ params: { unit: "middleCar" }, weight: WEIGHT[2] }, { params: { unit: "pantographCar" }, weight: WEIGHT[3] }, ...trains] };
+  return { weight: WEIGHT[1], power: CAR_POWER, maxspeed: 130, accel: null, variants: [{ params: { unit: "middleCar" }, weight: WEIGHT[2] }, { params: { unit: "pantographCar" }, weight: WEIGHT[3] }, ...trains] };
 }
 
 export const TRA_EMU900: ProceduralDesign[] = [

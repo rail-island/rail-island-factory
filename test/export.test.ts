@@ -11,6 +11,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { AIRCRAFT_CATALOG } from "../generator/aircraft";
+import type { ProceduralDesign } from "../generator/design";
 import { SKYSCRAPERS } from "../generator/skyscrapers";
 import { materialPositions } from "../generator/meshAudit";
 import { VEHICLES } from "../generator/vehicles";
@@ -198,6 +199,16 @@ describe("game properties", () => {
     expect(cd163.variants!.find((x) => x.params.livery === "cd162")!.maxspeed).toBe(140);
   });
 
+  it("leave a train's acceleration to the game", () => {
+    // Regression: the DB 474 stated its real 1 m/s2. The game holds a stated figure at every
+    // speed and takes the grade off it, so the unit crept away and stalled on a 10 % climb.
+    for (const v of exportVehicleMeta(ALL_VEHICLES).vehicles) {
+      if (v.category === "Ships" || v.category === "Aircraft") continue;
+      expect(v.game!.accel, v.id).toBeNull();
+      for (const x of v.game!.variants ?? []) expect(x.accel ?? null, `${v.id} ${JSON.stringify(x.params)}`).toBeNull();
+    }
+  });
+
   it("refuse a vehicle without them, or with a figure or variant that is wrong", () => {
     const base = { id: "proc-vehicle-test", title: "Test", build: SKYSCRAPERS[0]!.build, buildLod: SKYSCRAPERS[0]!.buildLod };
     const params = [{ name: "livery", title: "Livery", default: "red", values: [{ value: "red", title: "Red" }, { value: "blue", title: "Blue" }] }];
@@ -205,6 +216,9 @@ describe("game properties", () => {
     expect(() => exportVehicleMeta([base])).toThrow(/proc-vehicle-test: game properties missing/);
     expect(() => exportVehicleMeta([{ ...base, game: { weight: 80, power: 3000, maxspeed: 120 } }])).toThrow(/lack "accel"/);
     expect(() => exportVehicleMeta([{ ...base, game: { ...physics, power: Number.NaN } }])).toThrow(/invalid "power"/);
+    const rail = { ...base, catalog: { category: "Rail vehicles" } as ProceduralDesign["catalog"] };
+    expect(() => exportVehicleMeta([{ ...rail, game: { ...physics, accel: 1 } }])).toThrow(/"accel", which is for ships and aircraft only/);
+    expect(() => exportVehicleMeta([{ ...rail, params, game: { ...physics, variants: [{ params: { livery: "blue" }, accel: 1 }] } }])).toThrow(/"accel", which is for ships and aircraft only/);
     expect(() => exportVehicleMeta([{ ...base, params, game: { ...physics, variants: [{ params: { livery: "green" }, maxspeed: 140 }] } }])).toThrow(/does not resolve/);
     expect(() => exportVehicleMeta([{ ...base, params, game: { ...physics, variants: [{ params: { livery: "red" }, maxspeed: 140 }] } }])).toThrow(/at the default/);
     expect(() => exportVehicleMeta([{ ...base, params, game: { ...physics, variants: [{ params: { livery: "blue" } }, { params: { livery: "blue" } }] } }])).toThrow(/twice/);
