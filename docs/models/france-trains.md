@@ -28,7 +28,7 @@ repeated. Every design is filed under France (`generator/factTable.ts`).
 | `proc-vehicle-sncf-cc72000` | SNCF CC 72000 | own faceted body, nez casse, diesel (`frCc72000.ts`) | `livery` (`blueWhite`, `multiservice`) | C-C, 20.19 m, 2,650 kW, 160 km/h |
 | `proc-vehicle-sncf-241p` | SNCF 241 P | steam, own spec (`fr241p.ts`) | `unit` | 2'D1', 2.02 m drivers; 131.4 + 84.8 t, 2,940 kW, 120 km/h |
 | `proc-vehicle-sncf-141r` | SNCF 141 R | steam, own spec (`fr141r.ts`) | `unit` | 1'D1', 1.651 m drivers, 24.13 m with tender; 116 + 75 t, 2,150 kW, 100 km/h |
-| `proc-vehicle-sncf-corail-coach` | SNCF Corail coach | coach, own layout (`frCorail.ts`) | `unit` (`a10tu`, `b11tu`), `livery` (`corail`, `teoz`) | 26.4 m, bogie centres 18.306 m; 200 km/h |
+| `proc-vehicle-sncf-corail-coach` | SNCF Corail coach | coach, own layout (`frCorail.ts`, `frCorailParts.ts`) | `unit` (`a10tu`, `b11tu`), `livery` (`corail`, `teoz`) | 26.4 m, bogie centres 18.306 m; 200 km/h |
 | `proc-vehicle-sncf-grand-confort` | SNCF Grand Confort | coach, own layout (`frGrandConfort.ts`) | `unit` (`a8u`, `a7d`), `livery` (`capitole`, `tee`) | 25.5 m, bogie centres 18.2 m; 200 km/h |
 | `proc-vehicle-ciwl-car` | Wagons-Lits car | coach, own layout (`frCiwl.ts`) | `unit` (`pullman`, `sleeping`), `livery` (`pullman`, `ciwlBlue`) | 23.45 m, bogie centres 15.7 m; 140 km/h |
 
@@ -179,11 +179,12 @@ The Regio 2N adds two `unit` values, `singleDeckCar` and `singleDeckEnd`, with t
 
 ### Coaches
 
-- **Corail** (`frCorail.ts`). The VTU 75 A10tu and B11tu share one shell (projective fits over four
-  photographs): from each end a 1.56 m toilet bay, the 0.9 m swing-plug door, then ten 1.40 m windows
-  on a 1.90 m pitch; point-symmetric sides; the skirt cut over Y 32 bogies 18.306 m apart. `corail`
-  (1975: light grey, anthracite window band, orange doors, the class line at the eaves) and `teoz`
-  (2003: metallic grey, blue or yellow window band, lime end bays with the class numeral).
+- **Corail** (`frCorail.ts`, parts `frCorailParts.ts`). The VTU 75 A10tu and B11tu share one 26.1 m body: from
+  each end a 1.62 m bay, the recessed door over its step well, ten 1.48 m windows on a 1.96 m pitch. The ends
+  differ: toilet windows at end 1 only, the roof intake and the grille on one side only. Each `unit` and `livery` is
+  one photographed coach: `corail` `b11tu` the 1975 scheme (orange doors, green line), `a10tu` the later one
+  (silver grey, red doors, no line: no photograph of a first-class VTU with the yellow line was found); `teoz` the
+  film of 2003, whose colours change along the car (`SIDES`, `strips` by distance), with the large numerals.
 - **Grand Confort** (`frGrandConfort.ts`). De Dietrich's 200 km/h TEE coaches of 1969 - 74, 25.5 m over
   buffers, the upper body leaning in 7 %. `a8u`: eight compartments, eight 1.83 m windows on 2.6 m.
   `a7d` is the A3rtu bar car (no "A7D" type exists): two windows stacked and a plug door at each
