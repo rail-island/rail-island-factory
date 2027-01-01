@@ -1542,6 +1542,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
     { date: "2026-12-23", kind: "changed", by: "Claude Opus 5.6", prompt: "Move every axle of the Big Boy and its tender to the places in the published drawing and photographs, with the cylinders and rods." },
     { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "The tender's wheels should stand on the rail: they reached a few millimetres into it." },
   ],
+  "proc-vehicle-up-fef-3": [
+    { date: "2027-01-01", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Union Pacific FEF-3, the big American express steam locomotive." },
+  ],
   "proc-vehicle-van-hool-exquicity": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked tram nose between silver lines, covered wheels, roof fairing, tapering rear window)." },
   ],

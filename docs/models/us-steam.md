@@ -1,7 +1,7 @@
 # North American steam locomotives
 
-**Covers** - the five North American steam designs (`proc-vehicle-up-big-boy`, `proc-vehicle-prr-k4s`, `proc-vehicle-nyc-hudson`, `proc-vehicle-nyc-hudson-j1`, `proc-vehicle-american-440`): their specs on the steam kit, the US pilots and couplers, liveries, deviations and tests.
-**Code** - `generator/usSteam.ts` (`US_STEAM`, `usSteamSpec`), `generator/upBigBoy.ts`, `generator/upBigBoyTender.ts`, `generator/upBigBoyParts.ts`, `generator/nycHudson.ts`, `generator/nycHudsonJ1.ts`, `generator/nycPtTender.ts`, `generator/usK4s.ts`, `generator/american440.ts` (with `american440Parts.ts`, `american440Boiler.ts`, `american440Cab.ts`, `american440Tender.ts`), `generator/steamLoco.ts`, `generator/steamGear.ts`, `test/usSteam.test.ts`, `test/face-nyc-hudson.test.ts`, `test/face-nyc-hudson-j1.test.ts`, `test/face-prr-k4s.test.ts`, `test/face-up-big-boy.test.ts`, `test/face-american-440.test.ts`, `assets/up-big-boy/`, `assets/prr-k4s/`, `assets/nyc-hudson/`, `assets/nyc-hudson-j1/`, `assets/american-440/`
+**Covers** - the six North American steam designs (`proc-vehicle-up-big-boy`, `proc-vehicle-up-fef-3`, `proc-vehicle-prr-k4s`, `proc-vehicle-nyc-hudson`, `proc-vehicle-nyc-hudson-j1`, `proc-vehicle-american-440`): their specs on the steam kit, the US pilots and couplers, liveries, deviations and tests.
+**Code** - `generator/usSteam.ts` (`US_STEAM`, `usSteamSpec`), `generator/upBigBoy.ts`, `generator/upBigBoyTender.ts`, `generator/upBigBoyParts.ts`, `generator/upFef3.ts`, `generator/nycHudson.ts`, `generator/nycHudsonJ1.ts`, `generator/nycPtTender.ts`, `generator/usK4s.ts`, `generator/american440.ts` (with `american440Parts.ts`, `american440Boiler.ts`, `american440Cab.ts`, `american440Tender.ts`), `generator/steamLoco.ts`, `generator/steamGear.ts`, `test/usSteam.test.ts`, `test/face-nyc-hudson.test.ts`, `test/face-nyc-hudson-j1.test.ts`, `test/face-prr-k4s.test.ts`, `test/face-up-big-boy.test.ts`, `test/face-up-fef-3.test.ts`, `test/face-american-440.test.ts`, `assets/up-big-boy/`, `assets/up-fef-3/`, `assets/prr-k4s/`, `assets/nyc-hudson/`, `assets/nyc-hudson-j1/`, `assets/american-440/`
 **See also** - [steam-locomotives.md](steam-locomotives.md), [loading-gauge.md](loading-gauge.md), [us-diesels.md](us-diesels.md), [openttd-figures.md](openttd-figures.md)
 
 ## The designs
@@ -9,6 +9,7 @@
 | id | title | arrangement | drivers | parameters | triangles (loco / tender) |
 |---|---|---|---|---|---|
 | `proc-vehicle-up-big-boy` | UP Big Boy | 4-8-8-4, two engines | 68 in | `unit` | 15,900 / 6,700 |
+| `proc-vehicle-up-fef-3` | UP FEF-3 | 4-8-4 | 80 in | `unit` | 11,200 / 6,700 |
 | `proc-vehicle-prr-k4s` | PRR K4s | 4-6-2, Belpaire firebox | 80 in | `unit` | 15,900 / 4,300 |
 | `proc-vehicle-nyc-hudson` | NYC J-3a Hudson | 4-6-4, Dreyfuss streamlining | 79 in | `unit` | 14,900 / 5,200 |
 | `proc-vehicle-nyc-hudson-j1` | NYC J-1 / J-3a Hudson | 4-6-4 | 79 in | `unit`, `version` (`j1b`, `j1d`, `j1c`, `j1e`, `commodore`, `j3a`, `j3late`) | 15,300 / 5,200 (`j1c`, `j1e`, `j3late` 7,700; `j3a` 6,000) |
@@ -42,6 +43,8 @@ box), the bell, the railroad's name on the tender sides.
 - **Big Boy** - 4014 as it ran in October 2019, restored and oil fired: black to the cylinder covers and the
   running board's edge, graphite smokebox and stack casing, "UNION PACIFIC" on the tender; 4014 on the cab
   sides, the headlight's number boxes and the shield, X4014 on the number boards.
+- **FEF-3** - 844 on its excursions in October 2016: black, graphite smokebox front, white tyres, a white edge along the
+  running board and the cab, polished cylinder covers and bright rods; X-844 on the number boards.
 - **K4s** - 1361 as displayed at Horseshoe Curve: Brunswick green, the smokebox, its door and the stack
   graphite, the red keystone with its gold rim and number, white numbers on the headlight, 1361 in gold
   under the cab's red-framed windows, "PENNSYLVANIA" spaced wide in gold along the tender.
@@ -70,6 +73,19 @@ truck's wheels, further from its drivers than the rear one; every axle by the di
 reservoirs and pumps under the running board; a multiple-bearing guide, fluted rods and Boxpok drivers drawn by the
 gear kit's `rodShape` and `ownWheel` options. What belongs to an engine rides its turning unit; the pipes,
 which flex on the real one, stay on the body. The tender is the centipede: a four-wheel truck and five axles in one bed.
+
+## The FEF-3's shape
+
+Its own module, `upFef3.ts`, measured with a camera solved on the drivers (`assets/up-fef-3/SOURCES.md`, "Measurements").
+
+- **Front** - two tall smoke deflectors curling in over the smokebox, their feet sweeping down and forward ahead of the
+  cylinders; the flat louvred pump casing with leaning cheeks; the big clamped door with headlight, number plate and shield;
+  bell, angled number boards and marker lamps round its crown; the slotted pilot over a folded coupler.
+- **Side** - four 80 in Boxpok drivers, the second one driven, a domed cylinder cover under a flat valve cover, one long dome,
+  the double stack's casing, twin pipes stepping down through the running board, the bare firebox sheet.
+- **Shared with the Big Boy** - the wheels (`wheel`), the rods (`rodShape`) and the fourteen-wheel tender, the same pattern in
+  life; the published 98 ft 5 in total wheelbase agrees with it to 2 mm. Its lettering is set 1.2 m further back (`bigBoyTenderSpec(1.2)`).
+- **Simplified** - the front coupler is folded away, so the engine is half a metre shorter than the published length over couplers.
 
 ## The K4s's shape
 

@@ -421,6 +421,11 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-up-big-boy": [
     { title: "Wikipedia: Union Pacific Big Boy", url: "https://en.wikipedia.org/wiki/Union_Pacific_Big_Boy" },
   ],
+  "proc-vehicle-up-fef-3": [
+    { title: "Wikipedia: Union Pacific FEF series", url: "https://en.wikipedia.org/wiki/Union_Pacific_FEF_series" },
+    { title: "Wikipedia: Union Pacific 844", url: "https://en.wikipedia.org/wiki/Union_Pacific_844" },
+    { title: "loco-info.com: Union Pacific classes FEF-1 to FEF-3", url: "https://www.loco-info.com/view.aspx?id=11601" },
+  ],
   "proc-vehicle-us-boxcar": [
     { title: "Wikipedia: Boxcar", url: "https://en.wikipedia.org/wiki/Boxcar" },
   ],
