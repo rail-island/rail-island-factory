@@ -26,6 +26,7 @@ const REDRAWN = [
   "mtr-airport-express", "cd-842", "cr-cr400af", "cr-blue-arrow", "ns-flirt", "br-class-142", "shinkansen-700",
   "cr-crh2a", "cr-crh2e", "kenworth-w900", "citroen-h-van", "ge-es44ac", "cr-hxd2", "dr-243", "ir-wdm2", "cd-781", "jnr-c62", "jnr-c57", "ford-transit-mk1", "emd-sd40-2", "emd-sd70ace",
   "cr-china-star",
+  "cr-ss8",
   "cr-hxd3d",
   "sncf-x73500",
   "ns-1200",
