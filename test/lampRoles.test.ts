@@ -45,6 +45,7 @@ const REDRAWN = [
   "cr-hxn5",
   "kpev-p8",
   "renfe-446",
+  "renfe-440",
   "db-ice-t",
   "shinkansen-e6",
   "shinkansen-n700s",
