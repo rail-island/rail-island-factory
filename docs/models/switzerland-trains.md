@@ -1,7 +1,7 @@
 # Switzerland's trains
 
 **Covers** - the twenty Swiss designs of the eight-country plan: the RAe TEE II, the Roter Pfeil, the ICN, the Giruno, the FV-Dosto, SBB's FLIRT and KISS and the Rhaetian Railway's Allegra; the Re 460, Re 4/4 II, Re 6/6, Ae 6/6, Ce 6/8 II Krokodil and Ae 8/14 Landi; on the metre gauge the RhB Ge 4/4 III and Ge 6/6 I Krokodil and the MGB HGe 4/4 II; the EW IV, IC 2000 and Glacier Express coaches. Their kits, figures, deviations and tests.
-**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/sbbRaeTee.ts`, `generator/sbbRaeTeeNose.ts`, `generator/sbbRaeTeeCar.ts`, `generator/roterPfeil.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/sbbKiss.ts`, `generator/sbbKissNose.ts`, `generator/sbbKissCar.ts`, `generator/sbbFvDosto.ts`, `generator/sbbFvDostoNose.ts`, `generator/sbbFvDostoCar.ts`, `generator/sbbIcn.ts`, `generator/sbbIcnNose.ts`, `generator/sbbIcnCar.ts`, `generator/sbbGiruno.ts`, `generator/sbbGirunoNose.ts`, `generator/sbbGirunoSkin.ts`, `generator/sbbGirunoCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `generator/sbbEw4Coach.ts`, `generator/sbbEw4CoachBody.ts`, `generator/glacierCoach.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/face-sbb-ew4-coach.test.ts`, `test/glacierExpress.test.ts`, `test/face-glacier-express.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
+**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/sbbRaeTee.ts`, `generator/sbbRaeTeeNose.ts`, `generator/sbbRaeTeeCar.ts`, `generator/roterPfeil.ts`, `generator/roterPfeilNose.ts`, `generator/roterPfeilCar.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/sbbKiss.ts`, `generator/sbbKissNose.ts`, `generator/sbbKissCar.ts`, `generator/sbbFvDosto.ts`, `generator/sbbFvDostoNose.ts`, `generator/sbbFvDostoCar.ts`, `generator/sbbIcn.ts`, `generator/sbbIcnNose.ts`, `generator/sbbIcnCar.ts`, `generator/sbbGiruno.ts`, `generator/sbbGirunoNose.ts`, `generator/sbbGirunoSkin.ts`, `generator/sbbGirunoCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `generator/sbbEw4Coach.ts`, `generator/sbbEw4CoachBody.ts`, `generator/glacierCoach.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/face-sbb-roter-pfeil.test.ts`, `test/face-sbb-ew4-coach.test.ts`, `test/glacierExpress.test.ts`, `test/face-glacier-express.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
 **See also** - [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md) (the FLIRT's Dutch sister)
 
 The catalog had no Swiss train before. Every design is filed under Switzerland.
@@ -11,7 +11,7 @@ The catalog had no Swiss train before. Every design is filed under Switzerland.
 | id | title | kit | parameters | figures (game) |
 |---|---|---|---|---|
 | `proc-vehicle-sbb-rae-tee` | SBB RAe TEE II | series, own cab, sides, bogies and machine car (`sbbRaeTee.ts`) | `unit` (`endCar`, `middleCar`, `powerCar`), `cars` 3 - 6, `livery` (`tee`, `gottardo`) | 26.0 m driving cars, 24.43 m others; 2,310 kW; 160 km/h |
-| `proc-vehicle-sbb-roter-pfeil` | SBB Roter Pfeil | series, single, pantograph on the car | - | 22.4 m; 125 km/h |
+| `proc-vehicle-sbb-roter-pfeil` | SBB Roter Pfeil | series, single, own cabs, sides, roof and bogies (`roterPfeil.ts`) | - | RCe 2/4 604; 22.4 m; 125 km/h |
 | `proc-vehicle-sbb-icn` | SBB ICN | series, own nose and sides (`sbbIcn.ts`) | `unit`, `cars` 2 - 7 | RABDe 500 001; tilting; 200 km/h |
 | `proc-vehicle-sbb-giruno` | SBB Giruno | series | `unit`, `cars` 2 - 8 | 250 km/h |
 | `proc-vehicle-sbb-fv-dosto` | SBB FV-Dosto | series, own cab, sides and bogies (`sbbFvDosto.ts`) | `unit`, `cars` 2 - 8 | RABe 502 405; double-deck; 200 km/h |
@@ -75,19 +75,13 @@ exact shapes, which end of the roof the drawing shows.
   within the coupling plane. Deviations: opaque panes, the kit's generic cabin, 90 km/h (100 on the datasheet);
   the bogie's inner parts are inferred. Seen from afar the roof panes are plain blue paint.
   Tests: `test/face-glacier-express.test.ts`, `test/glacierExpress.test.ts`.
-- **Roter Pfeil.** The RCe 2/4 604 of 1947 - 1956, measured on the SBB works drawing of the CLe
-  2/4 203 - 206 (`assets/sbb-roter-pfeil/`): 21.5 m over the bonnets, 22.4 m over the buffers
-  added in 1944, 16.3 m bogie centres. Its low bonnet is drawn apart from the cab face
-  (`generator/roterPfeil.ts`, through the series' `fittings`): a half ellipse in plan 2.0 m long,
-  the crease at 1.56 m, the dome above it rising to 2.14 m under the windscreens, the lamps
-  under the crease, a grille on each side and the buffers' long red housings out of its lower
-  front. The cab face behind it is a vee in plan (a `bulge` by height): two centre panes and a
-  wide pane on each arm, the roof's brow jutting over them with the top lamp. One cab side
-  window, as on the drawing; the lengthened RAe 2/4 1001 of the photographs has a second and
-  is 25.2 m long. The roof carries the three resistor grids of the electric brake and the two
-  fairings beside the diamond pantograph over cab I. The distant model keeps the bonnet's
-  step in its profile (the face's `lod`) and gives up the cab's glass; like every distant
-  model it draws no pantograph ([lod.md](lod.md)).
+- **Roter Pfeil.** The short RCe 2/4 604, 22.4 m over the buffers of 1944 (the lengthened 1001 of some photographs has 25.2 m
+  and a second cab side window), in its own modules: `roterPfeil.ts` (series, paint, distant model), `roterPfeilNose.ts` (each
+  cab from the bonnet's tip to the door: the blunt face under the crease, the dome, the vee of four raked panes and the roof's
+  brow standing out over them) and `roterPfeilCar.ts` (mouldings, folding doors, resistor grids, pantograph fairings, bogies).
+  Measured on the works drawing of the CLe 2/4 203 - 206 (`assets/sbb-roter-pfeil/`); the measurements are in the modules.
+  The pale grey skirt is that of 604 in 1949; later railcars had it dark. The distant model keeps the bonnet's step and, like
+  every distant model, draws no pantograph ([lod.md](lod.md)).
 - **FLIRT.** A RABe 523 in its own modules: `sbbFlirt.ts` (series, paint, distant model), `sbbFlirtNose.ts` (the cab:
   upright front, raked windscreen, domed black crown with the display between its brows, the red band sweeping to the
   roof, the pointed quarter-arch side window, almond lamps, buffer recesses, coupler, plough), `sbbFlirtCar.ts` (window
