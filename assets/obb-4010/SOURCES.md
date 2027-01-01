@@ -21,6 +21,9 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-k00-001-bf-salzburg-hbf-4010-008.jpg` | K00 001 Bf Salzburg Hbf, 4010 008.jpg | https://commons.wikimedia.org/wiki/File:K00_001_Bf_Salzburg_Hbf,_4010_008.jpg | Falk2 | CC BY-SA 4.0 | 4010 008-3 (trafficRed): the power car's side layout by a projective fit (cab door window, four grilles, luggage door and window, narrow windows), the Valousek band heights (about 135 px/m at the cab), the pantograph |
 | `photo-k00-002-bf-salzburg-hbf-6010-008.jpg` | K00 002 Bf Salzburg Hbf, 6010 008.jpg | https://commons.wikimedia.org/wiki/File:K00_002_Bf_Salzburg_Hbf,_6010_008.jpg | Falk2 | CC BY-SA 4.0 | 6010 008-8 (trafficRed): the driving trailer's layout by a projective fit (cab door, luggage window, door, seven saloon windows) |
 | `photo-obb-4010-021-selzthal-1993-02-20.jpg` | ÖBB 4010 021 selzthal 1993-02-20.jpg | https://commons.wikimedia.org/wiki/File:%C3%96BB_4010_021_selzthal_1993-02-20.jpg | Herbert Ortner | CC BY 4.0 | 4010 021-6 (1993, trafficRed) head-on: buffer centres 1.75 m apart give about 200 px/m at the face; windscreen 2.34 - 3.2 m, lamps 1.9 and 1.6 m, the white band 1.33 - 1.77 m, the dome to 3.85 m |
+| `photo-obb-4010-009-wien-sud-2008-12-20.jpg` | ÖBB 4010-009 Wien Süd 2008-12-20.jpg | https://commons.wikimedia.org/wiki/File:%C3%96BB_4010-009_Wien_S%C3%BCd_2008-12-20.jpg | Herbert Ortner | CC BY 4.0 | 4010 009-1 (2008, trafficRed): the face at close range (lamp housings, top lamp cowl, bumper ledge, buffer plates, hoses, plough), the grey field's edges, the resistor hoods |
+| `photo-obb-6010-006-2-in-innsbruck-hbf.jpg` | ÖBB 6010 006-2 in Innsbruck Hbf.jpg | https://commons.wikimedia.org/wiki/File:%C3%96BB_6010_006-2_in_Innsbruck_Hbf.jpg | Siegele Roland | CC BY 2.0 at | 6010 006-2 (trafficRed): the driving trailer's right side, the slatted pane, the open plug door and its step |
+| `photo-j39-191-raw-delitzsch-drehgestell-sgp-v-s.jpg` | J39 191 Raw Delitzsch, Drehgestell SGP V S.jpg | https://commons.wikimedia.org/wiki/File:J39_191_Raw_Delitzsch,_Drehgestell_SGP_V_S.jpg | Falk2 | CC BY-SA 4.0 | the trailers' SGP bogie: box frame, paired coil springs at the axle boxes, disc brakes |
 
 ## Published figures
 
@@ -31,6 +34,6 @@ luggage and guard's compartments and no seats, 7010 open second, 7110 compartmen
 buffet car, 6010 driving trailer with luggage compartment and first-class saloon); seats 66 first,
 174 second, 34 dining; the liveries: sapphire blue and ivory with red-framed lamps (1965), ultramarine
 and ivory with the Pflatsch (1970s), traffic red, umbra grey and grey-white (Valousek design, 1990s).
-No blood orange scheme is recorded for the class. Height and width are not published there: the 2.83 m
-width and 3.85 m crown are estimates from the head-on photographs. Running numbers shown: 4010 027-3 and
+No blood orange scheme is recorded for the class. Height and width are not published there: the 2.8 m
+width and 3.8 m crown are measured with cameras solved over the photographs above (residual 2 to 5 px). Running numbers shown: 4010 027-3 and
 6010 012-0 (blueIvory), 4010 008-3 and 6010 008-8 (trafficRed).

@@ -1,323 +1,96 @@
-// The OBB 4010 "Transalpin" (proc-vehicle-obb-4010): the SGP six-car electric multiple unit of
-// 1965-1978 (designer Johann Benda), drawn on the series kit (shinkansen.ts) with its own cab face
-// (seriesCab.ts), measured on the reference photographs (assets/obb-4010/SOURCES.md;
-// docs/models/austria-units.md):
-//
-// - the 4010 power car (16.82 m, Bo'Bo', 2,500 kW) leads: the cab, the machine room behind its
-//   louvred grilles, the luggage and guard's compartment, no seats; the single-arm pantograph at its
-//   inner end and the brake resistors' long housing on its roof;
-// - the 7010 intermediate cars (26.4 m), a door at each end, the open saloon's windows between;
-// - the 6010 driving trailer (26.7 m): the same face, the luggage compartment behind the cab, a door
-//   and the first-class saloon;
-// - the face: nearly upright under the roof's dome, the two big windscreens and the corner windows
-//   wrapping round onto the cab sides, the round head lamps over the tail lamps low on the corners,
-//   the top lamp on the dome, buffers and a screw coupling at the cab ends (Scharfenberg couplers
-//   between the cars);
-// - two liveries: the delivery's blue window band on ivory with the blue face, the lamps on red
-//   fields framed in ivory (blueIvory: sapphire, from the 1970s ultramarine with the "Pflatsch"), and
-//   the 1990s rebuild's traffic red with the umbra grey window band over the grey-white band
-//   (trafficRed, Valousek design).
-//
-// Heights over the rail; on the face d behind its tip, else d behind the body's front end (the
-// face's join, JOIN behind the tip).
+// The OBB 4010 "Transalpin" (proc-vehicle-obb-4010): the SGP six-car electric express unit of 1965 -
+// 1978 (design Johann Benda) on the series kit (shinkansen.ts). The 4010 power car (16.82 m, Bo'Bo',
+// 2,500 kW, no seats) leads, the 7010 intermediate cars (26.4 m) follow, the 6010 driving trailer
+// (26.7 m) stands turned at the rear. Its cab end is drawn by atObb4010Nose.ts, the cars behind it by
+// atObb4010Car.ts. Two liveries on two states of the same cars: blue and ivory as delivered, and the
+// red and grey of the rebuild of the early 1990s. References in assets/obb-4010/ (SOURCES.md),
+// lengths, weight and power from de.wikipedia "OBB 4010". See docs/models/austria-units.md.
 
-import { ngon, type MeshBuilder } from "./meshBuilder.ts";
-import type { Pt } from "./sliceLoft.ts";
+import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
-import { buildSeries, buildSeriesLod, seriesParams, type SeriesLayout, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
-import type { SeriesCabFace } from "./seriesCab.ts";
+import { buildSeries, buildSeriesLod, seriesParams, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
 import { c, NO_NOSE } from "./seriesHelpers.ts";
-import { crownPane, type SliceBody } from "./sliceBody.ts";
-import { block } from "./vehicleParts.ts";
 import { EMU_CATALOG, enumParam } from "./emuParts.ts";
+import { BLUE, CROWN, EAVE, face, FOOT, GREY, GUTTER, JOIN, LINE, ROOF, TIP, W, WHITE } from "./atObb4010Nose.ts";
+import { DOOR, DOOR_BLUE, DOOR_RED, drawBogie, drawDoor, drawFittings, layout, MIDDLE_LENGTH, MOTOR_GEAR, PANTOGRAPH, pantograph, POWER_LENGTH, raised, TRAILER_GEAR, TRAILER_LENGTH, WIN, type CarScheme } from "./atObb4010Car.ts";
 
-/** Lengths over the buffers (cab end) and couplers (de.wikipedia "OBB 4010": 149.12 m in six cars). */
-const POWER_LENGTH = 16.82;
-const MIDDLE_LENGTH = 26.4;
-const TRAILER_LENGTH = 26.7;
-/** Where the face's dome reaches the crown, behind the tip. */
-const JOIN = 1.0;
-/** The body: 2.83 m wide, the crown 3.86 m, the shoulder (the eave) 3.42 m, the side's foot 1.0 m. */
-const W = 1.415;
-const C = 3.85;
-const S = 3.34;
-const FOOT = 1.0;
-
-/** The side's paint and window heights (Leoben and Salzburg photographs, about 63 and 135 px/m). */
-const WIN: readonly [number, number] = [2.11, 3.14];
-/** The windscreen and the corner windows (the head-on photographs, about 200 px/m at the face). */
-const SCREEN: readonly [number, number] = [2.34, 3.2];
-/** The face's lamps: the head lamps' and the tail lamps' heights and their lat. */
-const LAMP_Y = 1.9;
-const TAIL_Y = 1.6;
-const LAMP_LAT = 1.0;
-
-/**
- * The face's centre line: upright from the buffer beam to the windscreen's foot, the windscreen
- * leaning back about 9 degrees, the dome rounding back over its head to the crown 1.0 m behind the tip.
- */
-const PROFILE: Pt[] = [
-  [0.82, 0.05], [1.3, 0], [2.2, 0.01], [SCREEN[0], 0.02], [SCREEN[1], 0.15], [3.31, 0.2], [3.42, 0.27], [3.54, 0.37], [3.64, 0.5], [3.73, 0.64], [3.8, 0.8], [C, JOIN],
-];
-/** The plan: the face flat across, its corners rounded about 0.42 m; the dome's corners widening as it falls back. */
-const CORNER: Pt[] = [[0.82, 0.4], [SCREEN[1], 0.42], [3.42, 0.46], [3.64, 0.42], [3.8, 0.3], [C, 0.1]];
-
-/** The windscreens (lat spans); the corner windows are painted round the corners onto the cab side (`paint`). */
-const BIG: Array<readonly [number, number]> = [[-1.08, -0.045], [0.045, 1.08]];
-/** How far back the corner windows reach along the cab side, behind the tip. */
-const CORNER_BACK = 0.98;
-/** Where they start round the corner at their foot, behind the tip (the windscreen's pillar beside them). */
-const CORNER_FRONT = 0.075;
-
-const ROWS = [...new Set([...PROFILE.map(([y]) => y), 1.08, 1.33, 1.36, 1.77, 2.27, 3.25, 3.28])].sort((a, b) => a - b);
-
-/** The Pflatsch (the OBB emblem of 1974) over the number: three slanted strokes, [lat, y] about its centre, 0.72 m by 0.45 m. */
-const EMBLEM_AT: Pt = [0.04, LAMP_Y + 0.1];
-const EMBLEM: Pt[][] = [
-  [[-0.12, 0.06], [0.36, 0.06], [0.36, 0.225], [-0.02, 0.225]],
-  [[-0.18, -0.06], [0.06, -0.06], [0.2, 0.06], [-0.04, 0.06]],
-  [[-0.36, -0.225], [0.02, -0.225], [0.12, -0.06], [-0.36, -0.06]],
-].map((q) => q.map(([l, y]): Pt => [EMBLEM_AT[0] + l, EMBLEM_AT[1] + y]));
-
-/** The OBB 4010's face (Selzthal and Wien Westbahnhof head-on photographs, the Basel and Wien West 1970 ones). */
-const FACE: SeriesCabFace = {
-  dJoin: JOIN, dSide: 0.42, roofFrom: 3.31, first: JOIN + 5.6, bulge: 0.03, tolerance: 0.04, cols: [4, 2, 1, 1],
-  profile: PROFILE,
-  corner: CORNER,
-  rows: ROWS,
-  panes: [
-    ...BIG.map(([a, e]) => ({ lat: [a, e] as const, y: [SCREEN[0], SCREEN[1]] as const, r: 0.09 })),
-  ],
-  // the corner windows' glass carried round onto the cab side, back to the cab door's pillar
-  paint: [
-    { mat: "cabGlass", front: [[SCREEN[0], CORNER_FRONT + 0.02], [SCREEN[1], CORNER_FRONT + 0.15]], back: [[SCREEN[0], CORNER_BACK], [SCREEN[1] - 0.03, CORNER_BACK - 0.03]] },
-  ],
-  // the round head lamps over the red tail lamps in their rings, low on each corner of the face
-  pods: [1, -1].flatMap((sd): NonNullable<SeriesCabFace["pods"]> => [
-    { lat: sd * LAMP_LAT, y: LAMP_Y + 0.02, w: 0.4, h: 0.4, r: 0.2, proud: 0.05, depth: 0.03, mat: "lampPlate", lamps: [[0, 0.13, "lampHead"]] as const },
-    { lat: sd * LAMP_LAT, y: TAIL_Y - 0.02, w: 0.32, h: 0.32, r: 0.16, proud: 0.03, depth: 0.03, mat: "lampPlate", lamps: [[0, 0.075, "lampRed"]] as const },
-  ]),
-  decals: EMBLEM.map((pts) => ({ mat: "emblem", pts })),
-  number: { lat: -0.52, y: 1.53, h: 0.14, mat: "faceNumber" },
-  wipers: [[[-0.75, 3.14], [-0.4, 2.52]], [[0.35, 3.14], [0.7, 2.52]]],
+const COMMON: Record<string, MaterialSpec> = {
+  rubber: c("#1d1e20", 0.6), seam: c("#2c2d30", 0.6), steel: c("#4a4d50", 0.55), carbon: c("#232527", 0.7), under: c("#1f2124", 0.85), tread: c("#6a6e71", 0.6),
+  sash: c("#dfe0dd", 0.35), handrail: c("#dcdcd7", 0.35), frameSilver: { color: "#aeb3b7", metallic: 0.75, roughness: 0.2 }, frame: c("#9da3a8", 0.4),
+  lampRed: { color: "#b3221c", metallic: 0, roughness: 0.2, lamp: { role: "tail" } },
+  bufferPlate: c("#2a2c2f", 0.75), fitting: c("#b9b9b2", 0.55), cock: c("#d9b526", 0.5), plough: c("#303338", 0.75), caseDark: c("#2b2e31", 0.8), caseGrey: c("#45494d", 0.75), horn: c("#9c3b36", 0.5),
+  bogieFrame: c("#3a3d40", 0.8), boxLid: c("#55595c", 0.6), spring: c("#4d5154", 0.7), damper: c("#3f4346", 0.6), wheelWeb: c("#403c38", 0.75),
+  grille: c("#1d1f22", 0.7), slat: c("#33373b", 0.6), slatted: c("#b0aa94", 0.6), slatGap: c("#5a5748", 0.7), classMark: c("#f2f2ee", 0.4),
+  net: c("#3c3f42", 0.7), resistor: c("#1f2022", 0.85), resistorRack: c("#2f3235", 0.8), insulator: c("#5d3129", 0.5), insulatorDark: c("#3a2622", 0.6), insulatorGrey: c("#7d7c78", 0.5), busBar: c("#6b4a3c", 0.5), armRed: c("#8e2f29", 0.55), pantograph: c("#55504d", 0.6),
 };
 
-// ---------------------------------------------------------------------------
-// Liveries
-
-const mirror = (pts: readonly Pt[]): Pt[] => pts.map(([l, y]): Pt => [-l, y]).reverse();
-/** The red field round a lamp pair (viewer's right side; the other mirrored): its inner edge leaning out toward the top; grown by g for its ivory frame. */
-const lampField = (g: number): Pt[] => [[0.64 - g, 1.36 - g], [1.36 + g, 1.36 - g], [1.3 + g, 2.27 + g], [0.82 - g, 2.27 + g]];
-
-/** The blue window band and the lines under it (Leoben photograph): heights. */
-const BLUE_BAND: readonly [number, number] = [2.08, 3.23];
-const LINE_IVORY: readonly [number, number] = [2.02, 2.08];
-const LINE_BLUE: readonly [number, number] = [1.93, 2.02];
-const LOW_LINE: readonly [number, number] = [1.19, 1.3];
-/** The face's blue carried onto the cab side down to the low line: its back edge, [y, d behind the tip]. */
-const SWEEP_BACK: Pt[] = [[LOW_LINE[0], 0.55], [1.4, 0.75], [1.6, 1.05], [1.8, 1.45], [LINE_BLUE[1], 1.95], [BLUE_BAND[0], 2.15]];
-const grow = (pts: readonly Pt[], g: number): Pt[] => pts.map(([y, d]): Pt => [y, d + g]);
-
-function blueIvory(number: string): ShinkansenLivery {
-  return {
-    title: "Blue, ivory", number,
-    palette: {
-      blue: c("#1f3f8f", 0.45), ivory: c("#ece3c4", 0.45), roofI: c("#e4dbbd", 0.55), red: c("#d22a2e", 0.45),
-      skirtG: c("#2f3236", 0.7), rubber: c("#1b1c1e", 0.6), chrome: { color: "#d4d7da", metallic: 0.8, roughness: 0.2 },
-      lettering: c("#2a2c30", 0.4), emblem: c("#f2efe6", 0.4), faceNumber: c("#f2efe6", 0.4), lampPlate: c("#ece3c4", 0.45), domeLamp: c("#e4dbbd", 0.5), resFrame: c("#a3a8ad", 0.45), steel: c("#3a3d40", 0.55), underframe: c("#1f2124", 0.7), frame: c("#9da3a8", 0.4), grid: c("#26292c", 0.7),
-    },
-    bands: [[0, LOW_LINE[0], "ivory"], [LOW_LINE[0], LOW_LINE[1], "blue"], [LOW_LINE[1], LINE_BLUE[0], "ivory"], [LINE_BLUE[0], LINE_BLUE[1], "blue"], [LINE_IVORY[0], LINE_IVORY[1], "ivory"], [BLUE_BAND[0], BLUE_BAND[1], "blue"], [BLUE_BAND[1], 9, "ivory"]],
-    // the face: the blue under the ivory dome, the ivory line along its foot and the blue line over the windscreens
-    front: [[0, 1.08, "skirtG"], [1.08, 1.3, "blue"], [1.3, 1.36, "ivory"], [1.36, 3.25, "blue"], [3.25, 3.28, "ivory"], [3.28, 3.31, "blue"], [3.31, 9, "ivory"]],
-    roof: "roofI", skirt: "skirtG",
-    // the face's blue wrapping round the corners onto the cab side, framed by the ivory line
-    endSweeps: [
-      { mat: "ivory", front: [[LOW_LINE[0], 0], [BLUE_BAND[0], 0]], back: grow(SWEEP_BACK, 0.07) },
-      { mat: "blue", front: [[LOW_LINE[0], 0], [BLUE_BAND[0], 0]], back: SWEEP_BACK },
-    ],
-    faceFields: [
-      { mat: "ivory", pts: lampField(0.05) }, { mat: "ivory", pts: mirror(lampField(0.05)) },
-      { mat: "red", pts: lampField(0) }, { mat: "red", pts: mirror(lampField(0)) },
-    ],
-  };
-}
-
-/** The Valousek scheme's heights (Salzburg and Selzthal photographs): red, the grey-white band, red, the umbra grey window band, red. */
-const VG_WHITE: readonly [number, number] = [1.33, 1.77];
-const VG_GREY: readonly [number, number] = [2.0, 3.11];
-
-function trafficRed(number: string, greyFrom: number): ShinkansenLivery {
-  return {
-    title: "Traffic red", number,
-    palette: {
-      red: c("#cf1f1b", 0.45), roofR: c("#bf201c", 0.6), white: c("#e4e4df", 0.45), umbra: c("#4a4e52", 0.45),
-      skirtG: c("#2f3236", 0.7), rubber: c("#1b1c1e", 0.6), chrome: { color: "#d4d7da", metallic: 0.8, roughness: 0.2 },
-      lettering: c("#f2f2ee", 0.4), emblem: c("#f2f2ee", 0.4), faceNumber: c("#2a2c30", 0.4), lampPlate: c("#cf1f1b", 0.45), domeLamp: c("#bf201c", 0.5), resFrame: c("#a3a8ad", 0.45), steel: c("#3a3d40", 0.55), underframe: c("#1f2124", 0.7), frame: c("#9da3a8", 0.4), grid: c("#26292c", 0.7),
-    },
-    bands: [[0, VG_WHITE[0], "red"], [VG_WHITE[0], VG_WHITE[1], "white"], [VG_WHITE[1], VG_GREY[0], "red"], [VG_GREY[0], VG_GREY[1], "umbra"], [VG_GREY[1], 9, "red"]],
-    front: [[0, 1.08, "skirtG"], [1.08, VG_WHITE[0], "red"], [VG_WHITE[0], VG_WHITE[1], "white"], [VG_WHITE[1], 9, "red"]],
-    roof: "roofR", skirt: "skirtG",
-    // the cab section red over the grey band, the umbra grey round the corner windows
-    endSweeps: [
-      { mat: "red", front: [[VG_GREY[0], 0], [VG_GREY[1], 0]], back: [[VG_GREY[0], greyFrom], [VG_GREY[1], greyFrom]] },
-      { mat: "umbra", front: [[SCREEN[0] - 0.09, 0], [SCREEN[1] + 0.06, 0]], back: [[SCREEN[0] - 0.09, CORNER_BACK + 0.12], [SCREEN[1] + 0.06, CORNER_BACK + 0.12]] },
-    ],
-    faceFields: [
-      { mat: "umbra", pts: [[-1.42, SCREEN[0] - 0.09], [1.42, SCREEN[0] - 0.09], [1.42, SCREEN[1] + 0.06], [-1.42, SCREEN[1] + 0.06]] },
-    ],
-  };
-}
-
-// ---------------------------------------------------------------------------
-// The cars' sides
-
-const span = (d0: number, d1: number): readonly [number, number] => [d0 - JOIN, d1 - JOIN];
-/** n windows w wide at a pitch, the first starting at d0 (d behind the body's front). */
-const row = (d0: number, n: number, pitch: number, w: number): Array<readonly [number, number]> => Array.from({ length: n }, (_, i): readonly [number, number] => [d0 + i * pitch, d0 + i * pitch + w]);
-
-/** The 7010's body between its end walls, and the 6010's and 4010's from the face's join. */
-const MID_L = MIDDLE_LENGTH - 0.5;
-/**
- * The 7010 (open saloon, second class): a door at each end, the toilet's small window beside one, eleven
- * windows 1.22 m wide at a 1.95 m pitch between (the Leoben and Muerzzuschlag photographs).
- */
-const MIDDLE: SeriesLayout = {
-  doors: [[0.55, 1.4, -1], [MID_L - 1.4, MID_L - 0.55, 1]],
-  windows: [[1.8, 2.25], ...row(2.75, 11, 1.95, 1.22), [MID_L - 2.25, MID_L - 1.8]],
-};
-/**
- * The 6010 (driving trailer, d behind the tip; Salzburg photograph of 6010 008, projective fit): the cab
- * door, the luggage compartment's one window, the passenger door, the first-class saloon's seven windows,
- * the rear door.
- */
-const TRAILER_L = TRAILER_LENGTH - 0.25 - JOIN - 0.65;
-const TRAILER: SeriesLayout = {
-  doors: [[...span(6.6, 7.45), 1], [TRAILER_L - 1.4, TRAILER_L - 0.55, 1]],
-  windows: [span(2.55, 3.55), ...row(8.4 - JOIN, 7, 2.3, 1.45).map(([a, e]): readonly [number, number] => [a, e]), [TRAILER_L - 2.25, TRAILER_L - 1.8]],
-};
-/**
- * The 4010 (power car, d behind the tip; Salzburg photograph of 4010 008, projective fit): the cab door
- * and its window, the machine room's two grilles, the luggage door and window, two more grilles, the
- * narrow windows of the guard's compartment and the vestibule at the inner end.
- */
-const POWER_L = POWER_LENGTH - 0.25 - JOIN - 0.65;
-const POWER: SeriesLayout = {
-  doors: [[...span(7.4, 8.2), 1]],
-  windows: [span(8.35, 9.5), span(14.1, 14.6), span(15.1, 15.55)],
-};
-const POWER_GRILLES: ReadonlyArray<readonly [number, number, number, number, number]> = [
-  [...span(3.2, 4.6), 2.15, 3.02, 6], [...span(5.75, 7.1), 2.15, 3.02, 6], [...span(10.4, 11.55), 2.15, 3.02, 5], [...span(12.25, 13.5), 2.15, 3.02, 5],
-];
-
-/** The power car's roof: the brake resistors' unpainted housing (d behind the body's front; 0.22 m over the crown on 4010 008), its louvred sides and grid top. */
-const RESISTORS: readonly [number, number] = span(2.4, 8.6);
-
-function powerFittings(m: MeshBuilder, _b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void {
-  const at = (mat: string, d0: number, d1: number, y0: number, y1: number, z0: number, z1: number) => block(m, mat, Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1)), y0, y1, z0, z1);
-  m.scope("resistors", () => {
-    const [d0, d1] = RESISTORS, hw = 0.95;
-    // the housing's frame on the roof, its louvred sides and the grids on its top
-    at("resFrame", d0, d1, C - 0.12, C + 0.22, -hw, hw);
-    for (const sd of [1, -1]) {
-      at("grid", d0 + 0.15, d1 - 0.15, C + 0.02, C + 0.18, sd > 0 ? hw - 0.003 : -hw - 0.006, sd > 0 ? hw + 0.006 : -hw + 0.003);
-      for (let d = d0 + 0.3; d < d1 - 0.2; d += 1.1) at("resFrame", d - 0.03, d + 0.03, C + 0.02, C + 0.18, sd > 0 ? hw + 0.006 : -hw - 0.012, sd > 0 ? hw + 0.012 : -hw - 0.006);
-    }
-    at("grid", d0 + 0.1, d1 - 0.1, C + 0.217, C + 0.226, -hw + 0.08, hw - 0.08);
-    for (let d = d0 + 1.1; d < d1 - 0.2; d += 1.1) at("resFrame", d - 0.03, d + 0.03, C + 0.21, C + 0.235, -hw + 0.07, hw - 0.07);
-  });
-  m.scope("roof line", () => {
-    // from the pantograph forward along the roof to the main switch beside the housing's rear
-    const p = PANTOGRAPH_AT;
-    at("frame", RESISTORS[1] + 0.2, p - 1.0, C + 0.18, C + 0.22, 0.3, 0.34);
-    for (const d of [RESISTORS[1] + 0.4, p - 1.2]) at("insulator", d - 0.06, d + 0.06, C - 0.02, C + 0.2, 0.26, 0.38);
-    at("insulator", RESISTORS[1] + 0.25, RESISTORS[1] + 0.75, C - 0.02, C + 0.3, -0.25, 0.1);
-  });
-  domeLamps(m, X);
-  underfloor(m, X, car, true);
-}
-
-/**
- * The top lamp's round housing standing forward off the dome over the windscreens, the red marker
- * under it (the head-on photographs), d behind the tip: drawn here, level, since the face's pods
- * follow its slope.
- */
-function domeLamps(m: MeshBuilder, X: (d: number) => number): void {
-  const along = (mat: string, d0: number, d1: number, ring: ReturnType<typeof ngon>) => m.sweep(mat, "x", ring, Math.min(X(d0 - JOIN), X(d1 - JOIN)), ring, Math.max(X(d0 - JOIN), X(d1 - JOIN)));
-  m.scope("top lamp", () => {
-    along("domeLamp", 0.36, 0.8, ngon(12, 0.15, 0, 0, 3.76));
-    along("frameSilver", 0.34, 0.36, ngon(12, 0.125, 0, 0, 3.76));
-    along("lampHead", 0.335, 0.34, ngon(12, 0.1, 0, 0, 3.76));
-  });
-  m.scope("marker", () => {
-    along("domeLamp", 0.24, 0.45, ngon(10, 0.09, 0, 0, 3.5));
-    along("lampRed", 0.235, 0.24, ngon(10, 0.065, 0, 0, 3.5));
-  });
-}
-
-function underfloor(m: MeshBuilder, X: (d: number) => number, car: { length: number; trucks: readonly number[] }, power: boolean): void {
-  const at = (mat: string, d0: number, d1: number, y0: number, y1: number, z0: number, z1: number) => block(m, mat, Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1)), y0, y1, z0, z1);
-  m.scope("underfloor", () => {
-    const [t0, t1] = [car.trucks[0]!, car.trucks[car.trucks.length - 1]!];
-    if (power) {
-      // the transformer between the bogies, the compressor and the batteries
-      at("under", t0 + 2.0, t1 - 2.0, 0.5, FOOT - 0.12, -1.1, 1.1);
-    } else {
-      // the tanks and boxes between the bogies, a gap at the middle
-      const mid = (t0 + t1) / 2;
-      at("under", t0 + 2.2, mid - 0.6, 0.55, FOOT - 0.12, -1.05, 1.05);
-      at("under", mid + 0.6, t1 - 2.2, 0.55, FOOT - 0.12, -1.05, 1.05);
-    }
-  });
-}
-
-/** The coaches' and the driving trailer's roof vents along the crown. */
-function coachFittings(m: MeshBuilder, b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void {
-  m.scope("roof vents", () => {
-    for (let d = car.end ? 3.0 : 2.0; d < car.length - 1.5; d += 2.6) crownPane(m, b, X, 1, "frame", [d, d + 0.5], [0, 0.22], 0.05);
-    for (let d = car.end ? 3.0 : 2.0; d < car.length - 1.5; d += 2.6) crownPane(m, b, X, -1, "frame", [d, d + 0.5], [0, 0.22], 0.05);
-  });
-  if (car.end) domeLamps(m, X);
-  underfloor(m, X, car, false);
-}
-
-/** The pantograph's centre on the power car, d behind the body's front (the Salzburg photograph: over the rear bogie's front). */
-const PANTOGRAPH_AT = 11.0 - JOIN;
-
-/**
- * The series: the 6010 driving trailer as the end car, the 7010 coaches, and the 4010 power car leading
- * (leadEnd). Bogies: the coaches' and the trailer's 19.0 m apart (2.5 m wheelbase, 920 mm wheels), the
- * power car's centred under its body 9.0 m apart (2.8 m wheelbase, 1,040 mm wheels).
- */
-export const OBB4010: ShinkansenSeries = {
-  endLength: TRAILER_LENGTH, midLength: MIDDLE_LENGTH, W, Y: 1.12, S, C, lean: 0.975, B: 0.88, A: FOOT,
-  tiltSection: { wa: 0.995, wl: 0.97 },
-  nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: FACE,
-  windows: [WIN], windowW: 1.35, pitch: 1.95,
-  door: [1.15, 3.12, 2.2, 2.98], doorW: 0.85, doorGlassW: 0.26,
-  layout: { end: TRAILER, middle: MIDDLE },
-  cabWindows: [[...span(1.14, 1.7), 2.45, 3.12]],
-  sidePanels: { end: [{ d: span(1.06, 1.78), y: [1.15, 3.2], kind: "seam" }] },
-  endBogies: [3.0, TRAILER_L - 3.0], midBogies: [(MID_L - 19.0) / 2, (MID_L + 19.0) / 2], bogieCentres: 19.0, wheelR: 0.46, wheelbase: 2.5,
-  endCoupler: "buffers", bufferHeadShape: "rect", endPantograph: "lead", cars: [4, 5, 6],
-  numberAt: [-2.0, 1.04, 0.1],
-  fittings: coachFittings,
-  liveries: { blueIvory: blueIvory("6010 012-0"), trafficRed: trafficRed("6010 008-8", 2.2) },
-  leadEnd: {
-    endLength: POWER_LENGTH,
-    layout: { end: POWER, middle: MIDDLE },
-    cabWindows: [[...span(1.95, 2.6), 2.45, 3.12]],
-    sidePanels: { end: [{ d: span(1.3, 1.9), y: [1.15, 3.2], kind: "seam" }] },
-    endGrilles: POWER_GRILLES,
-    endBogies: [POWER_L / 2 - 4.5, POWER_L / 2 + 4.5], wheelR: 0.52, wheelbase: 2.8,
-    pantographAt: PANTOGRAPH_AT,
-    fittings: powerFittings,
-    liveries: { blueIvory: blueIvory("4010 027-3"), trafficRed: trafficRed("4010 008-3", 2.75) },
+/** As delivered, in the ultramarine and ivory of the 1970s and 1980s with the Pflatsch: the lines under the window band sweep down to the face's ledge. */
+const blueIvory = (number: string): ShinkansenLivery => ({
+  title: "Blue, ivory", number,
+  palette: {
+    ...COMMON, blue: c("#27408f", 0.42), ivory: c("#e8e2cc", 0.45), roofI: c("#e1dbc5", 0.55), red: c("#cf2a24", 0.42), sill: c("#3b3e42", 0.75),
+    emblem: c("#f0ede2", 0.4), faceNumber: c("#f0ede2", 0.4), sideNo: c("#2a2c30", 0.5), sideEmblem: c("#c9302b", 0.45), hood: c("#4a6296", 0.5), grilleLight: c("#a9adaf", 0.5), grilleGap: c("#6f7477", 0.65),
   },
-  weight: { end: 43, middle: 44 }, power: 2500, maxspeed: 150,
+  bands: [[0, LINE[0], "ivory"], [LINE[0], LINE[1], "blue"], [LINE[1], BLUE[0], "ivory"], [BLUE[0], BLUE[1], "blue"], [BLUE[1], 9, "ivory"]],
+  roof: "roofI", skirt: "ivory",
+  lodSides: [[0, FOOT, "ivory"], [FOOT, LINE[0], "ivory"], [LINE[0], LINE[1], "blue"], [LINE[1], BLUE[0], "ivory"], [BLUE[0], BLUE[1], "blue"], [BLUE[1], EAVE[0], "ivory"], [EAVE[0], 9, "blue"]],
+});
+
+/** The rebuild's scheme (Wolfgang Valousek): traffic red, the grey-white band through the lamps, the umbra grey window band from a leaning edge behind the cab. */
+const trafficRed = (number: string, edge: readonly [number, number]): ShinkansenLivery => ({
+  title: "Traffic red", number,
+  palette: {
+    ...COMMON, red: c("#cb2a20", 0.42), roofR: c("#bd2c24", 0.55), white: c("#dfdfd9", 0.45), umbra: c("#44474b", 0.45), sill: c("#3b3e42", 0.75),
+    emblem: c("#efefeb", 0.4), faceNumber: c("#232528", 0.4), sideNo: c("#f2f2ee", 0.4), sideEmblem: c("#cb2a20", 0.45), hood: c("#85898b", 0.5),
+  },
+  bands: [[0, WHITE[0], "red"], [WHITE[0], WHITE[1], "white"], [WHITE[1], GREY[0], "red"], [GREY[0], GREY[1], "umbra"], [GREY[1], 9, "red"]],
+  roof: "roofR", skirt: "red",
+  endSweeps: [{ mat: "red", front: [[GREY[0], 0], [GREY[1], 0]], back: [[GREY[0], edge[0] - TIP], [GREY[1], edge[1] - TIP]] }],
+});
+
+/** Both states' running numbers as photographed: blue 4010 027-3 and 6010 012-0, red set 008. */
+const NUMBERS = {
+  blue: { power: "4010 027-3", driving: "6010 012-0" },
+  red: { power: "4010 008-3", driving: "6010 008-8" },
 };
 
+const back = (length: number, from: number, pivot: number): readonly [number, number] => [pivot - from, length - pivot - from];
+
+function series(red: boolean): ShinkansenSeries {
+  const scheme: CarScheme = { red, numbers: red ? NUMBERS.red : NUMBERS.blue };
+  return {
+    // the driving trailer 6010 as the end car and the 7010 between; the power car below (leadEnd)
+    endLength: TRAILER_LENGTH, midLength: MIDDLE_LENGTH, W, Y: FOOT + 0.02, S: GUTTER, C: CROWN, lean: 1, B: FOOT, A: FOOT + 0.01, arc: 8, bodyStep: 4,
+    tiltSection: { wa: 1, wl: 1, roof: ROOF }, reshape: (b) => raised(b), wholeSkirt: true,
+    nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: face(red, scheme.numbers.driving),
+    endCoupler: "buffers", bufferHeadShape: "rect", bufferGap: TIP, ownCabCoupler: true,
+    windows: [WIN], windowW: 1.28, pitch: 2.11, windowCornerR: 0.07, windowFrameMat: red ? "rubber" : "sash",
+    door: [DOOR[0], DOOR[1], WIN[0], WIN[1]], doorW: 1.0, doorGlassW: 0.5, drawDoor: drawDoor("middle", red), noDoorStep: true, ownNumbers: true,
+    layout: { end: layout("driving", red), middle: layout("middle", red) },
+    bogieCentres: 19.0, endBogies: [3.95 - JOIN, 22.95 - JOIN], midBogies: back(MIDDLE_LENGTH, 0.25, 3.7), wheelR: TRAILER_GEAR.r, wheelbase: 2 * TRAILER_GEAR.half, drawBogie: drawBogie(TRAILER_GEAR),
+    endPantograph: "lead", cars: [4, 5, 6],
+    fittings: drawFittings(scheme, false),
+    liveries: { blueIvory: blueIvory(NUMBERS.blue.driving), trafficRed: trafficRed(NUMBERS.red.driving, [2.64, 3.02]) },
+    leadEnd: {
+      endLength: POWER_LENGTH, cabFace: face(red, scheme.numbers.power),
+      layout: { end: layout("power", red), middle: layout("middle", red) },
+      door: red ? [DOOR_RED[0], DOOR_RED[1], WIN[0], WIN[1]] : [DOOR_BLUE[0], DOOR_BLUE[1], WIN[0], WIN[1]], drawDoor: drawDoor("power", red), windowFrameMat: "sash",
+      bogieCentres: 8.6, endBogies: [POWER_LENGTH / 2 - 4.3 - JOIN, POWER_LENGTH / 2 + 4.3 - JOIN], wheelR: MOTOR_GEAR.r, wheelbase: 2 * MOTOR_GEAR.half, drawBogie: drawBogie(MOTOR_GEAR),
+      pantographAt: PANTOGRAPH - JOIN, pantographSeat: CROWN - 0.05, drawPantograph: pantograph,
+      fittings: drawFittings(scheme, true),
+      lodRoof: { d: [2.3 - TIP, 8.5 - TIP], hw: 0.94, y: [CROWN - 0.2, 4.05], mat: "hood" },
+      liveries: { blueIvory: blueIvory(NUMBERS.blue.power), trafficRed: trafficRed(NUMBERS.red.power, [2.42, 2.76]) },
+    },
+    weight: { end: 43, middle: 44 }, power: 2500, maxspeed: 150,
+  };
+}
+
+/** The unit in its delivery state (the design's series: its game figures and parameters) and rebuilt. */
+export const OBB4010: ShinkansenSeries = series(false);
+const OBB4010_RED: ShinkansenSeries = series(true);
 /** The lone driving trailer: the series' end car without the power car's fields, no pantograph. */
-const TRAILER_SERIES: ShinkansenSeries = { ...OBB4010, leadEnd: undefined, endPantograph: undefined, traction: "none" };
+const lone = (s: ShinkansenSeries): ShinkansenSeries => ({ ...s, leadEnd: undefined, endPantograph: undefined, traction: "none" });
+const TRAILER = lone(OBB4010), TRAILER_RED = lone(OBB4010_RED);
 
 const P = seriesParams(OBB4010);
 const POWER_WEIGHT = 64;
@@ -330,11 +103,11 @@ export const OBB4010_PARAMS: ParamSpec[] = [
 
 /** The series' own selection for a design selection, and the series that builds it. */
 function seriesOf(v?: ParamValues): [ShinkansenSeries, ParamValues] {
-  const p = resolveParams(OBB4010_PARAMS, v);
+  const p = resolveParams(OBB4010_PARAMS, v), red = p.livery === "trafficRed";
   const rest: ParamValues = { livery: p.livery!, ...(p.unit === "train" ? { cars: p.cars! } : {}) };
-  if (p.unit === "powerCar") return [OBB4010, { ...rest, unit: "endCar" }];
-  if (p.unit === "endCar") return [TRAILER_SERIES, { ...rest, unit: "endCar" }];
-  return [OBB4010, { ...rest, unit: p.unit! }];
+  if (p.unit === "powerCar") return [red ? OBB4010_RED : OBB4010, { ...rest, unit: "endCar" }];
+  if (p.unit === "endCar") return [red ? TRAILER_RED : TRAILER, { ...rest, unit: "endCar" }];
+  return [red ? OBB4010_RED : OBB4010, { ...rest, unit: p.unit! }];
 }
 
 export function obb4010(v?: ParamValues): MeshBuilder { const [s, p] = seriesOf(v); return buildSeries(s, P, p); }
