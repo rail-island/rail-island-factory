@@ -493,7 +493,7 @@ function hood(m: MeshBuilder): void {
     for (const sd of [-1, 1]) {
       // the corrugated mesh: its ribs across the roof's slope, the painted strip by the cab
       const on = (x: number, t: number, d: number): Vec3 => [x, r.y1 + (r.top - r.y1) * t + d, sd * (r.half + (r.flat - r.half) * t)];
-      poly(m, "irBlue", [on(r.x0, 0, 0.006), on(r.x0 + 0.35, 0, 0.006), on(r.x0 + 0.35, 1, 0.006), on(r.x0, 1, 0.006)], [0, 1, 0]);
+      poly(m, "irBlue", [on(r.x0, 0.04, 0.006), on(r.x0 + 0.35, 0.04, 0.006), on(r.x0 + 0.35, 1, 0.006), on(r.x0, 1, 0.006)], [0, 1, 0]);
       for (let i = 0; i < 26; i++) { const x = r.x0 + 0.45 + i * 0.104; poly(m, "slats", [on(x, 0.03, 0.006), on(x + 0.03, 0.03, 0.006), on(x + 0.03, 0.97, 0.006), on(x, 0.97, 0.006)], [0, 1, 0]); }
       m.scope(sd > 0 ? "right grilles" : "left grilles", () => {
         for (const [x0, x1] of [[-7.89, -7.21], [-7.18, -6.48], [-6.34, -5.66], [-5.62, -4.96]] as Array<[number, number]>) {
