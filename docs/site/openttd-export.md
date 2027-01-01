@@ -336,6 +336,13 @@ ids are only ever appended:
   again; exported again, it is revived with them;
 - a renamed preset or formation keeps its vehicles: add an alias from the new key
   to the old one before running the script, and the new key takes the old block;
+- **two branches that each add a model give out the same ids**, and git merges the
+  table without a conflict; `test/openttdIds.test.ts` then fails on a number given
+  twice or overlapping blocks. Run it after such a merge, before the push: the model
+  that reached `master` first keeps its ids, the other's entries are removed and
+  `pnpm openttd:ids` run again. Once both are live the ids are in saved games: the
+  later model moves, and only on the owner's word (the FS ETR 300, on 1 January 2027,
+  to blocks past the ones it had);
 - the build fails while an exported model, preset or formation has no id
   (`checkOpenttdDesign`), and `test/openttdIds.test.ts` while the table is not up
   to date.
