@@ -36,6 +36,8 @@ const COVERED = new Set([
   "proc-vehicle-cr-ss4", "proc-vehicle-db-218",
   // the ladders under its cab doors and the truss beside the wheels (photograph of 1099.011, Mariazell 2004)
   "proc-vehicle-obb-1099",
+  // the walkway's ladder hangs from the side sill over the front bogie, between its second and third axle (photographs of 0096, 0433 and 0408)
+  "proc-vehicle-cr-hxn5",
   // the footstep under its cab door and the step boxes under its inner doors hang over the bogies (HUA-151721, HUA-151723)
   "proc-vehicle-ns-mat54",
   // the steps under the door behind its cab hang over the leading bogie (photographs of 2140 and 2976)
@@ -84,6 +86,7 @@ const LENGTHS: Record<string, number> = {
   "proc-vehicle-ir-lhb-coach": 24.0, "proc-vehicle-ir-icf-coach": 22.3, "proc-vehicle-ir-boxn-wagon": 10.71, "proc-vehicle-cr-c70-wagon": 13.98,
   "proc-vehicle-cr-hxd1": 35.2, "proc-vehicle-cr-hxd2": 38.05, "proc-vehicle-cr-hxd3d": 22.99, "proc-vehicle-cr-hxd3c": 20.85, "proc-vehicle-cr-ss1": 20.4, "proc-vehicle-cr-ss8": 17.5, "proc-vehicle-cr-ss4": 32.83, "proc-vehicle-cr-df4": 21.1, "proc-vehicle-cr-df11": 21.25,
   "proc-vehicle-cr-df8b": 22.0,
+  "proc-vehicle-cr-hxn5": 22.295,
   "proc-vehicle-cr-df12": 19.9,
   "proc-vehicle-cr-25t-coach": 26.6, "proc-vehicle-cr-cr450af": 28.725,
   "proc-vehicle-sbb-ew4-coach": 26.4, "proc-vehicle-sbb-ic2000": 26.8, "proc-vehicle-glacier-express": 18.4,

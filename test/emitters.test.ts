@@ -33,6 +33,7 @@ const SMOKERS = [
   "proc-vehicle-cd-750",
   "proc-vehicle-cr-df12",
   "proc-vehicle-cr-df8b",
+  "proc-vehicle-cr-hxn5",
   "proc-vehicle-db-218",
   "proc-vehicle-emd-f40ph",
   "proc-vehicle-ship-ss-great-britain",
