@@ -48,6 +48,8 @@ const COVERED = new Set([
   "proc-vehicle-ns-sgm",
   // the treads under its cab doors and the boards under its wide doors hang over the bogies (photographs of 7526, 7515 and 7632)
   "proc-vehicle-ns-ddz",
+  // the step well, its box and the folding step under each door hang over the bogies' outer wheels (photo-cite-du-train-bogie-de-voiture-corail-2)
+  "proc-vehicle-sncf-corail-coach",
   // the white brackets of its yaw dampers hang over each bogie's inner half (InnoTrans 2024, Decin)
   "proc-vehicle-cd-comfortjet",
   // the A4's valance hangs over its coupled wheels as far as the cab, whose steps stand over the trailing truck
