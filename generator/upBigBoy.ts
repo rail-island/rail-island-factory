@@ -486,7 +486,7 @@ function cab(t: Steam): void {
 // --- running gear ---------------------------------------------------------------------------------
 
 /** A box standing on something: its top and four sides. */
-function boxTop(t: Steam, x0: number, x1: number, y0: number, y1: number, s: number, z0: number, z1: number): void {
+export function boxTop(t: Steam, x0: number, x1: number, y0: number, y1: number, s: number, z0: number, z1: number): void {
   const [a, b] = [t.X(x0), t.X(x1)];
   t.m.sweep("works", "x", [[s * z0, y0], [s * z1, y0], [s * z1, y1], [s * z0, y1]], a, [[s * z0, y0], [s * z1, y0], [s * z1, y1], [s * z0, y1]], b);
 }
@@ -547,7 +547,7 @@ function cylinderBlock(m: MeshBuilder, s: number, front: number): void {
 }
 
 /** The motion as 4014 has it: deep fluted rods, a big alligator crosshead hung from its guide, a tall slotted link. */
-function rodShape(m: MeshBuilder, s: number, name: RodName, at: ReadonlyArray<readonly [number, number]>, z0: number, z1: number): void {
+export function rodShape(m: MeshBuilder, s: number, name: RodName, at: ReadonlyArray<readonly [number, number]>, z0: number, z1: number): void {
   const P = (i: number): [number, number] => [at[i]![0], at[i]![1]];
   /** The dark flute milled into a rod's face. */
   const flute = (a: [number, number], b: [number, number], ends: number, half: number, z: number) => {

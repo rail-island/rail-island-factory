@@ -911,6 +911,7 @@
     "proc-vehicle-ud-quon": 430,
     "proc-vehicle-uic-z-coach": 117,
     "proc-vehicle-up-big-boy": 129,
+    "proc-vehicle-up-fef-3": 954,
     "proc-vehicle-ural-4320": 388,
     "proc-vehicle-us-boxcar": 139,
     "proc-vehicle-us-caboose": 138,
@@ -5864,6 +5865,21 @@
       "proc-vehicle-up-big-boy?unit=tender": {
         "id": 4858,
         "size": 4
+      },
+      "proc-vehicle-up-fef-3?": {
+        "id": 1254,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?formation=with tender": {
+        "id": 1262,
+        "size": 5,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?unit=tender": {
+        "id": 1258,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-us-boxcar?": {
         "id": 5030,

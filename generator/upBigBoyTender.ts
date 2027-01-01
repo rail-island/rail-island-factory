@@ -35,7 +35,7 @@ const WATER: Pt[] = [[HALF, 2.15], [HALF, 4.02], [1.585, 4.1], [1.54, 4.16], [1.
 /** Below them, tucked in over the wheels. */
 const TUCK: Pt[] = [[1.28, FOOT], [1.36, 1.3], [HALF, 2.15]];
 
-function tank(t: Steam): void {
+function tank(t: Steam, shift: number): void {
   const m = t.m;
   const [a, b] = TANK;
   m.scope("tank", () => {
@@ -77,7 +77,7 @@ function tank(t: Steam): void {
     // the two words with a narrower space than the font's own
     for (const s of [-1, 1]) for (const p of (s < 0 ? [["UNION", 6.24], ["PACIFIC", 8.42]] : [["PACIFIC", 6.6], ["UNION", 8.78]]) as Array<[string, number]>) {
       const width = strokeWidth(p[0], w, gap);
-      const u0 = t.X(p[1]) - (s * width) / 2;
+      const u0 = t.X(p[1] + shift) - (s * width) / 2;
       m.facets("plateText", strokeText(p[0], u0, 2.495, h, w, gap, s < 0, 0.062).map((q): Vec3 => [q[0], q[1], s * 1.606]), [0, 0, s]);
     }
   });
@@ -214,8 +214,8 @@ function truck(t: Steam, b: { x0: number; x1: number; y: number }): void {
   }
 }
 
-/** The tender. */
-export function bigBoyTenderSpec(): LocoSpec {
+/** The tender; `shift` sets its lettering further back (the FEF-3's, upFef3.ts). */
+export function bigBoyTenderSpec(shift = 0): LocoSpec {
   return {
     title: "UP Big Boy tender",
     palette: BIG_BOY_PALETTE,
@@ -230,7 +230,7 @@ export function bigBoyTenderSpec(): LocoSpec {
       ownWheel: (m, s, w, X, ay, phi) => wheel(m, s, w.d, X, ay, phi, w.sides),
     },
     extras: (t) => {
-      tank(t);
+      tank(t, shift);
       topside(t);
       rear(t);
       underframe(t);
