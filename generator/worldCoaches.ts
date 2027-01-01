@@ -28,6 +28,7 @@ import { CR_25 } from "./cnCoach25.ts";
 import { SNCF_CORAIL } from "./frCorail.ts";
 import { SNCF_GRAND_CONFORT } from "./frGrandConfort.ts";
 import { CIWL, ciwlCoach, ciwlCoachLod } from "./frCiwl.ts";
+import { SBB_EW4, ew4Model, ew4ModelLod } from "./sbbEw4Coach.ts";
 
 type Band = readonly [number, number, string];
 
@@ -366,64 +367,8 @@ export { NS_ICR } from "./nlIcrCoach.ts";
 // ---------------------------------------------------------------------------
 // Switzerland: the EW IV, the IC 2000 double-deck coach and the metre-gauge Glacier Express
 
-// The EW IV (1981): measured on photographs of the B 50 85 21-95 149-3 and the A 50 85 10-95 031-6 and on side
-// views of the A and the B (assets/sbb-ew4-coach/SOURCES.md). 26.4 m over the buffers, the bogies 18.6 m apart (both
-// painted on the car); the swing-plug doors set in from the ends with a toilet or vestibule window beside them; ten
-// windows between the doors in first class, eleven in second; the ribbed roof with rounded end caps and an air intake.
-const EW4_BODY: readonly Band[] = [[0, 1.33, "low"], [1.33, 2.03, "cream"], [2.03, 3.1, "band"], [3.1, 9, "cream"]];
-const ew4 = (o: { low: string; band: string; endBand: string; cap: string; door: readonly Band[]; red?: boolean }): Pick<CoachLivery, "bands" | "firstBands" | "doorBands" | "ends"> => {
-  const swap = (bands: readonly Band[], band: string): Band[] => bands.map(([a, b, mt]): Band => [a, b, mt === "low" ? o.low : mt === "band" ? band : mt]);
-  // the red line along the side's top (2021) and the first-class yellow strip at the top of the window band
-  const line = (bands: Band[]): Band[] => (o.red ? bands.flatMap(([a, b, mt]): Band[] => (a === 3.1 ? [[3.1, 3.38, mt], [3.38, 3.46, "red"], [3.46, b, mt]] : [[a, b, mt]])) : bands);
-  const yellow = (bands: Band[]): Band[] => bands.flatMap(([a, b, mt]): Band[] => (a === 2.03 ? [[2.03, 3.0, mt], [3.0, 3.1, "yellow"]] : [[a, b, mt]]));
-  return {
-    bands: line(swap(EW4_BODY, o.band)),
-    doorBands: o.door,
-    ends: { bands: line(swap(EW4_BODY, o.endBand)), firstBands: line(yellow(swap(EW4_BODY, o.endBand))), cap: o.cap },
-  };
-};
-
-export const SBB_EW4: WorldCoach = {
-  length: 26.4, W: 1.41, Y: 1.3, S: 3.48, C: 4.05, B: 0.76, A: 1.04, rows: [[2.1, 2.95]], doorIn: 1.4, doorW: 0.95, door: [1.07, 3.1],
-  bogieCentres: 18.6, wheelR: 0.46, wheelbase: 2.5, coupler: "buffers", maxspeed: 200,
-  types: {
-    a: { title: "First class", windows: 10, windowW: 1.36, number: "A 50 85 10-95 031-6", weight: 43, first: true },
-    b: { title: "Second class", windows: 11, windowW: 1.42, number: "B 50 85 21-95 149-3", weight: 42 },
-  },
-  liveries: {
-    // 2004-2021: cream, the black window band red at the ends, a grey skirt and grey end walls
-    redGrey: {
-      title: "White and red", roof: "roofG", skirt: "low", numberMat: "letterW", classPanel: "classBlue",
-      palette: { cream: c("#ebe7dc", 0.4), black: c("#1f2124", 0.35), red: c("#d0201c"), yellow: c("#f0c010"), low: c("#73787c", 0.6), endGrey: c("#5b5f63", 0.6), roofG: c("#707478", 0.7) },
-      ...ew4({ low: "low", band: "black", endBand: "red", cap: "endGrey", door: [[0, 1.33, "low"], [1.33, 2.03, "cream"], [2.03, 9, "red"]] }),
-    },
-    // since 2021: red doors, the skirt, the ends' window band and the end walls black, a red line under the roof
-    sbb: {
-      title: "SBB", roof: "roofG", skirt: "low", numberMat: "letterW", classPanel: "classBlue",
-      palette: { cream: c("#ebe7dc", 0.4), black: c("#1f2124", 0.35), red: c("#d0201c"), yellow: c("#f0c010"), low: c("#232528", 0.6), roofG: c("#64686c", 0.7) },
-      ...ew4({ low: "low", band: "black", endBand: "black", cap: "black", door: [[0, 9, "red"]], red: true }),
-    },
-    // 1981: fir green with a stone-grey band under the windows and under the roof, first class a yellow line
-    greenGrey: {
-      title: "Green and grey", roof: "roofG", skirt: "greenD", numberMat: "letterW",
-      palette: { green: c("#2d4a3f", 0.5), greenD: c("#25302c", 0.7), stone: c("#c3c6c1", 0.5), yellow: c("#e8c21a"), roofG: c("#55595c", 0.75) },
-      bands: [[0, 1.14, "green"], [1.14, 1.88, "stone"], [1.88, 3.1, "green"], [3.1, 9, "stone"]],
-      firstBands: [[0, 1.14, "green"], [1.14, 1.88, "stone"], [1.88, 3.0, "green"], [3.0, 3.1, "yellow"], [3.1, 9, "stone"]],
-      doorBands: [[0, 9, "green"]],
-    },
-  },
-  details: {
-    wl: 1.3, wa: 1.37, endWindow: [0.47, 1.07], endLouvre: 0.26, doorGlass: { y: [2.15, 2.9], w: 0.5 }, doorFoot: 0.8,
-    roofEnd: [[0, 3.7], [0.05, 3.84], [0.14, 3.94], [0.28, 4.0], [0.45, 4.05]], endCorner: { len: 0.2, tip: 0.9 },
-    roofRibs: { from: 1.45, y: [3.62, 3.76, 3.88, 3.97, 4.02] },
-    grille: [0.25, 1.3, 3.5, 3.8],
-    rubberGangway: true,
-    logo: { d: 6.6, y: 1.68, h: 0.36, name: "SBB CFF FFS" },
-    numberAt: { d: 4.6, y: 1.12, h: 0.09 },
-    classSign: { d: [1.1, 1.36], y: [2.03, 3.0] },
-    underfloor: { y0: 0.5, half: 1.05 },
-  },
-};
+// The EW IV draws itself (sbbEw4Coach.ts)
+export { SBB_EW4 } from "./sbbEw4Coach.ts";
 
 /**
  * The IC 2000 (assets/sbb-ic2000/, de.wikipedia "IC2000"): a double-deck body the full height of the
@@ -634,8 +579,8 @@ export function sncfGrandConfort(v?: ParamValues): MeshBuilder { return buildCoa
 export function sncfGrandConfortLod(v?: ParamValues): MeshBuilder { return buildCoachLod(SNCF_GRAND_CONFORT, P.grandConfort, v); }
 export function nsIcr(v?: ParamValues): MeshBuilder { return buildCoach(NS_ICR, P.nsIcr, v); }
 export function nsIcrLod(v?: ParamValues): MeshBuilder { return buildCoachLod(NS_ICR, P.nsIcr, v); }
-export function sbbEw4(v?: ParamValues): MeshBuilder { return buildCoach(SBB_EW4, P.ew4, v); }
-export function sbbEw4Lod(v?: ParamValues): MeshBuilder { return buildCoachLod(SBB_EW4, P.ew4, v); }
+export function sbbEw4(v?: ParamValues): MeshBuilder { return ew4Model(P.ew4, v); }
+export function sbbEw4Lod(v?: ParamValues): MeshBuilder { return ew4ModelLod(P.ew4, v); }
 export function sbbIc2000(v?: ParamValues): MeshBuilder { return buildCoach(SBB_IC2000, P.ic2000, v); }
 export function sbbIc2000Lod(v?: ParamValues): MeshBuilder { return buildCoachLod(SBB_IC2000, P.ic2000, v); }
 export function glacierExpress(v?: ParamValues): MeshBuilder { return glacierCoach(P.glacier, v); }
