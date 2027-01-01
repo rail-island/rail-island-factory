@@ -1,7 +1,7 @@
 # Austria's units and coaches
 
 **Covers** - the eleven Austrian units and coaches: what each is built on, its parameters, the measurements that matched it to its photographs, its references and what still differs.
-**Code** - `generator/atUnits.ts` (`AT_UNITS`), `generator/atRailjet.ts` (with `atRailjetSkin.ts`, `atRailjetNose.ts`, `atRailjetCar.ts`), `generator/atObb4024.ts` (with `atObb4024Nose.ts`, `atObb4024Car.ts`), `generator/atObb4744.ts` (with `atObb4744Nose.ts`, `atObb4744Car.ts`), `generator/atObb4020.ts`, `generator/atObb4010.ts`, `generator/atObb5047.ts` (with `atObb5047Body.ts`, `atObb5047Nose.ts`, `atObb5047Gear.ts`), `generator/atObb5022.ts` (with `atObb5022Nose.ts`, `atObb5022Car.ts`), `generator/atWestbahnKiss.ts`, `generator/atHimmelstreppe.ts`, `generator/atCityShuttle.ts` (with `atCityShuttleNose.ts`, `atCityShuttleCar.ts`, `atCityShuttleText.ts`), `generator/atNightjet.ts` (with `atNightjetNose.ts`, `atNightjetCar.ts`, `atNightjetMarks.ts`); `assets/obb-railjet/`, `assets/obb-4024/`, `assets/obb-4744/`, `assets/obb-4020/`, `assets/obb-4010/`, `assets/obb-5047/`, `assets/obb-5022/`, `assets/westbahn-kiss/`, `assets/noevog-himmelstreppe/`, `assets/obb-cityshuttle-dd/`, `assets/obb-nightjet/`
+**Code** - `generator/atUnits.ts` (`AT_UNITS`), `generator/atRailjet.ts` (with `atRailjetSkin.ts`, `atRailjetNose.ts`, `atRailjetCar.ts`), `generator/atObb4024.ts` (with `atObb4024Nose.ts`, `atObb4024Car.ts`), `generator/atObb4744.ts` (with `atObb4744Nose.ts`, `atObb4744Car.ts`), `generator/atObb4020.ts` (with `atObb4020Nose.ts`, `atObb4020Car.ts`), `generator/atObb4010.ts`, `generator/atObb5047.ts` (with `atObb5047Body.ts`, `atObb5047Nose.ts`, `atObb5047Gear.ts`), `generator/atObb5022.ts` (with `atObb5022Nose.ts`, `atObb5022Car.ts`), `generator/atWestbahnKiss.ts`, `generator/atHimmelstreppe.ts`, `generator/atCityShuttle.ts` (with `atCityShuttleNose.ts`, `atCityShuttleCar.ts`, `atCityShuttleText.ts`), `generator/atNightjet.ts` (with `atNightjetNose.ts`, `atNightjetCar.ts`, `atNightjetMarks.ts`); `assets/obb-railjet/`, `assets/obb-4024/`, `assets/obb-4744/`, `assets/obb-4020/`, `assets/obb-4010/`, `assets/obb-5047/`, `assets/obb-5022/`, `assets/westbahn-kiss/`, `assets/noevog-himmelstreppe/`, `assets/obb-cityshuttle-dd/`, `assets/obb-nightjet/`
 **See also** - [austria-trains.md](austria-trains.md) (the overview), [austria-locos.md](austria-locos.md), [shinkansen.md](shinkansen.md) (the series kit), [switzerland-trains.md](switzerland-trains.md) (the KISS and the Allegra)
 
 ## OBB Railjet (`proc-vehicle-obb-railjet`)
@@ -47,38 +47,22 @@
 
 ## OBB 4020 (`proc-vehicle-obb-4020`)
 
-- **Built on** the series kit with its own cab face (`generator/atObb4020.ts`, after the Renfe 440's
-  module): the 6020 driving trailer and the 7020 trailer are the series, the 4020 motor car its
-  `leadEnd` (own layout, cab-face number, 950 mm wheels on 2.5 m bogies, roof fittings, pantograph).
-- **Parameters**: `unit` (`endCar` = the 4020 motor car, `middleCar` = the 7020, `train` = 4020 +
-  7020 + 6020, the driving trailer at the rear), `cars` (`3`, `2` with `train`), `livery`
-  (`original`, `trafficRed`). The driving trailer is built only in the train.
-- **Figures** (de.wikipedia): Bo'Bo' + 2'2' + 2'2', 69.4 m over the couplers (23.3 / 22.8 / 23.3 m),
-  2.872 m wide, 3.75 m high, bogie centres 16.0 m; 62.4 / 32 / 33 t, 1,200 kW, 0.7 m/s2, 120 km/h;
-  56 / 64 / 64 seats, 600 places in a unit.
-- **Shape** (6020 304 side-on by a projective fit, 4020 254, both cab sides side-on at about
-  240 px/m, 4020 246 head-on): the face upright to the lamp band (1.79 m), leaning back about
-  15 degrees to the roof lamp, the dome reaching the crown 0.78 m behind the tip; the windscreen
-  (2.06 - 3.0 m) and the display in a trapezoid frame 2.38 m wide at its foot, 2.08 m at its head;
-  head lamps at the corners, tail lamps inboard, the Scharfenberg coupler in its yellow frame.
-  Doors (1.75 m between frames, a narrow window in each leaf) at 6.3 and 15.25 m behind the tip of
-  both end cars; the driving trailer has two windows behind the cab, the motor car the crew door
-  and one window; four windows between the doors and three behind; the 7020 three, door, four,
-  door, three; windows 1.15 m at a 1.6 m pitch, 2.03 - 2.9 m. The cab window high (2.45 - 3.2 m)
-  1.42 - 1.96 m behind the tip with the handle panel ahead of it. The motor car's roof: the
-  resistors' mesh cage behind the cab, three louvred housings, the single arm 13.4 m behind the
-  tip, its knee trailing; the trailers' roof ventilators.
-- **Liveries**: `original` (4020 095-8 / 6020 095-3; 6020 095 in 1988): ivory, the blue window band
-  (1.9 - 3.1 m), stripe (1.24 - 1.4 m) and eaves line, the blue cab panel with its leaning edge and
-  the even ivory gap behind it, the blue lower front with the white S-Bahn "S", the blue frame.
-  `trafficRed` (4020 310-1 / 6020 314-8, the repaints from 2004): light grey between the doors,
-  red ends (the cab end to an edge leaning before the first door, square behind the second door
-  and outside the 7020's doors), the grey front over the red lamp band with "OBB".
-- **Deviations**: the face numbers and the lettering are ASCII ("OBB" with two dots for the
-  umlaut); the 1993 - 2004 grey-white repaint with the white "smile" is not offered (same pattern
-  as `original`); the half-drop windows' sashes are not drawn; the 2-car train (motor car and
-  driving trailer, as 4020 056 ran in 1991) is offered as the shortest train. Motor car 15,481
-  triangles, the three-car train 39,646; the distant model 94 a car.
+- **Built on** the series kit (`atObb4020.ts`): the 6020 driving trailer and the 7020 trailer are the series, the 4020
+  motor car its `leadEnd`. The cab end is `atObb4020Nose.ts`; skirts, doors, roofs, bogies and paint are `atObb4020Car.ts`.
+- **Parameters**: `unit` (`endCar` = the 4020 motor car, `middleCar` = the 7020, `train` = 4020 + 7020 + 6020, the driving
+  trailer at the rear and only there), `cars` (`3`, `2` with `train`), `livery` (`original`, `trafficRed`).
+- **Figures** (de.wikipedia): Bo'Bo' + 2'2' + 2'2', 69.4 m over the couplers (23.3 / 22.8 / 23.3 m), 2.872 m wide, 3.75 m
+  high, bogie centres 16.0 m; 62.4 / 32 / 33 t, 1,200 kW, 0.7 m/s2, 120 km/h; 56 / 64 / 64 seats, 600 places in a unit.
+- **Recognisable by** the lower edge stepping down round every door and running high over the bogies, the doors reaching
+  down with it; the front leaning back over an upright lamp band, the facet beside it widening to the gutter, the windscreen
+  sunk in its trapezoid frame; on the motor car the crew door with its long rails and ladder, and the roof: two open mesh
+  cages with sloping sides over the resistors, louvred panels between them, the pantograph over the inner bogie.
+- **Measured** with one camera per photograph solved over the known lengths (about 2 px residual); the values stand in the modules.
+- **Liveries**, one unit each: `original` (unit 095 as in 1988): ivory, the blue window band from the cab through every car,
+  stripe, gutter, door steps and lamp band, the S-Bahn's sign. `trafficRed` (unit 310, repaints from 2004): light grey, white
+  doors, red ends whose edges lean the same way seen from either side, the whole front dark anthracite over the red lamp band.
+- **Deviations**: the white and blue scheme of 1993 (the "smile") is not offered; the lettering is "OBB" with a stroke for the
+  umlaut; the handrails make the motor car 2.96 m wide; the 2-car train (as 4020 056 ran in 1991) is the shortest.
 - **References**: `assets/obb-4020/` (ten Commons photographs, SOURCES.md).
 
 ## OBB 4010 Transalpin (`proc-vehicle-obb-4010`)

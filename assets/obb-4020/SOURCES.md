@@ -29,5 +29,6 @@ high, bogie centres 16.0 m, bogie wheelbase 2.5 m (motor car) and 2.3 m, wheels 
 850 mm, 62.4 / 32.0 / 33.0 t (127.4 t), 1,200 kW, 120 km/h, 0.7 m/s2, 56 / 64 / 64 seats and 416
 standing, doors 1,400 mm clear, windows 1,180 mm wide, floor 1,150 mm; 120 units 1978 - 1987.
 
-Running numbers: 4020 095-8 / 6020 095-3 (delivery livery, 6020 095 photographed in 1988; the motor
-car's check digit computed), 4020 310-1 / 6020 314-8 (red scheme, both photographed).
+Running numbers: 4020 095-8 / 7020 095-1 / 6020 095-3 (delivery livery; 6020 095 photographed in 1988)
+and 4020 310-1 / 7020 310-4 / 6020 310-6 (red scheme; 4020 310 photographed); the check digits of the
+cars not photographed are computed.
