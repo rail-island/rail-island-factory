@@ -721,6 +721,19 @@ Held by `test/face-cr-blue-arrow.test.ts`; listed in [china-units-3.md](china-un
 - **Roof**: two dark walkways; on cars 4 and 9 a single-arm pantograph between tall shields, long covers before and behind.
 - **Differs**: 3.25 m wide, not 3.38 (the gauge); car 6's side is inferred from its published seat pitch.
 
+## Shinkansen 100 series (`proc-vehicle-shinkansen-100`)
+
+`generator/shinkansen100.ts` and its `Shape`, `Nose` and `Car`; photographs in `assets/shinkansen-100/`; held by
+`test/face-shinkansen-100.test.ts`. Metres behind the tip (d) and over the rail (y).
+
+- **Front**: a full rounded cone, its tip at y 1.40; a round cap 1.4 m wide, centred at 1.50; long slanted lamps facing
+  ahead (d 0.78 - 1.69), head in front, tail behind under one dark pane; a deep skirt with a bolted box on each corner.
+- **Cab**: two flat screens and a trapezoid side window, nearly level at foot and head (y 3.2, 3.78), on thin posts; the
+  set's number in the screen, a wiper lying along each foot, a radio fin.
+- **Side**: a crew door with long handrails and the passenger door side by side; one narrow and six wide windows; the
+  bands end ahead of the doors in a slant; a shallow apron with a deeper panel, grey equipment covers under it.
+- **Roof**: low covers, a diamond pantograph between two trapezoid shields next to the joint.
+
 ## Shinkansen N700S (`proc-vehicle-shinkansen-n700s`)
 
 `generator/shinkansenN700s.ts` and its `Shape`, `Nose` and `Car`; photographs in `assets/shinkansen-n700s/`; held by
