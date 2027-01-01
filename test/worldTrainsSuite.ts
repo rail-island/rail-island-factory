@@ -36,6 +36,8 @@ const COVERED = new Set([
   "proc-vehicle-cr-ss4", "proc-vehicle-db-218",
   // the footstep under its cab door and the step boxes under its inner doors hang over the bogies (HUA-151721, HUA-151723)
   "proc-vehicle-ns-mat54",
+  // the steps under the door behind its cab hang over the leading bogie (photographs of 2140 and 2976)
+  "proc-vehicle-ns-sgm",
   // the white brackets of its yaw dampers hang over each bogie's inner half (InnoTrans 2024, Decin)
   "proc-vehicle-cd-comfortjet",
   // the A4's valance hangs over its coupled wheels as far as the cab, whose steps stand over the trailing truck
