@@ -42,6 +42,8 @@ const COVERED = new Set([
   "proc-vehicle-cr-hxn5",
   // the footstep under its cab door and the step boxes under its inner doors hang over the bogies (HUA-151721, HUA-151723)
   "proc-vehicle-ns-mat54",
+  // its apron runs down to a slope over each outer wheel, the door's steps beside it (photo-a3rtu-cite-du-train, photo-gc-a8tu)
+  "proc-vehicle-sncf-grand-confort",
   // the steps under the door behind its cab hang over the leading bogie (photographs of 2140 and 2976)
   "proc-vehicle-ns-sgm",
   // the treads under its cab doors and the boards under its wide doors hang over the bogies (photographs of 7526, 7515 and 7632)

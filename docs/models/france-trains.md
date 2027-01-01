@@ -184,12 +184,13 @@ The Regio 2N adds two `unit` values, `singleDeckCar` and `singleDeckEnd`, with t
   on a 1.90 m pitch; point-symmetric sides; the skirt cut over Y 32 bogies 18.306 m apart. `corail`
   (1975: light grey, anthracite window band, orange doors, the class line at the eaves) and `teoz`
   (2003: metallic grey, blue or yellow window band, lime end bays with the class numeral).
-- **Grand Confort** (`frGrandConfort.ts`). De Dietrich's 200 km/h TEE coaches of 1969 - 74, 25.5 m over
-  buffers, the upper body leaning in 7 %. `a8u`: eight compartments, eight 1.83 m windows on 2.6 m.
-  `a7d` is the A3rtu bar car (no "A7D" type exists): two windows stacked and a plug door at each
-  end, eight 1.65 m windows, the BAR plate. Arzens's paint by height (red foot, grey, the orange line,
-  the rouge Capitole window band, the slate roof); `capitole` (inox grey) and `tee` (1980s gris
-  beton, the gold TRANS EUROP EXPRESS cartouche). The corridor side is drawn like the compartment side.
+- **Grand Confort** (`frGrandConfort.ts`, its parts `frGrandConfortParts.ts`). De Dietrich's 200 km/h coaches
+  of 1969 - 74, 25.5 m over buffers, the upper body leaning in 7 %. Eight 1.53 m windows filling the red band, a
+  plug door and a stack of two small windows at each end. `a8u`: 2.19 m pitch; `a7d` is the A3rtu bar car: 2.055 m,
+  one tall window at its far end, a roof ventilator, BAR plates. The roof runs in full section to a flat red end wall: round
+  tail lamps, separate gangway rolls, corners cut away for the buffers. `capitole` (inox grey) and `tee` (gris beton,
+  the yellow line and the raised TRANS EUROP EXPRESS board, both on the `a8u` only). Guessed: the corridor side, the far side of the
+  bar car, the bogie centres. Test: `test/face-sncf-grand-confort.test.ts`.
 - **Wagons-Lits car** (`frCiwl.ts`). The 1920s steel body, 23.45 m over buffers, from Pullmans 4141,
   4018 and 4164, sleeping car 3552 and dining car 3348 (bogie centres 15.7 m): the blue vestibule at
   each end with doors both sides, the high elliptical roof rolling down over the end walls,
