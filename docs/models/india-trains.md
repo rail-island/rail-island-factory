@@ -1,7 +1,7 @@
 # India's trains
 
 **Covers** - the twenty Indian designs of the eight-country plan: the Vande Bharat, the Namo Bharat (RRTS), the Mumbai suburban EMU and the MEMU, the Delhi Metro RS1; the WDM-2, WDP-4D and WDG-4G diesels; the WAM-4, WAP-4, WAP-7 / WAG-9, WAP-5 and WAG-12B electrics; the WP, WG, Fairy Queen and Darjeeling B class steam engines; the LHB and ICF coaches; the BOXN / BCNA wagons. Their kits, figures, deviations and tests.
-**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMumbaiEmuFace`, `inMumbaiEmuCar`, `inMemu`, `inMemuFace`, `inMemuCar`, `inMemuText`, `inDelhiMetro`, `inWdm2`, `inWdm2Text`, `inWdp4d`, `inWdg4g`, `inWdg4gText`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWpParts`, `inWpNose`, `inWpBody`, `inWpMotion`, `inWpTender`, `inWpLod`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-ir-icf-coach.test.ts`, `test/face-ir-memu.test.ts`, `test/face-ir-mumbai-emu.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `test/face-ir-wdg4g.test.ts`, `test/face-ir-wdm2.test.ts`, `test/face-ir-wp.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
+**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMumbaiEmuFace`, `inMumbaiEmuCar`, `inMemu`, `inMemuFace`, `inMemuCar`, `inMemuText`, `inDelhiMetro`, `inWdm2`, `inWdm2Text`, `inWdp4d`, `inWdp4dGear`, `inWdp4dText`, `inWdg4g`, `inWdg4gText`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWpParts`, `inWpNose`, `inWpBody`, `inWpMotion`, `inWpTender`, `inWpLod`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-ir-icf-coach.test.ts`, `test/face-ir-memu.test.ts`, `test/face-ir-mumbai-emu.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `test/face-ir-wdg4g.test.ts`, `test/face-ir-wdp4d.test.ts`, `test/face-ir-wdm2.test.ts`, `test/face-ir-wp.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
 **See also** - [us-diesels.md](us-diesels.md) (the hood kit whose parts the diesels borrow), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md), [loading-gauge.md](loading-gauge.md)
 
 The catalog had no Indian train before. Every design is filed under India.
@@ -109,16 +109,12 @@ The catalog had no Indian train before. Every design is filed under India.
   toward cab 2, leaning filter walls under the dynamic brake's wings. Bogie centres 13.46 m (14.48 m published). The
   smoke leaves the raised housing ahead of the radiator (its use as the stack is inferred). The livery key `redGrey` is
   the earlier drawing's (saved maps store it); its title is "Red, orange".
-- **WDP-4D.** Drawn on its own (`generator/inWdp4d.ts`, borrowing the hood kit's sweeps and decals) from
-  five photographs (`assets/ir-wdp4d/`): a full-width cab at each end (cab 1 2.19 m, cab 2 1.95 m), the
-  face upright to 2.9 m and raked 0.22 m over the barred screens, the roof arched from the 3.86 m eaves to the
-  4.12 m crown, the twin headlight, marker lamps and the crown lamp under the horn box; the hood flared to the
-  cabs' width over the radiator behind cab 2 (its side grilles under the overhang) and over the equipment
-  section behind cab 1 (two round hatches); side buffers and the centre coupler on deep headstocks; HTSC Co-Co (cast side frames, a pair of coils on each journal box)
-  bogies at +-6.35 m (axles 2.06 m apart), measured by a projective fit along 40086's side. 19.964 m over the
-  headstocks, 21.244 m over the buffers, 3.127 m over the walkways. Paint: the yellow-band scheme (blue hood
-  with yellow and white bands, white cabs, the band narrowing to a point on the face, the blue foot band);
-  the face's upright corners rounded (0.16 m), a wiper on each screen; the flags, the roof air conditioner and the GSM-R aerial are not drawn, and the buffer heads are the shared 0.4 m ones (IR's are about 0.45 m).
+- **WDP-4D.** Its own modules (`generator/inWdp4d.ts`, the ends, bogies and underframe in `inWdp4dGear.ts`, the class in
+  Devanagari in `inWdp4dText.ts`) as 40555 of the KJM shed, from five photographs with solved cameras (`assets/ir-wdp4d/`);
+  what 40555's one photograph hides follows 40112, 40109 (cab 2) and 40086 (the side). The published 21.244 m over the
+  buffers is the single-cab WDP-4's: the photographs read about 23.0 m. The length is kept and the hood alone drawn short;
+  bogie centres 13.04 m, axles 2.1 m apart. The jubilee plaque is drawn without its words, the number in Latin figures.
+  Test: `test/face-ir-wdp4d.test.ts`.
 - **WAP-5** (`generator/inWap5.ts`, `inWap5Text.ts`, `assets/ir-wap5/`). Ghaziabad's 30164, measured with cameras fitted
   to its photograph and to 30022's: the aerodynamic cab 1 at +x (sharp-cornered white chin, swept nose, screens raked 55 degrees,
   three-cornered cab window, sheet cattle guard) and the flat cab 2 at -x (rounded screens in heavy frames, narrow cab window, jumper
