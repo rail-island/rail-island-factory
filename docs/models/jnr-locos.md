@@ -1,7 +1,7 @@
 # JNR locomotives, the Blue Train, the DT650 and the CT270
 
 **Covers** - the JNR C62, D51 and C57 steam locomotives (`proc-vehicle-jnr-c62`, `proc-vehicle-jnr-d51`, `proc-vehicle-jnr-c57`), the EF66 electric (`proc-vehicle-jnr-ef66`), the DD51 diesel (`proc-vehicle-jnr-dd51`) and the 24-series Blue Train coach (`proc-vehicle-blue-train-24`), and Taiwan's D51 and C57, the TRA DT650 (`proc-vehicle-tra-dt650`) and CT270 (`proc-vehicle-tra-ct270`): their kits, variants, deviations and tests.
-**Code** - `generator/jpLocos.ts` (`JNR_LOCOS`), `generator/jnrD51.ts`, `generator/jnrD51Parts.ts`, `generator/jnrD51Tender.ts` (the D51), `generator/traDt650*.ts` (`TRA_STEAM`, the DT650), `generator/traCt270*.ts` (`TRA_CT270`, the CT270), `generator/jnrC62*.ts` (the C62), `generator/jnrC57*.ts` (the C57), `generator/jnrDd51.ts` (the DD51), `generator/steamLoco.ts`, `generator/carbodyKit.ts`, `generator/seriesCab.ts`, `generator/usHoodKit.ts`, `generator/usTransit.ts`, `test/jpLocos.test.ts`, `test/face-jnr-d51.test.ts`, `test/face-tra-dt650.test.ts`, `test/face-tra-ct270.test.ts`, `test/face-jnr-c62.test.ts`, `test/face-jnr-c57.test.ts`, `assets/jnr-c62/`, `assets/jnr-c57/`, `assets/jnr-d51/`, `assets/tra-dt650/`, `assets/tra-ct270/`, `assets/jnr-ef66/`, `assets/jnr-dd51/`, `assets/blue-train-24/`
+**Code** - `generator/jpLocos.ts` (`JNR_LOCOS`), `generator/jnrD51.ts`, `generator/jnrD51Parts.ts`, `generator/jnrD51Tender.ts` (the D51), `generator/traDt650*.ts` (`TRA_STEAM`, the DT650), `generator/traCt270*.ts` (`TRA_CT270`, the CT270), `generator/jnrC62*.ts` (the C62), `generator/jnrC57*.ts` (the C57), `generator/jnrDd51.ts` (the DD51), `generator/jnrEf66*.ts` (the EF66), `generator/steamLoco.ts`, `generator/carbodyKit.ts`, `generator/usHoodKit.ts`, `generator/usTransit.ts`, `test/jpLocos.test.ts`, `test/face-jnr-d51.test.ts`, `test/face-tra-dt650.test.ts`, `test/face-tra-ct270.test.ts`, `test/face-jnr-c62.test.ts`, `test/face-jnr-c57.test.ts`, `test/face-jnr-ef66.test.ts`, `assets/jnr-c62/`, `assets/jnr-c57/`, `assets/jnr-d51/`, `assets/tra-dt650/`, `assets/tra-ct270/`, `assets/jnr-ef66/`, `assets/jnr-dd51/`, `assets/blue-train-24/`
 **See also** - [jp-emus.md](jp-emus.md), [us-steam.md](us-steam.md), [us-diesels.md](us-diesels.md), [steam-locomotives.md](steam-locomotives.md)
 
 ## The designs
@@ -13,7 +13,7 @@
 | `proc-vehicle-jnr-c57` | JNR C57 | `unit`, `engine` (`c180`, `c1`) | 13.1 m + tender 7.18 m | 4-6-2, three 1,750 mm Boxpok drivers, the slim boiler, the 12-17 tender |
 | `proc-vehicle-tra-dt650` | TRA DT650 | `unit` | 12.4 m + tender 7.33 m | DT668 of Changhua, Taiwan: the D51's frame and boiler with its own front, deflectors, cab and tender |
 | `proc-vehicle-tra-ct270` | TRA CT270 | `unit` | 13.1 m + tender 7.18 m | CT273 of Changhua, Taiwan: the C57's frame, motion and barrel with its own front, casing, pipes, cab and tender |
-| `proc-vehicle-jnr-ef66` | JNR EF66 | `livery` (`jnr`, `jrFreight`) | 18.2 m | Bo-Bo-Bo, the visored cab face at both ends, two diamond pantographs (the rear raised) |
+| `proc-vehicle-jnr-ef66` | JNR EF66 | `livery` (`jnr`, `jrFreight`) | 18.2 m | Bo-Bo-Bo, the same keeled nose at both ends, two crossed-arm pantographs (the rear raised) |
 | `proc-vehicle-jnr-dd51` | JNR DD51 | `livery` (`jnr`, `hokutosei`) | 18.0 m | the centre cab taller than the hoods, B-2-B: three bogies; DD51 842 / DD51 1093 |
 | `proc-vehicle-blue-train-24` | Blue Train 24 series | `unit` (`sleeper`, `dining`) | 20.8 m | the OHaNe 25 sleeper (berth and corridor sides differ) or OShi 24 diner, two stainless lines |
 
@@ -31,7 +31,7 @@ on the factory's standard-gauge wheelsets, inside the UIC gauge.
 - **D51** - a `LocoSpec` on the steam kit with its tender (`unit`), its body drawn by its own modules;
   `variant` picks the standard engine or the early "namekuji" (slug) casing ("The D51" below).
 - **C57** - a `LocoSpec` like the D51, with its tender (`unit`); `engine` picks C57 180 or C57 1 ("The C57" below).
-- **EF66** - a square-ended carbody with a cab face (seriesCab.ts) at both ends; see "The EF66".
+- **EF66** - its own builder (`jnrEf66.ts`); see "The EF66".
 - **DD51** - its own builder (`jnrDd51.ts`); see the DD51 entry below.
 - **Blue Train** - the car builder's shell, doors, bellows, couplers and TR217 bogies, with the
   sides laid out from photographs (assets/blue-train-24/SOURCES.md, measured in a projective fit
@@ -129,37 +129,12 @@ the DT650 are unchanged. Measured in five cameras solved together (`assets/tra-c
 
 ## The EF66
 
-Measured from EF66 11, 27, 35 and 20 (assets/jnr-ef66/SOURCES.md: the photographs, scales and
-measurements) and the published figures: body 17.1 m (18.2 m over couplers), 2.8 m wide, roof
-3.67 m, the cab roof 3.87 m, bogie centres 5.3 m, wheelbase 2.8 m, wheels 1,120 mm.
+`jnrEf66.ts` holds the liveries, sides and distant model, `jnrEf66Nose.ts` a nose, `jnrEf66Gear.ts` bogies and roof;
+measured through cameras solved over EF66 27, 11, 35 and 20 (`assets/jnr-ef66/SOURCES.md`).
 
-- **Body** - the carbody kit (`EF66_SPEC`), square-ended between the two faces' joins 0.95 m
-  behind each tip; its `front`/`rear` tables only raise the crown and shoulder over the cab
-  (`EF66_CAB`: 3.87 m back to 1.65 m behind the tip, then the body's 3.67 m roof). d_f in the code
-  is metres behind the front face's tip, as the photographs were measured.
-- **Cab face** (`ef66Face`, drawn with `drawCabFace`) - upright from the skirt to the brow (2.72 m),
-  a shelf sloping back 0.38 m to the windscreen's foot (3.05 m), the windscreen leaning back to
-  0.6 m at 3.62 m under the visor's lip (0.44 m, 3.71 m), the cab roof rounding up behind it;
-  chamfered corners (0.22 m at the lamps, 0.36 - 0.4 m at the windscreen). One pane runs across the
-  windscreen and round its corners with the stainless pillars as decals over it, the frame is a band.
-  JNR: cream between the brow and the lamp housings' top, narrowing between the housings down to
-  1.69 m; the grille's opening (mask) and five chromed slats (decals); the number plate (mask) on the
-  gold vee (four convex decals round it); the lamp housings at the corners as two stacked pods, the
-  headlight over the tail light; the side's cream stripe carried on to the housings.
-- **Sides** - the cab side window, the door with its narrow window and handrails, seven windows over
-  seven louvres (slats as flat strips over the opening), both sides alike, both ends mirrored.
-- **Ends** - the grey skirt with chamfered corners, the dark plough under it, the knuckle coupler in
-  a black pocket. **Roof** - two diamond pantographs right behind the cab roofs (5.65 m from the
-  centre; the photographs show the lower-frame-crossed PS22 type, drawn with the diamond kit), the
-  rear raised; three hatches and the roof line on its insulators.
-- **Liveries** - `jnr` (blue No. 15, cream No. 1; EF66 27) and `jrFreight` (EF66 20's JR Freight
-  colours: light grey, the blue vee over the front down under the grille, a blue band along the
-  sides falling behind the cab, black lamp housings, a light blue skirt). The distant model's face
-  and sides carry the vee and the band as level bands (`lodFace`, `lodSide`).
-- **Deviations** - the plate reads "EF6627" without spaces (the face's `number`; spaced lettering
-  costs 600 triangles a face); the bogies are the shared kit's (secondary springs at the pivot only);
-  the later JR Freight roof air conditioners and the 100-number body are not modelled. Triangles:
-  about 14,400 (jnr) and 15,600 (jrFreight).
+- **`jnr`** (EF66 27 in 2022) - the hood a third of a metre ahead of the windscreens, a cooler on each cab roof, the plate on a gold wedge.
+- **`jrFreight`** (EF66 20 around 1990) - no hood (a thin lip) and no cooler; the blue band breaks off for the initials, which are painted on the louvres' blades.
+- **Both** - a keel from grille to windscreen, lamp housings, three bogies (DT133, DT134), crossed-arm pantographs, the rear raised.
 
 - **DD51** - its own builder (`jnrDd51.ts`, measured from the photographs in
   `assets/jnr-dd51/`, figures in its SOURCES.md), on czElectricKit's lofted `shell`: the cab 3.0 m
