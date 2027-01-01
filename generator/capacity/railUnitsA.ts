@@ -575,6 +575,17 @@ export const RAIL_UNITS_A: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "3" }, seats: 402 },
     ],
   },
+  "proc-vehicle-fs-etr300": {
+    seats: 40,
+    source: "marklinfan.com (ETR.300 Settebello) and it.wikipedia: 190 seats from 1959; four 10-seat compartments in each of cars 1, 2, 6 and 7, 30 seats in car 5, the restaurant and kitchen cars none sold, the lounges' 11 seats not counted",
+    variants: [
+      { params: { unit: "kitchenCar" }, seats: 0 },
+      { params: { unit: "train" }, seats: 160 },
+      { params: { unit: "train", cars: "5" }, seats: 160 },
+      { params: { unit: "train", cars: "6" }, seats: 190 },
+      { params: { unit: "train", cars: "7" }, seats: 190 },
+    ],
+  },
   "proc-vehicle-akn-vta": {
     seats: 110,
     source: "dt5online.de (Baureihe 133: LHB VTA): 96 seats + 124 standing at 0.25 m2 each for the two-part unit, halved for one part",
