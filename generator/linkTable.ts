@@ -549,7 +549,7 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-cr-ss1": [{ title: "Wikipedia: China Railways SS1", url: "https://en.wikipedia.org/wiki/China_Railways_SS1" }],
   "proc-vehicle-cr-ss4": [{ title: "Wikipedia: China Railways SS4", url: "https://en.wikipedia.org/wiki/China_Railways_SS4" }],
   "proc-vehicle-cr-ss8": [{ title: "Wikipedia: China Railways SS8", url: "https://en.wikipedia.org/wiki/China_Railways_SS8" }],
-  "proc-vehicle-cr-sy": [{ title: "Wikipedia: China Railways SY", url: "https://en.wikipedia.org/wiki/China_Railways_SY" }, { title: "Wikimedia Commons: SY1721 at Tangshan Works.jpg", url: "https://commons.wikimedia.org/wiki/File:SY1721_at_Tangshan_Works.jpg" }],
+  "proc-vehicle-cr-sy": [{ title: "Wikipedia: China Railways SY", url: "https://en.wikipedia.org/wiki/China_Railways_SY" }, { title: "Wikimedia Commons: SY1721 at Tangshan Works.jpg", url: "https://commons.wikimedia.org/wiki/File:SY1721_at_Tangshan_Works.jpg" }, { title: "Wikimedia Commons: China Railway SY 1702 20170113 01.jpg", url: "https://commons.wikimedia.org/wiki/File:China_Railway_SY_1702_20170113_01.jpg" }, { title: "Wikimedia Commons: China Railway SY 1702 20170113 02.jpg", url: "https://commons.wikimedia.org/wiki/File:China_Railway_SY_1702_20170113_02.jpg" }],
   "proc-vehicle-csd-433-0": [
     { title: "Wikipedia (cs): Lokomotiva 433.0", url: "https://cs.wikipedia.org/wiki/Lokomotiva_433.0" },
     { title: "Wikimedia Commons: Mouchnice - vlak 5.jpg", url: "https://commons.wikimedia.org/wiki/File:Mouchnice_-_vlak_5.jpg" },
