@@ -55,10 +55,10 @@ const PANEL = 0.11;
 const depthAt = (y: number): number => (y >= LEDGE[1] ? PANEL : y >= LEDGE[0] ? PANEL + 0.03 : 0.05 + ((PANEL - 0.02) * (y - 1.186)) / (LEDGE[0] - 1.186));
 
 /** Half a round-cornered opening from the middle of its foot to the middle of its head. */
-function opening(hw: number, foot: number, head: number, low: Pt, top: number, heights: readonly number[]): Pt[] {
+function opening(hw: number, hwLow: number, foot: number, head: number, low: Pt, top: number, heights: readonly number[]): Pt[] {
   const out: Pt[] = [[0, foot]];
   const N = 6;
-  for (let i = 0; i <= N; i++) { const t = (i / N) * (Math.PI / 2); out.push([hw - low[0] + low[0] * Math.sin(t), foot + low[1] - low[1] * Math.cos(t)]); }
+  for (let i = 0; i <= 10; i++) { const t = (i / 10) * (Math.PI / 2); out.push([hwLow - low[0] + low[0] * Math.sin(t), foot + low[1] - low[1] * Math.cos(t)]); }
   for (let i = 0; i <= N; i++) { const t = (i / N) * (Math.PI / 2); out.push([hw - top + top * Math.cos(t), head - top + top * Math.sin(t)]); }
   out.push([0, head]);
   // the points where the panel's depth changes
@@ -68,8 +68,13 @@ function opening(hw: number, foot: number, head: number, low: Pt, top: number, h
   }
   return out;
 }
-/** Below the waist the opening draws in with the side, so the frame keeps its width. */
-const HOLE = opening(1.39, 1.186, 3.54, [0.35, 0.42], 0.4, [LEDGE[0], LEDGE[1], 1.76]).map((p): Pt => [Math.min(p[0], skinZ(p[1]) - 0.075), p[1]]);
+/** From the waist down the opening draws in with the side and turns into its foot on an arc of half a metre, as the frame round it does. */
+const HOLE = opening(1.39, 1.375, 1.186, 3.54, [0.47, 0.5], 0.4, [LEDGE[0], LEDGE[1], BODY.Y]).map((p): Pt => [p[1] >= BODY.Y && p[1] < 3.1 ? 1.39 : p[0], p[1]]);
+/** The opening's half width at a height between its corners' ends. */
+function holeAt(y: number): number {
+  for (let i = 1; i + 2 < HOLE.length; i++) { const a = HOLE[i]!, b = HOLE[i + 1]!; if (y >= a[1] && y < b[1]) return a[0] + ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]); }
+  return 0;
+}
 /** The frame narrows a little toward its front: [d, how far inside the silhouette]. */
 const EDGE: ReadonlyArray<Pt> = [[0, 0.055], [0.022, 0.03], [0.12, 0.01], [0.3, 0]];
 const ROUND = EDGE[0]![1];
@@ -88,24 +93,28 @@ const OUTWARD: readonly Pt[] = OUTLINE.map((p, i): Pt => {
   return [(u[0] + v[0]) / k, (u[1] + v[1]) / k];
 });
 const inset = (i: number, by: number): Pt => [OUTLINE[i]![0] - OUTWARD[i]![0] * by, OUTLINE[i]![1] - OUTWARD[i]![1] * by];
-function creaseAt(t: number): Pt { const w = inset(0, ROUND)[0]; return [w - 0.42 + 0.42 * Math.sin(t), CHEEK - 0.5 * Math.cos(t)]; }
-function chinPosts(): Array<readonly [Pt, Pt, number]> {
-  const c: Pt = [inset(0, ROUND)[0] - 0.42, CHEEK], foot: readonly Pt[] = [[c[0], BODY.B], [BODY.wl, BODY.B], [BODY.wa, BODY.A], OUTLINE[0]!];
-  // the angle whose ray from the corner's centre meets a point; the rays in between meet the foot's line
-  const angle = (p: Pt): number => Math.atan2((p[0] - c[0]) / 0.42, (c[1] - p[1]) / 0.5), at = foot.map(angle), corner = at[1]!;
-  const ts = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9].map((k) => k * (Math.PI / 2)).filter((t) => at.every((q) => Math.abs(q - t) > 0.03));
-  const all = [...ts, ...at].sort((p, q) => p - q);
-  return [[[NOTCH[1]![0], 1.1], [NOTCH[1]![0], BODY.B], 0.4], ...all.map((t): readonly [Pt, Pt, number] => {
-    const i = Math.max(0, Math.min(2, at.filter((q) => q <= t + 1e-9).length - 1)), p = foot[i]!, q = foot[i + 1]!;
-    const v: Pt = [0.42 * Math.sin(t), -0.5 * Math.cos(t)], e: Pt = [q[0] - p[0], q[1] - p[1]];
-    const k = ((p[0] - c[0]) * e[1] - (p[1] - c[1]) * e[0]) / (v[0] * e[1] - v[1] * e[0]), f = Math.max(0, (t - corner) / (Math.PI / 2 - corner));
-    return [creaseAt(t), [c[0] + v[0] * k, c[1] + v[1] * k], 0.4 + 0.6 * f * f];
-  })];
+/** The foot of the frame's front, where the chin turns back. */
+const FOOT = 1.107;
+/**
+ * The front's lower outer corner, t from its foot (0) to the cheek (1): measured on set 09 and F-12 (185 and 140 px/m)
+ * through 1.14 m at 1.16 m, 1.21 at 1.20, 1.29 at 1.28, 1.34 at 1.37, 1.37 at 1.46, an arc of 0.5 m radius.
+ */
+function creaseAt(t: number): Pt { const w = inset(0, ROUND)[0], a = (t * Math.PI) / 2, n = 2 / 2.15; return [w - 0.492 + 0.492 * Math.pow(Math.sin(a), n), CHEEK - (CHEEK - FOOT) * Math.pow(Math.max(0, Math.cos(a)), n)]; }
+/** The hem in plan, [half width, d]: it sweeps back round the corner and meets the side only where the coach body begins. */
+const HEM: readonly Pt[] = [[0.9, 0.12], [1, 0.13], [1.1, 0.155], [1.18, 0.19], [1.24, 0.235], [1.29, 0.295], [1.33, 0.375], [BODY.wl, 0.49]];
+/** The side's foot over the hem, [y, d where the chin meets it]. */
+const SIDE: readonly Pt[] = [[1.03, 0.47], [BODY.A, 0.44], [1.25, 0.4], [1.37, 0.36], [1.49, 0.32], [CHEEK, 0.3]];
+function chinPosts(): Array<readonly [Pt, Pt, number, number]> {
+  const out: Array<readonly [Pt, Pt, number, number]> = [];
+  for (const u of [NOTCH[1]![0], 0.66]) out.push([[u, FOOT], [u, BODY.B], HEM[0]![1], 0]);
+  HEM.forEach((h, i) => { const t = (0.6 * i) / (HEM.length - 1); out.push([creaseAt(t), [h[0], BODY.B], h[1], t]); });
+  SIDE.forEach((q, i) => { const t = 0.6 + (0.4 * (i + 1)) / SIDE.length; out.push([creaseAt(t), [skinZ(q[0]), q[0]], q[1], t]); });
+  return out;
 }
 /** The coupler's opening in the chin: half width and height at its head and at the hem. */
 const NOTCH: ReadonlyArray<Pt> = [[0.35, 1.087], [0.43, BODY.B]];
-/** The chin's posts from beside the opening round the corner up to the cheek: [crease, silhouette, how deep the edge runs here]. */
-const POSTS: ReadonlyArray<readonly [Pt, Pt, number]> = chinPosts();
+/** The chin's posts from beside the opening round the corner up to the cheek: [front's edge, silhouette, its d, t of creaseAt]. */
+const POSTS: ReadonlyArray<readonly [Pt, Pt, number, number]> = chinPosts();
 
 /** Index triples joining two open lines that run round the middle c: negative numbers count the outer line (-1 its first point). */
 function strip(inner: readonly Pt[], outer: readonly Pt[], c: Pt): number[] {
@@ -127,7 +136,7 @@ const plateAt = (m: MeshBuilder, X: At, mat: string, p: readonly Pt[], d: number
 function frame(m: MeshBuilder, X: At): void {
   const mid: Pt = [0, 2.3], n = OUTLINE.length;
   const lip = HOLE.map((p): Pt => [p[0] < 1e-9 ? 0 : p[0] + 0.014 * Math.min(1, p[0] / 1.2), p[1] + (p[1] > 2.3 ? 0.014 : p[1] < 1.6 ? -0.014 : 0)]);
-  const rim: Pt[] = [[0, 1.1], ...POSTS.slice(0, -1).map((p) => p[0]), ...OUTLINE.map((_, i) => inset(i, ROUND))];
+  const rim: Pt[] = [[0, FOOT], ...POSTS.slice(0, -1).map((p) => p[0]), ...OUTLINE.map((_, i) => inset(i, ROUND))];
   m.scope("front", () => {
     const at = strip(lip, rim, mid).map((k) => (k >= 0 ? lip[k]! : rim[-1 - k]!));
     for (const s of [1, -1]) ahead(m, X, "frame", at.map((p): Pt => [s * p[0], p[1]]), 0);
@@ -158,21 +167,24 @@ function frame(m: MeshBuilder, X: At): void {
     }
   });
   m.scope("chin", () => {
-    const [q, h] = [NOTCH[0]!, NOTCH[1]!], dq = 0.007, n3 = EDGE.length - 1;
-    // ring k on a post: from the crease out to the silhouette
-    const at = (post: readonly [Pt, Pt, number], k: number): Vec3 => { const f = 1 - EDGE[k]![1] / ROUND, [a, b] = [post[0], post[1]]; return [EDGE[k]![0] * post[2], a[1] + (b[1] - a[1]) * f, a[0] + (b[0] - a[0]) * f]; };
+    const [q, h] = [NOTCH[0]!, NOTCH[1]!], dq = 0.014, n3 = EDGE.length - 1;
+    // ring k on a post: from the front's edge straight back to the silhouette, easing into the side's own edge at the cheek
+    const at = (post: readonly [Pt, Pt, number, number], k: number): Vec3 => {
+      const f = 1 - EDGE[k]![1] / ROUND, a = post[0], b = post[1], w = Math.max(0, (post[3] - 0.72) / 0.28);
+      return [post[2] * Math.pow(f, 1 + 0.5 * post[3]) * (1 - w) + EDGE[k]![0] * w, a[1] + (b[1] - a[1]) * f, a[0] + (b[0] - a[0]) * f];
+    };
     const dh = at(POSTS[0]!, n3)[0];
     for (const s of [1, -1]) {
       const V = (p: Vec3): Vec3 => [X(p[0]), p[1], s * p[2]], P = (w: number, y: number, d: number): Vec3 => [X(d), y, s * w];
       for (let i = 0; i + 1 < POSTS.length; i++) {
-        for (let k = 0; k < n3; k++) { const a = V(at(POSTS[i]!, k)), b = V(at(POSTS[i + 1]!, k)), c = V(at(POSTS[i + 1]!, k + 1)), e = V(at(POSTS[i]!, k + 1)); m.facets("frame", [a, b, c, a, c, e], [0.4, -0.3, s * (i > 6 ? 0.5 : 0)]); }
+        for (let k = 0; k < n3; k++) { const a = V(at(POSTS[i]!, k)), b = V(at(POSTS[i + 1]!, k)), c = V(at(POSTS[i + 1]!, k + 1)), e = V(at(POSTS[i]!, k + 1)); m.facets("frame", [a, b, e, b, c, e], [0.5, -Math.cos((POSTS[i]![3] * Math.PI) / 2), s * Math.sin((POSTS[i]![3] * Math.PI) / 2)]); }
         // the cheek back to the join, the hem's underside
         const a = at(POSTS[i]!, n3), b = at(POSTS[i + 1]!, n3);
         if (b[1] > BODY.B + 1e-6) m.facets("frame", [V(a), V(b), P(b[2], b[1], JOIN), V(a), P(b[2], b[1], JOIN), P(a[2], a[1], JOIN)], [0, 0, s]);
         else m.facets("under", [V(a), V(b), P(b[2], b[1], JOIN), V(a), P(b[2], b[1], JOIN), P(a[2], a[1], JOIN)], [0, -1, 0]);
       }
       // over the coupler's opening and beside it
-      m.facets("frame", [P(0, 1.1, 0), P(q[0], 1.1, 0), P(q[0], q[1], dq), P(0, 1.1, 0), P(q[0], q[1], dq), P(0, q[1], dq), P(q[0], q[1], dq), P(q[0], 1.1, 0), P(h[0], 1.1, 0)], [1, -0.3, 0]);
+      m.facets("frame", [P(0, FOOT, 0), P(q[0], FOOT, 0), P(q[0], q[1], dq), P(0, FOOT, 0), P(q[0], q[1], dq), P(0, q[1], dq), P(q[0], q[1], dq), P(q[0], FOOT, 0), P(h[0], FOOT, 0)], [1, -0.3, 0]);
       for (let k = 0; k < n3; k++) m.facets("frame", [P(q[0], q[1], dq), V(at(POSTS[0]!, k)), V(at(POSTS[0]!, k + 1))], [1, -0.3, 0]);
       m.facets("under", [P(q[0], q[1], dq), P(h[0], h[1], dh), P(h[0], h[1], JOIN), P(q[0], q[1], dq), P(h[0], h[1], JOIN), P(q[0], q[1], JOIN)], [0, 0, -s]);
     }
@@ -191,7 +203,7 @@ function halftone(m: MeshBuilder, X: At, dark: string, light: string, top: numbe
   ahead(m, X, light, fan(between(whole, foot, mid)), PANEL);
   for (let k = 0; k < ROWS; k++) {
     const y = top - step * (k + 0.5), near = k < 7 ? (k + 1) / 7 : (ROWS - k) / 7, h = (step / 2) * (0.2 + 0.8 * near), shift = (k < 7 ? k : k + 1) % 2 ? 0.5 : 0;
-    const out: Pt[] = [], edge = 1.375 - (y < 1.5 ? (1.5 - y) * 0.25 : 0);
+    const out: Pt[] = [], edge = holeAt(y - h) - 0.006;
     for (let j = -20; j <= 20; j++) { const u = (j + shift) * pitch; if (Math.abs(u) + h < edge) out.push(...fan(rect(u - h, u + h, y - h, y + h))); }
     ahead(m, X, k < 7 ? light : dark, out, PANEL - 0.004);
   }

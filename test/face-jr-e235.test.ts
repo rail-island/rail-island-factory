@@ -41,6 +41,21 @@ for (const unit of UNITS) describe(`the E235's driving end, ${unit.livery}`, () 
     expect(span(frame.filter((p) => p[1] > 3.56), 2)[1]).toBeLessThan(1.2);
   });
 
+  it("turns the frame's front into the chin on a wide arc, the chin sweeping back to the hem's corner", () => {
+    const frame = points("frame", 0.52), front = frame.filter((p) => p[0] < 0.002);
+    // measured on set 09 and F-12: the front's outer edge, [half width, y]
+    for (const [z, y] of [[1.14, 1.16], [1.21, 1.205], [1.288, 1.278], [1.34, 1.367], [1.373, 1.457]] as const) for (const s of [1, -1]) {
+      const r = Math.hypot(z - 0.9, 1.6 - y), a = Math.atan2(z - 0.9, 1.6 - y);
+      const near = front.filter((p) => p[1] < 1.6 && Math.abs(Math.atan2(s * p[2] - 0.9, 1.6 - p[1]) - a) < 0.13).map((p) => Math.hypot(s * p[2] - 0.9, 1.6 - p[1]));
+      expect(Math.abs(Math.max(...near) - r), `${z} ${y}`).toBeLessThan(0.025);
+    }
+    // once the chin stood square to the front: its corner at the hem was as far forward as its middle
+    const hem = frame.filter((p) => p[1] < 0.95), corner = hem.filter((p) => Math.abs(p[2]) > 1.34), middle = hem.filter((p) => Math.abs(p[2]) < 0.9);
+    expect(span(corner, 0)[0]).toBeGreaterThan(0.45);
+    expect(span(middle, 0)[0]).toBeGreaterThan(0.1);
+    expect(span(middle, 0)[0]).toBeLessThan(0.14);
+  });
+
   it("shows a lit sign between square white lamps, red bars beside it", () => {
     const sign = points("ledWhite", 0.2).filter((p) => p[1] > 3.2), head = points("lampHead", 0.2), tail = points("lampRed", 0.2);
     expect(span(sign, 2)[1] - span(sign, 2)[0]).toBeGreaterThan(0.9);
