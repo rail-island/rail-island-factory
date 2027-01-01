@@ -18,6 +18,11 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-sbb-a-10-95-031-20240902f082236.jpg` | SBB A 10-95 031 20240902f082236.jpg | https://commons.wikimedia.org/wiki/File:SBB_A_10-95_031_20240902f082236.jpg | Markus Giger | CC BY-SA 4.0 | first-class A 50 85 10-95 031-6 in the 2021 livery: yellow first-class strip at the ends, red door, roof end cap |
 | `photo-sbb-b-50-85-21-75.jpg` | SBB B 50 85 21-75.jpg | https://commons.wikimedia.org/wiki/File:SBB_B_50_85_21-75.jpg | Asp. | CC BY-SA 3.0 | orthographic side of a model of the B (2004 livery): window, door and end-window positions along the car |
 | `photo-sbb-a-50-85-10.jpg` | SBB A 50 85 10-.jpg | https://commons.wikimedia.org/wiki/File:SBB_A_50_85_10-.jpg | Asp. | CC BY-SA 3.0 | orthographic side of a model of the A (2004 livery): ten windows, the yellow first-class strip, bogie centres |
+| `photo-eth-bib-com-l30-0480-0002-0003-ffs-a-50-85-10-73-002-3-neuha.jpg` | ETH-BIB Com L30-0480-0002-0003 FFS A 50 85 10-73 002-3 Neuhausen 021181.jpg | https://commons.wikimedia.org/wiki/File:ETH-BIB_Com_L30-0480-0002-0003_FFS_A_50_85_10-73_002-3_Neuhausen_021181.jpg | Comet Photo AG (Zürich) | CC BY-SA 4.0 | first-class A in the delivery livery of 1981 with its number |
+| `photo-eth-bib-sig-sbb-ew-iv-laufdrehgestell-l-gsg2-sik-03-078998.jpg` | ETH-BIB-SIG, SBB EW IV, Laufdrehgestell L-GSG2-SIK 03-078998.jpg | https://commons.wikimedia.org/wiki/File:ETH-BIB-SIG,_SBB_EW_IV,_Laufdrehgestell_L-GSG2-SIK_03-078998.jpg | Hans-Peter Bärtschi | CC BY-SA 4.0 | the SIG bogie seen from above and the side: the frame's curve, the single coil a side, axle boxes, cross tubes |
+| `photo-ffs-a-50-85-10-95-217-1-domodossola-210412.jpg` | FFS A 50 85 10-95 217-1 Domodossola 210412.jpg | https://commons.wikimedia.org/wiki/File:FFS_A_50_85_10-95_217-1_Domodossola_210412.jpg | NAC | CC BY-SA 4.0 | the A 10-95 217-1 in the 2004 livery: end wall, roof intake, ribs and cover, door, bogie, skirt |
+| `photo-ffs-b-50-85-21-95-147-7-domodossola-210412.jpg` | FFS B 50 85 21-95 147-7 Domodossola 210412.jpg | https://commons.wikimedia.org/wiki/File:FFS_B_50_85_21-95_147-7_Domodossola_210412.jpg | NAC | CC BY-SA 4.0 | the B 21-95 147-7 in the 2004 livery: end wall, roof intake, ribs and cover, door, bogie, skirt |
+| `photo-ffs-b-50-85-21-95-229-3-vevey-110911.jpg` | FFS B 50 85 21-95 229-3 Vevey 110911.jpg | https://commons.wikimedia.org/wiki/File:FFS_B_50_85_21-95_229-3_Vevey_110911.jpg | NAC | CC BY-SA 4.0 | the B 21-95 229-3 in green and stone grey: number panel, door and window frames, skirt, yaw damper |
 
 ## Figures
 
@@ -31,5 +36,9 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 
 ## Running numbers
 
-The A carries A 50 85 10-95 031-6 and the B carries B 50 85 21-95 149-3, both photographed (check digits verified).
-The cars are numbered as the 200 km/h push-pull cars they are today in every livery; in 1981 they were 10-73 and 21-73.
+One photographed car per class and livery (check digits verified): white and red A 50 85 10-95 217-1 and
+B 50 85 21-95 147-7; the 2021 repaint A 50 85 10-95 031-6 and B 50 85 21-95 149-3; green and grey
+A 50 85 10-73 002-3 (1981) and B 50 85 21-95 229-3 (2011).
+
+All photographs show the EW IV; `photo-sbb-a-50-85-10.jpg` and `photo-sbb-b-50-85-21-75.jpg` show scale models of it,
+used for positions along the car only, and the A 154 is a test car with its own skirts.

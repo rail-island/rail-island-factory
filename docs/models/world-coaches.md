@@ -1,7 +1,7 @@
 # Coaches in a few measures
 
 **Covers** - the coach generator on the passenger car builder: the measures a coach design states, its types of car and liveries, and the designs drawn with it.
-**Code** - `generator/worldCoaches.ts` (`WorldCoach`, `buildCoach`, `buildCoachLod`, `coachDesign`, `WORLD_COACHES`), `generator/deIcCoach.ts`, `generator/deIcCoachBody.ts` (the DB Intercity coaches, drawn by their own module), `generator/glacierCoach.ts` (the Glacier Express coach, likewise), `generator/nlIcrCoach.ts` (the NS ICR, laid out through `layout`), `generator/usTransit.ts` (`drawCar`, `carLod`, the `buffers` coupler)
+**Code** - `generator/worldCoaches.ts` (`WorldCoach`, `buildCoach`, `buildCoachLod`, `coachDesign`, `WORLD_COACHES`), `generator/deIcCoach.ts`, `generator/deIcCoachBody.ts` (the DB Intercity coaches, drawn by their own module), `generator/sbbEw4Coach.ts`, `generator/sbbEw4CoachBody.ts` (the SBB EW IV, likewise), `generator/glacierCoach.ts` (the Glacier Express coach, likewise), `generator/nlIcrCoach.ts` (the NS ICR, laid out through `layout`), `generator/usTransit.ts` (`drawCar`, `carLod`, the `buffers` coupler)
 **See also** - [us-transit.md](us-transit.md) (the car builder), [germany-trains.md](germany-trains.md)
 
 A `WorldCoach` states a locomotive-hauled coach: its length over the buffers (or
@@ -16,7 +16,7 @@ and the ends apart (`doorBands`, `ends`: bands up to the doors' inner edges and 
 the tumblehome, an end window beside each door (with a louvred vent), the door window's size, door leaves reaching
 below the body, rounded roof end caps and corners, longitudinal roof ribs, a roof-end air intake, rubber-roll
 gangways with the end doors and tail lamps, the class numerals on their panels, the railway's emblem and the
-number's place (the EW IV uses them all). The car builder draws the shell, windows, opening plug doors onto the cabin,
+number's place (drawn for the EW IV before it got its own module; no design uses them now). The car builder draws the shell, windows, opening plug doors onto the cabin,
 the gangway diaphragms, the bogies and the couplers; the LOD is its `carLod`.
 
 A coach that is more than its window row reshapes the car the measures describe with
