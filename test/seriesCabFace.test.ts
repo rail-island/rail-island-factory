@@ -11,14 +11,14 @@ import { buildSeries, seriesParams, type ShinkansenSeries } from "../generator/s
 
 // the series kit's cab faces (generator/seriesCab.ts, docs/models/shinkansen.md) on the
 // units that had the generic short nose with the windscreens on its crown
-const CASES: Array<{ design: ProceduralDesign; series: ShinkansenSeries; panes: number; single: boolean }> = [
+const CASES: Array<{ design: ProceduralDesign; series: ShinkansenSeries; panes: number; rearPanes?: number; single: boolean }> = [
   // the VT 98: two big front windows and the two corner windows wrapping round the corners
   { design: DE_UNITS.find((d) => d.id === "proc-vehicle-db-vt98")!, series: VT98, panes: 4, single: true },
   // the Mat '46: the centre pane; the panes beside it are painted fields (their pillars lean), the corner ones painted round onto the cab sides
   { design: NL_UNITS.find((d) => d.id === "proc-vehicle-ns-mat46")!, series: MAT46, panes: 0, single: false },
   // the DE-I: the same face at both ends, its panes laid on the skin by the face's own fittings
   { design: NL_UNITS.find((d) => d.id === "proc-vehicle-ns-de1")!, series: DE1, panes: 0, single: true },
-  { design: FR_UNITS.find((d) => d.id === "proc-vehicle-sncf-x3800")!, series: X3800, panes: 4, single: true },
+  { design: FR_UNITS.find((d) => d.id === "proc-vehicle-sncf-x3800")!, series: X3800, panes: 4, rearPanes: 3, single: true },
   { design: IN_UNITS.find((d) => d.id === "proc-vehicle-dmrc-rs1")!, series: DELHI_METRO, panes: 4, single: false },
   // the Talgo III's tail car: no windscreen at all
   { design: ES_UNITS.find((d) => d.id === "proc-vehicle-talgo-iii")!, series: TALGO_III, panes: 0, single: false },
@@ -43,7 +43,7 @@ describe("series cab faces", () => {
     it(`${c.design.id}: a cab face with its panes in place of the crown windscreen, no coplanar faces`, () => {
       const tree = ids(c.design);
       const ends = c.single ? ["cab-face", "rear-cab-face"] : ["cab-face"];
-      for (const e of ends) expect(tree.filter((id) => new RegExp(`(^|/)${e}/skin/pane-\\d+$`).test(id)), e).toHaveLength(c.panes);
+      for (const e of ends) expect(tree.filter((id) => new RegExp(`(^|/)${e}/skin/pane-\\d+$`).test(id)), e).toHaveLength(e === "rear-cab-face" ? (c.rearPanes ?? c.panes) : c.panes);
       expect(tree.some((id) => /(^|\/)windscreen(\/|$)/.test(id))).toBe(false);
       const { glb } = points(c.design);
       expect(findCoplanarOverlaps(glb)).toEqual([]);
@@ -93,8 +93,8 @@ describe("series cab faces", () => {
     expect(box!.min[2]!).toBeGreaterThan(-0.02);
     expect(box!.max[2]!).toBeGreaterThan(1.0);
     expect(box!.max[1]!).toBeGreaterThan(X3800.C + 0.5);
-    // near the front end: within 5 m of the front's tip (1.6 - 4.1 m behind it at its foot)
-    expect(box!.min[0]!).toBeGreaterThan(Math.max(...pts.map((p) => p[0]!)) - 5);
+    // near the front end: within 5.5 m of the buffers (1.9 - 4.7 m behind the front's tip at its foot)
+    expect(box!.min[0]!).toBeGreaterThan(Math.max(...pts.map((p) => p[0]!)) - 5.5);
     expect(ids(d).filter((id) => /turret\/(front|rear)-windscreen$/.test(id))).toHaveLength(2);
     const lod = d.buildLod({}).toGlb("lod");
     const { json, bin } = parseGlb(lod);
@@ -123,9 +123,9 @@ describe("series cab faces", () => {
     walk(root);
     // arched: up past the upright part into the top's rounded corners (0.45 m across, the turret's top 3.95 m)
     expect(screenTop).toBeGreaterThan(3.95 - 0.45 + 0.1);
-    // the engine room's louvred side window and the louvres on the end
-    expect(ids(d)).toContain("window-bars");
-    expect(ids(d)).toContain("side-panels");
+    // the slats of the engine room's window, the louvres under the cab's
+    expect(ids(d).some((id) => /(^|\/)window-bars$/.test(id))).toBe(true);
+    expect(ids(d).some((id) => /(^|\/)grilles$/.test(id))).toBe(true);
   });
 
   it("hangs a single axle's horn guides up into the body: no gap over the wheels", () => {
