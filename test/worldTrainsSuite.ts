@@ -34,6 +34,8 @@ const COVERED = new Set([
   "proc-vehicle-sncf-cc6500", "proc-vehicle-sncf-bb22200", "proc-vehicle-sncf-bb27000", "proc-vehicle-sncf-bb67400", "proc-vehicle-sncf-cc72000",
   "proc-vehicle-br-class-47", "proc-vehicle-cr-hxd1", "proc-vehicle-cr-hxd2", "proc-vehicle-ir-icf-coach", "proc-vehicle-ir-memu", "proc-vehicle-ns-plan-v",
   "proc-vehicle-cr-ss4", "proc-vehicle-db-218",
+  // the ladders under its cab doors and the truss beside the wheels (photograph of 1099.011, Mariazell 2004)
+  "proc-vehicle-obb-1099",
   // the footstep under its cab door and the step boxes under its inner doors hang over the bogies (HUA-151721, HUA-151723)
   "proc-vehicle-ns-mat54",
   // the steps under the door behind its cab hang over the leading bogie (photographs of 2140 and 2976)
