@@ -109,8 +109,10 @@ describe("IR WDP-4D", () => {
 
   it("has no flicker and no holes in its body", () => {
     expect(findCoplanarOverlaps(glb)).toEqual([]);
+    // the guards' bars are single strips before the panes: their backs are no holes
+    const body = tris.filter((t) => t.material !== "steel").map((t) => t.p);
     for (const dir of [[0, 0.4, 1], [0, 0.4, -1], [0.6, 0.6, -1], [1, 0.1, 0.05], [-1, 0.1, 0.05]] as const)
-      expect(insideSeen(tris.map((t) => t.p), [...dir], 0.04).filter((p) => p[1]! > 1.1).length, String(dir)).toBeLessThan(40);
+      expect(insideSeen(body, [...dir], 0.04).filter((p) => p[1]! > 1.1).length, String(dir)).toBeLessThan(40);
   });
 
   it("keeps the windscreens and the bands in the distant model", () => {

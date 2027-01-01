@@ -578,7 +578,7 @@ export function buildWdp4dLod(budget = 100): MeshBuilder {
     const win = sorted(e * (END - len + 0.16), e * (END - len + 1.56));
     return {
       y0: DECK, hw: [[DECK, CAB_HALF], [EAVES, CAB_HALF]], front: e > 0 ? face : rear, rear: e > 0 ? rear : face,
-      side: [[DECK, Y_BLUE, "irFoot"], [Y_BLUE, Y_YEL, "irWhite"], [Y_YEL, Y_WHITE, "irYellow"], [Y_WHITE, EAVES, "irWhite"]],
+      side: [[DECK, Y_YEL, "irWhite"], [Y_YEL, Y_WHITE, "irYellow"], [Y_WHITE, EAVES, "irWhite"]],
       end: [[DECK, Y_BLUE, "irFoot"], [Y_BLUE, EAVES, "irWhite"]], roof: "irWhite",
       endWindows: [{ u: [-1.19, 1.19] as const, y: [2.77, 3.43] as const, mat: LOD_GLASS, ends: [e], optional: LATE }],
       sideWindows: [{ u: win, y: [2.54, 3.32] as const, mat: LOD_GLASS, optional: LATE }],
@@ -597,7 +597,7 @@ export function buildWdp4dLod(budget = 100): MeshBuilder {
     shells: [
       {
         y0: DECK, hw: [[DECK, HOOD_HALF], [HOOD_TOP - 0.1, HOOD_HALF]], xc: (x0 + x1) / 2, tip: [[DECK, (x1 - x0) / 2], [HOOD_TOP - 0.1, (x1 - x0) / 2]], ends: [],
-        side: [[DECK, Y_YEL, "irBlue"], [Y_YEL, Y_WHITE, "irYellow"], [Y_WHITE, Y_TOP, "irWhite"], [Y_TOP, HOOD_TOP - 0.1, "irBlue"]], roof: "irBlue",
+        side: [[DECK, Y_YEL, "irBlue"], [Y_YEL, Y_WHITE, "irYellow"], [Y_WHITE, HOOD_TOP - 0.1, "irBlue"]], roof: "irBlue",
       },
       cabShell(1), cabShell(-1),
     ],

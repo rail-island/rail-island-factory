@@ -137,10 +137,8 @@ function bufferEnd(m: MeshBuilder, e: number): void {
     for (const s of [-1, 1]) {
       for (const x of [BEAM - 0.1, BEAM - 0.4]) block(m, "irFrame", ...along(x - 0.04, x), 0.24, SILL - 0.004, ...side(s, 1.345, 1.395));
       for (const y of [0.26, 0.64, 1.04, 1.38]) block(m, "castDust", ...along(BEAM - 0.41, BEAM - 0.12), y, y + 0.035, ...side(s, 1.2, 1.392));
-      const ring: Ring = [[e * 9.02, s * 1.0], [e * 9.58, s * 1.0], [e * 9.58, s * 1.4], [e * 9.02, s * 1.4]];
-      m.prism("castDust", ring, 0.86, SILL - 0.004, false);
-      m.cap("castDust", ring, 0.86, false);
-      poly(m, "openings", ngon(10, 0.075, 0, e * 9.3, 1.45).map(([x, y]): Vec3 => [x, 1.45 + (y - 1.45) * 1.2, s * 1.404]), [0, 0, s]);
+      block(m, "castDust", ...along(8.96, 9.52), 0.86, SILL - 0.01, ...side(s, 1.0, 1.4));
+      poly(m, "openings", ngon(10, 0.075, 0, e * 9.24, 1.45).map(([x, y]): Vec3 => [x, 1.45 + (y - 1.45) * 1.2, s * 1.404]), [0, 0, s]);
       m.rod("irFrame", [e * 9.45, 0.86, s * 1.1], [e * 9.38, 0.2, s * 0.86], 0.03, 5);
     }
   });
