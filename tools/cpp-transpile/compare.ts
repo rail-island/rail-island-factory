@@ -161,7 +161,9 @@ export async function compareDesigns(ids: string[], dir: string): Promise<boolea
 
   let failed = 0;
   const failures: string[] = [];
-  jobs.forEach((job, i) => {
+  for (const [i, job] of jobs.entries()) {
+    // give the event loop a turn: a test runner's messages time out after a minute without one
+    await new Promise((r) => setImmediate(r));
     let ts: Mesh[] | null = null;
     try {
       ts = tsMeshes(job);
@@ -175,14 +177,14 @@ export async function compareDesigns(ids: string[], dir: string): Promise<boolea
         failed++;
         failures.push(`${what}: ${!ts ? "TS threw, C++ built" : "C++ threw, TS built"}`);
       }
-      return;
+      continue;
     }
     const d = diff(ts, c);
     if (d) {
       failed++;
       failures.push(`${what}: ${d}`);
     }
-  });
+  }
 
   // TypeScript timing over the same jobs (warm: one round first)
   if (rounds > 0) for (const job of jobs) tsMeshes(job);
