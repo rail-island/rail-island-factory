@@ -69,6 +69,7 @@ const REDRAWN = [
   "ns-de1",
   "cd-841",
   "obb-1189",
+  "obb-4010",
   "cr-crh380d",
   "cr-crh5a",
   "hha-dt1",
