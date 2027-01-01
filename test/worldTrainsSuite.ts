@@ -32,8 +32,10 @@ const FAMILIES = [...DESIGNS.values()].filter((d) => KIT_FAMILY_MODULES.has(desi
 const COVERED = new Set([
   // the cab doors' ladders and steps over the outer wheels
   "proc-vehicle-sncf-cc6500", "proc-vehicle-sncf-bb22200", "proc-vehicle-sncf-bb27000", "proc-vehicle-sncf-bb67400", "proc-vehicle-sncf-cc72000",
-  "proc-vehicle-br-class-47", "proc-vehicle-cr-hxd1", "proc-vehicle-cr-hxd2", "proc-vehicle-ir-icf-coach", "proc-vehicle-ir-memu", "proc-vehicle-ns-plan-v",
+  "proc-vehicle-br-class-47", "proc-vehicle-cr-hxd1", "proc-vehicle-cr-hxd2", "proc-vehicle-ir-icf-coach", "proc-vehicle-ns-plan-v",
   "proc-vehicle-cr-ss4", "proc-vehicle-db-218",
+  // the ladders under its doorways: ahead of the leading axle and over both bogies (photo-ernakulam-quilon-memu-at-kottayam, 13029)
+  "proc-vehicle-ir-memu",
   // the ladders under its cab doors and the truss beside the wheels (photograph of 1099.011, Mariazell 2004)
   "proc-vehicle-obb-1099",
   // the walkway's ladder hangs from the side sill over the front bogie, between its second and third axle (photographs of 0096, 0433 and 0408)
