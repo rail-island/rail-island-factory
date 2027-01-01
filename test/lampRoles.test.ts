@@ -62,7 +62,7 @@ const REDRAWN = [
   "renfe-592",
   "ns-icng",
   "noevog-himmelstreppe",
-  "ns-mat46",
+  "ns-mat46", "ns-mat54",
   "ns-de1",
   "cd-841",
   "obb-1189",

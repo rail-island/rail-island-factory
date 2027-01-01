@@ -1,7 +1,7 @@
 # The Netherlands' trains
 
 **Covers** - the twenty Dutch designs of the eight-country plan: the Mat '46 and Mat '54 "Hondekop", the Plan V, the DE-I "Blauwe Engel", the ICM "Koploper", the VIRM and DDZ, the SGM, SLT, SNG and ICNG, NS's FLIRT and the Fyra V250; the 1600 / 1700, 1100, 1300, 1200 and 2200 locomotives; the 3700 steam engine; the ICR coach. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts` (`nlPlanVFace.ts`, `nlPlanVCar.ts`), `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts`, `nlIcngFace.ts`, `nlIcngCar.ts`, `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `ns1100Body.ts`, `ns1100Under.ts`, `nl1300.ts`, `nl1200.ts`, `nl1200Nose.ts`, `nl1200Under.ts`, `nl2200.ts`, `ns2200Body.ts`, `ns2200Under.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-slt.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-icng.test.ts`, `test/face-ns-virm.test.ts`, `test/face-ns-1200.test.ts`, `test/face-ns-plan-v.test.ts`, `test/face-ns-mat46.test.ts`, `test/face-ns-de1.test.ts`, `assets/ns-*/`
+**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts` (`nlMat54Face.ts`, `nlMat54Car.ts`), `nlPlanV.ts` (`nlPlanVFace.ts`, `nlPlanVCar.ts`), `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts`, `nlIcngFace.ts`, `nlIcngCar.ts`, `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `ns1100Body.ts`, `ns1100Under.ts`, `nl1300.ts`, `nl1200.ts`, `nl1200Nose.ts`, `nl1200Under.ts`, `nl2200.ts`, `ns2200Body.ts`, `ns2200Under.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-slt.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-icng.test.ts`, `test/face-ns-virm.test.ts`, `test/face-ns-1200.test.ts`, `test/face-ns-plan-v.test.ts`, `test/face-ns-mat46.test.ts`, `test/face-ns-mat54.test.ts`, `test/face-ns-de1.test.ts`, `assets/ns-*/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [germany-trains.md](germany-trains.md) (the same pass for Germany), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 Every design is filed under the Netherlands (`generator/factTable.ts`).
@@ -58,14 +58,13 @@ other design byte-identical (hash-checked): the series kit's `windowCornerR`,
   between the bogie arches and a bowl round the Scharfenberg coupler. The ABDk leads, pantograph raised; the Bk trails.
   Deviations: the photographs' ratio gives a body about 2.6 m wide, the model keeps 2.94 m (heights, lengths and
   places along the car as measured); all double doors one width; 279's front lamp panels are known side-on only.
-- **Mat '54 Hondekop** (`nlMat54.ts`). Measured on the side-on works photograph of BDk 790 and
-  386 head-on: the closed round bonnet upright to 1.75 m, its top rising to the windscreen's
-  foot 1.67 m behind the tip, the raked three-pane windscreen to 3.41 m, the dark cap with two
-  marker lamps, the headlights either side of the number plate, the black chin round the
-  coupler. End cars 25.56 m, middle cars 24.07 m. The leading baggage car raises its diamond
-  pantograph behind the cab; the rear Bk's, folded, stands over its inner end
-  (`rearEnd.rearPantographD`). Museum green with the cream moustache; NS yellow with the grey
-  band. Deviations: one layout for the A and B trailers, one wheelbase for all bogies.
+- **Mat '54 Hondekop** (`nlMat54.ts`, `nlMat54Face.ts`, `nlMat54Car.ts`). The four-car ElD-4: BDk (luggage), B, A
+  (first class) and Bk, each with its own windows and doors; the ElD-2 is offered as the two cab cars. Green is the
+  museum unit 766 with diamond pantographs, yellow is 790 (ex 778) with single arms, blue window bands and doors. The
+  bonnet is a full superellipse in plan; both cab cars carry a pantograph behind the cab and one over the inner end,
+  only the leading one raised. Measured side-on on 790, head-on on HUA-171803 (`assets/ns-mat54/SOURCES.md`).
+  Deviations: the photographs give cars about 28 m long for their height, the model keeps the published lengths and
+  sets everything behind the cab's door 9 % closer; a real ElD-2 has an ABDk with other windows and one pantograph a car.
 - **Plan V** (`nlPlanV.ts`, face `nlPlanVFace.ts`, cars `nlPlanVCar.ts`). The Mat '64 "Apekop",
   measured with cameras solved together for eight photographs (mean error 2 px): three flat panes
   and a D-shaped quarter window behind each corner post, the raised lamp band ending just past the
