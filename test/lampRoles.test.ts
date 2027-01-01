@@ -5,6 +5,7 @@ import { DESIGNS } from "../generator/generate.ts";
 // (docs/models/lamps.md). Every driving vehicle here must offer both.
 const REDRAWN = [
   "renfe-269",
+  "drg-e18",
   "renfe-319",
   "jnr-dd51",
   "csd-t499",
