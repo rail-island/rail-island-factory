@@ -14,6 +14,7 @@ import * as citelis from "./irisbusCitelis.ts";
 import * as kl from "./karosaLiaz.ts";
 import { D2U, D2U_FACES, d2uExtras } from "./bussingD2u.ts";
 import { SKODA24_LIVERIES, skoda24trShape } from "./skoda24tr.ts";
+import { SKODA25_AXLES, SKODA25_LENGTH, SKODA25_LIVERIES, skoda25trShape } from "./skoda25tr.ts";
 import { tedomC12Shape } from "./tedomC12.ts";
 import { tedomKronosShape } from "./tedomKronos.ts";
 import { worldBus, worldBusLod, type WorldBusSpec } from "./worldBusKit.ts";
@@ -453,6 +454,23 @@ export function skoda24trSpec(p?: ParamValues): WorldBusSpec {
 }
 
 /**
+ * The Skoda 25Tr (assets/skoda-25tr/): Skoda Electric's articulated trolleybus on the Irisbus Citelis
+ * 18M's body (citelisSpec), as Brno, Plzen and Zlin had it. Its roof, marks and liveries are skoda25tr.ts.
+ */
+export const SKODA25TR_PARAMS = liveryParam(...SKODA25_LIVERIES);
+
+export function skoda25trSpec(p?: ParamValues): WorldBusSpec {
+  const v = resolveParams(SKODA25TR_PARAMS, p);
+  const bus = citelisSpec({ length: "18", fuel: "diesel" });
+  const length = SKODA25_LENGTH;
+  return {
+    ...bus, length, axles: SKODA25_AXLES.map((at, i) => ({ at, ...(i === 2 ? { drive: true } : {}) })),
+    bodies: [citelis.CITELIS_BODIES[0]!, [citelis.CITELIS_BODIES[1]![0], length]], paint: citelis.CITELIS_PAINT(length),
+    ...skoda25trShape(v.livery as string),
+  };
+}
+
+/**
  * The TEDOM Kronos 123 (assets/tedom-kronos-123/): TEDOM's first city bus, 17 built in Trebic in
  * 2004-2006, the C 12's forerunner: low floor the whole length, three double doors, the engine in the
  * left rear corner. The 123 G (default) carries its CNG bottles under a hood over the front half, the
@@ -733,6 +751,8 @@ export function tedomC12(p?: ParamValues): MeshBuilder { return worldBus(c12Spec
 export function tedomC12Lod(p?: ParamValues): MeshBuilder { return worldBusLod(c12Spec(p)); }
 export function skoda24tr(p?: ParamValues): MeshBuilder { return worldBus(skoda24trSpec(p)); }
 export function skoda24trLod(p?: ParamValues): MeshBuilder { return worldBusLod(skoda24trSpec(p)); }
+export function skoda25tr(p?: ParamValues): MeshBuilder { return worldBus(skoda25trSpec(p)); }
+export function skoda25trLod(p?: ParamValues): MeshBuilder { return worldBusLod(skoda25trSpec(p)); }
 export function tedomKronos(p?: ParamValues): MeshBuilder { return worldBus(kronosSpec(p)); }
 export function tedomKronosLod(p?: ParamValues): MeshBuilder { return worldBusLod(kronosSpec(p)); }
 export function sorNb12(p?: ParamValues): MeshBuilder { return worldBus(nb12Spec(p)); }
@@ -783,6 +803,7 @@ export const WORLD_BUS_SPECS_2: readonly WorldBus[] = [
   { id: "veh-karosa-sm11", title: "Karosa SM 11", spec: sm11Spec, build: karosaSm11, buildLod: karosaSm11Lod, params: SM11_PARAMS, finishParams: ["livery"], game: g(9.0, 154, 70), references: "karosa-sm11" },
   { id: "veh-tedom-c12", title: "TEDOM C 12", spec: c12Spec, build: tedomC12, buildLod: tedomC12Lod, params: C12_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.6, 210, 80, [{ params: { fuel: "diesel" }, weight: 10.9 }]), references: "tedom-c12" },
   { id: "veh-skoda-24tr", title: "Skoda 24Tr", spec: skoda24trSpec, build: skoda24tr, buildLod: skoda24trLod, params: SKODA24TR_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.5, 210, 65), references: "skoda-24tr" },
+  { id: "veh-skoda-25tr", title: "Skoda 25Tr", spec: skoda25trSpec, build: skoda25tr, buildLod: skoda25trLod, params: SKODA25TR_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(17.7, 240, 65), references: "skoda-25tr" },
   { id: "veh-tedom-kronos-123", title: "TEDOM Kronos 123", spec: kronosSpec, build: tedomKronos, buildLod: tedomKronosLod, params: KRONOS_PARAMS, lodTriangles: 200, game: g(11.3, 210, 80, [{ params: { fuel: "diesel" }, weight: 10.7 }]), references: "tedom-kronos-123" },
   { id: "veh-sor-nb12", title: "SOR NB 12", spec: nb12Spec, build: sorNb12, buildLod: sorNb12Lod, params: NB12_PARAMS, finishParams: ["livery"], game: g(11.0, 213, 80), references: "sor-nb12" },
   { id: "veh-sor-cn12", title: "SOR CN 12", spec: cn12Spec, build: sorCn12, buildLod: sorCn12Lod, params: CN12_PARAMS, finishParams: ["livery"], game: g(9.7, 194, 90, [{ params: { fuel: "cng" }, weight: 10.5, power: 213 }, { params: { version: "bn" }, weight: 8.8 }, { params: { version: "bn", fuel: "cng" }, weight: 9.6, power: 213 }]), references: "sor-cn12" },

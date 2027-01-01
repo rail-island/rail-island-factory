@@ -57,13 +57,13 @@ export const SKODA24_LIVERIES: ReadonlyArray<[string, string]> = [["zlin", "DSZO
 
 /** The Zlin operator's mark, 0.36 m wide: two hooked arrows turning round a ring; as lines, one upper half and its half turn. */
 const ZLIN_HALF: readonly Pt[] = [[-0.105, 0.052], [-0.18, 0.052], [-0.135, 0.115], [0.01, 0.115], [0.075, 0.09], [0.11, 0.03], [0.11, -0.052]];
-const ZLIN_MARK: ReadonlyArray<readonly Pt[]> = [
+export const ZLIN_MARK: ReadonlyArray<readonly Pt[]> = [
   ZLIN_HALF, ZLIN_HALF.map(([a, y]): Pt => [-a, -y]),
   [...disc(0.05, 10), disc(0.05, 10)[0]!],
 ];
 
 /** The bars of `lines`, each a convex quad [a, y] about the origin, `w` wide, meeting at their joints without overlap in depth. */
-function bars(lines: ReadonlyArray<readonly Pt[]>, w: number, k = 1): Pt[][] {
+export function bars(lines: ReadonlyArray<readonly Pt[]>, w: number, k = 1): Pt[][] {
   return lines.flatMap((line) => line.slice(1).map((q, i): Pt[] => {
     const p = line[i]!;
     const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
@@ -73,7 +73,7 @@ function bars(lines: ReadonlyArray<readonly Pt[]>, w: number, k = 1): Pt[][] {
   }));
 }
 
-const fan = (ring: readonly Pt[]): Pt[] => ring.slice(1, -1).flatMap((p, i) => [ring[0]!, p, ring[i + 2]!]);
+export const fan = (ring: readonly Pt[]): Pt[] => ring.slice(1, -1).flatMap((p, i) => [ring[0]!, p, ring[i + 2]!]);
 
 /** The winged arrow of the Skoda badge in a disc of radius 1: the arrow's shaft and head, three feathers. */
 const ARROW: ReadonlyArray<Pt[]> = [
@@ -83,10 +83,10 @@ const ARROW: ReadonlyArray<Pt[]> = [
   [[0.1, -0.28], [0.34, -0.28], [0.42, 0.34], [0.16, 0.16]],
 ];
 
-function badge(n: CabNose, r: number): void {
-  n.plate("chrome", 0, 0.735, disc(r, 12), 0.032, 0.03);
-  n.plate("frame", 0, 0.735, disc(r * 0.8, 10), 0.036, 0.02);
-  for (const p of ARROW) n.plate("chrome", 0, 0.735, p.map(([a, y]): Pt => [a * r * 0.78, y * r * 0.78]), 0.04, 0.02);
+export function badge(n: CabNose, r: number, y = 0.735, proud = 0): void {
+  n.plate("chrome", 0, y, disc(r, 12), 0.032 + proud, 0.03);
+  n.plate("frame", 0, y, disc(r * 0.8, 10), 0.036 + proud, 0.02);
+  for (const p of ARROW) n.plate("chrome", 0, y, p.map(([a, y]): Pt => [a * r * 0.78, y * r * 0.78]), 0.04 + proud, 0.02);
 }
 
 // --- the ends --------------------------------------------------------------------------
@@ -114,7 +114,7 @@ function rearMarks(m: MeshBuilder, n: CabNose, l: Livery): void {
 }
 
 /** Convex outlines [u, y] painted on side `sd`, `proud` off it, each within one straight piece of the section. */
-function paintSide(c: CityCtx, sd: number, mat: string, shapes: ReadonlyArray<readonly Pt[]>, proud: number): void {
+export function paintSide(c: CityCtx, sd: number, mat: string, shapes: ReadonlyArray<readonly Pt[]>, proud: number): void {
   c.m().facets(mat, shapes.flatMap((p) => fan(p)).map(([u, y]): Vec3 => [c.x(u), y, sd * (halfWidth(c.frame.section, y) + proud)]), [0, 0, sd]);
 }
 

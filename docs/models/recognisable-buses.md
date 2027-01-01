@@ -370,6 +370,22 @@ layout by a projective fit over the axles of Marianske Lazne No. 52.
 - **Differs**: no free photograph of the tail was found, so it is the Citybus's, and No. 52's white is carried across it;
   the advertisements on the side boards and the small lettering are left out.
 
+## skoda-25tr
+
+`generator/skoda25tr.ts` on the Citelis 18M's body (`irisbusCitelis.ts`, through its `CitelisDress`): the version of 2007 on
+as Brno No. 3615, Plzen No. 523 and Zlin No. 400. 17.9 m, axles at 2.71, 8.065 and 14.74 m (published).
+
+- **Front**: the Citelis's, with the Skoda badge on a bumper without a registration plate (its bare recess stays); the city's
+  name or mark and the number under the windscreen, Plzen's on a yellow plate; green route display.
+- **Roof**: a hood over the whole front section, its dome rising from over the windscreen to 3.47 m in 1.8 m, rounded along
+  both sides, with seams across; the poles in a well between its side boards just ahead of the joint; a second hood over the rear
+  section, sloping down to the tail, the brake resistor sunk in it.
+- **Side and tail**: Plzen's green rail under the hood; on the door side nine louvres in the corner under the roof over a
+  rising crease, two grilles in the flap; the Citelis's slanted louvres on the driver's side.
+- **Differs**: no free photograph of this version's tail was found, so it is the older one's (Usti); the operator's lettering
+  on the skirt and the advertisements are left out. The prototype on the Citybus body and the 2005-2007 version with a flat
+  container (Zlin 401-406) are not modelled.
+
 ## solaris-urbino-15
 
 `generator/solarisUrbino15.ts`; the third generation (2005 on) as PMDP Plzen No. 501. Front fitted at about
