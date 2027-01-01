@@ -1,6 +1,6 @@
-# Metrans Sggmrss 90'
+# CD Cargo Sggmrss 90'
 
-**Covers** - the Metrans Sggmrss 90' articulated container wagon (`proc-vehicle-metrans-sggmrss`): what it is built on, its two sections and three bogies, the frame, spigots, brake gear and markings, the container loads, the published figures and the photo measurements, the distant model, the tests and what still differs.
+**Covers** - the CD Cargo Sggmrss 90' articulated container wagon (`proc-vehicle-metrans-sggmrss`): what it is built on, its two sections and three bogies, the frame, spigots, brake gear and markings, the container loads, the published figures and the photo measurements, the distant model, the tests and what still differs.
 **Code** - `generator/metransSggmrss.ts`, `generator/metransSggmrssBogie.ts` (`METRANS_SGGMRSS`, `metransSggmrss`, `metransSggmrssLod`, `SGGMRSS`, `SGGMRSS_NUMBER`, `uicCheckDigit`), `generator/czModern.ts`, `test/metransSggmrss.test.ts`, `assets/metrans-sggmrss/`
 **See also** - [freight-wagons.md](freight-wagons.md) (the Sqns, the other container wagon), [loads.md](loads.md), [vehicle-rig.md](vehicle-rig.md), [us-freight.md](us-freight.md) (the well car)
 
@@ -8,8 +8,9 @@
 
 The Sggmrss 90' is Tatravagonka Poprad's articulated twin container flat wagon: two units
 of 45 ft loading length on three Y25 bogies, the middle one a Jacobs bogie under the
-articulation. Metrans, the Czech-based HHLA intermodal operator, runs large numbers of
-them between the North Sea ports and its inland terminals. The model is a wagon
+articulation. The one drawn is CD Cargo's, the
+only Sggmrss photographed with a legible number. It was titled Metrans until 1 January 2027; the id and
+the file names keep that name, because saved maps store the id. The model is a wagon
 (`WAGON_CATALOG`) in the Czech registry `CZ_MODERN`, with no parameters.
 
 | figure | value | used as |

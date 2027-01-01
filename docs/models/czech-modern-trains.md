@@ -30,7 +30,7 @@ from the registry module (test/designSourceExports.test.ts).
 | `proc-vehicle-regiojet-astra-coach` RegioJet Astra coach | `regiojetAstraCoach.ts` | [regiojet-astra-coach.md](regiojet-astra-coach.md) |
 | `proc-vehicle-prague-metro-m1` Prague Metro M1 | `pragueMetroM1.ts` | [prague-metro-m1.md](prague-metro-m1.md) |
 | `proc-vehicle-prague-metro-81-71m` Prague Metro 81-71M | `pragueMetro8171m.ts` | [prague-metro-81-71m.md](prague-metro-81-71m.md) |
-| `proc-vehicle-metrans-sggmrss` Metrans Sggmrss 90' | `metransSggmrss.ts` | [metrans-sggmrss.md](metrans-sggmrss.md) |
+| `proc-vehicle-metrans-sggmrss` CD Cargo Sggmrss 90' | `metransSggmrss.ts` | [metrans-sggmrss.md](metrans-sggmrss.md) |
 | `proc-vehicle-cd-cargo-habbillns` CD Cargo Habbillns | `cdCargoHabbillns.ts` | [cd-cargo-habbillns.md](cd-cargo-habbillns.md) |
 
 The Vectron (`proc-vehicle-vectron`, not in this registry) gained the liveries `cdCargo383` and

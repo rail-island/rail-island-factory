@@ -845,6 +845,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-metrans-sggmrss": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with curved sills, sprung bogies, a real middle joint, crash buffers and a 45 ft container." },
+    { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "Retitle the wagon from Metrans to CD Cargo, whose photographed wagon and number it carries." },
   ],
   "proc-vehicle-ns-3700": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild 3737 with the flared copper-capped chimney, swept smokebox sides, pumps and reversing rod, fluted rods and its own tender." },
