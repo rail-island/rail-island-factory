@@ -17,7 +17,7 @@ Every design is filed under the Netherlands (`generator/factTable.ts`).
 | `proc-vehicle-ns-icm` | NS ICM Koploper | series, own head and sides (`nlIcm.ts`, `nlIcmFace.ts`, `nlIcmCar.ts`) | `unit`, `cars` 2 - 4, `livery` (`yellowBlue`, `yellowGrey`) | 27.05 / 26.5 m (80.6 / 107.1 m); 160 km/h |
 | `proc-vehicle-ns-virm` | NS VIRM | series, own front, sides, doors and bogies, roof wells (`nlVirm.ts`) | `unit`, `cars` 2 - 6, `livery` (`yellowBlue`, `yellowGrey`) | 27.28 / 27.0 m, 4.67 m high; 1,608 / 2,412 kW, 160 km/h |
 | `proc-vehicle-ns-ddz` | NS DDZ | series, double-deck well, cab face, own lead car (`nlDdz.ts`) | `unit`, `cars` 3 - 6, `livery` (`yellowBlue`, `yellowGrey`) | mBk 21.39 m Bo'Bo'Bo', coaches 26.4 m, ABvk 26.9 m; 140 km/h |
-| `proc-vehicle-ns-sgm` | NS SGM Sprinter | series, cab face, centre coupler (`nlSgm.ts`) | `unit`, `cars` 2 - 3, `livery` (`yellowGrey`, `sprinter`) | 26.1 / 26.5 m cars; 1,280 kW a unit; 125 km/h |
+| `proc-vehicle-ns-sgm` | NS SGM Sprinter | series, cab face (`nlSgm.ts`, `nlSgmFace.ts`, `nlSgmCar.ts`) | `unit`, `cars` 2 - 3, `livery` (`yellowGrey`, `sprinter`) | 26.1 / 26.5 m cars; 1,280 kW a unit; 125 km/h |
 | `proc-vehicle-ns-slt` | NS SLT | series, cab face, Jacobs (`nlSlt.ts`) | `unit`, `cars` 2 - 6 | end car 19.09 m, intermediate 15.59 m (69.36 / 100.54 m); 160 km/h |
 | `proc-vehicle-ns-sng` | NS SNG | series, cab face, Jacobs (`nlSng.ts`) | `unit`, `cars` 2 - 4 | end 21.68 m, middle 16.2 m (59.56 / 75.76 m); 160 km/h |
 | `proc-vehicle-ns-icng` | NS ICNG | series, cab face, Jacobs (`nlIcng.ts`) | `unit`, `cars` 2 - 8 | end 24.45 m, intermediate 19.85 m, 4.05 m high; 200 km/h |
@@ -102,12 +102,13 @@ other design byte-identical (hash-checked): the series kit's `windowCornerR`,
   in a well between the bogies (`lowWell`). The cab face measured head-on on 7618. The blue
   bands follow the decks (`lodSides` in the distant model). `yellowGrey` is the DD-AR scheme.
   The game's power is per car (400 kW); the real set's 2,340 kW is all in the mBk.
-- **SGM** (`nlSgm.ts`). Eight photographs (2873, 2133, 2983, 2140, an aerial view, a bare cab)
-  and nl.wikipedia: 26.1 / 26.5 m, 2.80 m wide. The upright front bowed 8 cm, three
-  windscreen panes in black frames, the crease over the lamp band, two lamp housings and the
-  grille, no gangway door. Three 1.3 m swing-plug doors a side on an end car, two on the
-  middle car (three on the SGMm). `sprinter` is the modernised SGMm, drawn as its own series
-  (air conditioning, windows in blue bands). The middle car is unpowered (1,280 kW a unit).
+- **SGM** (`nlSgm.ts`, `nlSgmFace.ts`, `nlSgmCar.ts`; `test/face-ns-sgm.test.ts`). Measured with cameras
+  fitted jointly to seven photographs (2133, 2140, 2873, 2976, 2983, two yellow units): the crease at
+  1.75 m over the lamp band, the panes at 2.69 - 3.42 m, the outer ones round the corners to the cab door, the skirt
+  curving under to 0.53 m round the open coupler bay with its red cover. `yellowGrey` is 2873 as built;
+  `sprinter` the SGMm 2133, a series of its own (the blue front's one curve from nose to roof edge, windows in
+  blue bands, air conditioning, mirrors, the middle car's third door). One pantograph a unit, over the leading
+  car's inner end (2140, the aerial view). The middle car is unpowered (1,280 kW a unit). Guessed: the middle car's roof.
 - **SLT** (`nlSlt.ts`, `nlSltFace.ts`, `nlSltCar.ts`). Cameras fitted jointly to 2463, 2401, 2632 and two
   more units. End car 19.09 m, intermediate 15.59 m on Jacobs bogies. The dark bumper is one bowl round the
   open coupler bay (`lowerHalf` carries the cab face below the body), a louvred grille on each corner; the
