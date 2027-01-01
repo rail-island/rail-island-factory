@@ -1,7 +1,7 @@
 # India's trains
 
 **Covers** - the twenty Indian designs of the eight-country plan: the Vande Bharat, the Namo Bharat (RRTS), the Mumbai suburban EMU and the MEMU, the Delhi Metro RS1; the WDM-2, WDP-4D and WDG-4G diesels; the WAM-4, WAP-4, WAP-7 / WAG-9, WAP-5 and WAG-12B electrics; the WP, WG, Fairy Queen and Darjeeling B class steam engines; the LHB and ICF coaches; the BOXN / BCNA wagons. Their kits, figures, deviations and tests.
-**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMumbaiEmuFace`, `inMumbaiEmuCar`, `inMemu`, `inDelhiMetro`, `inWdm2`, `inWdm2Text`, `inWdp4d`, `inWdg4g`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWpParts`, `inWpNose`, `inWpBody`, `inWpMotion`, `inWpTender`, `inWpLod`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-ir-icf-coach.test.ts`, `test/face-ir-mumbai-emu.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `test/face-ir-wdm2.test.ts`, `test/face-ir-wp.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
+**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMumbaiEmuFace`, `inMumbaiEmuCar`, `inMemu`, `inDelhiMetro`, `inWdm2`, `inWdm2Text`, `inWdp4d`, `inWdg4g`, `inWdg4gText`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWpParts`, `inWpNose`, `inWpBody`, `inWpMotion`, `inWpTender`, `inWpLod`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-ir-icf-coach.test.ts`, `test/face-ir-mumbai-emu.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `test/face-ir-wdg4g.test.ts`, `test/face-ir-wdm2.test.ts`, `test/face-ir-wp.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
 **See also** - [us-diesels.md](us-diesels.md) (the hood kit whose parts the diesels borrow), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md), [loading-gauge.md](loading-gauge.md)
 
 The catalog had no Indian train before. Every design is filed under India.
@@ -103,15 +103,13 @@ The catalog had no Indian train before. Every design is filed under India.
   photographs are green and yellow and no brown WAG-9 was found).
   `blue` keeps the earlier scheme on the WAP-7's fittings: no photograph of a blue one was found. The sides are drawn
   point-symmetric. Tests: `test/face-ir-wap7.test.ts`.
-- **WDG-4G.** Drawn by its own module (`generator/inWdg4g.ts`) from photographs (`assets/ir-wdg4g/`):
-  two full-width box cabs (2.45 m) with raked, mesh-guarded windscreens and a horn box, the
-  narrow hood between them (louvres behind cab 2, the raised engine room and dynamic brake,
-  three radiator intakes ahead of cab 1), side buffers and a centre buffer coupler, the red and
-  orange diagonal stripes (mirror-symmetric) and the faces' orange lower corners. The livery key
-  `redGrey` is the earlier drawing's (saved maps store it); its title is now "Red, orange". The trucks
-  have their own deep side frames with journal boxes and coil springs; the cab roofs stand 0.2 m over the hood.
-  Bogie centres 13.8 m (13.4 m on the side photograph, 14.48 m published); the Devanagari
-  lettering of the right side is not drawn, the left side's "Indian Railways" is in capitals.
+- **WDG-4G.** Drawn by its own module (`generator/inWdg4g.ts`, lettering in `inWdg4gText.ts`) as 49095 of the Roza
+  shed, from two photographs with solved cameras (`assets/ir-wdg4g/`): two cabs 2.26 and 1.92 m long and 2.78 m wide,
+  the faces a shallow vee with two wide screens behind bar grilles and the horns over the roof lamp, a sanding recess in
+  each lower corner; a 1.64 m wide hood between walkways with the radiator openings up to the roof edge behind cab 1 and,
+  toward cab 2, leaning filter walls under the dynamic brake's wings. Bogie centres 13.46 m (14.48 m published). The
+  smoke leaves the raised housing ahead of the radiator (its use as the stack is inferred). The livery key `redGrey` is
+  the earlier drawing's (saved maps store it); its title is "Red, orange".
 - **WDP-4D.** Drawn on its own (`generator/inWdp4d.ts`, borrowing the hood kit's sweeps and decals) from
   five photographs (`assets/ir-wdp4d/`): a full-width cab at each end (cab 1 2.19 m, cab 2 1.95 m), the
   face upright to 2.9 m and raked 0.22 m over the barred screens, the roof arched from the 3.86 m eaves to the
