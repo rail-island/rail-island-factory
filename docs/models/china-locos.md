@@ -1,40 +1,19 @@
 # China's locomotives, coach and wagons: bodies
 
 **Covers** - how each of China's locomotives, its coach and its wagons is drawn, measured from photographs and drawings: the HXN5, HXD1, HXD2, HXD3D, HXD3C, SS1, SS8, SS4, DF4, DF11, DF8B and DF12, the QJ, SY and JS steam engines, the 25-series coach and the C70 / P70 wagons.
-**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3dGear.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b*.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs*.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/cnCoach25Body.ts`, `generator/worldCoaches.ts`, `generator/cnC70*.ts`, `generator/cnP70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-25t-coach.test.ts`, `test/face-cr-c70-wagon.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-df8b.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-hxd3d.test.ts`, `test/face-cr-js.test.ts`, `test/face-cr-qj.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnHxn5.ts`, `generator/cnHxn5Gear.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3dGear.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b*.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs*.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/cnCoach25Body.ts`, `generator/worldCoaches.ts`, `generator/cnC70*.ts`, `generator/cnP70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-25t-coach.test.ts`, `test/face-cr-c70-wagon.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-df8b.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-hxd3d.test.ts`, `test/face-cr-hxn5.test.ts`, `test/face-cr-js.test.ts`, `test/face-cr-qj.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md), [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md) (the multiple units), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md)
 
 ## The CR HXN5's body
 
-`generator/cnHxn5.ts`, measured from the photographs in `assets/cr-hxn5/` (SOURCES.md; the number is
-HXN5 0433's) and the published figures: 22.295 m over the couplers, 3.119 m wide, 4.775 m high over the
-roof lamps, Co-Co on the GE Evolution's 50 ft 4 in truck centres. It is no longer the ES44AC's body: the
-HXN5 (GE ES59ACi) has the Evolution's frame, hood and radiator but **one full-width Chinese cab** and no
-short hood. The kit's helpers (`usHoodKit.ts`) draw it; no kit or other design changed.
-
-- **Cab.** 2.7 m long (7.9 - 10.62 m), full width: a flat face upright to the waist at 3.35 m, the
-  windscreens' plane raked 0.2 m back to 4.38 m while the sides lean in to 1.36 m, a deep chamfer to the
-  flat roof at 4.62 m; the face's vertical corners cut 0.1 m. Two rounded windscreens (3.40 - 4.35 m) with
-  a broad post and light frames, the four-lamp box on the roof's front edge, a headlight and an amber
-  marker in a dark housing each side at 3.0 m, the CR emblem between. The sliding side window high on
-  the leaning side (8.7 - 10.4 m), a small low window at 9.0 - 9.3 m, doors in the rear wall onto the
-  walkways, the horn on the roof behind.
-- **Front end.** No walkway in front: a ribbed anticlimber under the face (1.18 - 1.65 m) and the deep
-  pilot plate below it with the coupler (an AAR knuckle, as China's type 13 automatic coupler, at
-  0.88 m), hoses, a red marker and yellow grabs.
-- **Hood.** An equipment box (1.6 - 7.9 m, 4.6 m high) with three screened grilles high on each side and a
-  small window ahead of them; the engine hood (to -5.2 m) with its exhaust and door seams; the radiator
-  with its wings flaring to the full width over the rear face, the rear face's four lamps under them,
-  the radiator compartment's louvred doors. Walkways with handrails from the cab's rear wall to the rear
-  platform, side ladders at 5.4 - 5.9 m, corner steps at the rear.
-- **Running gear.** Coil-sprung three-axle trucks, a fuel tank with a louvred cabinet of four doors on
-  its side, two pairs of air reservoirs ahead of the rear truck.
-- **Livery** (`orange` key kept for saved maps, titled "CR green"; one value, not a parameter). CR dark
-  green (sampled `#235843`); a light grey band at 2.10 - 2.65 m across the face, wrapping 0.4 - 0.55 m
-  round the cab's corners with a leaning end, carrying the red "Hexie" characters (simplified strokes)
-  and the number on a white plate; the hood's lower sides (to 4.08 m, from 5.3 m back to the radiator)
-  silver-grey with the characters 0.7 m high and the number in red; the rear face lettered the same,
-  the emblem below. Dark olive-grey frame and pilots, handrails dark with yellow end posts.
+`generator/cnHxn5.ts` (body) and `cnHxn5Gear.ts` (ends, bogies, underframe): HXN5 0433, through four cameras fitted together to
+`assets/cr-hxn5/`. Published and kept: 22.295 m, 3.119 m, 4.775 m, 1,050 mm wheels. **Not followed**: the ES44AC's 50 ft 4 in truck
+centres (the cameras give 13.12 m, axles 1.8 m; with 15.34 m the same photographs make the body 24 m long).
+- **Front**: a raked face over a waist at 3.19 m, two lamp pairs set into the brow, lamp niches open at the corners, a ribbed anticlimber.
+- **Sides**: the cab's rear edge leans back over the door and steps; three slatted openings, a panel with two leaning edges; screened
+  radiator room in three rows. Left: a cabinet of four doors; right: two bright air tanks.
+- **Rear**: a gable 2.73 m wide, eaves at 3.68 - 4.04 m, ridge 0.42 m wide at 4.775 m, half a metre out over the platform.
+- **Guessed**: the roof between cab and radiator (seen only from below its edge), the exhaust's slot in its box, the number on 0433's hood.
 
 ## The HXD1's body
 
