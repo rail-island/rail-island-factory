@@ -40,12 +40,18 @@ const COVERED = new Set([
   "proc-vehicle-obb-1099",
   // the walkway's ladder hangs from the side sill over the front bogie, between its second and third axle (photographs of 0096, 0433 and 0408)
   "proc-vehicle-cr-hxn5",
+  // the step under its cab door and the open step box on the frame beside the leading axle (photo-cdt-cc-7107, photo-cc-7121-miramas)
+  "proc-vehicle-sncf-cc7100",
   // the footstep under its cab door and the step boxes under its inner doors hang over the bogies (HUA-151721, HUA-151723)
   "proc-vehicle-ns-mat54",
+  // its apron runs down to a slope over each outer wheel, the door's steps beside it (photo-a3rtu-cite-du-train, photo-gc-a8tu)
+  "proc-vehicle-sncf-grand-confort",
   // the steps under the door behind its cab hang over the leading bogie (photographs of 2140 and 2976)
   "proc-vehicle-ns-sgm",
   // the treads under its cab doors and the boards under its wide doors hang over the bogies (photographs of 7526, 7515 and 7632)
   "proc-vehicle-ns-ddz",
+  // the step well, its box and the folding step under each door hang over the bogies' outer wheels (photo-cite-du-train-bogie-de-voiture-corail-2)
+  "proc-vehicle-sncf-corail-coach",
   // the white brackets of its yaw dampers hang over each bogie's inner half (InnoTrans 2024, Decin)
   "proc-vehicle-cd-comfortjet",
   // the A4's valance hangs over its coupled wheels as far as the cab, whose steps stand over the trailing truck

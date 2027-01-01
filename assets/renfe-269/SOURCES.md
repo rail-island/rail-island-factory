@@ -17,6 +17,7 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-269comsaalquiler.jpg` | 269ComsaAlquiler.jpg | https://commons.wikimedia.org/wiki/File:269ComsaAlquiler.jpg | Pablillo96 | CC BY-SA 4.0 | 269-045 from above (COMSA livery, not modelled): the roof - long hatch between the pantographs, breaker box, folded single-arm pantographs, the brow with the top headlight |
 | `photo-269-418-en-vitoria-1.jpg` | 269-418 en Vitoria 1.JPG | https://commons.wikimedia.org/wiki/File:269-418_en_Vitoria_1.JPG | No machine-readable author provided. Yrithinnd assumed (based on copyright claims). | CC BY-SA 3.0 | 269-418 (Grandes Lineas, not modelled): the side layout, cab window, door and grille pattern, confirming both halves alike |
 | `photo-bf-madrid-atocha-269-263.jpg` | Bf Madrid Atocha, 269 263.jpg | https://commons.wikimedia.org/wiki/File:Bf_Madrid_Atocha,_269_263.jpg | Falk2 | CC BY 3.0 | 269-263 three-quarter (blue and yellow, not modelled): the windscreens wrapping round the face corners, the rounded brow, the cab side window behind the corner, the twin top headlight |
+| `photo-renfe-clase-269.jpg` | Renfe clase 269.jpg | https://commons.wikimedia.org/wiki/File:Renfe_clase_269.jpg | Jorge González | CC BY-SA 3.0 | 269-601 (Grandes Lineas, not modelled), close three-quarter: the fittings of the face (jumper cable, its box and sockets, rails, lamps), the bogie with its paired tall coil springs on the low cradle, axle boxes, dampers and sandboxes, the apron and the wide plough |
 
 Running numbers modelled: 269-038-6 (Renfe Taxi, photographed) and 269-307-5 (Estrella, photographed).
 
@@ -24,4 +25,5 @@ Running numbers modelled: 269-038-6 (Renfe Taxi, photographed) and 269-307-5 (Es
 
 Serie 269 de Renfe (es.wikipedia.org): 17.27 m over the buffers, 3.126 m wide, 3.68 m high, 88 t,
 1,250 mm wheels, B'B', 3,100 kW, 140 km/h (subseries 000 passenger; 160 km/h subseries 200).
-The bogie centres (+-5.65 m) and wheelbase (2.3 m) are measured on the side photographs.
+The lengths and heights drawn come from cameras solved together for 269-307, 269-038, 269-805, 269-352 and 269-263
+(0.6 - 2.6 px), then 269-601 (2.1 px): bogie centres +-5.28 m, wheelbase 2.34 m, face at 8.09 m.

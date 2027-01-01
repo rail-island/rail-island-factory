@@ -1,7 +1,7 @@
 # Switzerland's trains
 
 **Covers** - the twenty Swiss designs of the eight-country plan: the RAe TEE II, the Roter Pfeil, the ICN, the Giruno, the FV-Dosto, SBB's FLIRT and KISS and the Rhaetian Railway's Allegra; the Re 460, Re 4/4 II, Re 6/6, Ae 6/6, Ce 6/8 II Krokodil and Ae 8/14 Landi; on the metre gauge the RhB Ge 4/4 III and Ge 6/6 I Krokodil and the MGB HGe 4/4 II; the EW IV, IC 2000 and Glacier Express coaches. Their kits, figures, deviations and tests.
-**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/sbbRaeTee.ts`, `generator/sbbRaeTeeNose.ts`, `generator/sbbRaeTeeCar.ts`, `generator/roterPfeil.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/sbbKiss.ts`, `generator/sbbKissNose.ts`, `generator/sbbKissCar.ts`, `generator/sbbFvDosto.ts`, `generator/sbbFvDostoNose.ts`, `generator/sbbFvDostoCar.ts`, `generator/sbbIcn.ts`, `generator/sbbIcnNose.ts`, `generator/sbbIcnCar.ts`, `generator/sbbGiruno.ts`, `generator/sbbGirunoNose.ts`, `generator/sbbGirunoSkin.ts`, `generator/sbbGirunoCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `generator/glacierCoach.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/glacierExpress.test.ts`, `test/face-glacier-express.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
+**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/sbbRaeTee.ts`, `generator/sbbRaeTeeNose.ts`, `generator/sbbRaeTeeCar.ts`, `generator/roterPfeil.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/sbbKiss.ts`, `generator/sbbKissNose.ts`, `generator/sbbKissCar.ts`, `generator/sbbFvDosto.ts`, `generator/sbbFvDostoNose.ts`, `generator/sbbFvDostoCar.ts`, `generator/sbbIcn.ts`, `generator/sbbIcnNose.ts`, `generator/sbbIcnCar.ts`, `generator/sbbGiruno.ts`, `generator/sbbGirunoNose.ts`, `generator/sbbGirunoSkin.ts`, `generator/sbbGirunoCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `generator/sbbEw4Coach.ts`, `generator/sbbEw4CoachBody.ts`, `generator/glacierCoach.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/face-sbb-ew4-coach.test.ts`, `test/glacierExpress.test.ts`, `test/face-glacier-express.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
 **See also** - [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md) (the FLIRT's Dutch sister)
 
 The catalog had no Swiss train before. Every design is filed under Switzerland.
@@ -139,15 +139,13 @@ exact shapes, which end of the roof the drawing shows.
   skirts, bogies. Set 500 001 "Jean Piaget". `icnCarAt` orders the train as photographed: second class,
   a first-class car under the front pantograph, first class, the restaurant car under the rear one, second
   class. The roofs' covers and what lies under the cars are guessed from views from afar.
-- **EW IV.** Measured on photographs of the B 50 85 21-95 149-3 and the A 50 85 10-95 031-6 (2021) and orthographic
-  side views of models (assets/sbb-ew4-coach): 26.4 m over the buffers, the bogies 18.6 m apart (both painted on the
-  car); the swing-plug doors 1.4-2.35 m in from each end with an end window (a louvred vent at its foot) and the class
-  panel beside them; ten 1.36 m windows between the doors in first class, eleven 1.42 m in second; the window band
-  2.03-3.1 m, the ribbed roof with rounded end caps and an air intake on one cap a side, UIC rubber-roll gangways.
-  `redGrey` (titled "White and red") is the white-red-black livery of the 2000s (the window band red at the ends,
-  grey skirt and end walls), `sbb` the 2021 repaint (red doors, black ends and skirt, a red line under the roof),
-  `greenGrey` the 1981 fir green with stone-grey bands; first class adds its yellow strip. The windows' rounded
-  corners are drawn square; the SBB emblem is simplified to a cross with two arrowheads.
+- **EW IV** (`sbbEw4Coach.ts`, drawn by `sbbEw4CoachBody.ts`, which states the measurements). Each class and livery
+  is one photographed car (assets/sbb-ew4-coach/SOURCES.md): `redGrey` the 2000s livery, `sbb` the 2021 repaint,
+  `greenGrey` the A as delivered in 1981 (no yaw dampers) and the B of 2011. The two sides differ: an end window with
+  its louvre at both ends and the roof's air intake on the right one, the toilet's window and a blank panel on the
+  left one. Ten windows (A) or eleven (B); the foot is cut away before the doors, the skirt is deep between the bogies.
+  Guessed: what hangs under the floor, and the left side of the repainted cars (drawn without hoppers). The
+  pictograms are simplified. Tests: `test/face-sbb-ew4-coach.test.ts`.
 - **Giruno.** In `sbbGiruno.ts` (series, formation, `girunoCarAt`), `sbbGirunoNose.ts` (surface, paint outlines,
   lamps, cab door) over the paint cutter `sbbGirunoSkin.ts`, and `sbbGirunoCar.ts` (openings, lettering, class strips,
   roof covers, bogies); measured with cameras fitted to seven photographs. The 11-car set A - L is shortened to

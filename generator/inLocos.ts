@@ -9,11 +9,10 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { DIESEL_LOCO_CATALOG, ELECTRIC_LOCO_CATALOG } from "./cd163.ts";
 import { enumParam } from "./emuParts.ts";
-import { paint } from "./dieselParts.ts";
 import type { UsHoodSpec, UsLivery } from "./usHoodKit.ts";
 import { WDM2_BODY, WDM2_LIVERIES, buildWdm2, wdm2Lod } from "./inWdm2.ts";
 import { buildWdg4g, buildWdg4gLod, type Wdg4gLivery } from "./inWdg4g.ts";
-import { buildWdp4d, buildWdp4dLod } from "./inWdp4d.ts";
+import { buildWdp4d, buildWdp4dLod, type Wdp4dLivery } from "./inWdp4d.ts";
 import { locoGame, paramsOf } from "./frLocos.ts";
 import { WAP5_PARAMS, irWap5, irWap5Lod } from "./inWap5.ts";
 import { WAP7_PARAMS, irWap7, irWap7Lod } from "./inWap7.ts";
@@ -26,32 +25,23 @@ import { WAM4_PARAMS, irWam4, irWam4Lod } from "./inWam4.ts";
 // ---------------------------------------------------------------------------
 // The road diesels
 
-/** IR's schemes on a hood unit: the body, a band, the roof, by height. */
-function irLivery(title: string, number: string, body: string, band: string, bandY: number): UsLivery {
-  return {
-    title, railroad: "", letterH: 0.3, letterY: 1.0, number,
-    palette: { irBody: paint(body), irBand: paint(band), irRoof: paint("#8f9396", 0.6) },
-    body: [[0, bandY, "irBody"], [bandY, bandY + 0.25, "irBand"], [bandY + 0.25, 9, "irBody"]], roof: "irRoof", frame: "irBody", sillStripe: [0.04, 0.12, "irBand"],
-    trucks: "underframe", pilot: "irBody", letter: "irBand", numberMat: "irBand", rails: "irBand",
-  };
-}
-
 /** The WDM-2 (ALCO DL560C): drawn on its own from photographs by inWdm2.ts. */
 export const WDM2_SPEC: UsHoodSpec = WDM2_BODY;
 
 type HoodLiveries = Record<string, UsLivery>;
 const WDM2: HoodLiveries = WDM2_LIVERIES;
-const WDP4D: HoodLiveries = { blueYellow: irLivery("Blue, yellow", "40002", "#1d3f80", "#f2c31a", 2.6) };
+// The WDP-4D is drawn by its own module from photographs (inWdp4d.ts); the key and title stay.
+const WDP4D: Record<string, Wdp4dLivery> = { blueYellow: { title: "Blue, yellow", number: "40555" } };
 // The WDG-4G is drawn by its own module from photographs (inWdg4g.ts); the key and title stay.
 const WDG4G: Record<string, Wdg4gLivery> = { redGrey: { title: "Red, orange", number: "49095", red: "#cf2a1e", orange: "#ee9c16" } };
 
 const hoodParams = (l: HoodLiveries): ParamSpec[] => [enumParam("livery", "Livery", Object.fromEntries(Object.entries(l).map(([k, v]) => [k, v.title])))];
-const H = { wdm2: hoodParams(WDM2), wdp4d: hoodParams(WDP4D), wdg4g: [enumParam("livery", "Livery", Object.fromEntries(Object.entries(WDG4G).map(([k, v]) => [k, v.title])))] };
+const H = { wdm2: hoodParams(WDM2), wdp4d: [enumParam("livery", "Livery", Object.fromEntries(Object.entries(WDP4D).map(([k, v]) => [k, v.title])))], wdg4g: [enumParam("livery", "Livery", Object.fromEntries(Object.entries(WDG4G).map(([k, v]) => [k, v.title])))] };
 const hood = <T>(l: Record<string, T>, p: ParamSpec[], v?: ParamValues): T => l[resolveParams(p, v).livery!]!;
 
 export function irWdm2(v?: ParamValues): MeshBuilder { return buildWdm2(WDM2_LIVERIES[resolveParams(H.wdm2, v).livery!]!); }
 export function irWdm2Lod(v?: ParamValues): MeshBuilder { return wdm2Lod(WDM2_LIVERIES[resolveParams(H.wdm2, v).livery!]!); }
-export function irWdp4d(v?: ParamValues): MeshBuilder { hood(WDP4D, H.wdp4d, v); return buildWdp4d(); }
+export function irWdp4d(v?: ParamValues): MeshBuilder { return buildWdp4d(hood(WDP4D, H.wdp4d, v)); }
 export function irWdp4dLod(v?: ParamValues): MeshBuilder { hood(WDP4D, H.wdp4d, v); return buildWdp4dLod(); }
 export function irWdg4g(v?: ParamValues): MeshBuilder { return buildWdg4g(hood(WDG4G, H.wdg4g, v)); }
 export function irWdg4gLod(v?: ParamValues): MeshBuilder { return buildWdg4gLod(hood(WDG4G, H.wdg4g, v)); }

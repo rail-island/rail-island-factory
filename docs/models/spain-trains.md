@@ -1,7 +1,7 @@
 # Spain's trains
 
 **Covers** - the twenty Spanish designs of the eight-country plan: the AVE S-100 and S-103, the Talgo S-102 "Pato", S-106 Avril and S-130 Alvia and the Talgo III coaches, the S-120, the Civia, the 446, 440 and 592, Iryo's Frecciarossa 1000; the 354 "Virgen", 252, 269, 277, 319 and 333 locomotives; the 141F and 242F steam engines. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts` (with `esS100Shape.ts`, `esS100Nose.ts`, `esS100Car.ts`), `esS103.ts` (with `esS103Nose.ts`, `esS103Car.ts`, `esS103Marks.ts`), `esS102.ts` (with `esS102Nose.ts`, `esS102Car.ts`), `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts` (with `esTalgoIiiShape.ts`, `esTalgoIiiTail.ts`, `esTalgoIiiCar.ts`), `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `esCiviaNose.ts`, `esCiviaCar.ts`, `es446.ts` (with `es446Nose.ts`, `es446Car.ts`), `es440.ts`, `es592.ts`, `es592Nose.ts`, `es592Car.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts` (with `es354Body.ts`, `es354Gear.ts`), `es252.ts`, `es252Nose.ts`, `es252Body.ts`, `es252Under.ts`, `es269.ts`, `es277.ts` (with `es277Body.ts`, `es277Under.ts`), `es319.ts`, `es333.ts` (with `es333Body.ts`, `es333Gear.ts`), `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/face-renfe-354.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-talgo-iii.test.ts`, `test/face-renfe-s120.test.ts`, `test/face-renfe-civia.test.ts`, `test/face-renfe-446.test.ts`, `test/face-renfe-592.test.ts`, `test/face-renfe-277.test.ts`, `test/face-renfe-252.test.ts`, `test/face-renfe-333.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
+**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts` (with `esS100Shape.ts`, `esS100Nose.ts`, `esS100Car.ts`), `esS103.ts` (with `esS103Nose.ts`, `esS103Car.ts`, `esS103Marks.ts`), `esS102.ts` (with `esS102Nose.ts`, `esS102Car.ts`), `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts` (with `esTalgoIiiShape.ts`, `esTalgoIiiTail.ts`, `esTalgoIiiCar.ts`), `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `esCiviaNose.ts`, `esCiviaCar.ts`, `es446.ts` (with `es446Nose.ts`, `es446Car.ts`), `es440.ts`, `es592.ts`, `es592Nose.ts`, `es592Car.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts` (with `es354Body.ts`, `es354Gear.ts`), `es252.ts`, `es252Nose.ts`, `es252Body.ts`, `es252Under.ts`, `es269.ts` (with `es269Body.ts`, `es269Gear.ts`), `es277.ts` (with `es277Body.ts`, `es277Under.ts`), `es319.ts`, `es333.ts` (with `es333Body.ts`, `es333Gear.ts`), `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/face-renfe-354.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-talgo-iii.test.ts`, `test/face-renfe-s120.test.ts`, `test/face-renfe-civia.test.ts`, `test/face-renfe-446.test.ts`, `test/face-renfe-592.test.ts`, `test/face-renfe-277.test.ts`, `test/face-renfe-252.test.ts`, `test/face-renfe-269.test.ts`, `test/face-renfe-333.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [france-trains.md](france-trains.md) (the same pass for France), [netherlands-trains.md](netherlands-trains.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [germany-trains.md](germany-trains.md) (the ICE 3, whose shell the S-103 shares)
 
 The catalog had no Spanish train before. Every design is filed under Spain.
@@ -26,7 +26,7 @@ The catalog had no Spanish train before. Every design is filed under Spain.
 | `proc-vehicle-renfe-252` | Renfe 252 | measured from photographs (`es252.ts`) | `livery` (`ave`, `mercancias`) | Bo'Bo', 20.38 m, 5,600 kW, 220 km/h |
 | `proc-vehicle-renfe-269` | Renfe 269 | box locomotive, own profile (`es269.ts`) | `livery` (`taxi`, `estrella`) | B'B', 17.27 m, 3,100 kW, 140 km/h |
 | `proc-vehicle-renfe-277` | Renfe 277 | own shell, double-ended (`es277.ts`) | `livery` (`green`, `blue`) | Co'Co', 20.567 m, 120 t, 2,208 kW, 110 km/h |
-| `proc-vehicle-renfe-319` | Renfe 319 | box locomotive, hood, diesel (`es319.ts`) | `livery` (`estrella`, `mercancias`) | Co'Co', 19.50 m, 116 t, 1,500 kW, 120 km/h |
+| `proc-vehicle-renfe-319` | Renfe 319 | measured from photographs, diesel (`es319.ts`) | `livery` (`estrella`, `mercancias`) | Co'Co', 19.50 m, 116 t, 1,500 kW, 120 km/h |
 | `proc-vehicle-renfe-333` | Renfe 333 | own shell, double-ended, diesel (`es333.ts`) | `livery` (`mercancias`, `talgo`, `operadora`) | Co'Co', 22.33 m, 120 t, 2,460 kW, 120 km/h (160 in `talgo`) |
 | `proc-vehicle-renfe-141f` | Renfe 141F Mikado | steam, own spec (`es141f.ts`) | `unit` | 1'D1', 1.56 m drivers, 19.57 m with tender; 103 + 63.5 t, 1,460 kW, 90 km/h |
 | `proc-vehicle-renfe-242f` | Renfe 242F | steam, own spec (`es242f.ts`) | `unit` | 2'D1', 1.9 m drivers; 142.5 + 70.2 t, 1,990 kW, 135 km/h |
@@ -161,12 +161,13 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   housings; the side window right ahead of the cab door; domes higher than the machine room's roof; coil springs outside
   the wheels. `ave` (252-003) and `mercancias` (252-024, lamps and number in one black band, a grey arch from cab to
   cab, green domes). The side turned half round is the other side; the mirrors are drawn folded.
-- **269** (`es269.ts`). The Mitsubishi and CAF B'B' on the box kit with its own profile: 17.27 m,
-  the face upright with 0.3 m corners, two windscreens wrapping round them under a brow rounding
-  back into the 3.80 m roof, the top headlight between two horn covers, four round lamps low. From
-  each end: cab window, cab door, narrow window, two louvre grilles, a window in the middle. `taxi`
-  (269-038: blue-grey, yellow cab ends and top strip) and `estrella` (269-307: orange, not the
-  draft's blue and white). Generic bogies; 160 km/h for the Estrella is not set per livery.
+- **269 "Japonesa"** (`es269.ts`, `es269Body.ts`, `es269Gear.ts`, `test/face-renfe-269.test.ts`). The Mitsubishi and CAF
+  B'B', redrawn through cameras solved together for six photographs: an upright face at 8.09 m with 0.3 m corners, the
+  jumper cable looping from its box to the inlet, a socket beside it, a wide low plough; bogies 5.28 m from the centre on
+  paired tall coil springs over a low cradle. Each livery is its own photographed unit: `taxi` 269-038 (first subseries: flat
+  windscreens beside a painted corner pillar, twin top lamp, two barrel-topped resistor housings), `estrella` 269-307
+  (windscreens that do wrap round the corners in a bright frame, one big top lamp, one tall louvred hood). The front pantograph
+  is raised, the rear one folded. 269-307's left roof side is not photographed; 160 km/h for the Estrella is not set.
 - **277 "Inglesa"** (`es277.ts`, `es277Body.ts`, `es277Under.ts`, `test/face-renfe-277.test.ts`). English Electric and
   Vulcan's 7700 of 1952, double-ended (one half the other turned round), redrawn from seven photographs solved together:
   the bonnet a half ellipse in plan with its face at 9.55 m, 3.47 m high at the screens; no door under the cab's window, one
@@ -174,14 +175,12 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   them; pivots 10.4 m, axles 2.4 m apart, wheels on the game's standard gauge (the prototype's is 1,668 mm), equalising arms and
   hanging leaf springs. `green` is 277-047-7 (old 7747) at
   Gijon; `blue` (the stored value, titled "Light green") is the museum engine 7702.
-- **319** (`es319.ts`). The GM-EMD Co'Co' as the rebuilt 319.2 / .3 carbody of 1984 - 92 (the draft
-  was a streamlined GM nose), measured on 319.254 side-on and 319.310 head-on: 19.50 m, 4.145 m
-  high, drawn 3.0 m wide (3.08 real). The flat face with chamfered corners, the brow sloping back
-  to the twin headlight box, two windscreens, 2.1 m yellow cabs with raked sliding windows; the
-  hood with the intake grille, two rows of louvres and the radiator housing with two fans; GM
-  three-axle bogies. `mercancias` is 319.254 (grey, yellow cabs, big number), `estrella` 319.310
-  that hauled the Estrella trains (dark hood, yellow "319.3"); no photograph of the brown and
-  cream Estrella 319.2 was found.
+- **319** (`es319.ts`, `es319Body.ts`, `es319Gear.ts`, `es319Marks.ts`, `test/face-renfe-319.test.ts`). The GM-EMD Co'Co' as
+  rebuilt into the two-windscreen 319.2 / .3, redrawn from six photographs solved together: a face upright to 2.96 m, then one
+  plane leaning back to the roof, and under its foot an apron raked in, so the yellow overhangs the beam plate by 0.28 m; a small
+  framed twin headlight; a hipped roof on each cab; intake grilles behind the -x cab, louvres before the +x cab; cast bogies, the
+  tank as wide as the body. The roof comes out at 4.34 m, not the published 4.145 m. `mercancias` is 319.254, `estrella` 319.310,
+  which hauled the Estrella trains (ribbed panel, yellow "319.3"); no photograph of the brown and cream 319.2 was found.
 - **333** (`es333.ts`, `es333Body.ts`, `es333Gear.ts`). The rebuilt 333.3 / .4 (new cabs, 2002 - 06), measured with
   cameras fitted together to eight photographs: a face with a crease at 2.42 m, broad corner facets from 3.5 m up to a
   1.72 m roof, one trapezoid windscreen; a cab window and a separate door; twelve ribs broken by a blank panel at the

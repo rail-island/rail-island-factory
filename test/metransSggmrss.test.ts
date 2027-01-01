@@ -1,4 +1,4 @@
-// The Metrans Sggmrss 90' (generator/metransSggmrss.ts, docs/models/metrans-sggmrss.md): its
+// The CD Cargo Sggmrss 90' (generator/metransSggmrss.ts, docs/models/metrans-sggmrss.md): its
 // published figures, the two sections on three bogies with the Jacobs bogie under the
 // articulation, the boxes on the spigots as stepped loads, the running number's check digit.
 
@@ -10,7 +10,7 @@ import { SGGMRSS, SGGMRSS_NUMBER, metransSggmrss, uicCheckDigit } from "../gener
 
 const ID = "proc-vehicle-metrans-sggmrss";
 
-describe("Metrans Sggmrss 90'", () => {
+describe("CD Cargo Sggmrss 90'", () => {
   const m = metransSggmrss();
   const glb = m.toGlb(ID);
 

@@ -1,7 +1,7 @@
 # Japanese conventional-line electric units
 
 **Covers** - the seven Japanese conventional-line units (`proc-vehicle-jr-e235`, `-jnr-103`, `-odakyu-gse`, `-kintetsu-hinotori`, `-jr-e259`, `-jnr-485`, `-hankyu-9000`): their series specs on the Shinkansen series kit, their cab faces measured from photographs, doors and windows, liveries, the gauge and tests.
-**Code** - `generator/jpEmus.ts` (`JP_EMUS`, `JP_EMU_SERIES`), `generator/jrE259.ts`, `jrE259Nose.ts` and `jrE259Car.ts` (the E259), `generator/odakyuGse.ts`, `odakyuGseNose.ts` and `odakyuGseCar.ts` (the GSE), `generator/jnr485.ts`, `jnr485Nose.ts`, `jnr485Skin.ts`, `jnr485Cab.ts`, `jnr485Marks.ts` and `jnr485Car.ts` (the 485), `generator/jnr103.ts`, `jnr103Nose.ts` and `jnr103Car.ts` (the 103), `generator/jrE235.ts`, `jrE235Nose.ts` and `jrE235Car.ts` (the E235), `generator/shinkansen.ts` (`ShinkansenSeries`, `buildSeries`, `seriesDesign`), `generator/usTransit.ts` (`drawCar`), `test/jpEmus.test.ts`, `test/face-jr-e259.test.ts`, `test/face-jnr-485.test.ts`, `test/face-jnr-103.test.ts`, `test/face-jr-e235.test.ts`, `test/face-odakyu-gse.test.ts`, `assets/jr-e235/`, `assets/jnr-103/`, `assets/odakyu-gse/`, `assets/kintetsu-hinotori/`, `assets/jr-e259/`, `assets/jnr-485/`, `assets/hankyu-9000/`
+**Code** - `generator/jpEmus.ts` (`JP_EMUS`, `JP_EMU_SERIES`), `generator/jrE259.ts`, `jrE259Nose.ts` and `jrE259Car.ts` (the E259), `generator/odakyuGse.ts`, `odakyuGseNose.ts` and `odakyuGseCar.ts` (the GSE), `generator/jnr485.ts`, `jnr485Nose.ts`, `jnr485Skin.ts`, `jnr485Cab.ts`, `jnr485Marks.ts` and `jnr485Car.ts` (the 485), `generator/jnr103.ts`, `jnr103Nose.ts` and `jnr103Car.ts` (the 103), `generator/jrE235.ts`, `jrE235Nose.ts` and `jrE235Car.ts` (the E235), `generator/kintetsuHinotori.ts`, `kintetsuHinotoriNose.ts` and `kintetsuHinotoriCar.ts` (the Hinotori), `generator/shinkansen.ts` (`ShinkansenSeries`, `buildSeries`, `seriesDesign`), `generator/usTransit.ts` (`drawCar`), `test/jpEmus.test.ts`, `test/face-jr-e259.test.ts`, `test/face-jnr-485.test.ts`, `test/face-jnr-103.test.ts`, `test/face-jr-e235.test.ts`, `test/face-odakyu-gse.test.ts`, `test/face-kintetsu-hinotori.test.ts`, `assets/jr-e235/`, `assets/jnr-103/`, `assets/odakyu-gse/`, `assets/kintetsu-hinotori/`, `assets/jr-e259/`, `assets/jnr-485/`, `assets/hankyu-9000/`
 **See also** - [shinkansen.md](shinkansen.md), [jnr-locos.md](jnr-locos.md), [jr-kiha40.md](jr-kiha40.md), [us-transit.md](us-transit.md)
 
 ## The designs
@@ -11,7 +11,7 @@
 | `proc-vehicle-jr-e235` | JR E235 | `yamanote`, `yokosuka` | 20.0 / 20.0 m, 4 doors a side | its own face (`jrE235Nose.ts`), a flat panel in a round-cornered frame; one per livery |
 | `proc-vehicle-jnr-103` | JNR 103 series | `chuo`, `yamanote` | 20.0 / 20.0 m, 4 doors | the low cab or the high cab, a face per livery; diamond pantograph |
 | `proc-vehicle-odakyu-gse` | Odakyu Romancecar GSE | `rose`, `lse` | 21.3 / 20.0 m | its own nose (`odakyuGseNose.ts`): the observation saloon under the cab's dome |
-| `proc-vehicle-kintetsu-hinotori` | Kintetsu Hinotori | `hinotori`, `ace` | 21.6 / 20.5 m | cab face: raked windscreen, upper glass, LED bar, red frame |
+| `proc-vehicle-kintetsu-hinotori` | Kintetsu Hinotori | `hinotori`, `ace` | 21.6 / 20.5 m | own nose: dark face under a raised roof, upper glass, LED bar, red chamfers, apron and coupler |
 | `proc-vehicle-jr-e259` | JR E259 Narita Express | `nex`, `original` | 21.43 / 20.5 m | its own nose (`jrE259Nose.ts`): the domed cab over the gangway door |
 | `proc-vehicle-jnr-485` | JNR 485 series | `jnr`, `kyushu` | 21.0 / 20.5 m | the bonnet, diamond pantograph |
 | `proc-vehicle-hankyu-9000` | Hankyu 9000 series | `maroon`, `allMaroon` | 19.0 / 19.0 m, 3 doors | cab face (`HK_FACE`) |
@@ -54,36 +54,11 @@ spare pantograph is not drawn; the rear lettering of `nex` follows the published
 
 ## Kintetsu Hinotori
 
-Measured from the photographs in `assets/kintetsu-hinotori/` (SOURCES.md: a near side view at
-about 145 px/m, overlaid on the model's side view to check it, and three front three-quarter
-views) and the published figures: 21.6 m end cars and 20.5 m intermediate cars over the couplers,
-2.79 m wide, roof 3.74 m.
-
-- **Front** - a cab face (`HINO_FACE`, `cabFace`), the body square 3.0 m behind the tip. The
-  profile: the face foremost at 0.95 m, the LED headlight bar (two rows of twenty, 1.5 - 1.66 m)
-  0.28 m back, the windscreen from 1.98 m (0.64 m back) to 3.05 m (1.68 m back), about 45 degrees,
-  the upper glass the premium passengers look through over it to 3.6 m, the roof at full height
-  3.0 m behind the tip. A dark grey panel (half width 1.0 m) holds them; the red frame round it
-  runs up the corners and back along the roof's edge as the red line (3.12 - 3.38 m) under the
-  dark roof. Under the face a red bumper (`hinotoriFittings`) down to 0.2 m and 2.3 - 2.5 m deep,
-  the coupler's black recess (1.12 m wide) in it, the coupler retracted there.
-- **Sides** - the semi-transparent black window band 1.93 - 3.12 m with fine dark lines under it,
-  the gold line at 1.36 - 1.395 m; on the cab sides (`endSweeps`) the frame's red, the dark field
-  down to 1.55 m and the raked cab side window. The end car (the premium car): the narrow crew door
-  3.2 - 3.78 m behind the tip with its grab rails, seven windows at the 1.3 m seat pitch
-  (2.12 - 3.08 m, the high-decker's), the passengers' door at the rear deck, the gold phoenix logo
-  and "HINOTORI" beside both doors. The intermediate car: one door at its +X end, seven long
-  windows. The leading bogie 3.9 m behind the tip, under the crew door; 14.15 m bogie centres.
-- **Liveries** - `hinotori` (metallic red #ad2320, gold #c29d3b); `ace` puts the Kintetsu
-  limited express colours of the 22600 "Ace" (orange over navy with a white line, a grey roof) on
-  the same body, without the phoenix (drawn there in the band's own orange).
-- **Gauge** - unlike the other units here the prototype runs on 1,435 mm track (Kintetsu's Osaka and
-  Nagoya lines), so the wheelsets are real.
-- **Deviations** - the roof reaches full height 3.0 m behind the tip, about 0.8 m sooner than on the
-  prototype (the cab face must meet the body before the crew door); the end car's windows are the
-  same height as the intermediate car's (the distant model draws one window row); the premium
-  car's real rear layout (lockers, toilet) behind the passengers' door is a plain dark band; the
-  pantograph stands at the kit's default place on each intermediate car.
+`proc-vehicle-kintetsu-hinotori` has its own modules: `kintetsuHinotoriNose.ts` (the premium end as one grid, measured with
+cameras fitted to six photographs; the kit's `cabFace` is left open), `kintetsuHinotoriCar.ts` (sides, doors, roof, cases, KD323
+bogies) and `kintetsuHinotori.ts` (liveries, formation: set HV52's numbers, a pantograph on every motor car). The premium car's
+raised roof (4.08 m) runs from the glass over the windscreen to a slope 1.35 m before the rear; its panes reach up to the kink,
+the regular cars' long band sits lower. **Liveries**: `hinotori`, and `ace`, the 22600 "Ace" colours on the same body.
 
 ## The GSE
 
@@ -144,8 +119,8 @@ Each section above names what its model still leaves out; in short:
 - **GSE** - one of its three pantographs is raised (all three on the prototype); the rear end of the service
   car and the front window's place on the other middle cars are not in any photograph used and are guessed.
   The `lse` livery is the LSE's colours, which the GSE never wore.
-- **Hinotori** - the roof reaches full height about 0.8 m sooner than on the prototype; end and middle cars
-  share one window height; the `ace` livery is drawn from the 22600 "Ace" scheme without a photograph.
+- **Hinotori** - the underfloor cases of the cars' far halves, the regular cars' other end and the roof between pantograph and
+  air conditioners are guessed; the `ace` livery was never worn and has no photograph.
 - **E259** - the spare pantograph on car 5 is not drawn; the cab cap's rear end is square; the red roof's
   slanted edge shows the kit's strips; the coupler sits at 1.0 m (0.88 m real); the other end car is a
   mirrored KuRo, not a KuHa E258.

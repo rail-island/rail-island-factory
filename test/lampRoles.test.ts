@@ -4,6 +4,9 @@ import { DESIGNS } from "../generator/generate.ts";
 // A redrawn vehicle with a new palette once lost its lamp roles, so the game showed no red light at the tail
 // (docs/models/lamps.md). Every driving vehicle here must offer both.
 const REDRAWN = [
+  "renfe-269",
+  "renfe-319",
+  "jnr-dd51",
   "csd-t499",
   "odakyu-gse",
   "pioneer-zephyr",
@@ -13,6 +16,8 @@ const REDRAWN = [
   "cr-crh1e", "emd-f40ph", "br-class-390", "ns-v250", "db-e10", "dr-52", "shinkansen-e5", "obb-nightjet",
   "siemens-alc42",
   "sncf-x3800",
+  "sncf-bb67400",
+  "sncf-bb27000",
   "cd-814",
   "cr-crh1a",
   "prr-gg1",
@@ -21,11 +26,13 @@ const REDRAWN = [
   "mtr-airport-express", "cd-842", "cr-cr400af", "cr-blue-arrow", "ns-flirt", "br-class-142", "shinkansen-700",
   "cr-crh2a", "cr-crh2e", "kenworth-w900", "citroen-h-van", "ge-es44ac", "cr-hxd2", "dr-243", "ir-wdm2", "cd-781", "jnr-c62", "jnr-c57", "ford-transit-mk1", "emd-sd40-2", "emd-sd70ace",
   "cr-china-star",
+  "cr-ss8",
   "cr-hxd3d",
   "sncf-x73500",
   "ns-1200",
   "peterbilt-379",
   "sncf-bb9200",
+  "sncf-cc7100",
   "cd-749",
   "ns-1100",
   "drg-svt877",
@@ -50,6 +57,7 @@ const REDRAWN = [
   "ir-wam4",
   "ir-wag12b",
   "ir-wdg4g",
+  "ir-wdp4d",
   "db-v200",
   "cr-hxd3c",
   "cr-crh6a",
@@ -83,6 +91,7 @@ const REDRAWN = [
   "jnr-485",
   "jnr-103",
   "jr-e235",
+  "kintetsu-hinotori",
   "ns-slt",
   "prague-metro-m1",
   "ratp-mi09",
@@ -105,7 +114,7 @@ describe("lamp roles of redrawn vehicles", () => {
   });
 
   // hauled coaches have tail lamps only
-  it.each(["cd-green-white-coach", "csd-bdmtee"])("%s has tail lamps the game can light", (name) => {
+  it.each(["cd-green-white-coach", "csd-bdmtee", "sbb-ew4-coach"])("%s has tail lamps the game can light", (name) => {
     const roles = Object.values(DESIGNS.get(`proc-vehicle-${name}`)!.build(undefined).lamps()?.materials ?? {}).map((l) => l.role);
     expect(roles).toEqual(["tail"]);
   });

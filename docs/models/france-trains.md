@@ -1,7 +1,7 @@
 # France's trains
 
 **Covers** - the twenty French designs of the eight-country plan: the TGV M, the Z 20500, the RER MI 09, the Regio 2N and the Regiolis, the X 3800 "Picasso" and X 73500 railcars; Paul Arzens's "nez casse" CC 6500, CC 40100, BB 22200 and CC 72000, the CC 7100 and BB 9200, the BB 27000 Prima and the BB 67400; the 241 P and 141 R steam engines; the Corail, Grand Confort and Wagons-Lits coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts` (with `frTgvMNose.ts`, `frTgvMCar.ts`), `frZ20500.ts` (with `frZ20500Nose.ts`, `frZ20500Car.ts`), `frMi09.ts` (with `frMi09Nose.ts`, `frMi09Car.ts`), `frRegio2n.ts`, `frRegio2nNose.ts`, `frRegio2nCar.ts`, `frRegiolis.ts` (with `frRegiolisNose.ts`, `frRegiolisCar.ts`), `frX3800.ts`, `frX73500.ts` (with `frX73500Nose.ts`, `frX73500Car.ts`), `frCc6500.ts`, `frCc6500Nose.ts`, `frCc6500Car.ts`, `frCc40100.ts` (with `frCc40100Front.ts`, `frCc40100Body.ts`, `frCc40100Gear.ts`), `frBb22200.ts`, `frCc7100.ts`, `frBb9200.ts`, `frBb9200Body.ts`, `frBb9200Under.ts`, `frBb27000.ts`, `frBb67400.ts`, `frCc72000.ts` (with `frCc72000Nose.ts`, `frCc72000Car.ts`), `fr241p.ts` (with `fr241pParts.ts`, `fr241pTender.ts`), `fr141r.ts` (with `fr141rBody.ts`, `fr141rGear.ts`, `fr141rTender.ts`), `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `test/face-sncf-cc6500.test.ts`, `test/face-sncf-cc72000.test.ts`, `test/face-sncf-241p.test.ts`, `test/face-sncf-141r.test.ts`, `test/face-sncf-tgv-m.test.ts`, `test/face-sncf-regiolis.test.ts`, `test/face-sncf-z20500.test.ts`, `test/face-sncf-bb9200.test.ts`, `test/face-sncf-regio2n.test.ts`, `test/face-sncf-bb22200.test.ts`, `test/face-sncf-cc40100.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
+**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts` (with `frTgvMNose.ts`, `frTgvMCar.ts`), `frZ20500.ts` (with `frZ20500Nose.ts`, `frZ20500Car.ts`), `frMi09.ts` (with `frMi09Nose.ts`, `frMi09Car.ts`), `frRegio2n.ts`, `frRegio2nNose.ts`, `frRegio2nCar.ts`, `frRegiolis.ts` (with `frRegiolisNose.ts`, `frRegiolisCar.ts`), `frX3800.ts`, `frX73500.ts` (with `frX73500Nose.ts`, `frX73500Car.ts`), `frCc6500.ts`, `frCc6500Nose.ts`, `frCc6500Car.ts`, `frCc40100.ts` (with `frCc40100Front.ts`, `frCc40100Body.ts`, `frCc40100Gear.ts`), `frBb22200.ts`, `frCc7100.ts` (with `frCc7100Body.ts`, `frCc7100Gear.ts`), `frBb9200.ts`, `frBb9200Body.ts`, `frBb9200Under.ts`, `frBb27000.ts` (with `frBb27000Nose.ts`, `frBb27000Car.ts`), `frBb67400.ts` (with `frBb67400Body.ts`, `frBb67400Gear.ts`), `frCc72000.ts` (with `frCc72000Nose.ts`, `frCc72000Car.ts`), `fr241p.ts` (with `fr241pParts.ts`, `fr241pTender.ts`), `fr141r.ts` (with `fr141rBody.ts`, `fr141rGear.ts`, `fr141rTender.ts`), `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `test/face-sncf-cc6500.test.ts`, `test/face-sncf-cc72000.test.ts`, `test/face-sncf-bb67400.test.ts`, `test/face-sncf-241p.test.ts`, `test/face-sncf-141r.test.ts`, `test/face-sncf-tgv-m.test.ts`, `test/face-sncf-regiolis.test.ts`, `test/face-sncf-z20500.test.ts`, `test/face-sncf-bb9200.test.ts`, `test/face-sncf-cc7100.test.ts`, `test/face-sncf-regio2n.test.ts`, `test/face-sncf-bb22200.test.ts`, `test/face-sncf-cc40100.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [spain-trains.md](spain-trains.md) (the same pass for Spain), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md), [tgv-duplex.md](tgv-duplex.md)
 
 The catalog already had the TGV (PSE, Atlantique) and the TGV Duplex; neither is
@@ -21,14 +21,14 @@ repeated. Every design is filed under France (`generator/factTable.ts`).
 | `proc-vehicle-sncf-cc6500` | SNCF CC 6500 | own faceted body, nez casse (`frCc6500.ts`) | `livery` (`capitole`, `maurienne`, `beton`) | C-C, 20.19 m, 5,900 kW, 200 km/h |
 | `proc-vehicle-sncf-cc40100` | SNCF CC 40100 | box locomotive, nez casse (`frCc40100.ts`) | - | C-C, 22.03 m, 4,480 kW, 160 km/h |
 | `proc-vehicle-sncf-bb22200` | SNCF BB 22200 | own skin, nez casse (`frBb22200.ts`) | `livery` (`beton`, `enVoyage`, `fret`) | B-B, 17.48 m, 90 t, 4,360 kW, 160 km/h |
-| `proc-vehicle-sncf-cc7100` | SNCF CC 7100 | box locomotive, raked (`frCc7100.ts`) | `livery` (`blue`, `green`) | Co-Co, 18.92 m, 3,490 kW, 150 km/h |
+| `proc-vehicle-sncf-cc7100` | SNCF CC 7100 | own body and gear (`frCc7100.ts`) | `livery` (`blue`, `green`) | Co-Co, 18.92 m, 3,490 kW, 150 km/h |
 | `proc-vehicle-sncf-bb9200` | SNCF BB 9200 | box locomotive, own profile (`frBb9200.ts`) | `livery` (`blue`, `capitole`) | B-B, 16.2 m, 83 t, 3,850 kW, 160 km/h (`capitole` 4,240 kW, 200 km/h) |
-| `proc-vehicle-sncf-bb27000` | SNCF BB 27000 Prima | box locomotive, raked (`frBb27000.ts`) | - | Bo-Bo, 19.52 m, 90 t, 4,200 kW, 140 km/h |
-| `proc-vehicle-sncf-bb67400` | SNCF BB 67400 | box locomotive, diesel (`frBb67400.ts`) | `livery` (`blueWhite`, `fret`) | B-B, 17.09 m, 1,765 kW, 140 km/h |
+| `proc-vehicle-sncf-bb27000` | SNCF BB 27000 Prima | own shell (`frBb27000.ts`) | - | Bo-Bo, 19.52 m, 90 t, 4,200 kW, 140 km/h |
+| `proc-vehicle-sncf-bb67400` | SNCF BB 67400 | own body, diesel (`frBb67400.ts`) | `livery` (`blueWhite`, `fret`) | B-B, 17.09 m, 1,765 kW, 140 km/h |
 | `proc-vehicle-sncf-cc72000` | SNCF CC 72000 | own faceted body, nez casse, diesel (`frCc72000.ts`) | `livery` (`blueWhite`, `multiservice`) | C-C, 20.19 m, 2,650 kW, 160 km/h |
 | `proc-vehicle-sncf-241p` | SNCF 241 P | steam, own spec (`fr241p.ts`) | `unit` | 2'D1', 2.02 m drivers; 131.4 + 84.8 t, 2,940 kW, 120 km/h |
 | `proc-vehicle-sncf-141r` | SNCF 141 R | steam, own spec (`fr141r.ts`) | `unit` | 1'D1', 1.651 m drivers, 24.13 m with tender; 116 + 75 t, 2,150 kW, 100 km/h |
-| `proc-vehicle-sncf-corail-coach` | SNCF Corail coach | coach, own layout (`frCorail.ts`) | `unit` (`a10tu`, `b11tu`), `livery` (`corail`, `teoz`) | 26.4 m, bogie centres 18.306 m; 200 km/h |
+| `proc-vehicle-sncf-corail-coach` | SNCF Corail coach | coach, own layout (`frCorail.ts`, `frCorailParts.ts`) | `unit` (`a10tu`, `b11tu`), `livery` (`corail`, `teoz`) | 26.4 m, bogie centres 18.306 m; 200 km/h |
 | `proc-vehicle-sncf-grand-confort` | SNCF Grand Confort | coach, own layout (`frGrandConfort.ts`) | `unit` (`a8u`, `a7d`), `livery` (`capitole`, `tee`) | 25.5 m, bogie centres 18.2 m; 200 km/h |
 | `proc-vehicle-ciwl-car` | Wagons-Lits car | coach, own layout (`frCiwl.ts`) | `unit` (`pullman`, `sleeping`), `livery` (`pullman`, `ciwlBlue`) | 23.45 m, bogie centres 15.7 m; 140 km/h |
 
@@ -131,12 +131,13 @@ The Regio 2N adds two `unit` values, `singleDeckCar` and `singleDeckEnd`, with t
   are in `frBb22200Front.ts`, the walls and paint in `frBb22200Body.ts`, the running gear and roof (hood
   4.31 m, both breakers, the line on its posts) in `frBb22200Under.ts`. `beton` is 122342, `enVoyage`
   522266 (its printed side simplified to sky and clouds), `fret` 422369; the Fret field turns with the side.
-- **CC 7100** (`frCc7100.ts`). Alsthom's Co'Co' of 1952 - 55, the NS 1300's sister: 17.62 m over the end
-  faces, 18.92 m over buffers (fitted on CC 7121), with the French face from CC 7107 head-on: leaning
-  back 0.22 m, two big windscreens, the handrail round the cab, the aluminium band with the stripe
-  cut by the plate and the headlamps' rings, the SNCF roundel, marker pods, rectangular buffers.
-  Sides: cab window, door, four aluminium-rimmed portholes, raised number. `blue` is CC 7107's
-  blue-green, `green` CC 7102; the late two-tone is not drawn.
+- **CC 7100** (`frCc7100.ts`, `frCc7100Body.ts`, `frCc7100Gear.ts`; `test/face-sncf-cc7100.test.ts`). Alsthom's Co'Co' of
+  1952 - 55, the NS 1300's sister, 18.92 m over buffers, one camera solution over six photographs: a bowed face with
+  0.48 m corners under a brow that runs round the cab and turns down behind the door; the lid over the machine room with a
+  dark slot under its edges; the aluminium band swelling into bell-shaped lamps and the SNCF disc; cheeks that end at the
+  beam, no apron; twin horns; the number behind cab 1's door and S N C F ahead of cab 2's on both sides. Bogies with
+  uneven axles (7.06, 4.81, 2.25 m), leaf and coil springs, brake cylinder, step box. `blue` is CC 7107 (Mulhouse, grey
+  running gear), `green` CC 7102 (Chambery, brown, red markers); the late two-tone is not drawn.
 - **BB 9200** (`frBb9200.ts`, `frBb9200Body.ts`, `frBb9200Under.ts`; `test/face-sncf-bb9200.test.ts`). The B-B of
   1957 - 64, one camera fit over five photographs: a face curved in plan, the window band set back under the roof's
   rim, the aluminium ribbon and the wings curving down to the SNCF disc, headlight fairings swept back to the side.
@@ -144,16 +145,19 @@ The Regio 2N adds two `unit` values, `singleDeckCar` and `singleDeckEnd`, with t
   green beam, diamonds; `capitole` BB 9291: the gris dauphin band, curved corner glass, the CAPITOLE shield, a grey
   beam over the red skirt, single arms, 4,240 kW, 200 km/h. The red lamps on the Capitole's beam are added (the real
   one hangs them on); the roof between the pantographs is simplified.
-- **BB 27000 Prima** (`frBb27000.ts`). Alstom's dual-voltage Bo'Bo' of 2001 - 06, 19.52 m, bogie
-  centres 10.06 m: the upright bowed green nose with a small top headlight, perforated grilles, one
-  trapezoid windscreen raked back in a grey surround. The sides differ (machine-room doors). `fret`
-  turns about the vertical axis: metallic grey, green faces, one whole cab green to a leaning edge
-  on each side, the white band with green italic FRET (the draft's stripes were wrong). 427020.
-- **BB 67400** (`frBb67400.ts`). The two-cab B'B' measured on 67587, 67579, 67628 and 67517: 17.09 m,
-  4.14 m high, bogie centres 9.8 m; the face upright to a sill at 2.62 m, the windscreen frame
-  leaning back under a visor, the roof headlight box; the full-length skirt; the radiator grille
-  at the +x end on both sides. `blueWhite` (67401: steel blue, the white bands, the white-edged navy
-  arrow round the grille) and `fret` (467579).
+- **BB 27000 Prima** (`frBb27000.ts`, `frBb27000Nose.ts`, `frBb27000Car.ts`; `test/face-sncf-bb27000.test.ts`). Five
+  cameras fitted together over the photographs: a green nose whose shelf runs 0.28 m out from the seam under the raked
+  cab front, turns down in a tight round and is full round in plan; mesh grilles; the open buffer beam with corner
+  boxes, steps, hoses and a low rail guard. The roof's edge is at 3.74 m (the published 4.31 m is over the folded
+  pantographs), the deck sunk behind it, two staggered louvred housings. Corrugated sides, unlike each other; `fret`
+  (427020) turns about the vertical axis. Guessed: the deck's equipment behind the roof's rim.
+- **BB 67400** (`frBb67400.ts`, `frBb67400Body.ts`, `frBb67400Gear.ts`). Five cameras fitted together over 67587, 67579,
+  67611, 67628 and 67517: the rounded upright face under a ledge, big panes leaning back beneath the domed cab roof's
+  deep rim, which stands out 0.19 m at the front, 0.1 m round the corners and 0.05 m over the cab side windows (a dark
+  underside, its shadow on the frame; the distant model keeps it); the lamp box let into the dome; the skirt cut up over the Y 217 bogies (round axle boxes,
+  coils, laminated rubber blocks) and deep between them; the radiator grille with its front upper corner cut off, at
+  cab 2 (+x) on both sides. `blueWhite` is 67587 (two bands at cab 1, one with a pointed end at cab 2, the white-edged
+  navy arrow), `fret` 467579 (the leaning white field close behind the grille, a snow plough).
 - **CC 72000** (`frCc72000.ts`, `frCc72000Nose.ts`, `frCc72000Car.ts`). Five cameras fitted together over 72084, 72064
   and 72163: the CC 6500's faceted nose (its facets, buffers, hoses and disc are shared from `frCc6500Nose.ts`)
   under a visor and a domed cab roof curving back to the 4.29 m crown; louvred roof slopes, silver cover with the
@@ -179,17 +183,19 @@ The Regio 2N adds two `unit` values, `singleDeckCar` and `singleDeckEnd`, with t
 
 ### Coaches
 
-- **Corail** (`frCorail.ts`). The VTU 75 A10tu and B11tu share one shell (projective fits over four
-  photographs): from each end a 1.56 m toilet bay, the 0.9 m swing-plug door, then ten 1.40 m windows
-  on a 1.90 m pitch; point-symmetric sides; the skirt cut over Y 32 bogies 18.306 m apart. `corail`
-  (1975: light grey, anthracite window band, orange doors, the class line at the eaves) and `teoz`
-  (2003: metallic grey, blue or yellow window band, lime end bays with the class numeral).
-- **Grand Confort** (`frGrandConfort.ts`). De Dietrich's 200 km/h TEE coaches of 1969 - 74, 25.5 m over
-  buffers, the upper body leaning in 7 %. `a8u`: eight compartments, eight 1.83 m windows on 2.6 m.
-  `a7d` is the A3rtu bar car (no "A7D" type exists): two windows stacked and a plug door at each
-  end, eight 1.65 m windows, the BAR plate. Arzens's paint by height (red foot, grey, the orange line,
-  the rouge Capitole window band, the slate roof); `capitole` (inox grey) and `tee` (1980s gris
-  beton, the gold TRANS EUROP EXPRESS cartouche). The corridor side is drawn like the compartment side.
+- **Corail** (`frCorail.ts`, parts `frCorailParts.ts`). The VTU 75 A10tu and B11tu share one 26.1 m body: from
+  each end a 1.62 m bay, the recessed door over its step well, ten 1.48 m windows on a 1.96 m pitch. The ends
+  differ: toilet windows at end 1 only, the roof intake and the grille on one side only. Each `unit` and `livery` is
+  one photographed coach: `corail` `b11tu` the 1975 scheme (orange doors, green line), `a10tu` the later one
+  (silver grey, red doors, no line: no photograph of a first-class VTU with the yellow line was found); `teoz` the
+  film of 2003, whose colours change along the car (`SIDES`, `strips` by distance), with the large numerals.
+- **Grand Confort** (`frGrandConfort.ts`, its parts `frGrandConfortParts.ts`). De Dietrich's 200 km/h coaches
+  of 1969 - 74, 25.5 m over buffers, the upper body leaning in 7 %. Eight 1.53 m windows filling the red band, a
+  plug door and a stack of two small windows at each end. `a8u`: 2.19 m pitch; `a7d` is the A3rtu bar car: 2.055 m,
+  one tall window at its far end, a roof ventilator, BAR plates. The roof runs in full section to a flat red end wall: round
+  tail lamps, separate gangway rolls, corners cut away for the buffers. `capitole` (inox grey) and `tee` (gris beton,
+  the yellow line and the raised TRANS EUROP EXPRESS board, both on the `a8u` only). Guessed: the corridor side, the far side of the
+  bar car, the bogie centres. Test: `test/face-sncf-grand-confort.test.ts`.
 - **Wagons-Lits car** (`frCiwl.ts`). The 1920s steel body, 23.45 m over buffers, from Pullmans 4141,
   4018 and 4164, sleeping car 3552 and dining car 3348 (bogie centres 15.7 m): the blue vestibule at
   each end with doors both sides, the high elliptical roof rolling down over the end walls,

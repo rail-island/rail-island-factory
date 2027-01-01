@@ -1,7 +1,7 @@
 # China's locomotives, coach and wagons: bodies
 
 **Covers** - how each of China's locomotives, its coach and its wagons is drawn, measured from photographs and drawings: the HXN5, HXD1, HXD2, HXD3D, HXD3C, SS1, SS8, SS4, DF4, DF11, DF8B and DF12, the QJ, SY and JS steam engines, the 25-series coach and the C70 / P70 wagons.
-**Code** - `generator/cnHxn5.ts`, `generator/cnHxn5Gear.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3dGear.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b*.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs*.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/cnCoach25Body.ts`, `generator/worldCoaches.ts`, `generator/cnC70*.ts`, `generator/cnP70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-25t-coach.test.ts`, `test/face-cr-c70-wagon.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-df8b.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-hxd3d.test.ts`, `test/face-cr-hxn5.test.ts`, `test/face-cr-js.test.ts`, `test/face-cr-qj.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnHxn5.ts`, `generator/cnHxn5Gear.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3dGear.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8*.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b*.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs*.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/cnCoach25Body.ts`, `generator/worldCoaches.ts`, `generator/cnC70*.ts`, `generator/cnP70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-25t-coach.test.ts`, `test/face-cr-c70-wagon.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-df8b.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-hxd3d.test.ts`, `test/face-cr-hxn5.test.ts`, `test/face-cr-js.test.ts`, `test/face-cr-qj.test.ts`, `test/face-cr-ss8.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md), [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md) (the multiple units), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md)
 
 ## The CR HXN5's body
@@ -121,33 +121,13 @@ by a projective fit over its six equally spaced portholes).
 
 ## The SS8's body
 
-`generator/cnSs8.ts`, its own profile tables on the box locomotive kit (no generic world-locomotive nose),
-measured from the photographs in `assets/cr-ss8/` (SOURCES.md) and the published figures: 17.516 m over the
-couplers, a 16.3 m body, 3.1 m wide, 88 t, 1.25 m wheels. Drawn as SS8 0228 (Guangzhou depot).
-
-- **Ends.** Both alike: the face upright below a crease at 2.4 m, raked 0.45 m back to the roof's
-  shoulder at 3.75 m and rounding to the 4.08 m roof, slightly bowed in plan, its corners swept 0.45 m back.
-  Two separate windscreens in white rims (0.2 - 1.26 m from the middle, 2.70 - 3.46 m high), the round
-  headlight in a light blue pod on the face's top edge, the lamp housings low in the face (headlight outboard,
-  red lamp inboard, 1.64 - 1.96 m), the CR emblem on the chevron, the number on the steel blue lower face, the train supply
-  sockets beside the coupler.
-- **Skirt and couplers.** The side's foot is at 0.9 m (over the upper half of the wheels); over the last
-  2.45 m of each end the skirt drops to 0.45 m at the face, the red and white striped plough below it. The
-  automatic couplers are drawn as the kit's centre coupler at 0.88 m; there are no side buffers.
-- **Livery.** The class's blue livery (no red and white SS8 was found), sampled from SS8 0077 and 0228 (the
-  median of clean patches, lifted for the shade): steel blue `#466881` to 1.45 m, light blue `#91c3d2` to
-  2.0 m with a dark steel blue stripe `#345a7a` at 1.66 - 1.78 m, cream `#ece8df` above, a light grey roof. The face: light blue above a cream
-  chevron (2.48 m at the corners, a V down to 2.12 m) that runs down between the light blue lamp pockets to
-  1.47 m. The cab sides light blue above 2.5 m with the red number on the cream below; a light blue band slants
-  back from the roof's shoulder over the door to the lower bands.
-- **Sides.** The raked cab side window (its front edge following the face), the cab door 1.85 - 2.45 m behind
-  the tip, the steel blue louvre panel (`#3e6784`, 2.0 - 3.17 m, its ends slanting back toward the top) with vertical
-  louvres, six oval windows above it, not evenly spaced (-4.45, -2.4, -0.5, 0.55, 2.4, 4.25 m, the other side
-  turned), grey equipment boxes between the bogies.
-- **Roof.** An air conditioner over each cab (1.55 - 2.95 m behind the tip, its louvred end toward the cab), a
-  single-arm pantograph behind each at 4.4 m from the middle (the rear raised), the roof cable and the main
-  breaker between them. Bogie centres 8.2 m and a 2.8 m wheelbase (measured; not published).
-- **Distant model.** The kit's: the same profile and bands, the louvre panel as a band along the side.
+`generator/cnSs8.ts` (paint, distant model), `cnSs8Body.ts`, `cnSs8Roof.ts` and `cnSs8Gear.ts`: SS8 0228 (Guangzhou depot) as one faceted
+shell, measured through five cameras fitted together to `assets/cr-ss8/`. Published and kept: 17.516 m, 88 t, 1.25 m wheels.
+- **Face**: screens leaning back 24 degrees over a sharp crease at 2.12 m, the lamps' plane undercut below it, no brow; the cream chevron bends over the crease.
+- **Skirt and plough**: foot at 1.08 m, falling from 6.0 to 7.4 m to 0.635 m at the face; the tapered plough with its arched stripes closes onto it.
+- **Side**: a drip ledge 0.05 m out over the cab door and window, upright louvres 0.045 m out, six unevenly spaced ovals; the other side is turned.
+- **Roof** (dark, three sloped covers a side): a barrel air conditioner over each cab, single arms with the knee toward their cab, the rear one
+  raised; transformer, busbar on posts and breaker between them, the louvred ventilator right of the middle only. Bogie centres 9.04 m, wheelbase 2.90 m.
 
 ## The SS4's body
 

@@ -1,4 +1,4 @@
-// The Metrans Sggmrss 90': an articulated twin container flat wagon by Tatravagonka
+// The CD Cargo Sggmrss 90': an articulated twin container flat wagon by Tatravagonka
 // Poprad - two units of 45 ft loading length on three Y25 bogies, the middle one a
 // Jacobs bogie under the articulation - with the number of the wagon photographed at
 // Praha-Liben in 2011. Measured on photographs of the type (assets/metrans-sggmrss/SOURCES.md) and the builder's figures.
@@ -506,7 +506,7 @@ function boxCodes(c: Wagon, x0: number, x1: number, y0: number, doors: number, o
 
 const DECK_Y = SGGMRSS.deck + 0.005;
 
-/** The Metrans Sggmrss 90': two units on three Y25 bogies, the articulation over the middle (Jacobs) bogie. */
+/** The CD Cargo Sggmrss 90': two units on three Y25 bogies, the articulation over the middle (Jacobs) bogie. */
 export function metransSggmrss(): MeshBuilder {
   const c = new Wagon(PALETTE, 0);
   const m = c.m;
@@ -626,7 +626,7 @@ const GAME: GameProperties = { weight: 29.5, power: 0, maxspeed: 120, accel: nul
 
 export const METRANS_SGGMRSS: ProceduralDesign = {
   id: "proc-vehicle-metrans-sggmrss",
-  title: "Metrans Sggmrss 90'",
+  title: "CD Cargo Sggmrss 90'",
   build: metransSggmrss,
   buildLod: metransSggmrssLod,
   game: GAME,

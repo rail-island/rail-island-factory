@@ -512,6 +512,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cr-qj": [
     { date: "2026-12-24", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the QJ with the open deflectors, the set-back smokebox, the slotted pilot and full running gear, as QJ 7161." },
   ],
+  "proc-vehicle-cr-ss8": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the creased, undercut face, a sloping skirt joined to the plough, dark roof panels and the real roof equipment." },
+  ],
   "proc-vehicle-cr-sy": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild the engine and tender from measured photographs, with its own boiler, cab, smokebox front, running gear and number." },
   ],
@@ -800,6 +803,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-ir-wdm2": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild 16090 and 17182 with a rounded hood, a winged crest, a louvred grille, hooped corner rails and heavy three-axle bogies." },
   ],
+  "proc-vehicle-ir-wdp4d": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the raked brow and peaked roof, two different cabs, flared radiators, deep bogies and a round-bellied tank." },
+  ],
   "proc-vehicle-ir-wg": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it as 10491 with a bolted silver smokebox front, stepped name board plates, a thicker boiler, tall maroon cylinder casings and full valve gear." },
   ],
@@ -830,6 +836,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-jnr-c57": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the JNR C57, Japan's express Pacific; build it with its tender as C57 180 and C57 1." },
   ],
+  "proc-vehicle-jnr-dd51": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with corrected hood and cab proportions, lamps in square housings, fitted end beams and frames and tanks below the walkway." },
+  ],
   "proc-vehicle-jnr-ohafu33": [
     { date: "2026-12-29", kind: "created", by: "Claude Opus 5.6", prompt: "Add the JNR OHaFu 33, Japan's steel passenger coach with a guard's compartment." },
   ],
@@ -845,8 +854,12 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-jr-e235": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the recessed panel in a round-cornered frame, the dotted fade, line signs and a different train for each livery." },
   ],
+  "proc-vehicle-kintetsu-hinotori": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with a near-vertical chamfered nose, a wide coupler recess, the raised premium car, wine red paint and separate underfloor cases." },
+  ],
   "proc-vehicle-metrans-sggmrss": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with curved sills, sprung bogies, a real middle joint, crash buffers and a 45 ft container." },
+    { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "Retitle the wagon from Metrans to CD Cargo, whose photographed wagon and number it carries." },
   ],
   "proc-vehicle-ns-3700": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild 3737 with the flared copper-capped chimney, swept smokebox sides, pumps and reversing rod, fluted rods and its own tender." },
@@ -879,6 +892,15 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-prr-gg1": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the narrow hood inside a bulging body, five separate stripes to the point, cast truck frames and spoked drivers." },
   ],
+  "proc-vehicle-renfe-269": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the jumper cable, wide low plough, sprung bogies in their measured place and a different locomotive for each livery." },
+  ],
+  "proc-vehicle-renfe-319": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the framed twin headlight, the broken Renfe arrow, a cab face overhanging the apron, a peaked plough and heavy bogies." },
+  ],
+  "proc-vehicle-sbb-ew4-coach": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with tall door windows, the grille inside the end window, a ribbed roof with its intake and a photographed coach per livery and class." },
+  ],
   "proc-vehicle-sbb-fv-dosto": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it from solved photographs with its raked nose, slanted lamps, rounded upper windows, doors by car side and new bogies." },
   ],
@@ -897,11 +919,26 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-siemens-alc42": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with a smooth cab, slanted lamp housings, its sprung trucks and the separate long-distance and Midwest fronts." },
   ],
+  "proc-vehicle-sncf-bb27000": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the bulging nose and its ledge, an open buffer beam, fine lamp grilles, the real roof equipment and a corrected height." },
+  ],
+  "proc-vehicle-sncf-bb67400": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the roof rim standing out over the windscreens, a skirt cut up over the bogies and a photographed locomotive per livery." },
+  ],
   "proc-vehicle-sncf-cc40100": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the creased nose, wide windscreens, ribbed silver sides, coil-spring bogies and four pantographs." },
   ],
+  "proc-vehicle-sncf-cc7100": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with ringed lamps, the brow round the cab, a skirt ending at the buffer beam, full bogie frames and the real roof." },
+  ],
   "proc-vehicle-sncf-cc72000": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the faceted nose, large windscreens under a visor, petrol blue paint, deep sprung bogies and a full-width tank." },
+  ],
+  "proc-vehicle-sncf-corail-coach": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the right body length, recessed doors over their step wells, close rubber gangways, Y 32 bogies and a photographed coach per class and livery." },
+  ],
+  "proc-vehicle-sncf-grand-confort": [
+    { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with a smooth roof to the red end wall, taller windows, raised TRANS EUROP EXPRESS letters and new bogies." },
   ],
   "proc-vehicle-sncf-x3800": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the cupola flush with its side, two different ends, lamps in red fairings and a measured window and door layout." },
