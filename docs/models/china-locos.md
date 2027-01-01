@@ -262,33 +262,11 @@ the tender. Shapes come from the works diagram and from cameras fitted to three 
 
 ## The SY's body
 
-`generator/cnSy.ts` (`SY_WORLD`, `sySpec`, `syLodSpec`), on the steam kit like the DR 52, from the photographs in
-`assets/cr-sy/` (SY 1702 side-on, its tender, SY 1721, SY 1000, SY 1599, SY 0368, SY 0652); the model carries SY 1772,
-the last SY built.
+`generator/cnSy.ts` (`SY_WORLD`, `sySpec`, `syLodSpec`), `cnSyEngine.ts`, `cnSyParts.ts`, `cnSyTender.ts`: SY 1702 with its own tender, read through cameras fitted together to five photographs of it (`assets/cr-sy/`); the measures are the modules' comments.
 
-- **Layout.** A projective fit of SY 1702's side-on photograph over the drivers' published 4.42 m wheelbase gives
-  the pony axle 2.42 m ahead of the first driver and the trailing axle 7.14 m behind it (9.56 m; published 9.55 m).
-  From the front coupler face: pony 1.33 m, drivers 3.75 - 8.17 m, trailing axle 10.89 m, engine coupling plane
-  13.1 m; the tender 8.54 m, so 21.643 m over both as published. Wheels 0.84 / 1.37 / 1.0 m; tender wheels 0.84 m
-  on two bogies of 1.75 m wheelbase, 4.03 m apart.
-- **Engine.** Boiler on 2.77 m, radius 0.81 m (barrel top 3.58 m), the smokebox from 1.57 m with the chimney well
-  back on it (3.21 m, top 4.45 m, the published 4.446 m height), no smoke deflectors; the small dome with its
-  visor at 5.44 m and the big round dome at 6.8 m; the high running board on 2.04 m with its white edge, from the
-  smokebox front to the cab; the white step ladders from the red pilot beam up to it and the tall white grab rails
-  at its front corners; the slatted red pilot and the knuckle coupler; the headlamp on the smokebox's right
-  shoulder; the number plate on the smokebox door and the cab sides; the air pumps on the right running board,
-  boxes on the left, outside steam pipes; the cylinders 530 x 710 mm over the pony truck with a red star on each,
-  the main rods on the third driver; red Boxpok drivers and red truck wheels, all with white tyres; the long cab
-  (10.84 - 12.95 m) with two side windows under a rain strip.
-- **Tender.** A tank 3.0 m wide to 3.1 m with round top edges and rear corners, the tall coal box on its middle
-  (to 4.2 m) with the coal space ahead of it, white railings, the narrowed rear water tank (2.1 m wide, to 3.3 m)
-  that lets the crew see back when shunting, the reversing headlamp on its frame, red sole bars, beam and steps,
-  black wheels with white tyres, China Railway's emblem in white.
-- **Distant model.** The kit's steam LOD; the tender's rounded tanks as prisms of their middle sections and its
-  sole bars as a red band.
-- **Differences.** The bar frames are the kit's plates; the trailing truck is the kit's outside frame, not the
-  real Delta truck; pipework is reduced to a few runs; the headlamp follows most engines (on the right), though
-  some (SY 1599, SY 1504) carry theirs on the left.
+- **Front.** The lamp stands on a shelf over the bolted smokebox, the red number plate hangs below it; a shallow beam with markers and reflectors, a pilot slotted below its solid head.
+- **Sides.** The piston valve's chest lies over the larger cylinder up to the running board; two slide bars end in an open round yoke; the bar frames are open. The trailing wheels are black (`SteamWheel.mat`).
+- **Guessed.** 1702's plate is missing: its place and look are SY 1599's. The right side, which no photograph of 1702 shows, follows SY 1599 and SY 368.
 
 ## The CR JS's body
 

@@ -1,7 +1,7 @@
 # The Netherlands' trains
 
 **Covers** - the twenty Dutch designs of the eight-country plan: the Mat '46 and Mat '54 "Hondekop", the Plan V, the DE-I "Blauwe Engel", the ICM "Koploper", the VIRM and DDZ, the SGM, SLT, SNG and ICNG, NS's FLIRT and the Fyra V250; the 1600 / 1700, 1100, 1300, 1200 and 2200 locomotives; the 3700 steam engine; the ICR coach. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts` (`nlMat54Face.ts`, `nlMat54Car.ts`), `nlPlanV.ts` (`nlPlanVFace.ts`, `nlPlanVCar.ts`), `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts`, `nlIcngFace.ts`, `nlIcngCar.ts`, `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `ns1100Body.ts`, `ns1100Under.ts`, `nl1300.ts`, `nl1200.ts`, `nl1200Nose.ts`, `nl1200Under.ts`, `nl2200.ts`, `ns2200Body.ts`, `ns2200Under.ts`, `nl3700.ts` (`nl3700Engine.ts`, `nl3700Tender.ts`, `nl3700Kit.ts`), `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-slt.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-icng.test.ts`, `test/face-ns-virm.test.ts`, `test/face-ns-1200.test.ts`, `test/face-ns-plan-v.test.ts`, `test/face-ns-mat46.test.ts`, `test/face-ns-mat54.test.ts`, `test/face-ns-de1.test.ts`, `test/face-ns-3700.test.ts`, `assets/ns-*/`
+**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts` (`nlMat54Face.ts`, `nlMat54Car.ts`), `nlPlanV.ts` (`nlPlanVFace.ts`, `nlPlanVCar.ts`), `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts` (`nlDdzFace.ts`, `nlDdzCar.ts`), `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts`, `nlIcngFace.ts`, `nlIcngCar.ts`, `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `ns1100Body.ts`, `ns1100Under.ts`, `nl1300.ts`, `nl1200.ts`, `nl1200Nose.ts`, `nl1200Under.ts`, `nl2200.ts`, `ns2200Body.ts`, `ns2200Under.ts`, `nl3700.ts` (`nl3700Engine.ts`, `nl3700Tender.ts`, `nl3700Kit.ts`), `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-slt.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-icng.test.ts`, `test/face-ns-virm.test.ts`, `test/face-ns-1200.test.ts`, `test/face-ns-plan-v.test.ts`, `test/face-ns-mat46.test.ts`, `test/face-ns-mat54.test.ts`, `test/face-ns-de1.test.ts`, `test/face-ns-ddz.test.ts`, `test/face-ns-3700.test.ts`, `assets/ns-*/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [germany-trains.md](germany-trains.md) (the same pass for Germany), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 Every design is filed under the Netherlands (`generator/factTable.ts`).
@@ -16,7 +16,7 @@ Every design is filed under the Netherlands (`generator/factTable.ts`).
 | `proc-vehicle-ns-de1` | NS DE-I Blauwe Engel | series, diesel, single, the same cab face at both ends (`nlDe1.ts`) | - | 27.05 m; 57 t, 120 km/h |
 | `proc-vehicle-ns-icm` | NS ICM Koploper | series, own head and sides (`nlIcm.ts`, `nlIcmFace.ts`, `nlIcmCar.ts`) | `unit`, `cars` 2 - 4, `livery` (`yellowBlue`, `yellowGrey`) | 27.05 / 26.5 m (80.6 / 107.1 m); 160 km/h |
 | `proc-vehicle-ns-virm` | NS VIRM | series, own front, sides, doors and bogies, roof wells (`nlVirm.ts`) | `unit`, `cars` 2 - 6, `livery` (`yellowBlue`, `yellowGrey`) | 27.28 / 27.0 m, 4.67 m high; 1,608 / 2,412 kW, 160 km/h |
-| `proc-vehicle-ns-ddz` | NS DDZ | series, double-deck well, cab face, own lead car (`nlDdz.ts`) | `unit`, `cars` 3 - 6, `livery` (`yellowBlue`, `yellowGrey`) | mBk 21.39 m Bo'Bo'Bo', coaches 26.4 m, ABvk 26.9 m; 140 km/h |
+| `proc-vehicle-ns-ddz` | NS DDZ | series, double-deck well, cab face, own lead car (`nlDdz.ts`, `nlDdzFace.ts`, `nlDdzCar.ts`) | `unit`, `cars` 3 - 6, `livery` (`yellowBlue`, `yellowGrey`) | mBk 21.39 m Bo'Bo'Bo', coaches 26.4 m, ABvk 26.9 m; 140 km/h |
 | `proc-vehicle-ns-sgm` | NS SGM Sprinter | series, cab face (`nlSgm.ts`, `nlSgmFace.ts`, `nlSgmCar.ts`) | `unit`, `cars` 2 - 3, `livery` (`yellowGrey`, `sprinter`) | 26.1 / 26.5 m cars; 1,280 kW a unit; 125 km/h |
 | `proc-vehicle-ns-slt` | NS SLT | series, cab face, Jacobs (`nlSlt.ts`) | `unit`, `cars` 2 - 6 | end car 19.09 m, intermediate 15.59 m (69.36 / 100.54 m); 160 km/h |
 | `proc-vehicle-ns-sng` | NS SNG | series, cab face, Jacobs (`nlSng.ts`) | `unit`, `cars` 2 - 4 | end 21.68 m, middle 16.2 m (59.56 / 75.76 m); 160 km/h |
@@ -95,11 +95,12 @@ other design byte-identical (hash-checked): the series kit's `windowCornerR`,
   `yellowBlue` the original units (9585), `yellowGrey` the refurbished VIRMm (9404, "NS VIRMm": yellow
   doors in blue frames, no small rear lower window). One single-arm pantograph in the second car's
   front well. Not drawn: the mBv7's layout, the folded second pantograph.
-- **DDZ** (`nlDdz.ts`). The rebuilt DD-AR set: the mBk motor car (21.39 m on three bogies,
-  Bo'Bo'Bo', one high passenger level, the pantograph) leads (`leadEnd`, `endMiddleBogies`),
-  the Bv/ABv coaches (26.4 m) and the ABvk driving trailer (26.896 m) follow, their lower deck
-  in a well between the bogies (`lowWell`). The cab face measured head-on on 7618. The blue
-  bands follow the decks (`lodSides` in the distant model). `yellowGrey` is the DD-AR scheme.
+- **DDZ** (`nlDdz.ts`, `nlDdzFace.ts`, `nlDdzCar.ts`; `test/face-ns-ddz.test.ts`). Measured with cameras fitted
+  jointly to six photographs (7515, 7526, 7529, 7618, 7620, 7632); the unit drawn is 7515. The mBk motor car
+  (Bo'Bo'Bo', one high level, the diamond pantograph) leads (`leadEnd`, `endMiddleBogies`), the coaches and the
+  ABvk driving trailer follow, their lower deck in a well (`lowWell`); `sectionOf` cuts the roof to the cab's
+  dome. Not drawn: the mBk's pipework. `yellowGrey` is the DD-AR as built
+  (7847): three panes and side panes in a dark mask, grey dome and doors, light blue stripes; no camera fit.
   The game's power is per car (400 kW); the real set's 2,340 kW is all in the mBk.
 - **SGM** (`nlSgm.ts`, `nlSgmFace.ts`, `nlSgmCar.ts`; `test/face-ns-sgm.test.ts`). Measured with cameras
   fitted jointly to seven photographs (2133, 2140, 2873, 2976, 2983, two yellow units): the crease at

@@ -1,14 +1,14 @@
 # Japanese conventional-line electric units
 
 **Covers** - the seven Japanese conventional-line units (`proc-vehicle-jr-e235`, `-jnr-103`, `-odakyu-gse`, `-kintetsu-hinotori`, `-jr-e259`, `-jnr-485`, `-hankyu-9000`): their series specs on the Shinkansen series kit, their cab faces measured from photographs, doors and windows, liveries, the gauge and tests.
-**Code** - `generator/jpEmus.ts` (`JP_EMUS`, `JP_EMU_SERIES`), `generator/jrE259.ts`, `jrE259Nose.ts` and `jrE259Car.ts` (the E259), `generator/odakyuGse.ts`, `odakyuGseNose.ts` and `odakyuGseCar.ts` (the GSE), `generator/jnr485.ts`, `jnr485Nose.ts`, `jnr485Skin.ts`, `jnr485Cab.ts`, `jnr485Marks.ts` and `jnr485Car.ts` (the 485), `generator/jnr103.ts`, `jnr103Nose.ts` and `jnr103Car.ts` (the 103), `generator/shinkansen.ts` (`ShinkansenSeries`, `buildSeries`, `seriesDesign`), `generator/usTransit.ts` (`drawCar`), `test/jpEmus.test.ts`, `test/face-jr-e259.test.ts`, `test/face-jnr-485.test.ts`, `test/face-jnr-103.test.ts`, `test/face-odakyu-gse.test.ts`, `assets/jr-e235/`, `assets/jnr-103/`, `assets/odakyu-gse/`, `assets/kintetsu-hinotori/`, `assets/jr-e259/`, `assets/jnr-485/`, `assets/hankyu-9000/`
+**Code** - `generator/jpEmus.ts` (`JP_EMUS`, `JP_EMU_SERIES`), `generator/jrE259.ts`, `jrE259Nose.ts` and `jrE259Car.ts` (the E259), `generator/odakyuGse.ts`, `odakyuGseNose.ts` and `odakyuGseCar.ts` (the GSE), `generator/jnr485.ts`, `jnr485Nose.ts`, `jnr485Skin.ts`, `jnr485Cab.ts`, `jnr485Marks.ts` and `jnr485Car.ts` (the 485), `generator/jnr103.ts`, `jnr103Nose.ts` and `jnr103Car.ts` (the 103), `generator/jrE235.ts`, `jrE235Nose.ts` and `jrE235Car.ts` (the E235), `generator/shinkansen.ts` (`ShinkansenSeries`, `buildSeries`, `seriesDesign`), `generator/usTransit.ts` (`drawCar`), `test/jpEmus.test.ts`, `test/face-jr-e259.test.ts`, `test/face-jnr-485.test.ts`, `test/face-jnr-103.test.ts`, `test/face-jr-e235.test.ts`, `test/face-odakyu-gse.test.ts`, `assets/jr-e235/`, `assets/jnr-103/`, `assets/odakyu-gse/`, `assets/kintetsu-hinotori/`, `assets/jr-e259/`, `assets/jnr-485/`, `assets/hankyu-9000/`
 **See also** - [shinkansen.md](shinkansen.md), [jnr-locos.md](jnr-locos.md), [jr-kiha40.md](jr-kiha40.md), [us-transit.md](us-transit.md)
 
 ## The designs
 
 | id | title | `livery` (default first) | car (end / middle) | front |
 |---|---|---|---|---|
-| `proc-vehicle-jr-e235` | JR E235 | `yamanote`, `yokosuka` | 20.0 / 20.0 m, 4 doors a side | cab face (`cabFace`) |
+| `proc-vehicle-jr-e235` | JR E235 | `yamanote`, `yokosuka` | 20.0 / 20.0 m, 4 doors a side | its own face (`jrE235Nose.ts`), a flat panel in a round-cornered frame; one per livery |
 | `proc-vehicle-jnr-103` | JNR 103 series | `chuo`, `yamanote` | 20.0 / 20.0 m, 4 doors | the low cab or the high cab, a face per livery; diamond pantograph |
 | `proc-vehicle-odakyu-gse` | Odakyu Romancecar GSE | `rose`, `lse` | 21.3 / 20.0 m | its own nose (`odakyuGseNose.ts`): the observation saloon under the cab's dome |
 | `proc-vehicle-kintetsu-hinotori` | Kintetsu Hinotori | `hinotori`, `ace` | 21.6 / 20.5 m | cab face: raked windscreen, upper glass, LED bar, red frame |
@@ -20,36 +20,19 @@ Each is a `ShinkansenSeries` ([shinkansen.md](shinkansen.md)) built by the same 
 car (the default), the car raising its pantograph and the train of 3 - 8 cars. Every one has its
 own cab face (`cabFace`, the series kit's `SeriesCabFace`), measured from at least three photographs
 listed with their scales in its `assets/<name>/SOURCES.md`, and its doors and windows laid out per
-car from the photographs (`layout`); the sections below give each one's figures. The E259 and the
-485 live in their own modules (`generator/jrE259.ts`, `generator/jnr485.ts`). The bodies keep their
+car from the photographs (`layout`); the sections below give each one's figures. The E235, the 103,
+the GSE, the E259 and the 485 live in their own modules. The bodies keep their
 real 2.79 - 2.95 m widths and run on the game's standard-gauge wheelsets inside the UIC gauge (JR's,
 JNR's and Odakyu's track is 1,067 mm, [jr-kiha40.md](jr-kiha40.md), "Gauge"; Kintetsu's Osaka and
 Nagoya lines and Hankyu are 1,435 mm).
 
 ## The E235
 
-Built from five photographs and the published figures (assets/jr-e235/SOURCES.md, with the
-measurements). The body is upright from the waist knuckle at 1.8 m (`lean: 1`, as the real
-"sustina" body with its gutter built into the side) and tucked in below it to 0.9 m.
-
-- **Face** - a `cabFace` (`E235_FACE`) as wide as the body: upright, plan corners rounded 0.25 m,
-  the lower lip curving back under it and the crown over to the roof. The livery's frame colour
-  (`frame`) covers it and wraps 0.7 m back along the cab sides (`wrap`, `dJoin: 0.7`). One black
-  field 1.96 - 3.51 m (half width 1.37 m, top corners rounded) holds the destination board, the LED
-  head and tail lamps at its top corners and the big windscreen (2.17 - 3.19 m, its own lighter
-  `screen` glass). Under it the halftone: square decals of `dotBottom` growing downward over a
-  `dotTop` ground (Yamanote green dots on black, Yokosuka blue dots on cream). No gangway door.
-- **Sides** - `layout` from JR East's door pitch (centres 4.82 m apart, the outer ones 2.52 m from
-  the body's ends; the cab car's first door 3.6 m ahead of its second), each door as two leaves
-  sliding apart with a narrow window each; one 1.9 m window between doors, 0.8 m ones at the ends;
-  the cab window and the crew door's outline and window; the JR emblem.
-- **Liveries** - `yamanote`: plain stainless, green door leaves and green panels over them under the
-  eaves (`overDoors`); `yokosuka` (E235-1000): cream-over-blue stripes under the windows and under
-  the eaves, stainless doors, the blue face.
-- **Fittings** (`e235Fittings`) - the roof's air conditioner, two antennas on the cab roof, the
-  skirt under the face with its cheeks, the coupler under the face (the kit draws none at a cab
-  face), the underfloor boxes. The bogies sit at the real positions on the 19.57 m body
-  (`endBogies`), the single-arm pantograph over the middle car's rear bogie (`pantographAt`).
+`generator/jrE235.ts` holds the series, `jrE235Nose.ts` the face and the gear under it, `jrE235Car.ts` the sides, doors, roof,
+underfloor and bogies; their comments carry the measurements (`assets/jr-e235/SOURCES.md`), `test/face-jr-e235.test.ts` the
+features. Each livery is one photographed unit: `yamanote` set 01 (halftone from black, one plough, green doors), `yokosuka` the
+1000 subseries' F-12 (halftone from cream, two-part plough, electric coupler, yaw dampers, striped sides). The intermediate
+car is a Moha E235; the 1000's carries the class alone, as no photograph names one.
 
 ## The 103 series
 
@@ -154,10 +137,8 @@ intermediate car is a MoHa 484 with both pantographs, one raised; a train's othe
 
 Each section above names what its model still leaves out; in short:
 
-- **E235** - the side windows' rounded corners are square (the kit's windows are rectangles); the
-  destination board is unlit; the halftone is coarser than the real one (7 rows of 0.077 m dots); the
-  distant model shows no green doors; the end car's body is 0.1 m longer behind the cab (the face's tip
-  0.07 m from the coupling plane, the kit's length check).
+- **E235** - the sign is painted white, not lit; the yellow `yokosuka` door buttons stand for the real lit ones; trains have
+  neither the 1000 subseries' double-deck Green cars nor trailers; the distant model shows no green doors.
 - **103** - the single round headlight of 1963, the non-cooled roof and the Moha 102 are not drawn (every intermediate car
   is a Moha 103); longer trains still raise one pantograph.
 - **GSE** - one of its three pantographs is raised (all three on the prototype); the rear end of the service

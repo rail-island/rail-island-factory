@@ -699,6 +699,20 @@ function withPassengerDoors<T extends MetaEntry>(entry: T, doors: PassengerDoors
   return { ...entry, passengerDoors: { left: doors.left, right: doors.right, ...(variants?.length ? { variants } : {}) } };
 }
 
+/**
+ * Refuses a stated acceleration on a land vehicle or a cable car cabin. The game holds one at
+ * every speed and takes the grade off it, so a train stating its real one stalls on a climb
+ * (docs/models/game-properties.md, "Acceleration"). Here rather than in design.ts, whose text
+ * is in every design's cache key.
+ */
+function checkAccel(design: ProceduralDesign): void {
+  const category = (design.catalog ?? VEHICLE_CATALOG).category;
+  if (category === "Ships" || category === "Aircraft") return;
+  if ([design.game, ...(design.game?.variants ?? [])].some((g) => typeof g?.accel === "number")) {
+    throw new Error(`${design.id}: game properties hold an "accel", which is for ships and aircraft only: state null, the game derives it from power and weight (docs/models/game-properties.md)`);
+  }
+}
+
 export function exportVehicleMeta(
   designs: readonly ProceduralDesign[],
   rigs: ReadonlyMap<string, VehicleRig> = new Map(),
@@ -710,6 +724,7 @@ export function exportVehicleMeta(
 ): VehicleExportMeta {
   for (const d of designs) {
     checkGameProperties(withoutSounds(d), true);
+    checkAccel(d);
     checkDesignSounds(d, true);
   }
   checkTraffic(designs, VEHICLE_CATALOG);

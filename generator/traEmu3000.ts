@@ -147,7 +147,7 @@ function gameOf(): GameProperties {
       weight: Math.round(MIDDLES[n]!.reduce((t, p) => t + WEIGHT[p.car], 2 * WEIGHT.ed)), power: CAR_POWER * n,
     });
   }
-  return { weight: WEIGHT.ed, power: CAR_POWER, maxspeed: 130, accel: 0.7, variants };
+  return { weight: WEIGHT.ed, power: CAR_POWER, maxspeed: 130, accel: null, variants };
 }
 
 export const TRA_EMU3000: ProceduralDesign[] = [

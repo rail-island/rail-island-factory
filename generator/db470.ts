@@ -388,7 +388,7 @@ export function db470Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(s
 
 /** Only the end cars are motored: the middle car draws nothing, the unit 1,280 kW. */
 export function db470Game(g: GameProperties): GameProperties {
-  return { ...g, weight: 40, power: 640, accel: 1.0, variants: [{ params: { unit: "middleCar" }, weight: 31, power: 0 }, { params: { unit: "train" }, weight: 111, power: 1280 }] };
+  return { ...g, weight: 40, power: 640, accel: null, variants: [{ params: { unit: "middleCar" }, weight: 31, power: 0 }, { params: { unit: "train" }, weight: 111, power: 1280 }] };
 }
 
 export const DB470_DESIGNS: ProceduralDesign[] = [((d) => ({ ...d, game: db470Game(d.game!) }))(seriesDesign("proc-vehicle-db-470", "DB 470/870", DB470, P, db470, db470Lod, "db-470", "uic"))];

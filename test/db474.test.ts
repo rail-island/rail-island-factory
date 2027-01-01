@@ -17,6 +17,8 @@ describe("the DB 474 / 874 unit", () => {
     expect(d.params!.find((p) => p.name === "system")!.values.map((v) => v.value)).toEqual(["single", "dual"]);
     expect(2 * DB474_END_LENGTH + DB474_MID_LENGTH).toBeCloseTo(65.56, 6);
     expect(d.game).toMatchObject({ maxspeed: 100 });
+    // a stated 1 m/s2 stalled it on a 10 % climb: the game derives it (docs/models/game-properties.md)
+    expect(d.game!.accel).toBeNull();
     // only the end cars are motored: 920 kW for the unit, the middle car none
     const v = d.game!.variants!;
     expect(v.find((x) => x.params.unit === "train" && !x.params.system)!.power).toBe(920);

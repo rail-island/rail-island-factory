@@ -120,7 +120,7 @@ export function thsr700tLod(v?: ParamValues): MeshBuilder { const [s, p] = kitOf
 // 503 t and 10,260 kW for the twelve cars; each car here takes its twelfth of the power, so that every
 // length offered keeps the real train's power for its weight (the real end cars and car 5 are trailers)
 const GAME: GameProperties = {
-  weight: 42, power: 855, maxspeed: 300, accel: 0.56,
+  weight: 42, power: 855, maxspeed: 300, accel: null,
   variants: [
     { params: { unit: "middleCar" }, weight: 42 }, { params: { unit: "pantographCar" }, weight: 42 }, { params: { unit: "businessClass" }, weight: 42 },
     { params: { unit: "train" }, weight: 168, power: 3420 },

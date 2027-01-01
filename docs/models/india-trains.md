@@ -1,7 +1,7 @@
 # India's trains
 
 **Covers** - the twenty Indian designs of the eight-country plan: the Vande Bharat, the Namo Bharat (RRTS), the Mumbai suburban EMU and the MEMU, the Delhi Metro RS1; the WDM-2, WDP-4D and WDG-4G diesels; the WAM-4, WAP-4, WAP-7 / WAG-9, WAP-5 and WAG-12B electrics; the WP, WG, Fairy Queen and Darjeeling B class steam engines; the LHB and ICF coaches; the BOXN / BCNA wagons. Their kits, figures, deviations and tests.
-**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMumbaiEmuFace`, `inMumbaiEmuCar`, `inMemu`, `inDelhiMetro`, `inWdm2`, `inWdm2Text`, `inWdp4d`, `inWdg4g`, `inWdg4gText`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWpParts`, `inWpNose`, `inWpBody`, `inWpMotion`, `inWpTender`, `inWpLod`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-ir-icf-coach.test.ts`, `test/face-ir-mumbai-emu.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `test/face-ir-wdg4g.test.ts`, `test/face-ir-wdm2.test.ts`, `test/face-ir-wp.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
+**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMumbaiEmuFace`, `inMumbaiEmuCar`, `inMemu`, `inMemuFace`, `inMemuCar`, `inMemuText`, `inDelhiMetro`, `inWdm2`, `inWdm2Text`, `inWdp4d`, `inWdg4g`, `inWdg4gText`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWpParts`, `inWpNose`, `inWpBody`, `inWpMotion`, `inWpTender`, `inWpLod`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-ir-icf-coach.test.ts`, `test/face-ir-memu.test.ts`, `test/face-ir-mumbai-emu.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `test/face-ir-wdg4g.test.ts`, `test/face-ir-wdm2.test.ts`, `test/face-ir-wp.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
 **See also** - [us-diesels.md](us-diesels.md) (the hood kit whose parts the diesels borrow), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md), [loading-gauge.md](loading-gauge.md)
 
 The catalog had no Indian train before. Every design is filed under India.
@@ -66,14 +66,13 @@ The catalog had no Indian train before. Every design is filed under India.
   black lamp band. The cars (`generator/inMumbaiEmuCar.ts`): four doorways 1.24 m wide at a 4.525 m pitch, open in service on `std`
   (the shut leaves are painted as the dark inside with its pole, docs/models/doors.md), closed oval-windowed leaves on `alt`;
   `alt`'s 8073A is illustrative (no number is legible), as are the roof hatches of `std`. `test/face-ir-mumbai-emu.test.ts`.
-- **MEMU** (`generator/inMemu.ts`, `assets/ir-memu/SOURCES.md`). Its own spec and cab face: the flat
-  ICF front rounding into the roof, the twin headlights' housing on the dome, the spot lamp, two
-  windscreens behind bar grilles with the destination boxes over them, hood box, flasher, horns, side
-  buffers and cattle guard. The blue livery is the Southern Railway's photographed face (red V on the
-  blue lower front); the maroon one, of which no photograph was found, is the same scheme in maroon on
-  the Northern Railway's face (cream V). The motor coaches at both ends raise a single-arm pantograph
-  4 m from their inner ends; the trailers' two doors a side and the motor coach's second door are
-  placed by rule, not measured (no side-on photograph of a whole car).
+- **MEMU** (`generator/inMemu.ts`, `inMemuFace.ts`, `inMemuCar.ts`; `assets/ir-memu/SOURCES.md`). Each livery is one photographed
+  front: `alt` Southern Railway 13029 (the steep red V, upright bars over the windscreens, white buffer heads), `std` Northern
+  Railway 377 (cream down to a point, black mesh cages). 377 is photographed in blue and cream; `std` wears the maroon and cream
+  of a trailer at Barabanki, as no maroon front is photographed. The motor coach follows one fit along 13029's side: recessed
+  doorways with bent handrails and ladders (the second and fourth hang over the bogies), the framed louvred door, the service
+  panel, the side cut in at its foot. The trailer (two doorways in the middle, wide windows) is read off two oblique views; the
+  underframe cases and the insulators' exact places are estimates. `test/face-ir-memu.test.ts`.
 
 - **Broad gauge.** The 1,676 mm stock keeps its bodies (up to 3.25 m wide; the EMUs'
   3.66 m narrowed) on the 3.3 m gauge and the game's standard-gauge wheelsets.
