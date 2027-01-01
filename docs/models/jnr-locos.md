@@ -129,7 +129,7 @@ the DT650 are unchanged. Measured in five cameras solved together (`assets/tra-c
 
 ## The EF66
 
-`jnrEf66.ts` holds the liveries, sides and distant model, `jnrEf66Nose.ts` a nose, `jnrEf66Gear.ts` bogies and roof;
+`jnrEf66.ts` holds the liveries, sides and distant model, `jnrEf66Nose.ts` a nose, `jnrEf66Skin.ts` the painted skin (paint and panes are cut into the surface, not laid on it, so no seam opens), `jnrEf66Gear.ts` bogies and roof;
 measured through cameras solved over EF66 27, 11, 35 and 20 (`assets/jnr-ef66/SOURCES.md`).
 
 - **`jnr`** (EF66 27 in 2022) - the hood a third of a metre ahead of the windscreens, a cooler on each cab roof, the plate on a gold wedge.

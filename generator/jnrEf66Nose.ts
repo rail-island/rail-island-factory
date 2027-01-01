@@ -21,8 +21,8 @@ import { roundRect } from "./czElectricKit.ts";
 import { pipe } from "./es269Body.ts";
 import { letters, wordWidth } from "./letters.ts";
 import { block } from "./vehicleParts.ts";
+import { drawSkin, joinSkin, paintSkin, type P2, type Piece, type SkinTri } from "./jnrEf66Skin.ts";
 
-export type P2 = readonly [number, number];
 type Table = ReadonlyArray<readonly [number, number]>;
 
 /** The nose starts here; the body between the two noses is a plain section. */
@@ -155,10 +155,9 @@ function noseRows(): Row[] {
   return [flat(Y0), flat(PODS[0]), flat(PODS[1]), brow, ...shelf, { v: V_FOOT, pts: [...FOOT] }, { v: V_HEAD, pts: [...HEAD] }];
 }
 
-interface Facet { uv: P2[]; at: Vec3[]; n: Vec3; screen: boolean }
-/** The nose's triangles, each with its corners' labels (t, v): t counts PLAN's nodes, negative on the left. */
-function noseFacets(): Facet[] {
-  const rows = noseRows(), out: Facet[] = [];
+/** The nose's facets in (t, v) labels: t counts PLAN's nodes, negative on the left. */
+function noseFacets(l: NosePaint): Piece[] {
+  const rows = noseRows(), out: Piece[] = [];
   for (const s of [-1, 1])
     for (let r = 1; r < rows.length; r++)
       for (let j = 0; j < LAST; j++) {
@@ -167,32 +166,36 @@ function noseFacets(): Facet[] {
         if (Math.abs(lo.v - PODS[0]) < 1e-9 && j >= 2 && j <= 3) continue;
         const at = [lo.pts[j]!, lo.pts[j + 1]!, hi.pts[j + 1]!, hi.pts[j]!].map((p) => mirror(p, s));
         const uv: P2[] = [[s * j, lo.v], [s * (j + 1), lo.v], [s * (j + 1), hi.v], [s * j, hi.v]];
-        for (const [a, b, c] of [[0, 1, 2], [0, 2, 3]] as const) {
-          const A = at[a]!, B = at[b]!, C = at[c]!;
-          const u: Vec3 = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], w: Vec3 = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
-          const n: Vec3 = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
-          const l = Math.hypot(n[0], n[1], n[2]) * (n[0] * (A[0] - 5) + n[2] * A[2] >= 0 ? 1 : -1);
-          out.push({ uv: [uv[a]!, uv[b]!, uv[c]!], at: [A, B, C], n: [n[0] / l, n[1] / l, n[2] / l], screen: r === rows.length - 1 });
-        }
+        for (const [a, b, c] of [[0, 1, 2], [0, 2, 3]] as const) out.push(facet(r === rows.length - 1 ? "frameSilver" : l.body, [uv[a]!, uv[b]!, uv[c]!], [at[a]!, at[b]!, at[c]!]));
       }
   return out;
 }
+function facet(mat: string, uv: P2[], at: Vec3[]): Piece {
+  const A = at[0]!, B = at[1]!, C = at[2]!, a = uv[0]!, b = uv[1]!, c = uv[2]!;
+  const u: Vec3 = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], w: Vec3 = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
+  const n: Vec3 = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+  const out = n[0] * (A[0] - 5) + n[2] * A[2] >= 0 ? 1 : -1;
+  const det = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
+  const place = (p: P2): Vec3 => {
+    const g = ((p[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (p[1] - a[1])) / det;
+    const h = ((b[0] - a[0]) * (p[1] - a[1]) - (p[0] - a[0]) * (b[1] - a[1])) / det;
+    return [A[0] + g * u[0] + h * w[0], A[1] + g * u[1] + h * w[1], A[2] + g * u[2] + h * w[2]];
+  };
+  return { mat, pts: uv, place, n: [n[0] * out, n[1] * out, n[2] * out] };
+}
 
-/** Lays convex outlines in (t, v) on the nose, d proud of it. */
-function lay(m: MeshBuilder, facets: readonly Facet[], mat: string, pts: readonly P2[], d: number): void {
-  for (const f of facets) {
-    const q = clipConvex(pts, f.uv);
-    if (q.length < 3) continue;
-    const [a, b, c] = [f.uv[0]!, f.uv[1]!, f.uv[2]!];
-    const det = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
-    const P = q.map((p): Vec3 => {
-      const g = ((p[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (p[1] - a[1])) / det;
-      const h = ((b[0] - a[0]) * (p[1] - a[1]) - (p[0] - a[0]) * (b[1] - a[1])) / det;
-      const A = f.at[0]!, B = f.at[1]!, C = f.at[2]!;
-      return [0, 1, 2].map((k) => A[k]! + g * (B[k]! - A[k]!) + h * (C[k]! - A[k]!) + d * f.n[k]!) as Vec3;
-    });
-    sheet(m, mat, P, f.n);
+/** The whole painted nose, panes and all: one layer, its pieces sharing their vertices. */
+export function noseSkin(l: NosePaint): SkinTri[] {
+  let skin = noseFacets(l);
+  for (const f of l.fields) skin = paintSkin(skin, f.mat, f.pts);
+  const v0 = V_FOOT + 0.05, v1 = V_HEAD - 0.035;
+  for (const s of [-1, 1]) {
+    skin = paintSkin(skin, "cabGlass", [[s * 0.07, v0], [s * 2.84, v0], [s * 2.82, v1], [s * 0.075, v1]]);
+    skin = paintSkin(skin, "cabGlass", [[s * 3.5, v0], [s * 6, v0], [s * 6, v1], [s * 3.8, v1]]);
   }
+  // the body's wall has a vertex at its top on the join
+  const vTop = V_FOOT + ((V_HEAD - V_FOOT) * (WALL_TOP - CREASE)) / (CAB_TOP - CREASE);
+  return joinSkin(skin, [-1, 1].map((s) => ({ p: [s * LAST, vTop] as P2, at: [JOIN, WALL_TOP, s * sideZ(WALL_TOP)] as Vec3 })));
 }
 
 /** The node label t of a point z out on the face, or x along the cab side. */
@@ -213,19 +216,12 @@ export function tAtX(x: number, y: number): number {
 
 /** One end of the locomotive, toward +X. */
 export function drawNose(m: MeshBuilder, l: NosePaint): void {
-  const facets = noseFacets();
   m.scope("nose", () => {
-    for (const f of facets) m.facets(f.screen ? "frameSilver" : l.body, f.at, f.n);
+    drawSkin(m, noseSkin(l));
     // the floor under it
     for (const s of [-1, 1]) sheet(m, "underDark", [[JOIN, Y0, 0], ...PLAN.map((p, j): Vec3 => [TIP - p[0] - FOLLOW[j]! * lean(Y0), Y0, s * p[1]])], [0, -1, 0]);
-    for (const f of l.fields) lay(m, facets, f.mat, f.pts, 0.004);
   });
-  m.scope("windscreens", () => {
-    const [v0, v1] = [V_FOOT + 0.05, V_HEAD - 0.035];
-    for (const s of [-1, 1]) {
-      lay(m, facets, "cabGlass", [[s * 0.07, v0], [s * 2.84, v0], [s * 2.82, v1], [s * 0.075, v1]], 0.006);
-      lay(m, facets, "cabGlass", [[s * 3.5, v0], [s * 6, v0], [s * 6, v1], [s * 3.8, v1]], 0.006);
-    }
+  m.scope("wipers", () => {
     for (const s of [-1, 1]) {
       // a wiper from the sill of each pane, its blade upright across the arm's end
       const foot: Vec3 = [8.02, 2.935, s * 0.66], tip: Vec3 = [7.89, 3.2, s * 0.34];
@@ -309,7 +305,7 @@ function cabRoof(m: MeshBuilder, l: NosePaint): void {
 function lampHousing(m: MeshBuilder, l: NosePaint, s: number): void {
   const Z0 = 0.975, Z1 = 1.35, [Y1, Y2] = [1.55, 2.17];
   const front = (y: number): number => 8.15 + ((y - Y1) / (Y2 - Y1)) * 0.1;
-  const outer = roundRect(Z0, Z1, Y1, Y2, 0.07, 2), inner = roundRect(Z0 + 0.025, Z1 - 0.025, Y1 + 0.025, Y2 - 0.025, 0.05, 2);
+  const outer = roundRect(Z0, Z1, Y1, Y2, 0.07, 2), inner = roundRect(Z0 + 0.035, Z1 - 0.035, Y1 + 0.025, Y2 - 0.025, 0.05, 2);
   const back = 8.085, mid: P2 = [(Z0 + Z1) / 2, (Y1 + Y2) / 2];
   const P = (p: readonly number[], x: number): Vec3 => [x, p[1]!, s * p[0]!];
   for (let i = 0; i < outer.length; i++) {
@@ -346,7 +342,8 @@ function grille(m: MeshBuilder): void {
     }
   };
   for (const s of [-1, 1]) {
-    half("grilleDark", 1.735, 1.965, 0.012, 0.012, s);
+    // the dark ground ends behind the top bar: a sliver over it would shimmer
+    half("grilleDark", 1.735, 1.955, 0.012, 0.012, s);
     for (let i = 0; i < 4; i++) half("chrome", 1.772 + i * 0.053, 1.8 + i * 0.053, 0.05, 0.03, s);
     half("chromeDull", 1.735, 1.752, 0.05, 0.03, s);
   }
@@ -374,7 +371,7 @@ function numberPlate(m: MeshBuilder, l: NosePaint): void {
 function rails(m: MeshBuilder, l: NosePaint): void {
   for (const s of [-1, 1]) {
     // the grab rail inside each lamp housing, the step rail under it, the short ones on the cream
-    pipe(m, l.rail, [[8.16, 2.015, s * 1.0], [8.27, 2.015, s * 0.92], [8.24, 1.435, s * 0.92], [8.02, 1.435, s * 1.08]], 0.016, 5);
+    pipe(m, l.rail, [[8.16, 2.015, s * 0.985], [8.27, 2.015, s * 0.92], [8.24, 1.435, s * 0.92], [8.02, 1.435, s * 1.08]], 0.016, 5);
     pipe(m, l.body, [[8.1, 1.56, s * 1.33], [8.06, 1.3, s * 1.36], [7.96, 1.3, s * 1.38]], 0.016, 5);
     pipe(m, l.rail, [[8.14, 2.215, s * 1.06], [8.185, 2.215, s * 1.05], [8.25, 2.215, s * 0.86], [8.2, 2.215, s * 0.86]], 0.011, 4);
     block(m, l.rail, faceX(0.6, 2.05) - 0.03, faceX(0.6, 2.05) + 0.02, 1.985, 2.085, s * 0.6 - 0.015, s * 0.6 + 0.015);

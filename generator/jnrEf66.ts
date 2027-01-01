@@ -25,7 +25,8 @@ import { enumParam } from "./emuParts.ts";
 import { letters, wordWidth } from "./letters.ts";
 import { roundRect } from "./czElectricKit.ts";
 import { LOD_GLASS, LOD_PALETTE, fitLod, lodPolygon, lodSideBox, type LodBand, type LodPart } from "./lodKit.ts";
-import { CAB_TOP, CREASE, HALF, HALF_WIDTH, JOIN, ROOF_END, ROOF_FALL, TIP, V_BROW, V_FOOT, WALL_TOP, Y0, clipConvex, drawNose, sheet, sideZ, tAtX, type NosePaint, type P2 } from "./jnrEf66Nose.ts";
+import { CAB_TOP, CREASE, HALF, HALF_WIDTH, JOIN, ROOF_END, ROOF_FALL, TIP, V_BROW, V_FOOT, WALL_TOP, Y0, clipConvex, drawNose, noseSkin, sheet, sideZ, tAtX, type NosePaint } from "./jnrEf66Nose.ts";
+import { drawSkin, joinSkin, type P2, type Piece, type Pin } from "./jnrEf66Skin.ts";
 import { BOGIES, atEnd, roofGear, runningGear } from "./jnrEf66Gear.ts";
 
 export const EF66_LENGTH = 2 * HALF;
@@ -86,10 +87,9 @@ const EF66_LIVERIES: Record<string, Ef66Livery> = {
     body: "jfGrey", rim: "jfRoof", cabRoof: "jfRoof", wedge: "jfGrey", skirt: "jfSkirt", pod: "jfPod", podPanel: "black", rail: "jfGrey", guard: "hose", hood: false, coolers: false,
     bands: [[Y0, BLUE_BAND[0], "jfGrey"], [BLUE_BAND[0], BLUE_BAND[1], "jfBlue"]],
     fields: [
-      ...VEE.slice(1).flatMap((b, i) => {
-        const a = VEE[i]!, low = i < 2 ? 1.7 : i < 3 ? 1.72 : BLUE_BAND[0];
-        return both("jfBlue", [[a[0], low], [b[0], low], [b[0], b[1]], [a[0], a[1]]]);
-      }),
+      // from keel to housing, and from there round the corner at the side band's height
+      ...both("jfBlue", [[0, 1.7], [2, 1.7], ...VEE.filter((p) => p[0] <= 2).reverse()]),
+      ...both("jfBlue", [[2, BLUE_BAND[0]], [7, BLUE_BAND[0]], ...VEE.filter((p) => p[0] >= 2).reverse()]),
       // ... and its point under the grille
       ...both("jfBlue", [[0, 1.39], [0.84, 1.7], [0, 1.7]]),
     ],
@@ -134,16 +134,21 @@ const SLATS = 10;
 
 function shell(m: MeshBuilder, l: Ef66Livery): void {
   m.scope("shell", () => {
+    // the noses' vertices on the join, which the walls take over
+    const joint = noseSkin(l).flatMap((t) => t.at).filter((p) => p[2] > 0 && Math.abs(p[0] - JOIN) < 1e-9);
     for (const s of [-1, 1]) {
-      const at = (x: number, y: number): Vec3 => [x, y, s * sideZ(y)];
-      for (const [y0, y1, mat] of l.bands) sheet(m, mat, [at(-JOIN, y0), at(JOIN, y0), at(JOIN, y1), at(-JOIN, y1)], [0, 0, s]);
-      sheet(m, l.body, [at(-JOIN, CREASE), at(JOIN, CREASE), at(JOIN, WALL_TOP), at(-JOIN, WALL_TOP)], [0, 0, s]);
+      const wall: Piece[] = [];
+      const add = (mat: string, pts: P2[]): void => { wall.push({ mat, pts, place: (p) => [p[0], p[1], s * sideZ(p[1])], n: [0, 0, s] }); };
+      for (const [y0, y1, mat] of l.bands) add(mat, box(-JOIN, JOIN, y0, y1));
+      add(l.body, box(-JOIN, JOIN, CREASE, WALL_TOP));
       // the cabs' walls stand higher, falling in an S behind the door
       const top = ROOF_FALL.map(([x, f]): P2 => [x, CAB_TOP + (WALL_TOP - CAB_TOP) * f]);
       for (const e of [-1, 1]) {
-        sheet(m, l.body, [at(e * JOIN, WALL_TOP), at(e * JOIN, CAB_TOP), at(e * top[0]![0], CAB_TOP), at(e * top[0]![0], WALL_TOP)], [0, 0, s]);
-        for (let i = 1; i < top.length; i++) { const a = top[i - 1]!, b = top[i]!; sheet(m, l.body, [at(e * a[0], WALL_TOP), at(e * a[0], a[1]), at(e * b[0], b[1]), at(e * b[0], WALL_TOP)], [0, 0, s]); }
+        add(l.body, [[e * JOIN, WALL_TOP], [e * JOIN, CAB_TOP], [e * top[0]![0], CAB_TOP], [e * top[0]![0], WALL_TOP]]);
+        for (let i = 1; i < top.length; i++) { const a = top[i - 1]!, b = top[i]!; add(l.body, [[e * a[0], WALL_TOP], [e * a[0], a[1]], [e * b[0], b[1]], [e * b[0], WALL_TOP]]); }
       }
+      const pins = [-1, 1].flatMap((e) => joint.map((p): Pin => ({ p: [e * JOIN, p[1]], at: [e * JOIN, p[1], s * p[2]] })));
+      drawSkin(m, joinSkin(wall, pins));
       // the roof: a casing along each shoulder, over the gutter, and the flat middle
       const arch: P2[] = [[sideZ(WALL_TOP), WALL_TOP], [1.315, 3.358], [1.315, 3.405], [1.13, 3.535], [0.93, 3.62], [0.7, 3.655], [0, 3.67]];
       for (let i = 1; i < arch.length; i++) {
@@ -229,7 +234,9 @@ function cabSide(m: MeshBuilder, l: Ef66Livery, s: number, e: number): void {
       lay(m, x0 > 7 ? "white" : "gear", s, X(b), 0.01);
     }
     // and the initials EF66 27 carries under them
-    if (!l.initials) for (const part of JR) lay(m, "white", s, part.map((p): P2 => [e * 7.1 + s * (p[0] - JR_WIDTH / 2) * 0.095, 2.245 + p[1] * 0.095]), 0.005);
+    if (!l.initials) drawSkin(m, joinSkin(JR.map((part): Piece => ({
+      mat: "white", pts: part.map((p): P2 => [e * 7.1 + s * (p[0] - JR_WIDTH / 2) * 0.095, 2.245 + p[1] * 0.095]), place: (p) => [p[0], p[1], s * (HALF_WIDTH + 0.005)], n: [0, 0, s],
+    }))));
     // the small plates low on the cab
     for (const x of [6.95, 7.06]) lay(m, "white", s, X(box(x - 0.035, x + 0.035, 1.34, 1.41)), 0.005);
   });
@@ -260,15 +267,18 @@ function markings(m: MeshBuilder, l: Ef66Livery, s: number): void {
     const middle = (i: number): number => s * (FIRST - PANE / 2 - i * PITCH);
     const clear: P2[][] = [box(-3, 3, 1.9, LOUVRE[0] - 0.01), box(-3, 3, LOUVRE[1] + 0.01, 3)];
     for (const e of [-1, 1]) clear.push(box(Math.min(middle(3) + e * 0.71, middle(3) + e * 0.944), Math.max(middle(3) + e * 0.71, middle(3) + e * 0.944), LOUVRE[0] - 0.01, LOUVRE[1] + 0.01));
+    const flat: Piece[] = [], blades: Piece[] = [];
     for (const part of JR) {
       const t = part.map((p): P2 => [s * (p[0] - JR_WIDTH / 2) * h, y0 + p[1] * h]);
-      for (const cell of clear) { const q = clipConvex(t, cell); if (q.length >= 3) lay(m, "jfBlue", s, q, 0.01); }
+      for (const cell of clear) { const q = clipConvex(t, cell); if (q.length >= 3) flat.push({ mat: "jfBlue", pts: q, place: (p) => [p[0], p[1], s * (sideZ(p[1]) + 0.01)], n: [0, 0, s] }); }
       for (const j of [2, 3, 4]) for (let k = 0; k < SLATS; k++) {
         const [a, b] = slat(k);
         const q = clipConvex(t, box(middle(j) - 0.692, middle(j) + 0.692, a, b));
-        if (q.length >= 3) sheet(m, "jfBlue", q.map((p): Vec3 => [p[0], p[1], s * (HALF_WIDTH + 0.028 - (0.012 * (p[1] - a)) / (b - a))]), [0, 0.3, s]);
+        if (q.length >= 3) blades.push({ mat: "jfBlue", pts: q, place: (p) => [p[0], p[1], s * (HALF_WIDTH + 0.028 - (0.012 * (p[1] - a)) / (b - a))], n: [0, 0.3, s] });
       }
     }
+    drawSkin(m, joinSkin(flat));
+    drawSkin(m, joinSkin(blades));
     word(m, l.numberMat, s, l.number, 1.84, 0.1, 0.01, { weight: 0.16, width: 0.56 });
   } else {
     word(m, l.numberMat, s, l.number, 1.972, 0.12, 0.01, { weight: 0.16, width: 0.56 });

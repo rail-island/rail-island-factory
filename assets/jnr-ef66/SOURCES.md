@@ -1,7 +1,7 @@
 # JNR EF66 source references
 
 **Covers** - provenance of the JNR EF66 model (`proc-vehicle-jnr-ef66`): photographs, measurements and published dimensions.
-**Code** - `generator/jnrEf66.ts`, `generator/jnrEf66Nose.ts`, `generator/jnrEf66Gear.ts`
+**Code** - `generator/jnrEf66.ts`, `generator/jnrEf66Nose.ts`, `generator/jnrEf66Skin.ts`, `generator/jnrEf66Gear.ts`
 **See also** - [the reference](../../docs/models/jnr-locos.md)
 
 ## Photographs
