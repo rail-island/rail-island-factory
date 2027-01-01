@@ -1,7 +1,7 @@
 # India's trains
 
 **Covers** - the twenty Indian designs of the eight-country plan: the Vande Bharat, the Namo Bharat (RRTS), the Mumbai suburban EMU and the MEMU, the Delhi Metro RS1; the WDM-2, WDP-4D and WDG-4G diesels; the WAM-4, WAP-4, WAP-7 / WAG-9, WAP-5 and WAG-12B electrics; the WP, WG, Fairy Queen and Darjeeling B class steam engines; the LHB and ICF coaches; the BOXN / BCNA wagons. Their kits, figures, deviations and tests.
-**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMumbaiEmuFace`, `inMumbaiEmuCar`, `inMemu`, `inDelhiMetro`, `inWdm2`, `inWdm2Text`, `inWdp4d`, `inWdg4g`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWpParts`, `inWpNose`, `inWpBody`, `inWpMotion`, `inWpTender`, `inWpLod`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-ir-mumbai-emu.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `test/face-ir-wdm2.test.ts`, `test/face-ir-wp.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
+**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMumbaiEmuFace`, `inMumbaiEmuCar`, `inMemu`, `inDelhiMetro`, `inWdm2`, `inWdm2Text`, `inWdp4d`, `inWdg4g`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWpParts`, `inWpNose`, `inWpBody`, `inWpMotion`, `inWpTender`, `inWpLod`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-ir-icf-coach.test.ts`, `test/face-ir-mumbai-emu.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `test/face-ir-wdm2.test.ts`, `test/face-ir-wp.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
 **See also** - [us-diesels.md](us-diesels.md) (the hood kit whose parts the diesels borrow), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md), [loading-gauge.md](loading-gauge.md)
 
 The catalog had no Indian train before. Every design is filed under India.
@@ -167,19 +167,13 @@ The catalog had no Indian train before. Every design is filed under India.
   locks, runners and a hooded track, striped panels on both faces of each corner, WCR 46304's stencils (English
   figures on the right side, Hindi on the left). Both ride on CASNUB-22 bogies with cast side frames. Guessed:
   the brake gear, the BOXN's end posts, its small print. Test: `test/face-ir-boxn-wagon.test.ts`.
-- **ICF coach.** Measured on photographs (`assets/ir-icf-coach/SOURCES.md`; SL NR 05281 fitted
-  projectively, 0.91 m window pitch, about 200 px/m on the Saurashtra Mail side): 18 round-cornered
-  0.66 m by 0.61 m windows a side, the first centred 2.93 m from each end, with horizontal bars (five on
-  the sleeper, six on the general coach) and louvred aluminium shutters let down in most of the
-  sleeper's windows (stowed in the head of the general coach's open ones); the frosted, vertically barred
-  toilet window 0.18-0.86 m from each end, the door 1.52-2.28 m with grab rails and three hanging steps.
-  The blue livery's pale band runs 2.0-2.82 m over the windows, the toilet windows and the doors; the
-  maroon is one colour; both carry the silver roof with a water-tank hatch on each slope over the doors,
-  the yellow stripe down each end's corner, a route board, the running number and class name, the IR
-  roundel. The ICF bogies (14.783 m apart, 2.896 m wheelbase, 915 mm wheels) are the kit's generic coil
-  bogie; the body is 3.21 m wide (published 3.25 m) so the door grab rails stay in the 3.3 m gauge. The
-  door window is plain glass (the photographs show a louvred shutter in it), the lettering is English
-  only, and the later CBC-fitted coaches are not drawn.
+- **ICF coach** (`generator/inIcfCoach.ts`, measurements in its header; assets/ir-icf-coach/SOURCES.md). Every choice
+  is one photographed coach. Blue sleeper: NR 05281/C, 18 louvred windows, code, number and class in turquoise. Blue
+  general: NR 171024/C, a middle door (8 and 10 windows either side, mostly open), the stepped orange line, the
+  Saharanpur - Delhi board. Maroon: NR 014133, nine windows 1.29 m wide, code and number in yellow, no stripe; its class is
+  not painted on it, so the general type shows the same coach with some shutters up. Own all-coil bogies with the bolster's
+  coil pair and damper. Guessed: the general coach's ends and far half, the gangway's inside, the brake gear. 3.21 m wide
+  (published 3.245 m) for the gauge. Test: `test/face-ir-icf-coach.test.ts`.
 
 ## Tests
 

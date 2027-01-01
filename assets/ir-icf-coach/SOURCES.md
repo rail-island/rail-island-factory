@@ -7,8 +7,8 @@
 ## Photographs
 
 Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, at most 1280 px on the long side.
-Running numbers legible: NR 05281/C (sleeper, `...-03`), NR 014133 (maroon). The model's numbers
-(`NR 05281`, `WR 04555`) are drawn after them.
+Each choice of the model is one coach photographed here: blue sleeper NR 05281/C, blue general NR 171024/C,
+maroon NR 014133 (both types).
 
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
@@ -18,6 +18,12 @@ Running numbers legible: NR 05281/C (sleeper, `...-03`), NR 014133 (maroon). The
 | `photo-kanchan-kanya-express-sleeper-class-coach.jpg` | Kanchan Kanya Express Sleeper Class Coach.jpg | https://commons.wikimedia.org/wiki/File:Kanchan_Kanya_Express_Sleeper_Class_Coach.jpg | AwanGaz | CC BY-SA 4.0 | the window count along a whole sleeper side (18 between the doors), open windows with bars, grab rail, number and class panel |
 | `photo-11023-sahyadri-express-general-coach.jpg` | 11023 Sahyadri Express - General coach.jpg | https://commons.wikimedia.org/wiki/File:11023_Sahyadri_Express_-_General_coach.jpg | Superfast1111 | CC BY-SA 3.0 | general (unreserved) coach side: the same window pitch and width (0.65 of the pitch), open windows with the shutter stowed in the head, more bars, route board, IR roundel on the lower body |
 | `photo-red-colored-icf-coaches-of-indian-railways-in-delhi.jpg` | Red Colored ICF coaches of Indian Railways in Delhi.jpg | https://commons.wikimedia.org/wiki/File:Red_Colored_ICF_coaches_of_Indian_Railways_in_Delhi.jpg | Ravi Dwivedi | CC BY-SA 4.0 | the maroon livery (about #8a2329 in sun), silver roof, aluminium shutters, the number NR 014133 in cream, battery boxes, coil bogie |
+| `photo-bandra-terminus-jaisalmer-superfast-express-general-coach.jpg` | Bandra Terminus Jaisalmer Superfast Express - General coach.jpg | https://commons.wikimedia.org/wiki/File:Bandra_Terminus_Jaisalmer_Superfast_Express_-_General_coach.jpg | Superfast1111 | CC BY-SA 4.0 | blue general coach with a middle door, number not legible: the windows' count and pitch either side of it (seats 1-40 and 41-90), open windows, roof cover over the door |
+| `photo-red-colored-icf-coaches-of-indian-railways.jpg` | Red Colored ICF coaches of Indian Railways.jpg | https://commons.wikimedia.org/wiki/File:Red_Colored_ICF_coaches_of_Indian_Railways.jpg | Ravi Dwivedi | CC BY-SA 4.0 | NR 014133's sister in the same train: the black end wall with its stencils and ladder irons, toilet window, doors with their handle, pink steps, roof covers, axle boxes with white caps |
+| `photo-red-icf-coaches-in-indian-railways.jpg` | Red ICF coaches in Indian Railways.jpg | https://commons.wikimedia.org/wiki/File:Red_ICF_coaches_in_Indian_Railways.jpg | Ravi Dwivedi | CC BY-SA 4.0 | ER 964043, the bogie nearly square-on: coil pairs at the axle boxes and under the bolster, damper, plank, safety straps; red pads and battery box under the side |
+| `photo-real-last-vehicle.jpg` | Real last vehicle.JPG | https://commons.wikimedia.org/wiki/File:Real_last_vehicle.JPG | Kiranghag at English Wikipedia | CC BY 3.0 | a coach's plain end: buffers on their shanks, 1.956 m apart, screw coupling, hoses, tail lamp left of the middle, stencilled tables |
+| `photo-blue-colored-icf-rail-coaches-in-india-02.jpg` | Blue colored ICF Rail Coaches in India 02.jpg | https://commons.wikimedia.org/wiki/File:Blue_colored_ICF_Rail_Coaches_in_India_02.jpg | Ravi Dwivedi | CC BY-SA 4.0 | the far half of NR 05281/C: SLEEPER in both scripts, the empty board brackets, berth numbers, bogie |
+| `photo-saharanpur-delhi-passenger.jpg` | Saharanpur-Delhi-Passenger.jpg | https://commons.wikimedia.org/wiki/File:Saharanpur-Delhi-Passenger.jpg | Ravi Dwivedi | CC BY-SA 4.0 | general coach NR 171024/C: number and code, the board, the orange line and its step, middle door recess with grab rails, bars |
 
 ## Published figures
 
