@@ -48,7 +48,7 @@ const WALL_END: Table = [[LEDGE, 9.3], [BROW, 9.475], [2.39, 9.42], [2.42, 9.36]
 export const wallEnd = (y: number): number => lerpTable(WALL_END, y);
 
 const point = (t: Table, y: number, z: number): Vec3 => [lerpTable(t, y) - VEE * z, y, z];
-const put = (e: number, s: number, p: Vec3): Vec3 => [e * p[0], p[1], s * p[2]];
+export const put = (e: number, s: number, p: Vec3): Vec3 => [e * p[0], p[1], s * p[2]];
 
 /** Clips a convex polygon to y0 <= y <= y1. */
 function clipY(poly: readonly Vec3[], y0: number, y1: number): Vec3[] {
@@ -70,7 +70,7 @@ function clipY(poly: readonly Vec3[], y0: number, y1: number): Vec3[] {
 }
 
 /** One convex facet, given for the front +z quarter, facing away from the body, in all four quarters. */
-function facet(m: MeshBuilder, name: string, paint: string | readonly Band[], pts: readonly Vec3[]): void {
+export function facet(m: MeshBuilder, name: string, paint: string | readonly Band[], pts: readonly Vec3[]): void {
   const cuts: Band[] = typeof paint === "string" ? [[-1, 9, paint]] : [...paint];
   m.scope(name, () => {
     for (const e of [1, -1])
@@ -242,6 +242,22 @@ function lamps(m: MeshBuilder): void {
   });
 }
 
+/** The SNCF disc centred at height cy: the C round its edge, the S, F and N interlaced in it. */
+export function sncfDisc(m: MeshBuilder, at: Place, n: Vec3, flip: boolean, cy: number): void {
+  surfacePanel(m, "white", at, n, ngon(20, 0.2, 0, 0, cy), -0.03, 0.03);
+  surfaceDecal(m, "logo", at, n, [ngon(20, 0.18, 0, 0, cy)], 0.034);
+  // the C: a ring open to the reader's right
+  const r = flip ? -1 : 1;
+  const arcs: Ring[] = [];
+  for (let i = 0; i < 14; i++) {
+    const a0 = 0.75 + (i * (2 * Math.PI - 1.5)) / 14, a1 = 0.75 + ((i + 1) * (2 * Math.PI - 1.5)) / 14;
+    arcs.push([[r * 0.16 * Math.cos(a0), cy + 0.16 * Math.sin(a0)], [r * 0.16 * Math.cos(a1), cy + 0.16 * Math.sin(a1)], [r * 0.13 * Math.cos(a1), cy + 0.13 * Math.sin(a1)], [r * 0.13 * Math.cos(a0), cy + 0.13 * Math.sin(a0)]]);
+  }
+  surfaceDecal(m, "white", at, n, arcs, 0.038);
+  for (const [ch, u, y, h] of [["S", -0.1, -0.075, 0.13], ["F", -0.035, -0.06, 0.17], ["N", 0.045, -0.055, 0.11]] as const)
+    m.facets("white", letters(ch, r * u, cy + y, h, flip, { weight: 0.17 }).map(([a, b]) => at(a, b, 0.038)), n);
+}
+
 /** The number plate and the SNCF disc: the C round the disc's edge, the S, F and N interlaced in it. */
 function plateAndDisc(m: MeshBuilder, p: EndPaint): void {
   for (const e of [1, -1])
@@ -260,19 +276,7 @@ function plateAndDisc(m: MeshBuilder, p: EndPaint): void {
         });
       });
       m.scope("disc", () => {
-        const cy = 2.045;
-        surfacePanel(m, "white", at, n, ngon(20, 0.2, 0, 0, cy), -0.03, 0.03);
-        surfaceDecal(m, "logo", at, n, [ngon(20, 0.18, 0, 0, cy)], 0.034);
-        // the C: a ring open to the reader's right
-        const r = flip ? -1 : 1;
-        const arcs: Ring[] = [];
-        for (let i = 0; i < 14; i++) {
-          const a0 = 0.75 + (i * (2 * Math.PI - 1.5)) / 14, a1 = 0.75 + ((i + 1) * (2 * Math.PI - 1.5)) / 14;
-          arcs.push([[r * 0.16 * Math.cos(a0), cy + 0.16 * Math.sin(a0)], [r * 0.16 * Math.cos(a1), cy + 0.16 * Math.sin(a1)], [r * 0.13 * Math.cos(a1), cy + 0.13 * Math.sin(a1)], [r * 0.13 * Math.cos(a0), cy + 0.13 * Math.sin(a0)]]);
-        }
-        surfaceDecal(m, "white", at, n, arcs, 0.038);
-        for (const [ch, u, y, h] of [["S", -0.1, -0.075, 0.13], ["F", -0.035, -0.06, 0.17], ["N", 0.045, -0.055, 0.11]] as const)
-          m.facets("white", letters(ch, r * u, cy + y, h, flip, { weight: 0.17 }).map(([a, b]) => at(a, b, 0.038)), n);
+        sncfDisc(m, at, n, flip, 2.045);
       });
     });
 }
@@ -312,49 +316,69 @@ function railAndLedges(m: MeshBuilder): void {
   });
 }
 
+/** The buffers' height. */
+const Y = 1.055;
+
+/** The two buffers of end e with their D-shaped heads, set `out` further out than the CC 6500's. */
+export function buffers(m: MeshBuilder, e: number, out = 0): void {
+  const x = (a: number, b: number): [number, number] => (e > 0 ? [a, b] : [-b, -a]);
+  for (const s of [1, -1]) {
+    const z = s * 0.875;
+    m.scope(s > 0 ? "right buffer" : "left buffer", () => {
+      block(m, "buffer", ...x(9.44, 9.53), Y - 0.17, Y + 0.17, z - 0.2, z + 0.2);
+      const [b0, b1] = [ngon(12, 0.155, 0, z, Y), ngon(12, 0.125, 0, z, Y)];
+      m.sweep("buffer", "x", e > 0 ? b0 : b1, x(9.5, 9.85)[0], e > 0 ? b1 : b0, x(9.5, 9.85)[1]);
+      const pl = ngon(10, 0.095, 0, z, Y);
+      m.sweep("steel", "x", pl, x(9.85, 10.05)[0], pl, x(9.85, 10.05)[1]);
+      // square toward the coupling, round toward the outside (6549, 6572)
+      const head = ([[0.57, Y - 0.16], [0.6, Y - 0.185], [1.05, Y - 0.185], [1.16, Y - 0.14], [1.22, Y - 0.06], [1.22, Y + 0.06], [1.16, Y + 0.14], [1.05, Y + 0.185], [0.6, Y + 0.185], [0.57, Y + 0.16]] as Ring).map(([a, b]): [number, number] => [a + out, b]);
+      const q: Ring = s > 0 ? head : head.map(([a, b]): [number, number] => [-a, b]).reverse();
+      m.sweep("buffer", "x", q, x(10.035, 10.09)[0], q, x(10.035, 10.09)[1]);
+      const wear = ngon(10, 1).map(([a, b]): [number, number] => [z + a * 0.19, Y + b * 0.11]);
+      m.sweep("wear", "x", wear, x(10.08, 10.095)[0], wear, x(10.08, 10.095)[1]);
+    });
+  }
+}
+
+/** The screw coupling of end e. */
+export function coupling(m: MeshBuilder, e: number): void {
+  const x = (a: number, b: number): [number, number] => (e > 0 ? [a, b] : [-b, -a]);
+  m.scope("coupling", () => {
+    block(m, "underframe", ...x(9.56, 9.86), Y - 0.07, Y + 0.05, -0.06, 0.06);
+    block(m, "underframe", ...x(9.84, 9.93), Y - 0.04, Y + 0.13, -0.05, 0.05);
+    for (const s of [1, -1]) m.rod("steel", [e * 9.86, Y + 0.02, s * 0.09], [e * 9.82, 0.62, s * 0.08], 0.022, 6);
+    m.rod("steel", [e * 9.82, 0.64, -0.13], [e * 9.82, 0.64, 0.13], 0.035, 6);
+    m.rod("steel", [e * 9.82, 0.64, 0], [e * 9.8, 0.36, 0], 0.028, 6);
+    block(m, "steel", ...x(9.77, 9.85), 0.33, 0.41, -0.07, 0.07);
+  });
+}
+
+/** The brake and air pipes of end e and their hoses. */
+export function pipes(m: MeshBuilder, e: number): void {
+  const x = (a: number, b: number): [number, number] => (e > 0 ? [a, b] : [-b, -a]);
+  m.scope("pipes", () => {
+    const path = (mat: string, r: number, pts: readonly Vec3[]) => {
+      for (let i = 1; i < pts.length; i++) m.rod(mat, [e * pts[i - 1]![0], pts[i - 1]![1], pts[i - 1]![2]], [e * pts[i]![0], pts[i]![1], pts[i]![2]], r, 5);
+    };
+    for (const s of [1, -1]) {
+      path("pipe", 0.024, [[9.54, 1.2, s * 0.56], [9.68, 1.33, s * 0.54], [9.68, 1.33, s * 0.36], [9.68, 1.16, s * 0.31]]);
+      path("hose", 0.03, [[9.68, 1.18, s * 0.31], [9.7, 0.85, s * 0.25], [9.62, 0.68, s * 0.22]]);
+      // the brake hose hanging in a loop outside each buffer (6549, 6572)
+      path("hose", 0.026, [[9.58, 1.3, s * 1.24], [9.64, 0.95, s * 1.25], [9.68, 0.62, s * 1.17], [9.68, 0.47, s * 0.98], [9.6, 0.6, s * 0.8], [9.52, 0.84, s * 0.74]]);
+      block(m, "cock", ...x(9.54, 9.62), 1.24, 1.34, s * 1.24 - 0.03, s * 1.24 + 0.03);
+      block(m, "underframe", ...x(9.4, 9.58), 0.62, 0.88, s * 0.5 - 0.1, s * 0.5 + 0.1);
+    }
+  });
+}
+
 /** The buffers with their D-shaped heads, the screw coupling, the pipes and hoses, the plough or the rail guards. */
 function draught(m: MeshBuilder, p: EndPaint): void {
-  const Y = 1.055;
   for (const e of [1, -1])
     m.scope(e > 0 ? "front draught gear" : "rear draught gear", () => {
       const x = (a: number, b: number): [number, number] => (e > 0 ? [a, b] : [-b, -a]);
-      for (const s of [1, -1]) {
-        const z = s * 0.875;
-        m.scope(s > 0 ? "right buffer" : "left buffer", () => {
-          block(m, "buffer", ...x(9.44, 9.53), Y - 0.17, Y + 0.17, z - 0.2, z + 0.2);
-          const [b0, b1] = [ngon(12, 0.155, 0, z, Y), ngon(12, 0.125, 0, z, Y)];
-          m.sweep("buffer", "x", e > 0 ? b0 : b1, x(9.5, 9.85)[0], e > 0 ? b1 : b0, x(9.5, 9.85)[1]);
-          const pl = ngon(10, 0.095, 0, z, Y);
-          m.sweep("steel", "x", pl, x(9.85, 10.05)[0], pl, x(9.85, 10.05)[1]);
-          // square toward the coupling, round toward the outside (6549, 6572)
-          const head: Ring = [[0.57, Y - 0.16], [0.6, Y - 0.185], [1.05, Y - 0.185], [1.16, Y - 0.14], [1.22, Y - 0.06], [1.22, Y + 0.06], [1.16, Y + 0.14], [1.05, Y + 0.185], [0.6, Y + 0.185], [0.57, Y + 0.16]];
-          const q: Ring = s > 0 ? head : head.map(([a, b]): [number, number] => [-a, b]).reverse();
-          m.sweep("buffer", "x", q, x(10.035, 10.09)[0], q, x(10.035, 10.09)[1]);
-          const wear = ngon(10, 1).map(([a, b]): [number, number] => [z + a * 0.19, Y + b * 0.11]);
-          m.sweep("wear", "x", wear, x(10.08, 10.095)[0], wear, x(10.08, 10.095)[1]);
-        });
-      }
-      m.scope("coupling", () => {
-        block(m, "underframe", ...x(9.56, 9.86), Y - 0.07, Y + 0.05, -0.06, 0.06);
-        block(m, "underframe", ...x(9.84, 9.93), Y - 0.04, Y + 0.13, -0.05, 0.05);
-        for (const s of [1, -1]) m.rod("steel", [e * 9.86, Y + 0.02, s * 0.09], [e * 9.82, 0.62, s * 0.08], 0.022, 6);
-        m.rod("steel", [e * 9.82, 0.64, -0.13], [e * 9.82, 0.64, 0.13], 0.035, 6);
-        m.rod("steel", [e * 9.82, 0.64, 0], [e * 9.8, 0.36, 0], 0.028, 6);
-        block(m, "steel", ...x(9.77, 9.85), 0.33, 0.41, -0.07, 0.07);
-      });
-      m.scope("pipes", () => {
-        const path = (mat: string, r: number, pts: readonly Vec3[]) => {
-          for (let i = 1; i < pts.length; i++) m.rod(mat, [e * pts[i - 1]![0], pts[i - 1]![1], pts[i - 1]![2]], [e * pts[i]![0], pts[i]![1], pts[i]![2]], r, 5);
-        };
-        for (const s of [1, -1]) {
-          path("pipe", 0.024, [[9.54, 1.2, s * 0.56], [9.68, 1.33, s * 0.54], [9.68, 1.33, s * 0.36], [9.68, 1.16, s * 0.31]]);
-          path("hose", 0.03, [[9.68, 1.18, s * 0.31], [9.7, 0.85, s * 0.25], [9.62, 0.68, s * 0.22]]);
-          // the brake hose hanging in a loop outside each buffer (6549, 6572)
-          path("hose", 0.026, [[9.58, 1.3, s * 1.24], [9.64, 0.95, s * 1.25], [9.68, 0.62, s * 1.17], [9.68, 0.47, s * 0.98], [9.6, 0.6, s * 0.8], [9.52, 0.84, s * 0.74]]);
-          block(m, "cock", ...x(9.54, 9.62), 1.24, 1.34, s * 1.24 - 0.03, s * 1.24 + 0.03);
-          block(m, "underframe", ...x(9.4, 9.58), 0.62, 0.88, s * 0.5 - 0.1, s * 0.5 + 0.1);
-        }
-      });
+      buffers(m, e);
+      coupling(m, e);
+      pipes(m, e);
       if (p.plough)
         m.scope("plough", () => {
           // 6558, 6549: a middle blade raked back, folded at 0.8 m, the wings swept back and up
