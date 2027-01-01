@@ -152,7 +152,7 @@ combinations hashed before and after):
   `exhaustInFittings` - a diesel unit's exhaust stacks drawn by the series' `fittings` (the SVT 877's on
   the cab's dome) instead of over each car's middle.
 - `rearEnd.rearPantographD` - the rear end car's pantograph, d behind its tip, in place of
-  `pantographD` (the Mat '54's Bk carries its own over its inner end, `generator/nlMat54.ts`).
+  `pantographD` (a rear car carrying its own over its inner end).
 - `middleCarAt(n, k)` - an intermediate car's own fields over the series' in an n-car train, by its
   index k from the front (undefined keeps the series'): intermediate cars that differ from one another
   (the LEO Express FLIRT's doorless middle car and its fourth car, the second turned end for end, each
