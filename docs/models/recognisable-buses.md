@@ -404,6 +404,25 @@ as Brno No. 3615, Plzen No. 523 and Zlin No. 400. 17.9 m, axles at 2.71, 8.065 a
   on the skirt and the advertisements are left out. The prototype on the Citybus body and the 2005-2007 version with a flat
   container (Zlin 401-406) are not modelled.
 
+## skoda-30tr
+
+`generator/skoda30tr.ts`, the whole body of the SOR NB 12 as a trolleybus: Zlin No. 223 and 227, Hradec Kralove No. 22, Teplice
+No. 179. 12.18 x 2.55 m, axles at 2.47 and 8.65 m (published). The side was measured on a near-orthographic photograph of
+Banska Bystrica's No. 3006 (163 px/m), the front on Teplice's (439 px/m), the tail on Marianske Lazne's No. 58 (470 px/m).
+
+- **Front**: one tall windscreen in a black surround nearly as wide as the bus, under a brow in the body's colour with two marker
+  lamps; a line across the lid; the bowl between the lamps with a slot each side of a V, the SOR badge in it and the Skoda badge
+  over it (on the black in Teplice); wide lamps with the amber at the outer end, a day light and a round fog lamp under each;
+  a bare field where a bus has its plate.
+- **Side**: black from 0.98 to 2.42 m, four double doors (0.43, 3.49, 6.17 and 9.6 m, the last behind the axle), a stripe at
+  0.77-0.98 m that arches over the wheels; the pane behind the last door ends higher, at 1.28 m.
+- **Roof**: an air conditioner off the middle behind the brow; the traction container between two curved side boards (3.7-7.35 m),
+  its front box ahead of them; the poles between the boards' rear ends; a vent, the resistors' rack and the rail for the poles.
+- **Tail**: a wide black window, three rows of slots each side of the box with the ropes' two reels, a flap with a stepped top
+  edge, lamps in columns of four squares, a tall bumper in the skirt's colour, round lamps at the roof's corners.
+- **Differs**: the tail of these three cities' cars was not photographed, so it wears their sides' bands; the ropes, notices,
+  crests and advertisements are left out; the upper lamp of each tail column is amber where the real lens is clear.
+
 ## solaris-urbino-15
 
 `generator/solarisUrbino15.ts`; the third generation (2005 on) as PMDP Plzen No. 501. Front fitted at about

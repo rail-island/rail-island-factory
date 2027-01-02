@@ -2245,6 +2245,16 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: 13-07-28-\u00dast\u00ed-40.jpg", url: "https://commons.wikimedia.org/wiki/File:13-07-28-%C3%9Ast%C3%AD-40.jpg" },
     { title: "Wikimedia Commons: Zlin tr25.jpg", url: "https://commons.wikimedia.org/wiki/File:Zlin_tr25.jpg" },
   ],
+  "proc-vehicle-skoda-30tr": [
+    { title: "Wikipedia (cs): \u0160koda 30Tr", url: "https://cs.wikipedia.org/wiki/%C5%A0koda_30Tr" },
+    { title: "Wikimedia Commons: \u0160koda 30Tr SOR ve Zl\u00edn\u011b (03).jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_30Tr_SOR_ve_Zl%C3%ADn%C4%9B_(03).jpg" },
+    { title: "Wikimedia Commons: Hradec Kr\u00e1lov\u00e9, \u0160koda 30Tr SOR (01).jpg", url: "https://commons.wikimedia.org/wiki/File:Hradec_Kr%C3%A1lov%C3%A9,_%C5%A0koda_30Tr_SOR_(01).jpg" },
+    { title: "Wikimedia Commons: Teplice, Bene\u0161ovo n\u00e1m\u011bst\u00ed, trolejbus 179, \u0160koda 30Tr, linka 2.jpg", url: "https://commons.wikimedia.org/wiki/File:Teplice,_Bene%C5%A1ovo_n%C3%A1m%C4%9Bst%C3%AD,_trolejbus_179,_%C5%A0koda_30Tr,_linka_2.jpg" },
+    { title: "Wikimedia Commons: \u0160koda 30Tr Pre\u0161ov.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_30Tr_Pre%C5%A1ov.jpg" },
+    { title: "Wikimedia Commons: Trolejbus v Mari\u00e1nsk\u00fdch l\u00e1zn\u00edch, ve sm\u011bru Kolon\u00e1da.jpg", url: "https://commons.wikimedia.org/wiki/File:Trolejbus_v_Mari%C3%A1nsk%C3%BDch_l%C3%A1zn%C3%ADch,_ve_sm%C4%9Bru_Kolon%C3%A1da.jpg" },
+    { title: "Wikimedia Commons: TrolleybusInBansk\u00e1 Bystrica.jpg", url: "https://commons.wikimedia.org/wiki/File:TrolleybusInBansk%C3%A1_Bystrica.jpg" },
+    { title: "Wikimedia Commons: \u0160koda 30Tr SOR ve Zl\u00edn\u011b (06).jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_30Tr_SOR_ve_Zl%C3%ADn%C4%9B_(06).jpg" },
+  ],
   "proc-vehicle-skoda-29t": [
     { title: "Wikipedia: \u0160koda 29 T", url: "https://en.wikipedia.org/wiki/%C5%A0koda_29_T" },
     { title: "Wikimedia Commons: \u0160koda-29-T.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda-29-T.jpg" },

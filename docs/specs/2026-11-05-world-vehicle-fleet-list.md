@@ -290,6 +290,7 @@ and 18M, Mercedes-Benz Citaro, O 345 G, Solaris Urbino 15, Bus 1. Trolleybuses (
 | 45b | `veh-skoda-24tr` | Skoda 24Tr | CZ | 2004 | low floor, trolley, Citybus body; a player's request | livery |
 | 45d | `veh-skoda-24tr-citelis` | Skoda 24Tr Citelis | CZ | 2005 | low floor, trolley, Citelis body; a player's request | version, livery |
 | 45c | `veh-skoda-25tr` | Skoda 25Tr | CZ | 2007 | articulated, low floor, trolley, Citelis body; a player's request | livery |
+| 45e | `veh-skoda-30tr` | Skoda 30Tr | CZ | 2010 | low floor, trolley, SOR NB 12 body; a player's request | livery |
 | 46 | `veh-ikarus-55` | Ikarus 55 | HU | 1953 | coach, rear engine | - |
 | 47 | `veh-ikarus-260` | Ikarus 260 | HU | 1971 | city bus | livery |
 | 48 | `veh-ikarus-280` | Ikarus 280 | HU | 1973 | articulated | livery |

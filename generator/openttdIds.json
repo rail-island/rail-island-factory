@@ -811,6 +811,7 @@
     "proc-vehicle-skoda-24tr-citelis": 956,
     "proc-vehicle-skoda-25tr": 955,
     "proc-vehicle-skoda-29t": 729,
+    "proc-vehicle-skoda-30tr": 957,
     "proc-vehicle-skoda-706-rt": 377,
     "proc-vehicle-skoda-706-rto": 477,
     "proc-vehicle-small-airplane": 79,
@@ -7772,6 +7773,18 @@
       "proc-vehicle-skoda-29t?": {
         "id": 2396,
         "size": 8
+      },
+      "proc-vehicle-skoda-30tr?": {
+        "id": 3747,
+        "size": 4
+      },
+      "proc-vehicle-skoda-30tr?livery=hradec": {
+        "id": 3751,
+        "size": 4
+      },
+      "proc-vehicle-skoda-30tr?livery=teplice": {
+        "id": 3755,
+        "size": 4
       },
       "proc-vehicle-skoda-706-rt?": {
         "id": 1204,

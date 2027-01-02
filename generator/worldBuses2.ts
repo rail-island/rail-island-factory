@@ -16,6 +16,7 @@ import { D2U, D2U_FACES, d2uExtras } from "./bussingD2u.ts";
 import { SKODA24_LIVERIES, skoda24trShape } from "./skoda24tr.ts";
 import { SKODA24_CITELIS_LIVERIES, skoda24trCitelisShape, type Skoda24Version } from "./skoda24trCitelis.ts";
 import { SKODA25_AXLES, SKODA25_LENGTH, SKODA25_LIVERIES, skoda25trShape } from "./skoda25tr.ts";
+import { SKODA30, SKODA30_LIVERIES, skoda30trShape } from "./skoda30tr.ts";
 import { tedomC12Shape } from "./tedomC12.ts";
 import { tedomKronosShape } from "./tedomKronos.ts";
 import { worldBus, worldBusLod, type WorldBusSpec } from "./worldBusKit.ts";
@@ -504,6 +505,18 @@ export function kronosSpec(p?: ParamValues): WorldBusSpec {
   return { ...base, ...tedomKronosShape(v.livery as string, v.fuel === "cng") };
 }
 
+/**
+ * The Skoda 30Tr (assets/skoda-30tr/): Skoda Electric's low-floor trolleybus on the SOR NB 12's body,
+ * 159 built in 2010-2020 with four double doors. Its shape and liveries are skoda30tr.ts.
+ */
+export const SKODA30TR_PARAMS = liveryParam(...SKODA30_LIVERIES);
+
+export function skoda30trSpec(p?: ParamValues): WorldBusSpec {
+  const v = resolveParams(SKODA30TR_PARAMS, p);
+  const base = lowFloor({ length: SKODA30.length, width: SKODA30.width, height: 2.92, axles: [{ at: SKODA30.axles[0] }, { at: SKODA30.axles[1], drive: true }], doors: [], livery: {} });
+  return { ...base, ...skoda30trShape(v.livery as string) };
+}
+
 export const NB12_PARAMS = liveryParam(["dpp", "DPP Praha"], ["dpmb", "DPMB Brno"]);
 
 export function nb12Spec(p?: ParamValues): WorldBusSpec {
@@ -773,6 +786,8 @@ export function skoda25tr(p?: ParamValues): MeshBuilder { return worldBus(skoda2
 export function skoda25trLod(p?: ParamValues): MeshBuilder { return worldBusLod(skoda25trSpec(p)); }
 export function tedomKronos(p?: ParamValues): MeshBuilder { return worldBus(kronosSpec(p)); }
 export function tedomKronosLod(p?: ParamValues): MeshBuilder { return worldBusLod(kronosSpec(p)); }
+export function skoda30tr(p?: ParamValues): MeshBuilder { return worldBus(skoda30trSpec(p)); }
+export function skoda30trLod(p?: ParamValues): MeshBuilder { return worldBusLod(skoda30trSpec(p)); }
 export function sorNb12(p?: ParamValues): MeshBuilder { return worldBus(nb12Spec(p)); }
 export function sorNb12Lod(p?: ParamValues): MeshBuilder { return worldBusLod(nb12Spec(p)); }
 export function sorCn12(p?: ParamValues): MeshBuilder { return worldBus(cn12Spec(p)); }
@@ -824,6 +839,7 @@ export const WORLD_BUS_SPECS_2: readonly WorldBus[] = [
   { id: "veh-skoda-24tr-citelis", title: "Skoda 24Tr Citelis", spec: skoda24trCitelisSpec, build: skoda24trCitelis, buildLod: skoda24trCitelisLod, params: SKODA24TR_CITELIS_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.5, 210, 65), references: "skoda-24tr-citelis" },
   { id: "veh-skoda-25tr", title: "Skoda 25Tr", spec: skoda25trSpec, build: skoda25tr, buildLod: skoda25trLod, params: SKODA25TR_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(17.7, 240, 65), references: "skoda-25tr" },
   { id: "veh-tedom-kronos-123", title: "TEDOM Kronos 123", spec: kronosSpec, build: tedomKronos, buildLod: tedomKronosLod, params: KRONOS_PARAMS, lodTriangles: 200, game: g(11.3, 210, 80, [{ params: { fuel: "diesel" }, weight: 10.7 }]), references: "tedom-kronos-123" },
+  { id: "veh-skoda-30tr", title: "Skoda 30Tr", spec: skoda30trSpec, build: skoda30tr, buildLod: skoda30trLod, params: SKODA30TR_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(10.8, 160, 65), references: "skoda-30tr" },
   { id: "veh-sor-nb12", title: "SOR NB 12", spec: nb12Spec, build: sorNb12, buildLod: sorNb12Lod, params: NB12_PARAMS, finishParams: ["livery"], game: g(11.0, 213, 80), references: "sor-nb12" },
   { id: "veh-sor-cn12", title: "SOR CN 12", spec: cn12Spec, build: sorCn12, buildLod: sorCn12Lod, params: CN12_PARAMS, finishParams: ["livery"], game: g(9.7, 194, 90, [{ params: { fuel: "cng" }, weight: 10.5, power: 213 }, { params: { version: "bn" }, weight: 8.8 }, { params: { version: "bn", fuel: "cng" }, weight: 9.6, power: 213 }]), references: "sor-cn12" },
   { id: "veh-sor-cn85", title: "SOR CN 8.5", spec: cn85Spec, build: sorCn85, buildLod: sorCn85Lod, params: CN85_PARAMS, finishParams: ["livery"], game: g(7.8, 137, 100), references: "sor-cn85" },

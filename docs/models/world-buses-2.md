@@ -49,6 +49,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-skoda-24tr` | Skoda 24Tr | city, trolley | 11.99 x 2.5 x 2.92 (roof gear 3.5) | 2.71 / 8.83 | 3 | 2004 / 99 | about 9,700 |
 | `veh-skoda-24tr-citelis` | Skoda 24Tr Citelis | city, trolley | 11.99 x 2.5 x 3 (hood 3.46) | 2.71 / 8.83 | 3 | 2005 / 99 | about 9,800 |
 | `veh-skoda-25tr` | Skoda 25Tr | city, trolley, articulated | 17.9 x 2.5 x 3 (hood 3.47) | 2.71 / 8.065 / 14.74 | 4 | 2007 / 150 | about 14,200 |
+| `veh-skoda-30tr` | Skoda 30Tr | city, trolley | 12.18 x 2.55 x 2.92 (roof gear 3.4) | 2.47 / 8.65 | 4 | 2010 / 92 | about 9,500 |
 | `veh-sor-nb12` | SOR NB 12 | city | 12 x 2.55 x 3 | 2.8 / 8.7 | 3 | 2010 / 100 | 2,956 |
 | `veh-ikarus-55` | Ikarus 55 | coach | 9.5 x 2.5 x 3 | 2 / 6.7 | 1 | 1953 / 41 | 2,564 |
 | `veh-laz-695` | LAZ-695 | city | 9.19 x 2.5 x 3 | 2.3 / 6.5 | 2 | 1956 / 67 | 2,871 |
@@ -195,6 +196,9 @@ the SOR CN 12's and the SOR NS's `length` and `fuel`, the TEDOM C 12's `fuel`, t
   `plzen` and `teplice` over `citelisSpec`.
 - **Skoda 25Tr** (a player's request): the articulated trolleybus on the Citelis 18M's body, as built from 2007 on.
   `skoda25tr.ts` draws its roof, marks and liveries `brno` (default), `plzen` and `zlin` over `citelisSpec`.
+- **Skoda 30Tr** (a player's request): the trolleybus on the SOR NB 12's body, 159 built in 2010-2020. `skoda30tr.ts` draws the
+  whole body itself (`veh-sor-nb12` is still a kit bus), with the liveries `zlin` (default: No. 223), `hradec` ("DPMHK Hradec",
+  No. 22) and `teplice` ("Arriva Teplice", No. 179).
 - **TEDOM Kronos 123** (a player's request): the C 12's forerunner, 17 built in 2004-2006 (Czech
   Wikipedia's figures: 11.99 m, 3.333 m over the CNG bottles, 27-29 seats and 88-95 standing, 210 kW). Its ends
   and paint are its own (`tedomKronos.ts`, [recognisable-buses.md](recognisable-buses.md)); its doors, windows
