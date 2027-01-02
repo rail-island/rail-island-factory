@@ -366,7 +366,7 @@ function drawSkids(m: MeshBuilder): void {
         const u = unit(sub3(b, a));
         rod(m, "skid", a, [b[0], b[1] + u[1] * 0.012, b[2] + u[2] * 0.012], 0.046 - k * 0.0006, 8);
       }
-      rod(m, "skid", [X(d) - 0.1, SKID.y + 0.004, side * SKID.z], [X(d) + 0.1, SKID.y + 0.004, side * SKID.z], SKID.r + 0.014, 8); // the saddle
+      rod(m, "skid", [X(d) - 0.1, SKID.y + 0.015, side * SKID.z], [X(d) + 0.1, SKID.y + 0.015, side * SKID.z], SKID.r + 0.014, 8); // the saddle: its underside stays clear of the ground
       rod(m, "skid", [X(d), 0.3, side * 0.9], [X(d), 0.465, side * 0.93], 0.026, 6); // the step's bracket
       rod(m, "rim", [X(d), 0.47, side * 0.42], [X(d), 0.56, side * 0.42], 0.06, 6); // the clamp under the belly
     }

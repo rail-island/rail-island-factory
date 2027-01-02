@@ -37,6 +37,10 @@ describe("the Airbus H145", () => {
     expect(half(0.47)).toBeLessThan(0.75);
   });
 
+  it("stands on its skids, no fitting below them", () => {
+    for (const livery of LIVERIES) expect(Math.min(...ys(tris(airbusH145({ livery })))), livery).toBeCloseTo(0, 5);
+  });
+
   it("has four windows a side and one more in the starboard clamshell door", () => {
     const pane = (d0: number, d1: number, side: number): number => own(all.filter((t) => t.material === "glass" && within(t, d0, d1, 1.1, 2.13)), side).length;
     for (const side of [-1, 1]) for (const [a, b] of [[1.1, 1.92], [2.04, 3.08], [3.35, 4.03], [4.25, 4.7]] as const) expect(pane(a, b, side), `${side} ${a}`).toBeGreaterThan(0);
