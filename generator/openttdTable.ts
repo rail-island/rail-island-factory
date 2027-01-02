@@ -482,6 +482,11 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     ],
   }),
   "proc-vehicle-fs-e656": loco(ELRL, { presets: presets({ livery: "xmpr" }) }),
+  "proc-vehicle-fs-treno-azzurro": loco(ELRL, {
+    variants: [at({ unit: "coach" }, { capacity: 72, refitClasses: ["passengers"] }), at({ unit: "firstClass" }, { capacity: 54, refitClasses: ["passengers"] })],
+    presets: presets(...each("unit", "coach", "firstClass")),
+    formations: [formation("5 coaches", {}, { unit: "firstClass" }, { unit: "firstClass" }, { unit: "coach" }, { unit: "coach" }, { unit: "coach" })],
+  }),
   "proc-vehicle-tra-e200": loco(ELRL, { presets: presets(...each("series", "e300", "e400")) }),
   "proc-vehicle-alishan-shay": loco(RAIL, { presets: presets() }), // 762 mm gauge drawn on the game's one track
   "proc-vehicle-tra-r20": loco(RAIL, { presets: presets() }), // 1067 mm gauge drawn on the game's one track, like the JNR engines

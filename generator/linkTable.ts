@@ -184,6 +184,11 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: FS Class E.656", url: "https://en.wikipedia.org/wiki/FS_Class_E.656" },
     { title: "Wikipedia: Locomotiva FS E.656 (Italian)", url: "https://it.wikipedia.org/wiki/Locomotiva_FS_E.656" },
   ],
+  "proc-vehicle-fs-treno-azzurro": [
+    { title: "Wikipedia: Locomotiva FS E.646 (Italian)", url: "https://it.wikipedia.org/wiki/Locomotiva_FS_E.646" },
+    { title: "ScalaEnne: Treno Azzurro, the train and its coaches (Italian)", url: "https://scalaenne.wordpress.com/2016/12/03/treno-azzurro/" },
+    { title: "Wikimedia Commons: E.646 in Treno Azzurro livery", url: "https://commons.wikimedia.org/wiki/Category:FS_E.646_in_Treno_Azzurro_livery" },
+  ],
   "proc-vehicle-tra-e200": [
     { title: "Wikipedia: TRA class E200, E300 and E400 (Chinese)", url: "https://zh.wikipedia.org/wiki/%E5%8F%B0%E9%90%B5E200%E2%80%94E400%E5%9E%8B%E9%9B%BB%E5%8A%9B%E6%A9%9F%E8%BB%8A" },
     { title: "Wikimedia Commons: TRA E200", url: "https://commons.wikimedia.org/wiki/Category:TRA_E200" },

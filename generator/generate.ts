@@ -166,6 +166,7 @@ import { TRA_EMD } from "./traEmdDesigns.ts";
 import { TRA_CT270 } from "./traCt270.ts";
 import { TRA_E200_DESIGNS } from "./traE200.ts";
 import { FS_E656_DESIGNS } from "./fsE656.ts";
+import { FS_TRENO_AZZURRO_DESIGNS } from "./fsTrenoAzzurro.ts";
 import { FS_ETR300_DESIGNS } from "./fsEtr300.ts";
 import { ALISHAN_LOCOS } from "./alishanShay.ts";
 import { DE_UNITS } from "./deUnits.ts";
@@ -373,6 +374,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: TRA_CT270, source: "traCt270.ts", meta: "vehicles" },
   { designs: TRA_E200_DESIGNS, source: "traE200.ts", meta: "vehicles" },
   { designs: FS_E656_DESIGNS, source: "fsE656.ts", meta: "vehicles" },
+  { designs: FS_TRENO_AZZURRO_DESIGNS, source: "fsTrenoAzzurro.ts", meta: "vehicles" },
   { designs: FS_ETR300_DESIGNS, source: "fsEtr300.ts", meta: "vehicles" },
   { designs: ALISHAN_LOCOS, source: "alishanShay.ts", meta: "vehicles" },
   { designs: DE_UNITS, source: "deUnits.ts", meta: "vehicles" },

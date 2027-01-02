@@ -1076,6 +1076,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-fs-e656": [
     { date: "2026-12-28", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Italian FS E.656 Caimano, the articulated electric locomotive." },
   ],
+  "proc-vehicle-fs-treno-azzurro": [
+    { date: "2027-01-02", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for Italy's Treno Azzurro; build its electric locomotive and its coaches in blue and celeste.", budget: 16000 },
+  ],
   "proc-vehicle-tra-e200": [
     { date: "2026-12-27", kind: "created", by: "Claude Opus 5.6", prompt: "Build more iconic trains of Taiwan from photographs: the orange and cream GE electric locomotives E200, E300 and E400, each with a photographed engine's number and details." },
   ],

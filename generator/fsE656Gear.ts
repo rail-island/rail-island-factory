@@ -11,9 +11,9 @@ import { CROWN, HALF_BASE, INNER, PIVOT, SILL, WHEEL_R } from "./fsE656Shape.ts"
 
 const BASE = CROWN + 0.27, ARM = 1.58, HINGE = 0.32;
 
-/** The diamond at `lift` (0 folded, 1 raised): four thick lower arms, thin upper ones, a cross brace in each half. */
-function diamondAt(m: MeshBuilder, lift: number): void {
-  const xc = PIVOT, rise = 0.2 + (RAIL_COLLECTOR_TOP - 0.05 - BASE - 0.2) * lift;
+/** The diamond at `lift` (0 folded, 1 raised) over xc (the E.646's stands elsewhere, fsE646.ts): four thick lower arms, thin upper ones, a cross brace in each half. */
+export function diamondAt(m: MeshBuilder, lift: number, xc = PIVOT): void {
+  const rise = 0.2 + (RAIL_COLLECTOR_TOP - 0.05 - BASE - 0.2) * lift;
   const w = HINGE + Math.sqrt(ARM * ARM - (rise / 2) * (rise / 2)), top = BASE + rise, mid = BASE + rise / 2;
   const [ZB, ZK, ZT] = [0.46, 0.54, 0.46];
   m.scope("arms", () => {
@@ -43,7 +43,7 @@ export function e656Roof(m: MeshBuilder, raised: boolean): void {
       for (const z of [-0.46, 0.46]) block(m, "armRed", PIVOT - 0.8, PIVOT + 0.8, BASE - 0.06, BASE - 0.005, z - 0.035, z + 0.035);
       for (const d of [-HINGE, HINGE]) block(m, "armRed", PIVOT + d - 0.03, PIVOT + d + 0.03, BASE - 0.055, BASE + 0.015, -0.42, 0.42);
     });
-    if (raised) liftable(m, "pantograph", diamondAt);
+    if (raised) liftable(m, "pantograph", (mm, lift) => diamondAt(mm, lift));
     else diamondAt(m, 0);
   });
   // the blower's box with its louvred side, then the long low hood under loose cover sheets

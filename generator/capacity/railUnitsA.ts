@@ -575,6 +575,14 @@ export const RAIL_UNITS_A: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "3" }, seats: 402 },
     ],
   },
+  "proc-vehicle-fs-treno-azzurro": {
+    seats: 0,
+    source: "Fondazione FS, series 45.000 type 1959: 72 second class seats in nine compartments; first class approx., six in each of nine compartments; the locomotive carries nothing",
+    variants: [
+      { params: { unit: "coach" }, seats: 72 },
+      { params: { unit: "firstClass" }, seats: 54 },
+    ],
+  },
   "proc-vehicle-fs-etr300": {
     seats: 40,
     source: "marklinfan.com (ETR.300 Settebello) and it.wikipedia: 190 seats from 1959; four 10-seat compartments in each of cars 1, 2, 6 and 7, 30 seats in car 5, the restaurant and kitchen cars none sold, the lounges' 11 seats not counted",
