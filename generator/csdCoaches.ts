@@ -12,12 +12,13 @@ import { Coach, px, type Box, type Pt, type Volume } from "./csdCoachParts.ts";
 import { BALM_NUMBER, csdBalm } from "./csdBalm.ts";
 import { BAM_NUMBER, csdBam } from "./csdBam.ts";
 import { csdBdmtee } from "./csdBdmtee.ts";
+import { BI20_NUMBER, csdBi20 } from "./csdBi20.ts";
 import { csdDsk, DSK_NUMBER } from "./csdDsk.ts";
 import { csdClassicGreenCoach } from "./csdGreenCoach.ts";
 import type { DoorMotion } from "./doors.ts";
 import { type CatalogFields, type ParamSpec } from "./design.ts";
 
-export { csdBalm, csdClassicGreenCoach, csdBam, csdBdmtee, csdDsk };
+export { csdBalm, csdClassicGreenCoach, csdBam, csdBdmtee, csdBi20, csdDsk };
 
 /** The game-catalog fields of the coaches: rail vehicles in their own pool. */
 export const COACH_CATALOG: CatalogFields = {
@@ -41,7 +42,7 @@ export const RUNNING_NUMBERS = {
   bam: BAM_NUMBER,
   bdmtee: { number: "50 54 22-44 268-9", source: "legible on photo-bdmtee-50-54-22-44-268-9-side-brno-2009.jpg (a later Bdmtee275 rebuild of the type)" },
   be31: { number: "Be 2-4157", source: "illustrative: no photo of the type; the national format of the photographed Ddk 6-3777 and Bam 5159" },
-  bi20: { number: "Bi 3-1820", source: "illustrative: no photo of the type; the national format of the photographed Ddk 6-3777 and Bam 5159" },
+  bi20: BI20_NUMBER,
   dsk: DSK_NUMBER,
 } as const;
 
@@ -279,116 +280,6 @@ export function csdBe31(): MeshBuilder {
   m.scope("running gear", () => {
     m.scope("axle 1", () => c.axle(3.1, 0.45, 0.95));
     m.scope("axle 2", () => c.axle(12.5, 0.45, 0.95));
-  });
-  return m;
-}
-
-// --- Bi20 (12.6 m compartment coach with open end platforms) --------------------
-
-export function csdBi20(): MeshBuilder {
-  const H = 4;
-  const c = new Coach(
-    {
-      green: { color: "#0f5c43", roughness: 0.55 },
-      roof: { color: "#9a9a9a", roughness: 0.75 },
-      brass: { color: "#b39316", metallic: 0.4, roughness: 0.4 },
-      seam: { color: "#003a29", roughness: 0.8 },
-      floor: { color: "#5b4a36", roughness: 0.85 },
-      rail: { color: "#444444", metallic: 0.2, roughness: 0.6 },
-    },
-    6.3,
-  );
-  const m = c.m;
-  const body: Volume = {
-    name: "body",
-    section: [[-1.2, 0.4], [1.2, 0.4], [1.4, 0.8], [1.4, 3.3], [-1.4, 3.3], [-1.4, 0.8]],
-    plan: [[1.1, 1.4], [11.5, 1.4]],
-    bottom: [[1.1, 0.8], [11.5, 0.8]],
-    bands: [[0.8, 3.3, "green"]],
-    endPaint: "green",
-  };
-  const roof: Volume = {
-    name: "roof",
-    section: [[-1.5, 3.3], [-1.3, 3.6], [-1, 3.7], [-0.45, 3.8], [0.45, 3.8], [1, 3.7], [1.3, 3.6], [1.5, 3.3]],
-    plan: [[0.3, 1.2], [0.6, 1.4], [1.1, 1.5], [11.5, 1.5], [12.0, 1.4], [12.3, 1.2]],
-    bands: [[3.3, 3.9, "roof"]],
-  };
-  const platform = (a: number, b: number, ha: number, hb: number): Volume => ({
-    name: "platform",
-    section: [[-1.4, 0.9], [1.4, 0.9], [1.4, 1.1], [-1.4, 1.1]],
-    plan: [[a, ha], [b, hb]],
-    bands: [[0.9, 1.05, "underframe"], [1.05, 1.1, "floor"]],
-  });
-  const compartments = Array.from({ length: 6 }, (_, k) => ({ box: [16 + 17 * k, 7, 25 + 17 * k, 28] as PxBox, glass: [[17 + 17 * k, 9, 24 + 17 * k, 19] as PxBox] }));
-  // the doors open through doorways, so an open one shows the interior (doors.ts)
-  doorways(c, body, H, compartments);
-  m.scope("body", () => {
-    m.scope("compartments", () => c.volume(body));
-    m.scope("roof", () => c.volume(roof));
-    m.scope("platforms", () => {
-      c.volume(platform(0.3, 1.1, 1.2, 1.4));
-      c.volume(platform(11.5, 12.3, 1.4, 1.2));
-    });
-    onSides(
-      c,
-      // the compartment doors swing outward; the brass class numerals on the end
-      // compartments' doors (native rows 21-24) swing with them
-      doors(c, body, H, compartments, "green", {
-        frame: "brass",
-        fw: 0.06,
-        opens: { kind: "swing", leaves: 1, outward: true },
-        extra: (s, i) => {
-          if (i === 0 || i === 5) c.m.scope("class mark", () => c.numeral(body, s, "2", i === 0 ? 2.05 : 10.55, 1.55, 0.4, 0.015));
-        },
-      }),
-      // on the panel between the third and fourth compartment doors
-      numberPlate(c, body, 6.25, 1.5, RUNNING_NUMBERS.bi20.number, 0.09),
-    );
-  });
-  for (const e of [-1, 1])
-    m.scope(endName(e), () => {
-      const fb = (b: PxBox) => (e > 0 ? mirror(fpx(b, H)) : fpx(b, H));
-      const outer = e > 0 ? 12.3 : 0.3;
-      m.scope("end door", () => {
-        c.door(body, e, fb([10, 7, 20, 28]), "green", { end: true });
-        m.scope("window", () => c.window(body, e, fb([12, 9, 18, 19]), { end: true, frame: "brass", fw: 0.05 }));
-      });
-      m.scope("railings", () => {
-        const [p0, p1] = [c.X(outer), c.X(outer) + e * 0.1].sort((p, q) => p - q) as [number, number];
-        for (const s of sides) {
-          block(m, "rail", p0, p1, 1.1, 3.3, ...side(s, 1.0, 1.1));
-          block(m, "rail", p0, p1, 1.1, 2.1, ...side(s, 0.3, 0.4));
-          const [q0, q1] = [c.X(outer), c.X(e > 0 ? 11.5 : 1.1)].sort((p, q) => p - q) as [number, number];
-          block(m, "rail", q0, q1, 2.1, 2.16, ...side(s, 1.3, 1.36));
-          const gx = c.X(outer) - e * 0.65;
-          block(m, "rail", gx - 0.025, gx + 0.025, 1.1, 2.1, ...side(s, 1.3, 1.36));
-        }
-        block(m, "rail", p0, p1, 2.1, 2.2, -1.0, 1.0);
-      });
-      // three side steps under each platform: native rows 31, 33 and 35
-      m.scope("steps", () => {
-        const [x0, x1] = e > 0 ? [11.55, 12.25] : [0.35, 1.05];
-        for (const s of sides) {
-          for (const y of [0.44, 0.64, 0.84]) block(m, "steel", c.X(x0), c.X(x1), y, y + 0.04, ...side(s, 1.0, 1.36));
-          for (const x of [x0 + 0.02, x1 - 0.06]) block(m, "underframe", c.X(x), c.X(x + 0.04), 0.42, 0.9, ...side(s, 1.02, 1.3));
-        }
-      });
-      m.scope("buffers", () => c.buffers(e, e > 0 ? 12.6 : 0, outer));
-      m.scope("coupling", () => c.coupling(e, (e > 0 ? 12.6 : 0) + -e * 0.02, outer));
-    });
-  m.scope("underframe", () => {
-    for (const s of sides) c.sideSweep("underframe", [[4.5, 0.8], [6.4, 0.5], [8.3, 0.8]], ...side(s, 1.15, 1.22));
-    block(m, "underframe", c.X(6.35), c.X(6.45), 0.5, 0.8, -1.2, 1.2);
-    // the long footboard under the compartment doors: the native side's dark line
-    // at 1.0..1.1 m (rows 29..30), as on compartment coaches (photo, type reference)
-    for (const s of sides) {
-      block(m, "floor", c.X(1.5), c.X(11.1), 0.94, 0.98, ...side(s, 1.36, 1.54));
-      for (const x of [1.7, 4.2, 6.3, 8.4, 10.9]) block(m, "underframe", c.X(x) - 0.03, c.X(x) + 0.03, 0.82, 0.94, ...side(s, 1.3, 1.5));
-    }
-  });
-  m.scope("running gear", () => {
-    m.scope("axle 1", () => c.axle(2.4, 0.45, 0.8));
-    m.scope("axle 2", () => c.axle(10.3, 0.45, 0.8));
   });
   return m;
 }

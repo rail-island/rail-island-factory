@@ -894,3 +894,10 @@ window beside the door; the 814's green hump over a bulged apron, the 914's yell
 `generator/uaaiLowLoader.ts`; held by `test/face-legacy-heavy-wagon.test.ts`. A well deck between two S-shaped goosenecks, five-axle
 bogies with leaf springs and arched frames, a turntable ring, an arched pale booth with railings at each end, eight stakes, the red
 and white change-over plate. See [remaining-models.md](remaining-models.md).
+
+## CSD Bi20 (`csd-bi20`)
+
+`generator/csdBi20.ts`; held by `test/face-csd-bi20.test.ts`. A composite ([SOURCES.md](../../assets/csd-bi20/SOURCES.md)):
+six flush doors a side with brass drop lights, lever handles and hinges; a lid over the slot above each; a low arched roof with
+cover strips, a green arched fascia with deep shoulders and a step board over each platform; rails, a gate with bowed grips,
+a folded bridge plate and three treads; a hand brake at the rear end alone; long leaf springs, a truss rod with one post.

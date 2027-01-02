@@ -33,7 +33,8 @@ import {
   type LodShell,
   type Table,
 } from "./lodKit.ts";
-import { csdBe31, csdBi20 } from "./csdCoaches.ts";
+import { csdBe31 } from "./csdCoaches.ts";
+import { csdBi20Far } from "./csdBi20.ts";
 import { csdBalmLod } from "./csdBalm.ts";
 import { csdBamLod } from "./csdBam.ts";
 import { csdBdmteeFar } from "./csdBdmtee.ts";
@@ -435,7 +436,7 @@ export function csdClassicGreenCoachLod(params?: ParamValues): MeshBuilder { ret
 export function csdBdmteeLod(): MeshBuilder { return csdBdmteeFar(); }
 export { csdBalmLod, csdBamLod };
 export function csdBe31Lod(): MeshBuilder { return coachLod(() => csdBe31()); }
-export function csdBi20Lod(): MeshBuilder { return coachLod(() => csdBi20()); }
+export function csdBi20Lod(): MeshBuilder { return coachLod(() => csdBi20Far()); }
 export function csdDskLod(): MeshBuilder { return coachLod(() => csdDskFar()); }
 export function bmoCoachLod(params?: ParamValues): MeshBuilder { return coachLod(() => bmoCoachFar(params)); }
 export function cdGreenWhiteCoachLod(params?: ParamValues): MeshBuilder { return cdGreenWhiteCoachFar(params); }
