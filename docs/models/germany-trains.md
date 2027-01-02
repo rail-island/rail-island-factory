@@ -1,7 +1,7 @@
 # Germany's trains
 
 **Covers** - the twenty German designs of the eight-country plan: the ICE 3, ICE 4, ICE T and ICE 2, the S-Bahn BR 423, the Desiro 642, the RegioShuttle 650, the Uerdingen railbus VT 98 and the Fliegender Hamburger; the BR 103, 101, 120, E 18, E 94, V 200 and 218 locomotives; the 01, 52 and Prussian P 8 steam engines; the Intercity coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts` (with `deIceTNose.ts`, `deIceTCar.ts`), `deBr423.ts` (with `deBr423Nose.ts`, `deBr423Car.ts`), `deBr642.ts` (with `deBr642Nose.ts`, `deBr642Car.ts`), `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr103Body.ts`, `deBr103Under.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE94.ts`, `deE94Gear.ts`, `deV200.ts`, `deV200Skin.ts`, `deV200Body.ts`, `deV200Under.ts`, `deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deSteamP8Parts.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `deIcCoachBody.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/iceTrains.test.ts`, `test/face-db-ice3.test.ts`, `test/face-db-423.test.ts`, `test/face-db-ic-coach.test.ts`, `test/face-drg-svt877.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
+**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts` (with `deIceTNose.ts`, `deIceTCar.ts`), `deBr423.ts` (with `deBr423Nose.ts`, `deBr423Car.ts`), `deBr642.ts` (with `deBr642Nose.ts`, `deBr642Car.ts`), `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr103Body.ts`, `deBr103Under.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE18Body.ts`, `deE18Gear.ts`, `deE94.ts`, `deE94Gear.ts`, `deV200.ts`, `deV200Skin.ts`, `deV200Body.ts`, `deV200Under.ts`, `deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deSteamP8Parts.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `deIcCoachBody.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/face-drg-e18.test.ts`, `test/iceTrains.test.ts`, `test/face-db-ice3.test.ts`, `test/face-db-423.test.ts`, `test/face-db-ic-coach.test.ts`, `test/face-drg-svt877.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [steam-locomotives.md](steam-locomotives.md), [world-coaches.md](world-coaches.md), [foreign-units.md](foreign-units.md) (the ICE 1), [mainline-electrics.md](mainline-electrics.md)
 
 The catalog already had the DB 111, 212 and 628, the Dosto, the ICE 1, the DR 243,
@@ -131,12 +131,11 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
   upper side walls chamfered the whole length, holding the filter grilles, a louvre and a
   silver panel (no machine-room windows); orient red with the light grey bib, traffic red
   with the white front bars and the grey foot band; single-arm pantographs over the cab ends.
-- **E 18** (`deE18.ts`). Measured on the DR works drawing of E 218 019. Rounded cab ends with
-  three front windows over the black ledge; the window and louvre row; the raised roof over
-  the machine room; two red diamond pantographs. Four 1.6 m spoked drivers and two 1.0 m
-  pony wheels as four turning units (pony, driver pair, driver pair, pony) so every wheel
-  stays on the rails in a curve (`test/deE18.test.ts`); the wheels roll. DR green after
-  E 18 31.
+- **E 18** (`deE18.ts`, body `deE18Body.ts`, running gear `deE18Gear.ts`). Measured on the DR drawing of E 218 019 and
+  through cameras solved on five photographs (`assets/drg-e18/SOURCES.md`). Cab ends semicircular in plan, 1.5 m deep,
+  with three leaning windows over a ledge, white-rimmed buffers and a lamp on the roof's edge; the raised roof with its
+  grilles and insulators. Four 1.6 m drivers behind plate frames with leaf springs and drive cups, sand boxes between
+  them, and two 1.0 m carrying wheels: four turning units (`test/deE18.test.ts`). DR green after E 18 31.
 - **E 94** (`deE94.ts`, running gear `deE94Gear.ts`). Measured through cameras solved on three photographs
   (`assets/drg-e94/SOURCES.md`). The fish-belly girder is a plate with its openings cut through, daylight in
   the middle ones; five upper and three lower louvre panels a side; cabs stepped in, with a corner face and a
@@ -202,8 +201,8 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
 - **ICE 2.** Every coach is the second-class type; the restaurant car (807) and first class are not drawn. The roof of
   the 402 behind the cab is the ICE 1's, and the 808's number is too small to read on the photographs.
 - **Locomotives.** The V 200's bogie wheelbase and the far side of its running gear are estimated. The E 94's hoods are part of
-  the body (the real ones ride on the bogie frames). The E 18's quill-drive spring cups are
-  not drawn.
+  the body (the real ones ride on the bogie frames). The E 18's air tanks and brake
+  rigging are simplified.
 - **Steam.** Each engine's own spec places boiler, domes and cab from its drawing or photos;
   pipework, air pumps and smokebox door dogs are simplified. The P 8's roof ends
   0.4 m short of the photographs' overhang, clear of the tender on curves.
@@ -215,4 +214,4 @@ gauge's width, to the triangle budget and to its published length; the catalog
 sweep (`test/catalogSweep.ts`) runs every per-design check on the defaults and a
 sampled combination. `test/iceTrains.test.ts` holds the ICE 2's full train: its formations,
 sections, joints and supports, length, budgets, distant model, game figures and the driving
-trailer turned; `test/face-db-ice2.test.ts` holds its head, stripe and window band. `test/deE18.test.ts` holds the E 18's turning units on a curve.
+trailer turned; `test/face-db-ice2.test.ts` holds its head, stripe and window band. `test/deE18.test.ts` holds the E 18's turning units on a curve, `test/face-drg-e18.test.ts` its face, roof and running gear.

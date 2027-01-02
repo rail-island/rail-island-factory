@@ -1,210 +1,71 @@
-// The Delhi Metro RS1 (Mitsubishi / Hyundai Rotem / BEML, 2002+), the broad-gauge stock of the
-// Red, Yellow and Blue Lines, drawn on the series kit (shinkansen.ts) with its own cab face
-// (seriesCab.ts): 3.2 m wide stainless-steel cars, four double sliding doors a side with a tall
-// window in each leaf, one wide window between the doors and a narrow one at each car end, the
-// line's stripe under the windows; the grey cab front with the emergency door in its middle (the
-// DMRC emblem and the line's number on it), a tall black field either side holding the windscreen,
-// the destination display over it and the red lamp housing under it. Matched to the photographs in
-// assets/dmrc-rs1/ (SOURCES.md). See docs/models/india-trains.md.
-//
-// Heights over the rail; d behind the face's tip (the bumper band's front, 1.3 m up) on the face,
-// else d behind the body's front end (the face's join on the end car, the gap on an intermediate car).
+// The Delhi Metro RS1 (Mitsubishi / Hyundai Rotem / BEML, 2002 on), the broad-gauge stock of the Red,
+// Yellow and Blue Lines, on the series kit's cars (shinkansen.ts): the driving end of inDelhiMetroNose.ts,
+// the sides, roof and running gear of inDelhiMetroCar.ts, measured on the photographs in assets/dmrc-rs1/
+// (SOURCES.md). Drawn as the Red Line's six-coach sets ("6" under the emblem on the front door is the
+// number of coaches), the motor cars numbered as the photographed M1801. See docs/models/india-trains.md.
 
-import type { MeshBuilder } from "./meshBuilder.ts";
+import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
 import type { ParamValues } from "./design.ts";
-import type { Pt } from "./sliceLoft.ts";
-import { buildSeries, buildSeriesLod, seriesParams, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
-import type { SeriesCabFace } from "./seriesCab.ts";
+import { buildSeries, buildSeriesLod, seriesParams, type SeriesLayout, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
 import { c, NO_NOSE } from "./seriesHelpers.ts";
-import { sidePanel, type SliceBody } from "./sliceBody.ts";
-import { block } from "./vehicleParts.ts";
+import { BODY, JOIN, ROOF, RS1_FACE } from "./inDelhiMetroNose.ts";
+import { aircons, carFittings, door, DOOR_Y, doorsOf, drawBogie, END_LENGTH, HALF_DOOR, lengthOf, MID_LENGTH, MID_TRUCKS, PANE_R, PANE_Y, PANTOGRAPH, pantograph, PITCH, SHROUD, STRIPE, TRUCKS, WHEEL, WHEELBASE, windowsOf } from "./inDelhiMetroCar.ts";
 
-/** Where the face meets the body's own section: the top of the face rounds into the roof this far behind the tip. */
-const JOIN = 0.95;
-/** The crown over the rail, without the air conditioners (the MTR K-stock sister: 3.698 m; the front photographs: 3.75 - 3.8 m). */
-const C = 3.75;
+export { RS1_FACE };
 
-/**
- * The face's centre line (the front three-quarter photographs at about 235 px/m on the vertical): the
- * apron under the coupler 0.15 m back, the bumper band's front at 1.3 m, the face leaning back gently
- * past the lamp housings and the windscreens (0.22 m at the black fields' head, 3.4 m), then rounding
- * over into the roof.
- */
-const PROFILE: Pt[] = [
-  [0.8, 0.16], [0.95, 0.07], [1.1, 0.02], [1.3, 0], [1.45, 0.02], [1.8, 0.06], [2.4, 0.12], [3.0, 0.18], [3.4, 0.23],
-  [3.55, 0.29], [3.64, 0.38], [3.7, 0.5], [3.735, 0.66], [C, JOIN],
-];
-
-/** The black fields: their bottom and head, inner and outer edge (half widths). */
-const FIELD = { y0: 1.53, y1: 3.4, l0: 0.57, l1: 1.3 };
-/** The emergency door: its half width, foot and head. */
-const DOOR = { hw: 0.53, y0: 1.38, y1: 3.42 };
-/** The lamp housing under each windscreen: centre height, width and height. */
-const LAMP = { y: 1.72, w: 0.62, h: 0.27 };
-
-const ROWS = [...new Set([...PROFILE.map(([y]) => y), 1.17, 1.38, FIELD.y0, 1.6, 1.74, 2.05, 2.5, 3.0, 3.06, 3.28])].sort((a, b) => a - b);
-
-const box = (l0: number, l1: number, y0: number, y1: number): Pt[] => [[l0, y0], [l1, y0], [l1, y1], [l0, y1]];
-
-/**
- * The DMRC emblem on the emergency door: a red ring round a Z - the top and bottom
- * bars reaching the ring, joined by the diagonal (the photographs: centre 2.5 m, ring 0.6 m across, 0.065 m wide).
- */
-const LOGO = { y: 2.5, r: 0.3, t: 0.065 };
-function emblem(): Pt[][] {
-  const out: Pt[][] = [];
-  const n = 20, [r0, r1] = [LOGO.r - LOGO.t, LOGO.r];
-  for (let i = 0; i < n; i++) {
-    const [a, e] = [(2 * Math.PI * i) / n, (2 * Math.PI * (i + 1)) / n];
-    out.push([[r0 * Math.cos(a), LOGO.y + r0 * Math.sin(a)], [r1 * Math.cos(a), LOGO.y + r1 * Math.sin(a)], [r1 * Math.cos(e), LOGO.y + r1 * Math.sin(e)], [r0 * Math.cos(e), LOGO.y + r0 * Math.sin(e)]]);
-  }
-  // the two bars of the Z, ring to ring, and its diagonal from the top bar's right to the bottom bar's left
-  const bar = (y: number) => { const h = Math.sqrt(r0 * r0 - y * y) + 0.01; out.push(box(-h, h, LOGO.y + y - 0.025, LOGO.y + y + 0.025)); };
-  bar(0.07); bar(-0.07);
-  out.push([[0.1, LOGO.y + 0.035], [0.16, LOGO.y + 0.035], [-0.1, LOGO.y - 0.035], [-0.16, LOGO.y - 0.035]]);
-  return out;
-}
-
-/** The door's outline: a dark seam round it, standing as decals on the face. */
-const SEAM = 0.022;
-const doorSeams = (): Pt[][] => [
-  box(-DOOR.hw - SEAM, -DOOR.hw, DOOR.y0, DOOR.y1), box(DOOR.hw, DOOR.hw + SEAM, DOOR.y0, DOOR.y1),
-  box(-DOOR.hw - SEAM, DOOR.hw + SEAM, DOOR.y1, DOOR.y1 + SEAM), box(-DOOR.hw - SEAM, DOOR.hw + SEAM, DOOR.y0 - SEAM, DOOR.y0),
-];
-
-export const RS1_FACE: SeriesCabFace = {
-  dJoin: JOIN, dSide: 0.75, reach: 0.25, first: 2.45, roofFrom: 3.72, bulge: 0.05, tolerance: 0.02,
-  profile: PROFILE,
-  // the face flat across, its corners rounding back about 0.3 m into the sides, more under the roof
-  corner: [[0.8, 0.32], [1.3, 0.3], [3.2, 0.32], [3.45, 0.42], [3.62, 0.5], [3.7, 0.42], [C, 0.25]],
-  cols: [6, 4, 1, 1],
-  rows: ROWS,
-  // the face is the body's grey all over: the line's stripe ends at the corners
-  bands: () => [[0, 9, "b0"]],
-  lodBands: [[0, 9, "b0"]],
-  lodGlass: { hw: 1.25, y: [2.05, 3.0] },
-  fields: [
-    // the coupler's recess in the apron under the bumper band
-    { mat: "black", pts: box(-0.42, 0.42, 0.8, 1.12) },
-  ],
-  masks: [
-    // the two tall black fields, their outer top corners rounded with the face
-    { lat: [-FIELD.l1, -FIELD.l0], y: [FIELD.y0, FIELD.y1], r: 0.12, mat: "cabMask" },
-    { lat: [FIELD.l0, FIELD.l1], y: [FIELD.y0, FIELD.y1], r: 0.12, mat: "cabMask" },
-  ],
-  panes: [
-    { lat: [-1.24, -0.62], y: [2.05, 3.0], r: 0.05 }, { lat: [0.62, 1.24], y: [2.05, 3.0], r: 0.05 },
-    // the destination displays over the windscreens
-    { lat: [-1.14, -0.72], y: [3.07, 3.27], r: 0.02, mat: "display" }, { lat: [0.72, 1.14], y: [3.07, 3.27], r: 0.02, mat: "display" },
-  ],
-  decals: [
-    ...doorSeams().map((pts) => ({ mat: "rubber", pts })),
-    ...emblem().map((pts) => ({ mat: "red", pts, fine: 1 })),
-  ],
-  // the red-framed lamp housings at the black fields' foot: the tail light outboard, the headlight inboard
-  pods: [
-    ...[1, -1].map((sd) => ({ lat: sd * 0.935, y: LAMP.y, w: LAMP.w, h: LAMP.h, r: 0.08, proud: 0.015, depth: 0.04, mat: "lampFrame", lamps: [[sd * 0.15, 0.07, "lampRed"], [-sd * 0.09, 0.065, "lampHead"]] as const })),
-    // the bumper band across the face under the door, standing out of the bodywork
-    { lat: 0, y: 1.25, w: 2.3, h: 0.17, r: 0.05, proud: 0.04, depth: 0.05, mat: "bumper", level: true },
-    // the amber marker light over the door
-    { lat: 0, y: 3.52, w: 0.3, h: 0.07, r: 0.03, proud: 0.01, depth: 0.03, mat: "marker" },
-  ],
-  // the line's number on the door, under the emblem
-  texts: [{ text: "1", lat: 0, y: 1.6, h: 0.42, mat: "red" }],
-  // one wiper each, parked from the windscreen's foot
-  wipers: [[[-0.88, 2.08], [-0.72, 2.82]], [[0.88, 2.08], [0.72, 2.82]]],
+const pane = (color: string): MaterialSpec => ({ color, metallic: 0.3, roughness: 0.1, glass: true });
+const PALETTE: Record<string, MaterialSpec> = {
+  ss: c("#b3b5b6", 0.34), cab: c("#b9babb", 0.4), leaf: c("#c3c9cf", 0.34), endFrame: c("#c9ccce", 0.38), steelBright: c("#dfe2e4", 0.25), sole: c("#c6c9cb", 0.3), gutter: c("#d3d6d8", 0.28), cove: c("#b9bcbf", 0.35), eaveShade: c("#24262a", 0.8),
+  seam: c("#3b3e42", 0.6), seamLight: c("#83878b", 0.5), rubberEdge: c("#121315", 0.6), black: c("#131416", 0.5), cabMask: c("#15171a", 0.25), cheek: c("#4d5155", 0.6), wiper: c("#3c4043", 0.5), rail: c("#dcdfe1", 0.25),
+  glass: pane("#232a30"), cabGlass: pane("#2e393f"), display: { color: "#a06a1e", metallic: 0.2, roughness: 0.15, glass: true },
+  line: c("#d5304a", 0.42), red: c("#d3242f", 0.42), numeral: c("#e0442c", 0.42), marker: c("#c8651f", 0.3), notice: c("#e8c330", 0.45), plateLight: c("#d9dcdd", 0.4), plateInk: c("#2b2e31", 0.5), ledRed: c("#ff5a36", 0.4), sideLamp: c("#e7e4d6", 0.35),
+  lampFrame: c("#d9405a", 0.38), lampShade: c("#1b1416", 0.6), lampRim: c("#cfd3d5", 0.3),
+  lampHead: { color: "#fbfbf4", roughness: 0.2, lamp: { role: "head" } }, lampRed: { color: "#8d1420", roughness: 0.3, lamp: { role: "tail" } },
+  roofG: c("#a3a7ab", 0.55), rib: c("#74787c", 0.6), podGrey: c("#b9bdc0", 0.5), podLid: c("#a7abaf", 0.5), podRamp: c("#6d7175", 0.55), slat: c("#8d9195", 0.55), grilleDark: c("#33373b", 0.75), roofPipe: c("#3c4044", 0.6), pantograph: c("#b23530", 0.5),
+  skirtG: c("#b3b5b6", 0.34), under: c("#1d1f21", 0.85), underSteel: c("#474b4f", 0.7), couplerGrey: c("#8b8f92", 0.5), couplerFace: c("#cfd3d5", 0.3), couplerDark: c("#4a4d50", 0.6), pipe: c("#3b3e41", 0.7), hose: c("#1f2022", 0.8), latch: c("#55595d", 0.5),
+  case: c("#a4a8ab", 0.55), caseDark: c("#3c4044", 0.7), bogieFrame: c("#9a9ea1", 0.6), boxCover: c("#b9bcbe", 0.5), springRubber: c("#26282a", 0.8), springGap: c("#232426", 0.8), airSpring: c("#202123", 0.75), damper: c("#c7cacc", 0.4), tread: c("#55524f", 0.6), wheelPlate: c("#5f5c58", 0.65),
 };
 
-/** The RS1's stainless steel; the Red Line's red stripe under the windows (the side photograph: 1.6 - 1.74 m). */
-const STAINLESS = "#bfc3c6";
-function rs1Livery(): ShinkansenLivery {
+const LIVERY: ShinkansenLivery = {
+  title: "DMRC", number: "TS 01", palette: PALETTE, bands: [[0, 9, "ss"]], roof: "roofG", skirt: "skirtG",
+  lodSides: [[0, STRIPE[0], "ss"], [STRIPE[0], STRIPE[1], "line"], [STRIPE[1], 9, "ss"]],
+};
+
+/** The kit's layout on a body that begins `from` behind the lip. */
+const layoutOf = (end: boolean): SeriesLayout => {
+  const from = end ? JOIN : 0;
   return {
-    title: "DMRC", number: "TS 01",
-    palette: {
-      b0: { color: STAINLESS, metallic: 0.55, roughness: 0.35 }, b1: c("#d8434a", 0.45),
-      roofG: c("#a6abaf", 0.6), skirtG: c("#2a2c2f", 0.75), cabMask: c("#17191b", 0.3),
-      black: c("#141618", 0.4), red: c("#d6343c", 0.45), bumper: c("#9fa4a8", 0.5), lampFrame: c("#d23a44", 0.4),
-      marker: c("#ff8a24", 0.3), display: { color: "#4a2a12", metallic: 0.2, roughness: 0.15, glass: true },
-      acGrey: c("#b4b8bb", 0.5), grille: c("#3a3e42", 0.7), under: c("#2e3134", 0.8), frameDark: c("#2b2e31", 0.6),
-    },
-    bands: [[0, 1.6, "b0"], [1.6, 1.74, "b1"], [1.74, 9, "b0"]],
-    roof: "roofG", skirt: "skirtG",
+    doors: doorsOf(end).map((d, i): [number, number, number] => [d - HALF_DOOR - from, d + HALF_DOOR - from, i % 2 ? -1 : 1]),
+    windows: windowsOf(end).map((w): [number, number] => [w[0] - from, w[1] - from]),
   };
-}
-
-/** A double sliding door centred at d: two 0.9 m leaves parting from its middle. */
-const door = (d: number): Array<readonly [number, number, number]> => [[d - 0.9, d, -1], [d, d + 0.9, 1]];
-
-/**
- * The cars' layout (the Red Line side photograph, a 1-D projective fit over the four door centres of a
- * motor car, the door pitch 5.11 m): a narrow window 1.08 - 1.52 m from each end, four doors 1.8 m wide
- * 2.75 m from the ends, a 1.75 m window centred between each pair. The end car's first door stands
- * 2.45 m behind the tip (0.65 m of plain side behind the face's corner, the front photographs).
- */
-const MID_BODY = 21.34 - 0.5;
-const PITCH = (MID_BODY - 2 * 2.75) / 3;
-const MID_DOORS = [0, 1, 2, 3].map((i) => 2.75 + i * PITCH);
-const between = (a: number, e: number): readonly [number, number] => [(a + e) / 2 - 0.875, (a + e) / 2 + 0.875];
-const END_LENGTH = 21.84;
-/** The end car's body behind the face's join: over couplers less the face, its reach and the inner gap. */
-const END_BODY = END_LENGTH - JOIN - 0.25 - 0.25;
-const END_DOORS = [0, 1, 2, 3].map((i) => 2.45 - JOIN + i * PITCH);
-
-export const RS1_LAYOUT: NonNullable<ShinkansenSeries["layout"]> = {
-  end: {
-    doors: END_DOORS.flatMap(door),
-    windows: [between(END_DOORS[0]!, END_DOORS[1]!), between(END_DOORS[1]!, END_DOORS[2]!), between(END_DOORS[2]!, END_DOORS[3]!), [END_BODY - 1.52, END_BODY - 1.08]],
-  },
-  middle: {
-    doors: MID_DOORS.flatMap(door),
-    windows: [[1.08, 1.52], between(MID_DOORS[0]!, MID_DOORS[1]!), between(MID_DOORS[1]!, MID_DOORS[2]!), between(MID_DOORS[2]!, MID_DOORS[3]!), [MID_BODY - 1.52, MID_BODY - 1.08]],
-  },
 };
+export const RS1_LAYOUT: NonNullable<ShinkansenSeries["layout"]> = { end: layoutOf(true), middle: layoutOf(false) };
 
-/** The roof's air conditioners, the rain strips over the doors and the underfloor equipment of a car. */
-function rs1Fittings(m: MeshBuilder, b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void {
-  const at = (mat: string, d0: number, d1: number, y0: number, y1: number, z0: number, z1: number) => block(m, mat, Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1)), y0, y1, z0, z1);
-  const L = car.length;
-  // two packaged units on the crown, a quarter in from each end: grey boxes with a grille down each side
-  const ac = (dc: number) => m.scope("air conditioner", () => {
-    const [d0, d1] = [dc - 1.6, dc + 1.6];
-    at("acGrey", d0, d1, C - 0.06, C + 0.3, -0.82, 0.82);
-    for (const sd of [1, -1]) at("grille", d0 + 0.2, d1 - 0.2, C + 0.04, C + 0.24, sd > 0 ? 0.82 : -0.83, sd > 0 ? 0.83 : -0.82);
-    for (const z of [-0.4, 0.4]) for (const k of [0.25, 0.75]) at("grille", d0 + (d1 - d0) * k - 0.32, d0 + (d1 - d0) * k + 0.32, C + 0.3, C + 0.31, z - 0.3, z + 0.3);
-  });
-  m.scope("roof equipment", () => {
-    if (car.end) { ac(4.9 - JOIN); ac(L - 5.6); }
-    else { ac(5.6); ac(L - 5.6); }
-  });
-  // the rain strip along the roof's edge over the doors
-  m.scope("rain strips", () => {
-    for (const sd of [1, -1]) sidePanel(m, b, X, sd, "b0", 0.1, L - 0.1, 3.16, 3.2, 0.03, 0.02);
-  });
-  m.scope("underfloor", () => {
-    const [t0, t1] = [car.trucks[0]!, car.trucks[1]!];
-    const span = (a: number, e: number, hw: number, mat = "under") => at(mat, a, e, 0.42, 0.9, -hw, hw);
-    // the traction converter, transformer or auxiliary boxes between the bogies, the air tanks beside them
-    span(t0 + 2.0, t0 + 5.6, 1.15);
-    span(t0 + 6.0, t1 - 4.2, 1.2);
-    span(t1 - 3.9, t1 - 2.0, 1.05);
-  });
-}
+const MID = lengthOf(false);
+const [END_UNITS, MID_UNITS] = [aircons(true), aircons(false)];
 
 export const DELHI_METRO: ShinkansenSeries = {
-  // 21.84 m end and 21.34 m intermediate cars over the couplers, 3.2 m wide (en.wikipedia "Delhi Metro")
-  endLength: END_LENGTH, midLength: 21.34, W: 1.6, Y: 1.15, S: 3.25, C, lean: 0.985, B: 0.8, A: 0.95,
-  nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: RS1_FACE,
-  // the side photograph at about 200 px/m by the 1.95 m doors: floor 1.1 m, windows 2.05 - 2.95 m, a tall window in each leaf
-  windows: [[2.05, 2.95]], windowW: 1.75, pitch: PITCH, door: [1.1, 3.05, 2.05, 2.95], doorW: 1.8, doorCount: 4, doorGlassW: 0.45, doorGlassR: 0.07,
-  layout: RS1_LAYOUT,
-  // bogies 3.1 m in from the coupler at the cab and from each end of the bodies; 860 mm wheels, 2.5 m wheelbase (the K-stock sister)
-  bogieCentres: 14.64, wheelR: 0.43, wheelbase: 2.5,
-  endBogies: [3.1 - JOIN - 0.25, 3.1 - JOIN - 0.25 + 14.64], midBogies: [2.85, MID_BODY - 2.85],
-  // the single-arm pantographs on the motor cars next to the driving trailers, over the rear bogie behind the air conditioner
-  pantographsBesideEnds: true, pantographAt: MID_BODY - 2.3,
-  fittings: rs1Fittings,
+  // 21.84 m end and 21.34 m intermediate cars over the couplers, 3.2 m over the door leaves, the crown at 4.06 m
+  endLength: END_LENGTH, midLength: MID_LENGTH, W: BODY.W, Y: BODY.Y, S: BODY.S, C: BODY.C, lean: BODY.TOP / BODY.W, B: BODY.B, A: BODY.A,
+  tiltSection: { wa: 1, wl: 1, roof: ROOF, foldLower: true }, wholeSkirt: true, bodyStep: 4, roofRibs: { pitch: 0.1, zMax: 1.0, mat: "rib" },
+  nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: RS1_FACE, ownCabCoupler: true, couplerY: 0.86,
+  windows: [[PANE_Y[0], PANE_Y[1]]], windowW: 1.67, pitch: PITCH, windowCornerR: PANE_R, windowFrameMat: "rubberEdge",
+  door: DOOR_Y, doorW: 2 * HALF_DOOR, doorCount: 4, noDoorStep: true, ownNumbers: true, layout: RS1_LAYOUT,
+  drawDoor: (m, _b, X, s, d0, d1) => door(m, X, s, d0, d1),
+  // 860 mm wheels, 2.5 m wheelbase, the bogies 14.64 m apart
+  bogieCentres: 14.64, wheelR: WHEEL, wheelbase: WHEELBASE, bolster: 0.82,
+  drawBogie: (m, xc, at) => drawBogie(m, xc, !at.cab),
+  endBogies: [TRUCKS[0] - JOIN, TRUCKS[1] - JOIN], midBogies: [MID_TRUCKS[0], MID_TRUCKS[1]],
+  // on the motor cars next to the driving trailers, over the end away from them (the six-coach panorama)
+  pantographsBesideEnds: true, pantographAt: MID - PANTOGRAPH, pantographSeat: BODY.C,
+  drawPantograph: (m, x, _y, raised) => pantograph(m, x, raised, 1),
+  middleCarAt: (n, k) => (n > 3 && k === n - 2 ? { pantographAt: PANTOGRAPH, drawPantograph: (m, x, _y, raised) => pantograph(m, x, raised, -1), fittings: (m, _b, X, at) => carFittings(m, X, at.end, true) } : undefined),
+  jointShroudProfile: SHROUD, lodShroudProfile: [[-1.28, 1.0], [1.28, 1.0], [1.1, 3.7], [-1.1, 3.7]],
+  fittings: (m, _b, X, at) => carFittings(m, X, at.end),
   cars: [4, 6, 8],
-  liveries: { dmrc: rs1Livery() },
+  liveries: { dmrc: LIVERY },
+  lodRoof: { d: [END_UNITS[0]![1], END_UNITS[0]![2]], hw: 1.0, y: [3.85, 4.36], mat: "podGrey" },
+  lodMiddleRoofBlocks: MID_UNITS.map((u) => ({ d: [Math.min(u[1], u[2]), Math.max(u[1], u[2])] as const, hw: 1.0, y: [3.85, 4.36] as const, mat: "podGrey" })),
   weight: { end: 42, middle: 40 }, power: 500, maxspeed: 80,
 };
 

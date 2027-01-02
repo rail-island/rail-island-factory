@@ -1,7 +1,7 @@
 # France's trains
 
 **Covers** - the twenty French designs of the eight-country plan: the TGV M, the Z 20500, the RER MI 09, the Regio 2N and the Regiolis, the X 3800 "Picasso" and X 73500 railcars; Paul Arzens's "nez casse" CC 6500, CC 40100, BB 22200 and CC 72000, the CC 7100 and BB 9200, the BB 27000 Prima and the BB 67400; the 241 P and 141 R steam engines; the Corail, Grand Confort and Wagons-Lits coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts` (with `frTgvMNose.ts`, `frTgvMCar.ts`), `frZ20500.ts` (with `frZ20500Nose.ts`, `frZ20500Car.ts`), `frMi09.ts` (with `frMi09Nose.ts`, `frMi09Car.ts`), `frRegio2n.ts`, `frRegio2nNose.ts`, `frRegio2nCar.ts`, `frRegiolis.ts` (with `frRegiolisNose.ts`, `frRegiolisCar.ts`), `frX3800.ts`, `frX73500.ts` (with `frX73500Nose.ts`, `frX73500Car.ts`), `frCc6500.ts`, `frCc6500Nose.ts`, `frCc6500Car.ts`, `frCc40100.ts` (with `frCc40100Front.ts`, `frCc40100Body.ts`, `frCc40100Gear.ts`), `frBb22200.ts`, `frCc7100.ts` (with `frCc7100Body.ts`, `frCc7100Gear.ts`), `frBb9200.ts`, `frBb9200Body.ts`, `frBb9200Under.ts`, `frBb27000.ts` (with `frBb27000Nose.ts`, `frBb27000Car.ts`), `frBb67400.ts` (with `frBb67400Body.ts`, `frBb67400Gear.ts`), `frCc72000.ts` (with `frCc72000Nose.ts`, `frCc72000Car.ts`), `fr241p.ts` (with `fr241pParts.ts`, `fr241pTender.ts`), `fr141r.ts` (with `fr141rBody.ts`, `fr141rGear.ts`, `fr141rTender.ts`), `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `test/face-sncf-cc6500.test.ts`, `test/face-sncf-cc72000.test.ts`, `test/face-sncf-bb67400.test.ts`, `test/face-sncf-241p.test.ts`, `test/face-sncf-141r.test.ts`, `test/face-sncf-tgv-m.test.ts`, `test/face-sncf-regiolis.test.ts`, `test/face-sncf-z20500.test.ts`, `test/face-sncf-bb9200.test.ts`, `test/face-sncf-cc7100.test.ts`, `test/face-sncf-regio2n.test.ts`, `test/face-sncf-bb22200.test.ts`, `test/face-sncf-cc40100.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
+**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts` (with `frTgvMNose.ts`, `frTgvMCar.ts`), `frZ20500.ts` (with `frZ20500Nose.ts`, `frZ20500Car.ts`), `frMi09.ts` (with `frMi09Nose.ts`, `frMi09Car.ts`), `frRegio2n.ts`, `frRegio2nNose.ts`, `frRegio2nCar.ts`, `frRegiolis.ts` (with `frRegiolisNose.ts`, `frRegiolisCar.ts`), `frX3800.ts`, `frX73500.ts` (with `frX73500Nose.ts`, `frX73500Car.ts`), `frCc6500.ts`, `frCc6500Nose.ts`, `frCc6500Car.ts`, `frCc40100.ts` (with `frCc40100Front.ts`, `frCc40100Body.ts`, `frCc40100Gear.ts`), `frBb22200.ts`, `frCc7100.ts` (with `frCc7100Body.ts`, `frCc7100Gear.ts`), `frBb9200.ts`, `frBb9200Body.ts`, `frBb9200Under.ts`, `frBb27000.ts` (with `frBb27000Nose.ts`, `frBb27000Car.ts`), `frBb67400.ts` (with `frBb67400Body.ts`, `frBb67400Gear.ts`), `frCc72000.ts` (with `frCc72000Nose.ts`, `frCc72000Car.ts`), `fr241p.ts` (with `fr241pParts.ts`, `fr241pTender.ts`), `fr141r.ts` (with `fr141rBody.ts`, `fr141rGear.ts`, `fr141rTender.ts`), `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts` (with `frCiwlParts.ts`); `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `test/face-sncf-cc6500.test.ts`, `test/face-sncf-cc72000.test.ts`, `test/face-sncf-bb67400.test.ts`, `test/face-sncf-241p.test.ts`, `test/face-sncf-141r.test.ts`, `test/face-sncf-tgv-m.test.ts`, `test/face-sncf-regiolis.test.ts`, `test/face-sncf-z20500.test.ts`, `test/face-sncf-bb9200.test.ts`, `test/face-sncf-cc7100.test.ts`, `test/face-sncf-regio2n.test.ts`, `test/face-sncf-bb22200.test.ts`, `test/face-sncf-cc40100.test.ts`, `test/face-ciwl-car.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [spain-trains.md](spain-trains.md) (the same pass for Spain), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md), [tgv-duplex.md](tgv-duplex.md)
 
 The catalog already had the TGV (PSE, Atlantique) and the TGV Duplex; neither is
@@ -196,13 +196,12 @@ The Regio 2N adds two `unit` values, `singleDeckCar` and `singleDeckEnd`, with t
   tail lamps, separate gangway rolls, corners cut away for the buffers. `capitole` (inox grey) and `tee` (gris beton,
   the yellow line and the raised TRANS EUROP EXPRESS board, both on the `a8u` only). Guessed: the corridor side, the far side of the
   bar car, the bogie centres. Test: `test/face-sncf-grand-confort.test.ts`.
-- **Wagons-Lits car** (`frCiwl.ts`). The 1920s steel body, 23.45 m over buffers, from Pullmans 4141,
-  4018 and 4164, sleeping car 3552 and dining car 3348 (bogie centres 15.7 m): the blue vestibule at
-  each end with doors both sides, the high elliptical roof rolling down over the end walls,
-  torpedo vents. `pullman`: seven saloon windows with three-light top lights and an oval toilet
-  window; `sleeping`: ten compartment windows one side, two blank panels the other. The letterboard
-  "COMPAGNIE INTERNATIONALE DES WAGONS-LITS ET DES GRANDS EXPRESS EUROPEENS", the crest, the car's
-  name and number. The sleeping car's type is uncertain (it may be a type S).
+- **Wagons-Lits car** (`frCiwl.ts`, parts in `frCiwlParts.ts`). The 1920s steel body, measured with cameras fitted to Pullman 4141 and
+  sleeping car 3552 (bogie centres 15.7 m, wheelbase 2.5 m): vestibules 1.4 m deep, set back 0.12 m under the roof, which runs out over the
+  end wall; oval-windowed doors opening inward, brass rails and kick plates; lockers beside the bellows; swan-neck bogies in white. Serif
+  lettering word by word, crest, route boards. `pullman`: seven windows 1.24 m wide, unevenly spaced, leaded ovals (4141; in blue 4164 with
+  its grey ribbed roof); `sleeping`: 3552's corridor side, its sister 3555's compartment side. Guessed: the corridor side beyond the fifth
+  window, the far end's names, the cases on the far side. Test: `test/face-ciwl-car.test.ts`.
 
 ## Deviations
 
@@ -214,7 +213,7 @@ The Regio 2N adds two `unit` values, `singleDeckCar` and `singleDeckEnd`, with t
 - **Liveries.** The CC 6500's `beton` and the CC 72000's `multiservice` follow the BB 22200's scheme
   (no photograph of a CC in it); the TGV M's `ouigo` was never run.
 - **CIWL.** One body for the Pullman and the sleeping car; the liveries are separate from the
-  type of car, so a sleeping car can wear the Pullman's cream.
+  type of car, so a sleeping car can wear the Pullman's cream (no photograph of one).
 
 ## Tests
 
