@@ -19,8 +19,8 @@
 All are drawn at their real size to the US loading gauge ([loading-gauge.md](loading-gauge.md)),
 3.04 - 3.24 m wide. The F7, F40PH, P42DC and ALC-42 are diesel locomotives (`DIESEL_LOCO_CATALOG`),
 the GG1 an electric locomotive (`ELECTRIC_LOCO_CATALOG`), the Superliner a coach (`COACH_CATALOG`), the Acela an electric trainset
-(`EMU_CATALOG`). All have AAR knuckle couplers (`knuckleCoupler`, usHoodKit.ts) and US trucks
-(the diesel toolkit's bogie; the F7 its own Blomberg truck); the GG1 has its own 2-C+C-2 running gear.
+(`EMU_CATALOG`). All have AAR knuckle couplers (`knuckleCoupler`, usHoodKit.ts) and each
+its own trucks, drawn in its own module; the GG1 has its own 2-C+C-2 running gear.
 
 ## The carbody kit (`carbodyKit.ts`)
 
@@ -115,7 +115,7 @@ Running numbers are illustrative, but for the F40PH's 406 and 257 and the GG1's 
 
 ## Deviations
 
-- The trucks are the diesel toolkit's generic cast truck (not the Superliner's); the Acela's tilt is not drawn. The cafe car's window layout
+- The Acela's tilt is not drawn. The cafe car's window layout
   and the first class car's left side are not confirmed by a photograph.
 - The P42DC's VIA nose lettering follows sister unit 910; the rear end follows Amtrak 95 and 161 in every livery;
   the radiator fan's opening is assumed; the small print is drawn as blocks.
