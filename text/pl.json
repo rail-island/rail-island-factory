@@ -1,6 +1,8 @@
 {
  "phrases": {
   "1 car": "1 wagon",
+  "13 bedrooms": "13 sypialni",
+  "17 roomettes": "17 roomette",
   "1st class": "1. klasa",
   "1st class VMd": "1. klasa VMd",
   "1st/2nd class": "1./2. klasa",
@@ -450,6 +452,7 @@
   "Cream band": "Kremowy pas",
   "Crenellated": "Blankowane",
   "Creosoted": "Impregnowane",
+  "Crew and lounge": "Załoga i salon",
   "Crimson, cream": "Karmazyn i krem",
   "Crimson, gold": "Karmazynowy, złoty",
   "Crossarm levels": "Poziomy poprzeczników",
@@ -822,6 +825,7 @@
   "Mack Granite Dump Truck": "Wywrotka Mack Granite",
   "Magirus Turntable Ladder": "Drabina mechaniczna Magirus",
   "Mail": "Poczta",
+  "Mail and baggage": "Poczta i bagaż",
   "Maine Lobster Boat": "Łódź homarowa z Maine",
   "Mannerist Gable House": "Manierystyczna kamienica szczytowa",
   "Mansard": "Mansardowy",
@@ -1132,6 +1136,7 @@
   "Roof shape": "Kształt dachu",
   "Roof terrace": "Taras na dachu",
   "Roof use": "Wykorzystanie dachu",
+  "Roomette sleeper": "Sypialny roomette",
   "Rose": "Różany",
   "Rose vermilion": "Różana cynobrowa",
   "Round": "Okrągłe",

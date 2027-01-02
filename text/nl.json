@@ -1,6 +1,8 @@
 {
  "phrases": {
   "1 car": "1 rijtuig",
+  "13 bedrooms": "13 slaapkamers",
+  "17 roomettes": "17 roomettes",
   "1st class": "1e klas",
   "1st class VMd": "1e klas VMd",
   "1st/2nd class": "1e/2e klas",
@@ -450,6 +452,7 @@
   "Cream band": "Crèmekleurige band",
   "Crenellated": "Gekanteeld",
   "Creosoted": "Gecreosoteerd",
+  "Crew and lounge": "Personeel, lounge",
   "Crimson, cream": "Karmozijn, crème",
   "Crimson, gold": "Karmijnrood, goud",
   "Crossarm levels": "Traversniveaus",
@@ -822,6 +825,7 @@
   "Mack Granite Dump Truck": "Mack Granite kipper",
   "Magirus Turntable Ladder": "Magirus ladderwagen",
   "Mail": "Post",
+  "Mail and baggage": "Post en bagage",
   "Maine Lobster Boat": "Kreeftenboot uit Maine",
   "Mannerist Gable House": "Maniëristisch gevelhuis",
   "Mansard": "Mansarde",
@@ -1132,6 +1136,7 @@
   "Roof shape": "Dakvorm",
   "Roof terrace": "Dakterras",
   "Roof use": "Dakgebruik",
+  "Roomette sleeper": "Roomette-rijtuig",
   "Rose": "Roze",
   "Rose vermilion": "Rozevermiljoen",
   "Round": "Rond",

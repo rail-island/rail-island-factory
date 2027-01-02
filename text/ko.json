@@ -1,6 +1,8 @@
 {
  "phrases": {
   "1 car": "부수차 1량",
+  "13 bedrooms": "침실 13실",
+  "17 roomettes": "루멧 17실",
   "1st class": "1등 객차",
   "1st class VMd": "1등 객차 VMd",
   "1st/2nd class": "1·2등 복합 객차",
@@ -450,6 +452,7 @@
   "Cream band": "크림색 띠",
   "Crenellated": "총안 흉벽",
   "Creosoted": "방부 처리",
+  "Crew and lounge": "승무원·라운지",
   "Crimson, cream": "크림슨, 크림",
   "Crimson, gold": "크림슨과 금색",
   "Crossarm levels": "완철 단수",
@@ -822,6 +825,7 @@
   "Mack Granite Dump Truck": "맥 그래나이트 덤프트럭",
   "Magirus Turntable Ladder": "마기루스 사다리차",
   "Mail": "우편",
+  "Mail and baggage": "우편·수하물차",
   "Maine Lobster Boat": "메인주 바닷가재잡이 배",
   "Mannerist Gable House": "매너리즘 박공 주택",
   "Mansard": "망사르드",
@@ -1132,6 +1136,7 @@
   "Roof shape": "지붕 모양",
   "Roof terrace": "옥상 테라스",
   "Roof use": "옥상 용도",
+  "Roomette sleeper": "루멧 침대차",
   "Rose": "장미색",
   "Rose vermilion": "로즈 버밀리언",
   "Round": "원형",

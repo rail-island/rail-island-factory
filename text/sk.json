@@ -1,6 +1,8 @@
 {
  "phrases": {
   "1 car": "1 vozeň",
+  "13 bedrooms": "13 spální",
+  "17 roomettes": "17 kupé roomette",
   "1st class": "1. trieda",
   "1st class VMd": "1. trieda VMd",
   "1st/2nd class": "1./2. trieda",
@@ -450,6 +452,7 @@
   "Cream band": "Krémový pás",
   "Crenellated": "Zubaté",
   "Creosoted": "Impregnované",
+  "Crew and lounge": "Posádka a salónik",
   "Crimson, cream": "Karmínová a krémová",
   "Crimson, gold": "Karmínová a zlatá",
   "Crossarm levels": "Úrovne konzol",
@@ -822,6 +825,7 @@
   "Mack Granite Dump Truck": "Sklápač Mack Granite",
   "Magirus Turntable Ladder": "Automobilový rebrík Magirus",
   "Mail": "Pošta",
+  "Mail and baggage": "Pošta a batožina",
   "Maine Lobster Boat": "Homárová loď z Maine",
   "Mannerist Gable House": "Manieristický dom so štítom",
   "Mansard": "Mansardová",
@@ -1132,6 +1136,7 @@
   "Roof shape": "Tvar strechy",
   "Roof terrace": "Strešná terasa",
   "Roof use": "Využitie strechy",
+  "Roomette sleeper": "Spací roomette",
   "Rose": "Ružová",
   "Rose vermilion": "Ružová rumelka",
   "Round": "Okrúhle",

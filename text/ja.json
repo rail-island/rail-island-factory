@@ -1,6 +1,8 @@
 {
  "phrases": {
   "1 car": "付随車1両",
+  "13 bedrooms": "寝室13室",
+  "17 roomettes": "ルーメット17室",
   "1st class": "1等車",
   "1st class VMd": "1等車 VMd",
   "1st/2nd class": "1・2等合造車",
@@ -450,6 +452,7 @@
   "Cream band": "クリームの帯",
   "Crenellated": "狭間胸壁",
   "Creosoted": "防腐処理",
+  "Crew and lounge": "乗務員・ラウンジ",
   "Crimson, cream": "クリムゾン・クリーム",
   "Crimson, gold": "クリムゾンと金",
   "Crossarm levels": "腕金の段数",
@@ -822,6 +825,7 @@
   "Mack Granite Dump Truck": "マック グラナイト ダンプ",
   "Magirus Turntable Ladder": "マギルス はしご車",
   "Mail": "郵便",
+  "Mail and baggage": "郵便・荷物車",
   "Maine Lobster Boat": "メイン州のロブスター漁船",
   "Mannerist Gable House": "マニエリスム様式の切妻の家",
   "Mansard": "マンサード",
@@ -1132,6 +1136,7 @@
   "Roof shape": "屋根の形",
   "Roof terrace": "屋上テラス",
   "Roof use": "屋上の用途",
+  "Roomette sleeper": "ルーメット寝台車",
   "Rose": "ローズ",
   "Rose vermilion": "ローズバーミリオン",
   "Round": "円形",
