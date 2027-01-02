@@ -341,6 +341,7 @@
     "proc-vehicle-freightliner-cascadia": 405,
     "proc-vehicle-fs-e656": 950,
     "proc-vehicle-fs-etr300": 953,
+    "proc-vehicle-fs-treno-azzurro": 959,
     "proc-vehicle-fuso-aero-queen": 505,
     "proc-vehicle-fuso-canter": 428,
     "proc-vehicle-fuso-super-great": 429,
@@ -3102,6 +3103,26 @@
       },
       "proc-vehicle-fs-etr300?unit=middleCar": {
         "id": 1209,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-fs-treno-azzurro?": {
+        "id": 1393,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-fs-treno-azzurro?formation=5 coaches": {
+        "id": 1405,
+        "size": 18,
+        "page": 2
+      },
+      "proc-vehicle-fs-treno-azzurro?unit=coach": {
+        "id": 1397,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-fs-treno-azzurro?unit=firstClass": {
+        "id": 1401,
         "size": 4,
         "page": 2
       },

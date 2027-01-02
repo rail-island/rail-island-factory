@@ -802,6 +802,10 @@ Held by `test/face-fs-e656.test.ts`; listed in [fs-e656.md](fs-e656.md#measureme
 
 Held by `test/face-fs-etr300.test.ts`; listed in [fs-etr300.md](fs-etr300.md#the-end).
 
+## FS Treno Azzurro (`fs-treno-azzurro`)
+
+Held by `test/face-fs-treno-azzurro.test.ts`; listed in [fs-treno-azzurro.md](fs-treno-azzurro.md#what-makes-them-recognisable).
+
 ## TRA E200, E300, E400 (`tra-e200`)
 
 Held by `test/face-tra-e200.test.ts`; listed in [tra-e200.md](tra-e200.md#the-front).
