@@ -38,22 +38,13 @@ on the factory's standard-gauge wheelsets, inside the UIC gauge.
   window, bright columns and rails), `hokutosei` DD51 1093 (clear-view discs, roof covers, headboard). Own bogies: two DT113
   at +-6.1 m with their sand boxes, the idle TR106 at its true 1.6 m. About 15,600 and 15,800 triangles. Not modelled: the
   JR Freight renewal livery, the piping under the running board, the cab interior.
-- **Blue Train** - the car builder's shell, doors, bellows, couplers and TR217 bogies, with the
-  sides laid out from photographs (assets/blue-train-24/SOURCES.md, measured in a projective fit
-  along each side). `sleeper` is the 25-type two-tier B sleeper OHaNe 25 118 (1976), `dining` the
-  OShi 24 101 dining car (the plain 24-series diner, not the rebuilt SuShi 24 "Grand Chariot").
-  JNR blue with the 25 type's **two stainless lines** (1.12-1.17 m along the foot, 1.94-2.0 m under
-  the windows), wrapping round the ends and stopping at the doors; a stainless roof and a grey air
-  conditioner housing over each end (to 4.085 m). The sleeper's two sides differ: the berth side
-  has eight wide, low windows (1.15 x 0.69 m) and two small toilet windows, the corridor side seven
-  tall ones (1.07 x 0.94 m), a deck window, the frosted washroom window and two toilet ovals; one
-  folding vestibule door at the door end on both sides (two narrow windows). The dining car has the
-  kitchen's sliding door with its rail, four and five windows set high (2.38-3.0 m) with a vent
-  between. Both ends: rounded corners, the gangway door in its bellows, two tail lamps, grab rails;
-  underfloor boxes and tanks between the bogies. Deviations: the ends are the intermediate cars'
-  (no OHaNeFu tail end with its conductor's windows and tail sign); the dining car's other side is
-  drawn like the photographed one (no photo of it); the 24 type's three white lines and the later
-  JR gold lines are not offered.
+- **Blue Train** - `generator/blueTrain24.ts` (layouts), `blueTrain24Body.ts`, `blueTrain24Under.ts` (TR217C bogies); test
+  `test/face-blue-train-24.test.ts`; measures in assets/blue-train-24/SOURCES.md. `sleeper` is the 25-type two-tier B sleeper
+  OHaNe 25 118, `dining` OShi 24 101. JNR blue, **two stainless lines** stopping at the doors, the roof cut down over each end for
+  an air conditioner that carries on its curve. The sleeper has a recessed folding door, eight low windows on the berth side, eight
+  tall ones and a narrow emergency door on the corridor side; the diner an outside-hung kitchen door and four high and five lower windows.
+  Deviations: no OHaNeFu tail end; no photo of the diner's other side (it repeats the photographed one); the corridor side
+  is OHaNeFu 25 301's, its first two windows inferred; the destination sign shows bars; the 24 type's white lines and the JR gold lines are not offered.
 
 ## The D51
 
