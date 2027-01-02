@@ -7,6 +7,7 @@ import { findCoplanarOverlaps } from "../generator/coplanar";
 import { hongKongTramSpec } from "../generator/worldTramsWorld";
 import { blackpoolBalloonSpec } from "../generator/worldTramsEurope";
 import { checkSpec } from "../generator/worldTramKit";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 describe.each([
   ["proc-vehicle-blackpool-balloon", blackpoolBalloonSpec, ["corner glasses", "canopy", "roof windows", "coupler slot"]],
@@ -16,7 +17,7 @@ describe.each([
     const m = DESIGNS.get(id)!.build();
     expect(checkSpec(spec())).toEqual([]);
     expect(spec().faces?.front).toBeDefined();
-    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(findCoplanarOverlaps(toGlb(id, m))).toEqual([]);
     const tree = JSON.stringify(m.sourceTree(id, id));
     for (const part of parts) expect(tree).toContain(`"${part}"`);

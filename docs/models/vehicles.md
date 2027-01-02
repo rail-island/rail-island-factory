@@ -5,7 +5,7 @@ truck, the trucks reproduced from the game, and the vlakosimdb transfers: buses,
 locomotives, electric and diesel units, high-speed trains, coaches, freight wagons, trams and the metro car), their triangle budget and conventions, articulated vehicles'
 parts, steered front wheels and animated running gear, the `sweep` primitive they are mostly built from, and
 how to add one.
-**Code** - `generator/vehicles.ts`, `generator/cd150.ts`, `generator/cd150Body.ts`, `generator/cd150Under.ts`, `generator/cd150Comparison.ts`, `generator/cd150Report.ts`, `test/cd150.test.ts`, `test/face-cd-150.test.ts`, `generator/cd163.ts`, `generator/cd163Family.ts`, `generator/cd230.ts`, `generator/cdLogo.ts`, `generator/vehicleParts.ts`, `generator/design.ts`, `generator/meshCore.ts` (`sweep`, `part`), `generator/meshBuilder.ts` (`toGlb`), `src/viewerHighlight.ts`, `test/models.test.ts`, `test/cdLogo.test.ts`, `test/viewerHighlight.test.ts`, `generator/sliceBody.ts` (`drawShell`, `crownPane`), `generator/carbodyKit.ts` (`bandPainter`), `generator/boxLocoKit.ts`, `test/vehicleEnds.test.ts`, `.agents/skills/road-vehicle/SKILL.md`, `.agents/skills/railroad-vehicle/SKILL.md`, `.agents/skills/vlakosimdb-transfer/SKILL.md`
+**Code** - `generator/vehicles.ts`, `generator/cd150.ts`, `generator/cd150Body.ts`, `generator/cd150Under.ts`, `generator/cd150Comparison.ts`, `generator/cd150Report.ts`, `test/cd150.test.ts`, `test/face-cd-150.test.ts`, `generator/cd163.ts`, `generator/cd163Family.ts`, `generator/cd230.ts`, `generator/cdLogo.ts`, `generator/vehicleParts.ts`, `generator/triangleBudget.ts`, `test/triangleBudget.test.ts`, `generator/design.ts`, `generator/meshCore.ts` (`sweep`, `part`), `generator/meshBuilder.ts` (`toGlb`), `src/viewerHighlight.ts`, `test/models.test.ts`, `test/cdLogo.test.ts`, `test/viewerHighlight.test.ts`, `generator/sliceBody.ts` (`drawShell`, `crownPane`), `generator/carbodyKit.ts` (`bandPainter`), `generator/boxLocoKit.ts`, `test/vehicleEnds.test.ts`, `.agents/skills/road-vehicle/SKILL.md`, `.agents/skills/railroad-vehicle/SKILL.md`, `.agents/skills/vlakosimdb-transfer/SKILL.md`
 **See also** - [buses.md](buses.md) (the buses), [vehicle-rig.md](vehicle-rig.md) (steered wheels, sections, joints), [trucks.md](trucks.md), [loco-liveries.md](loco-liveries.md) (the locomotives' liveries and the CD 263), [cd-230.md](cd-230.md) (the laminatka), [cz-electrics.md](cz-electrics.md) (CD 110, 130, 140, 169), [csd-coaches.md](csd-coaches.md) (the CSD coaches), [wagons.md](wagons.md) (the freight wagons), [cd-green-white.md](cd-green-white.md), [bmo-double-deck.md](bmo-double-deck.md), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [export.md](export.md), [source-tree.md](source-tree.md), [wagons.md](wagons.md) and [freight-wagons.md](freight-wagons.md) (the freight wagons), [trams.md](trams.md) (the trams and the metro), [mainline-electrics.md](mainline-electrics.md) (CD 180 / 181 / 182, DNT 184.5, DB 111, DR 243 / DB 143 / 112, OBB 1012, 1040), [vectron.md](vectron.md) (the Siemens Vectron), [small-diesels.md](small-diesels.md) (CD 704, 710, 714, 742, DB 212, MUV 69), [czsk-coaches.md](czsk-coaches.md) (the CD Y, ZSR and UIC-Z coaches), [german-coaches.md](german-coaches.md)
 
 ## The designs
@@ -268,11 +268,30 @@ the final table and before/after errors to the user.
 
 ## Budget
 
-At most **10,000 triangles** per road vehicle - an articulated bus **15,000** with one joint and **20,000** with two
-(`roadTriangleBudget()`, generator/rig.ts) - and about **15,000** per rail vehicle (tested at most 16,000); there is no file-size budget.
-A **tram** has the road vehicle's **10,000** for a single body, and **5,000 more for each
-joint**: 15,000 with one, 20,000 with two (`tramTriangleBudget`; test/trams.test.ts,
-test/worldTrams.test.ts; [world-trams.md](world-trams.md#triangle-budget)).
+A **bus, truck, van or tram** has a budget by its length (`streetBudgetOf(model)`,
+generator/triangleBudget.ts): **6,000 + 500 a metre + 1,500 a joint**, to the nearest 500 and never
+under **10,000**. The 6,000 stand for the two ends and the running gear, which cost about the same
+at any length; the metres for the sides and the roof. It counts the exterior, with a truck's largest
+load ([loads.md](loads.md)); the length is over everything drawn, a semi-truck's with its trailer,
+whose hitch is no joint.
+
+| Vehicle | Length | Joints | Budget |
+| --- | ---: | ---: | ---: |
+| van, short truck | up to 8 m | 0 | 10,000 |
+| city bus | 12 m | 0 | 12,000 |
+| Tatra T3 | 15 m | 0 | 13,500 |
+| articulated bus | 18 m | 1 | 16,500 |
+| semi-truck | 23 m | 0 | 17,500 |
+| Tatra KT8 | 31 m | 2 | 24,500 |
+| seven-section tram | 44 m | 6 | 37,000 |
+
+`roadTriangleBudget` (rig.ts) and `tramTriangleBudget` (worldTramKit.ts) are the rules before it,
+used by nothing: removing them re-keys every design ([../guide/build-cache.md](../guide/build-cache.md)),
+so they go with the next change those files need anyway.
+
+A **rail vehicle** has about **15,000** a car (tested at most 16,000), an animal-drawn vehicle its
+own rule ([animal-drawn-vehicles.md](animal-drawn-vehicles.md)). There is no file-size budget. The
+budget a model was made to is recorded in its history ([../site/model-history.md](../site/model-history.md)).
 A vehicle's GLB is the same format as a skyscraper's: non-indexed triangle
 soups with **flat normals stored** per face (tested). The normals are
 redundant - a loader could compute the same ones - but storing them means no

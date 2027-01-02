@@ -6,6 +6,7 @@ import { findCoplanarOverlaps } from "../generator/coplanar";
 import { toGlb } from "../generator/generate";
 import { readTriangles } from "../generator/renderGlbThumb";
 import { triBounds } from "../generator/glbTriangles";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 const built = (p: Record<string, string> = {}) => {
   const m = tatraT3(p);
@@ -39,7 +40,7 @@ describe("the Tatra T3's face", () => {
   });
 
   it("stays within the budget, without overlaps", () => {
-    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(findCoplanarOverlaps(glb)).toEqual([]);
     expect(tatraT3Lod({}).triangleCount()).toBeLessThanOrEqual(100);
   });

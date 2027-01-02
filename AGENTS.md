@@ -101,8 +101,8 @@ document that owns it in the same change.** Conventions:
 - **Every change of a model is recorded** (docs/site/model-history.md): append an entry to
   the model's history in `generator/historyTable.ts` in the same change - the date, whether
   it was created, rebuilt or changed, the AI model that did it with its version
-  ("Claude Opus 5.6"; the model really used, not assumed), and the user's request reworded in
-  one short sentence. The site shows it publicly: no personal details. Never edit an old
+  ("Claude Opus 5.6"; the model really used, not assumed), the user's request reworded in
+  one short sentence, and the triangle `budget` it was made to (required for created and rebuilt). The site shows it publicly: no personal details. Never edit an old
   entry and never backfill one. `pnpm models:older-than 5.6` lists models by the version
   that last made them.
 - Every bug fix ships with a regression test in the suite that owns the behaviour.
@@ -148,7 +148,7 @@ document that owns it in the same change.** Conventions:
   (30,000 for a medium airport), the one-deck rule and its fillets, paint that never lies
   on paint, the station shapes, the fence, the service area, the far level, pins and checks.
 - **`road-vehicle`** (`.agents/skills/road-vehicle/`) - use it whenever a road
-  vehicle model is added or changed: triangle budget, steered front wheels, the
+  vehicle model is added or changed: triangle budget by length, steered front wheels, the
   truck/trailer split, an articulated bus's sections and joints, checks.
 - **`railroad-vehicle`** (`.agents/skills/railroad-vehicle/`) - use it whenever a
   railway vehicle is added or changed: a face, sides and rear that name the real type, rail dimensions, running gear, one raised

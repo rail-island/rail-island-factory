@@ -9,7 +9,7 @@ import { worldBus } from "../generator/worldBusKit";
 import { citelisSpec } from "../generator/worldBuses2";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
-import { roadTriangleBudget } from "../generator/rig";
+import { streetBudgetOf } from "../generator/triangleBudget";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 const DIRS: V3[] = [[1, 0.1, 0.05], [-1, 0.1, 0.05], [0.6, 0.4, 1], [-0.6, 0.6, -1]];
@@ -39,7 +39,7 @@ function look(m: MeshBuilder) {
 }
 
 function sound(m: MeshBuilder, l: ReturnType<typeof look>): void {
-  expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(roadTriangleBudget(m.rig));
+  expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
   expect(findCoplanarOverlaps(l.glb)).toEqual([]);
   for (const d of DIRS) expect(insideSeen(l.ts.map((t) => t.p as Tri), d, 0.05), d.join()).toEqual([]);
 }

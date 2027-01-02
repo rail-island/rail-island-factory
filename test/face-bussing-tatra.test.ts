@@ -10,6 +10,7 @@ import { TATRA_500 } from "../generator/tatra500";
 import { cornered } from "../generator/oldBusParts";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
+import { streetBudgetOf } from "../generator/triangleBudget";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 const DIRS: readonly V3[] = [[0, 0.4, 1], [0, 0.4, -1], [0.6, 0.4, 1], [-0.6, 0.4, -1], [1, 0.1, 0.05], [-1, 0.1, 0.05]];
@@ -27,7 +28,7 @@ describe.each([["bussing-d2u", d2uSpec()], ["tatra-500-hb", tatra500Spec()]] as 
   };
 
   it("closes, does not flicker and stays in the budget", () => {
-    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(worldBusLod(s).triangleCount()).toBeLessThanOrEqual(100);
     expect(findCoplanarOverlaps(glb)).toEqual([]);
     for (const dir of DIRS) expect(insideSeen(tris.map((t) => t.p as Tri), dir, 0.07)).toEqual([]);

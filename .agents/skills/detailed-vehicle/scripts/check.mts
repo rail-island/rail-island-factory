@@ -10,7 +10,7 @@ const pngjs: any = (await import(path.join(R, "node_modules/pngjs/lib/png.js")))
 const PNG = pngjs.PNG ?? pngjs;
 const { DESIGNS, toGlb } = await import(path.join(R, "generator/generate.ts"));
 const { renderGlbThumb } = await import(path.join(R, "generator/renderGlbThumb.ts"));
-const { roadTriangleBudget } = await import(path.join(R, "generator/rig.ts"));
+const { streetBudgetOf } = await import(path.join(R, "generator/triangleBudget.ts"));
 const { findCoplanarOverlaps } = await import(path.join(R, "generator/coplanar.ts"));
 const { collectTriangles, parseGlb, triBounds } = await import(path.join(R, "generator/glbTriangles.ts"));
 const { insideSeen } = await import(path.join(R, "test/collision.ts"));
@@ -23,7 +23,7 @@ const glb = toGlb(id!, m), lod = toGlb(id!, low);
 const g = parseGlb(glb);
 const tris = collectTriangles(g.json, g.bin);
 const { min, max } = triBounds(tris);
-console.log(id, "exterior", m.exteriorTriangleCount(), "of", d.catalog?.category === "Rail vehicles" ? 16_000 * Math.max(1, m.rig?.sections?.length ?? 1) : roadTriangleBudget(m.rig), "interior", m.interiorTriangleCount(), "lod", low.triangleCount());
+console.log(id, "exterior", m.exteriorTriangleCount(), "of", d.catalog?.category === "Rail vehicles" && d.catalog.group !== "tram" ? 16_000 * Math.max(1, m.rig?.sections?.length ?? 1) : streetBudgetOf(m), "interior", m.interiorTriangleCount(), "lod", low.triangleCount());
 console.log("length", (max[0] - min[0]).toFixed(3), "width", (max[2] - min[2]).toFixed(3), "top", max[1].toFixed(3));
 const flat = [...findCoplanarOverlaps(glb), ...findCoplanarOverlaps(lod)];
 console.log("coplanar overlaps", flat.length, JSON.stringify(flat.slice(0, 5)));

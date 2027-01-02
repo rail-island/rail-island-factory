@@ -10,9 +10,10 @@ import { designGlb, designTree } from "../generator/generate";
 import { glbStats } from "../generator/glbStats";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { KAROSA_LONG, KAROSA_SHORT } from "../generator/karosa";
-import { jointTriangles, roadTriangleBudget, steerLock } from "../generator/rig";
+import { jointTriangles, steerLock } from "../generator/rig";
 import { isLeaf, type ScopeNode, type TreeNode } from "../generator/sourceTree";
 import type { MeshBuilder } from "../generator/meshBuilder";
+import { streetBudgetOf } from "../generator/triangleBudget.ts";
 import { insideSeen, type Tri, type V3 } from "./collision";
 import { sample } from "./catalogCache";
 
@@ -138,16 +139,9 @@ describe("the buses", () => {
       expect(s.min[1]).toBeCloseTo(0, 5);
       expect(s.max[2] - s.min[2]).toBeLessThanOrEqual(2.7);
       expect(s.max[1]).toBeLessThanOrEqual(3.45); // roof equipment included
-      // 10,000, 15,000 with one joint, 20,000 with two (generator/rig.ts roadTriangleBudget)
-      expect(s.triangles).toBeLessThanOrEqual(roadTriangleBudget(m.rig));
+      // by its length and joints (generator/triangleBudget.ts)
+      expect(s.triangles).toBeLessThanOrEqual(streetBudgetOf(m));
     }
-  });
-
-  it("budgets 10,000 triangles for a rigid bus, 15,000 with one joint, 20,000 with two", () => {
-    expect(roadTriangleBudget(BUS_DESIGNS.find((d) => d.id === "proc-vehicle-mb-citaro")!.build().rig)).toBe(10_000);
-    expect(roadTriangleBudget(BUS_DESIGNS.find((d) => d.id === "proc-vehicle-karosa-long")!.build().rig)).toBe(15_000);
-    expect(roadTriangleBudget({ joints: [{}, {}] as never })).toBe(20_000);
-    expect(roadTriangleBudget(null)).toBe(10_000);
   });
 
   // the detail (busDetail.ts): ten nuts on every wheel seen from outside, a trim round

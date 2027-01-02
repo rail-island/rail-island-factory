@@ -7,15 +7,16 @@ import { triBounds } from "../generator/glbTriangles";
 import { readTriangles } from "../generator/renderGlbThumb";
 import type { TreeNode } from "../generator/sourceTree";
 import { tatraKt8, tatraKt8Lod, tatraT6, tatraT6Lod } from "../generator/trams";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 const t6 = tatraT6();
 const kt8 = tatraKt8({ livery: "redWhite" });
 const cars = [
-  { name: "T6A5", m: t6, tris: readTriangles(toGlb("t6", t6)), nose: 6.6, budget: 10_000, lod: tatraT6Lod(), lodBudget: 100 },
-  { name: "KT8D5", m: kt8, tris: readTriangles(toGlb("kt8", kt8)), nose: 14.3, budget: 20_000, lod: tatraKt8Lod({ livery: "redWhite" }), lodBudget: 300 },
+  { name: "T6A5", m: t6, tris: readTriangles(toGlb("t6", t6)), nose: 6.6, lod: tatraT6Lod(), lodBudget: 100 },
+  { name: "KT8D5", m: kt8, tris: readTriangles(toGlb("kt8", kt8)), nose: 14.3, lod: tatraKt8Lod({ livery: "redWhite" }), lodBudget: 300 },
 ];
 
-describe.each(cars)("the $name's face", ({ m, tris, nose, budget, lod, lodBudget }) => {
+describe.each(cars)("the $name's face", ({ m, tris, nose, lod, lodBudget }) => {
   const ahead = ([a, b, c]: number[][]) => {
     const [u, v] = [b!, c!].map((q) => q.map((x, i) => x - a![i]!)) as [number[], number[]];
     return Math.abs(u[1]! * v[2]! - u[2]! * v[1]!) > 2 * Math.abs(u[0]! * v[1]! - u[1]! * v[0]!);
@@ -46,7 +47,7 @@ describe.each(cars)("the $name's face", ({ m, tris, nose, budget, lod, lodBudget
   });
 
   it("stays within the budgets, without overlaps", () => {
-    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(budget);
+    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(findCoplanarOverlaps(m.toGlb("car"))).toEqual([]);
     expect(lod.triangleCount()).toBeLessThanOrEqual(lodBudget);
   });

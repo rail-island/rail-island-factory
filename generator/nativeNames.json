@@ -244,6 +244,20 @@
       "Škoda 24Tr Irisbus",
       "Škoda 24Tr Citybus"
     ],
+    "proc-vehicle-skoda-24tr-citelis": [
+      "Škoda 24Tr",
+      "Škoda 24Tr Irisbus",
+      "Škoda 24Tr Citelis"
+    ],
+    "proc-vehicle-skoda-25tr": [
+      "Škoda 25Tr",
+      "Škoda 25Tr Irisbus",
+      "Škoda 25Tr Citelis"
+    ],
+    "proc-vehicle-skoda-30tr": [
+      "Škoda 30Tr",
+      "Škoda 30Tr SOR"
+    ],
     "proc-vehicle-skoda-706-rto": [
       "Škoda 706 RTO"
     ],

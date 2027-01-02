@@ -11,6 +11,7 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
 | `photo-a2-class-1923.jpg` | A2 class 1923.jpg | https://commons.wikimedia.org/wiki/File:A2_class_1923.jpg | Railway Correspondence and Travel Society | Public domain | 2400 on trial at King's Cross in 1923: the front, the door and its hinge, the front plates and cylinders, the boiler and its mountings, the splashers, the cab windows, the tender with its plated coal guard; the inside bearings of the trailing axle. One of the two photographs a camera was fitted to |
+| `photo-ner-z-717-works-grey.jpg` | C7 No. 717.jpg | https://commons.wikimedia.org/wiki/File:C7_No._717.jpg | Unknown author | Public domain | a sister type, the North Eastern's class Z (1910), for paint and lettering only: the works grey, NORTH - arms - EASTERN on the tender, the oval number plate on the cab, the black smokebox |
 
 ## Measured, not stored
 
@@ -22,6 +23,12 @@ looked at and measured but are not kept here.
 | 2402 City of York, new in 1924 (credited to Malcolm Peirson) | the second fitted camera: every length along engine and tender, the lettering over the number on the tender, the name plate, the brass plate on the cab, the trailing axle's outside boxes |
 | 2404 City of Ripon, with an A1 boiler and a Gresley tender (credited to Malcolm Peirson) | the step and curve of the running board, the front plates, the splashers' lining |
 | a finished scale model of 2400 (credited to Morgan Gilbert) | the colours: green cylinders lined white, the red line on the frames, green wheels, the number on the cab and L N E R alone on the tender |
+
+## Liveries
+
+The LNER Encyclopedia's page says 2400 was delivered "still in shop grey" in December 1922 and that the class was withdrawn in 1936 and 1937; the
+National Archives' catalogue (https://beta.nationalarchives.gov.uk/catalogue/id/C14764145) lists a 1923 photograph of 2400 in North Eastern
+livery. Saxony green with black bands between white lines as the railway's express livery: https://lner.info/forums/viewtopic.php?p=101489.
 
 ## Published figures
 

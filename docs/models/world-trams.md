@@ -239,13 +239,13 @@ body, a clerestory, swinging doors) and `doubleDeck`; the layout helpers `lay`, 
 
 ## Triangle budget
 
-A rigid tram - one section, on bogies or a single truck - has at most **10,000 triangles** at
-full detail, like a road vehicle; an articulated tram gets **5,000 more for each joint**: 15,000
-with one joint, 20,000 with two, 30,000 for a five-section car (`tramTriangleBudget`;
-`test/worldTrams.test.ts` and `test/trams.test.ts`, exterior triangles; the interior behind the
-doors has its own 2,000, [interiors.md](interiors.md)). Spend the room on the nose first. Every
-tram is within them today: the rigid cars up to 9,981, the articulated ones up
-to the Citadis 402's 22,748 (of its 40,000).
+A tram's full detail has the street vehicles' budget by length, **6,000 + 500 a metre + 1,500 a
+joint** and at least 10,000 (`streetBudgetOf`, [vehicles.md](vehicles.md#budget)): 13,500 for a 15 m
+single car, 24,500 for a 31 m one with two joints, 37,000 for a 44 m one with six.
+`test/worldTrams.test.ts` and `test/trams.test.ts` check it, exterior triangles; the interior behind
+the doors has its own 2,000 ([interiors.md](interiors.md)). Draw the nose well first, but keep what the
+length adds for the saloon between the ends - window frames, door leaves, roof equipment, bogies and
+skirts - which the long trams are plainest in.
 
 ## The distant model
 

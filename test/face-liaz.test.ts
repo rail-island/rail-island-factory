@@ -6,6 +6,7 @@ import { liaz677Spec, sm11Spec } from "../generator/worldBuses2";
 import { worldBus, type WorldBusSpec } from "../generator/worldBusKit";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
+import { streetBudgetOf } from "../generator/triangleBudget";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 const build = (s: WorldBusSpec) => {
@@ -31,7 +32,7 @@ describe.each([["Karosa SM 11", sm], ["LiAZ-677", li]] as const)("%s", (_n, b) =
   it("closes, does not flicker and keeps the budget", () => {
     for (const d of DIRS) expect(insideSeen(b.ts.map((t) => t.p as Tri), d, 0.06), d.join()).toEqual([]);
     expect(findCoplanarOverlaps(b.glb)).toEqual([]);
-    expect(b.m.exteriorTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(b.m.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(b.m));
   });
 
   it("has a split windscreen wrapped round both corners", () => {

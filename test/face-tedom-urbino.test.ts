@@ -7,7 +7,7 @@ import { tedomC12 } from "../generator/worldBuses2";
 import type { MeshBuilder } from "../generator/meshBuilder";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
-import { roadTriangleBudget } from "../generator/rig";
+import { streetBudgetOf } from "../generator/triangleBudget";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 function probe(m: MeshBuilder) {
@@ -31,7 +31,7 @@ function probe(m: MeshBuilder) {
     return mat;
   };
   const sound = (): void => {
-    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(roadTriangleBudget(m.rig));
+    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(findCoplanarOverlaps(glb)).toEqual([]);
     for (const d of [[1, 0.1, 0.05], [-1, 0.1, 0.05], [0.6, 0.4, 1], [-0.6, 0.6, -1]] as V3[]) expect(insideSeen(ts.map((t) => t.p as Tri), d, 0.05), d.join()).toEqual([]);
   };

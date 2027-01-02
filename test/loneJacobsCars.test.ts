@@ -10,6 +10,7 @@ import { isLeaf, type LeafNode, type TreeNode } from "../generator/sourceTree";
 import type { MeshBuilder } from "../generator/meshBuilder";
 import { loneJointAxles, type ShinkansenSeries } from "../generator/shinkansen";
 import { SBB_FLIRT } from "../generator/chUnits";
+import { SNTF_FLIRT } from "../generator/sntfFlirt.ts";
 import { BR423 } from "../generator/deBr423";
 import { SVT877 } from "../generator/deSvt877";
 import { MAT46 } from "../generator/nlMat46";
@@ -19,6 +20,7 @@ import { TALGO_III } from "../generator/esTalgoIii";
 
 const CASES: Array<[string, ShinkansenSeries]> = [
   ["proc-vehicle-sbb-flirt", SBB_FLIRT],
+  ["proc-vehicle-sntf-flirt", SNTF_FLIRT],
   ["proc-vehicle-db-423", BR423],
   ["proc-vehicle-drg-svt877", SVT877],
   ["proc-vehicle-ns-mat46", MAT46],

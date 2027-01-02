@@ -4,8 +4,9 @@ import { describe, expect, it } from "vitest";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { poseGlb, sampleCount } from "../generator/glbPose";
 import { isLeaf, type LeafNode, type TreeNode } from "../generator/sourceTree";
-import { upFef3, upFef3Lod } from "../generator/usSteam";
+import { US_STEAM, upFef3, upFef3Lod } from "../generator/usSteam";
 import { fef3Unit } from "../generator/upFef3";
+import { FEF3_LIVERIES } from "../generator/upFef3Liveries";
 
 type Model = ReturnType<typeof upFef3>;
 const parts = (m: Model): LeafNode[] => {
@@ -51,11 +52,44 @@ describe("the UP FEF-3", () => {
     const low = parts(upFef3Lod()).map((p) => p.id).join(" ");
     for (const id of ["smoke-deflectors", "pump-casing", "pilot", "cylinders", "stack-casing"]) expect(low).toContain(id);
   });
+  it("keeps the distant deflectors' lining out of their paint's plane, and 838's stripes along the boiler", () => {
+    const low = parts(upFef3Lod({ livery: "yellow838" }));
+    const wing = (mt: string) => box(low.filter((p) => p.id.includes("smoke-deflectors") && p.material === mt)).max[2]!;
+    expect(wing("paint") - wing("black")).toBeGreaterThan(0.02);
+    expect(box(low.filter((p) => p.id.includes("livery") && p.material === "sun")).min[1]!).toBeGreaterThan(3);
+  });
   it("sets UNION PACIFIC behind the middle of the same tender the Big Boy pulls", () => {
     const text = box(parts(upFef3({ unit: "tender" })).filter((p) => p.id.includes("lettering")));
     const at = 14.47 / 2 - (text.min[0]! + text.max[0]!) / 2;
     const big = 14.47 / 2;
     expect(at).toBeGreaterThan(big + 1);
+  });
+  it("wears its liveries: the boards and every stripe a material of the palette, the black engines on one tender", () => {
+    expect(Object.values(FEF3_LIVERIES).map((l) => l.number)).toEqual(["844", "8444", "837", "839", "844", "8444", "843", "842", "838"]);
+    const bytes = (livery: string) => Buffer.from(upFef3({ unit: "tender", livery }).toGlb("t")).toString("base64");
+    const plain = bytes("black844");
+    for (const [livery, l] of Object.entries(FEF3_LIVERIES)) {
+      expect(l.boards.replace(/[^0-9]/g, ""), livery).toBe(l.number);
+      for (const q of [...(l.cab ?? []), ...(l.deflector ?? []), ...(l.deflectorLines ?? []), ...(l.jacket ?? [])]) expect(l.palette[q[2]], `${livery} ${q[2]}`).toBeDefined();
+      for (const q of l.tender?.stripes ?? []) expect(l.tender!.palette[q[2]], `${livery} tender ${q[2]}`).toBeDefined();
+      expect(bytes(livery) === plain, livery).toBe(livery.startsWith("black"));
+    }
+    expect(bytes("grey8444")).toBe(bytes("grey844"));
+  });
+  it("weighs and pulls as a tender in every livery", () => {
+    const game = US_STEAM.find((d) => d.id === "proc-vehicle-up-fef-3")!.game!;
+    for (const livery of Object.keys(FEF3_LIVERIES).slice(1)) {
+      const v = game.variants!.find((q) => q.params.unit === "tender" && q.params.livery === livery);
+      expect(v, livery).toMatchObject({ weight: 191, power: 0 });
+    }
+    expect(game.variants![0]).toEqual({ params: { unit: "tender" }, weight: 191, power: 0 });
+  });
+  it("keeps a livery's stripes on the deflector, inside its plate", () => {
+    const d = box(parts(upFef3({ livery: "yellow838" })).filter((p) => p.id.includes("smoke-deflectors") && ["sun", "panelRed"].includes(p.material)));
+    expect(x(d.max[0]!)).toBeGreaterThan(0.85);
+    expect(x(d.min[0]!)).toBeLessThan(6.88);
+    expect(d.min[1]!).toBeGreaterThan(1.0);
+    expect(d.max[2]!).toBeLessThan(1.65);
   });
   it("stays free of flicker as its rods turn", () => {
     const glb = m.toGlb("fef-3") as never, n = sampleCount(glb);

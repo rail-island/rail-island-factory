@@ -6,6 +6,7 @@ import { findCoplanarOverlaps } from "../generator/coplanar";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import type { MeshBuilder } from "../generator/meshBuilder";
 import { mixerTruck, mixerTruckLod } from "../generator/manTgsMixer";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 const tris = (m: MeshBuilder) => { const { json, bin } = parseGlb(m.toGlb("t")); return collectTriangles(json, bin, {}); };
 const all = tris(mixerTruck());
@@ -73,7 +74,7 @@ describe("the concrete mixer truck", () => {
   it("stays in budget without flicker, near and far", () => {
     const [m, lod] = [mixerTruck(), mixerTruckLod()];
     for (const b of [m, lod]) expect(findCoplanarOverlaps(b.toGlb("t"))).toEqual([]);
-    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(lod.budgetTriangleCount()).toBeLessThanOrEqual(100);
   });
 });

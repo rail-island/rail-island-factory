@@ -129,8 +129,8 @@ These all shipped once and were found by eye - the loop above exists to catch th
 ## 6. Show the user
 
 Before that, append the model's entry to `generator/historyTable.ts` (docs/site/model-history.md): the date,
-`rebuilt` or `changed` (`created` for a new model), the AI model that did the work with its version, and the
-request reworded in one sentence.
+`rebuilt` or `changed` (`created` for a new model), the AI model that did the work with its version, the
+request reworded in one sentence, and the triangle budget it was made to (`budget`; required for `created` and `rebuilt`).
 
 Send (SendUserFile, `display: "render"`) for each vehicle: a model-vs-photo sheet of the side, the
 front and the three-quarter view, every other car, the train, the distant model, and a before/after.

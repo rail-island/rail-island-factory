@@ -11,8 +11,8 @@ Karosas are two parametric families, one body each; the others are single models
 All are road vehicles in the `bus` group (`BUS_CATALOG`), with steered front wheels,
 and the articulated ones with sections and a joint ([vehicle-rig.md](vehicle-rig.md)).
 
-The triangle counts are the exterior's (the road-vehicle budget: 10,000 for a rigid bus,
-15,000 for an articulated one with its one joint; `roadTriangleBudget()` in `generator/rig.ts`); each
+The triangle counts are the exterior's (the budget goes by length and joints: 12,000 for a 12 m bus, 16,500 for an 18 m articulated one,
+[vehicles.md](vehicles.md#budget)); each
 cabin adds 370-620 within the interiors' own cap ([interiors.md](interiors.md)).
 
 | id | title | vlakosimdb | real bus | triangles |

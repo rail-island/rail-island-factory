@@ -6,6 +6,7 @@ import { findCoplanarOverlaps } from "../generator/coplanar";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { checkSpec, halfWidthAt, tramLength } from "../generator/worldTramKit";
 import { tatraT2Spec } from "../generator/worldTramsEurope";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 const ID = "proc-vehicle-tatra-t2";
 const T2 = ["prague", "plzen", "brno", "moscow"];
@@ -24,7 +25,7 @@ describe.each([...T2, ...T2R])("the Tatra T2, %s", (variant) => {
 
   it("is a sound spec within a single car's budget, without overlaps", () => {
     expect(checkSpec(tatraT2Spec({ variant }))).toEqual([]);
-    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(findCoplanarOverlaps(glb)).toEqual([]);
   });
 

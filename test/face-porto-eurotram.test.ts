@@ -2,8 +2,9 @@
 
 import { describe, expect, it } from "vitest";
 import { collectTriangles, parseGlb, type Tri } from "../generator/glbTriangles";
-import { checkSpec, tramTriangleBudget } from "../generator/worldTramKit";
+import { checkSpec } from "../generator/worldTramKit";
 import { portoEurotram, portoEurotramLod, portoEurotramSpec } from "../generator/worldTramsEurope";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 describe("the Porto Eurotram", () => {
   const model = portoEurotram();
@@ -74,7 +75,7 @@ describe("the Porto Eurotram", () => {
     const xs = ts.flatMap((t) => t.p.map((p) => p[0]!));
     expect(Math.abs(Math.max(...xs) - Math.min(...xs) - 35)).toBeLessThan(0.05);
     expect(portoEurotramSpec().width).toBeCloseTo(2.65, 6);
-    expect(model.exteriorTriangleCount()).toBeLessThan(tramTriangleBudget(7));
+    expect(model.exteriorTriangleCount()).toBeLessThan(streetBudgetOf(model));
     expect(portoEurotramLod().triangleCount()).toBeLessThanOrEqual(500);
   });
 });

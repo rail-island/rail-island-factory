@@ -6,6 +6,7 @@ import { findCoplanarOverlaps } from "../generator/coplanar";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import type { MeshBuilder } from "../generator/meshBuilder";
 import { kenworthC500Log, kenworthC500LogLod } from "../generator/worldTrucks";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 const tris = (m: MeshBuilder) => { const { json, bin } = parseGlb(m.toGlb("t")); return collectTriangles(json, bin, {}); };
 const all = tris(kenworthC500Log());
@@ -66,7 +67,7 @@ describe("the Kenworth C500 log truck", () => {
     for (const s of [-1, 1]) expect(first(0, s * 0.9, 1.235).material).toBe("lampHead");
     const [m, lod] = [kenworthC500Log(), kenworthC500LogLod()];
     for (const b of [m, lod]) for (const loads of ["none", "wood"]) expect(findCoplanarOverlaps(b.toGlb("t"), undefined, { loads })).toEqual([]);
-    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(lod.budgetTriangleCount()).toBeLessThanOrEqual(200);
   });
 });

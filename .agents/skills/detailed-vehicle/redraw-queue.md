@@ -29,7 +29,7 @@ it completely". Name the base commit: a new worktree may start elsewhere.
 
 **Every six finished vehicles, close a batch and put it on `master`** (do not merge or edit sources in the main checkout
 while its full build runs; finished branches wait):
-1. One history record per vehicle in `generator/historyTable.ts` ("rebuilt", the model really used).
+1. One history record per vehicle in `generator/historyTable.ts` ("rebuilt", the model really used, the triangle `budget` it was made to).
 2. `DEFAULTS=1` with `hash.mts` over all designs before and after: only the batch's vehicles may differ.
 3. Fetch and merge `origin/master`. In `build-cache/` conflicts run `pnpm cache:resolve`.
 4. `pnpm build:models`; look at every changed thumbnail; commit `build-cache/`.

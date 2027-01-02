@@ -7,18 +7,19 @@ import { findCoplanarOverlaps } from "../generator/coplanar";
 import { pccStreamlinerSpec } from "../generator/worldTramsWorld";
 import { tatraK2Spec } from "../generator/worldTramsEurope";
 import { checkSpec, type WorldTramSpec } from "../generator/worldTramKit";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 const shape = (s: WorldTramSpec) => JSON.stringify({ ...s, colors: 0 }, (_, v: unknown) => (typeof v === "function" ? String(v) : v));
 
 describe.each([
-  ["proc-vehicle-pcc-streamliner", pccStreamlinerSpec, ["pittsburgh", "toronto", "philadelphia"], 10_000],
-  ["proc-vehicle-tatra-k2", tatraK2Spec, ["classic", "modern"], 15_000],
-] as const)("%s", (id, spec, liveries, budget) => {
+  ["proc-vehicle-pcc-streamliner", pccStreamlinerSpec, ["pittsburgh", "toronto", "philadelphia"]],
+  ["proc-vehicle-tatra-k2", tatraK2Spec, ["classic", "modern"]],
+] as const)("%s", (id, spec, liveries) => {
   it("has its own faces at both ends, within budget and without overlaps", () => {
     const m = DESIGNS.get(id)!.build();
     expect(checkSpec(spec())).toEqual([]);
     expect(spec().faces?.front?.face).not.toBe(spec().faces?.rear?.face);
-    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(budget);
+    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(findCoplanarOverlaps(toGlb(id, m))).toEqual([]);
   });
 

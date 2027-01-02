@@ -25,7 +25,17 @@ export interface HistoryEntry {
   by: string;
   /** What was asked for, reworded briefly by the agent. Public on the site: no names, addresses or secrets. */
   prompt: string;
+  /**
+   * The full-detail triangle budget the model was made to: the cap its default build had
+   * to keep (a bus's by its length, 16,000 for a rail car), not the count it came out at.
+   * Required where the whole model was made (created, rebuilt) from HISTORY_BUDGET_FROM on;
+   * a `changed` entry states it when the change was made to another budget.
+   */
+  budget?: number;
 }
+
+/** The first day a created or rebuilt entry must state its budget; older entries are not backfilled. */
+export const HISTORY_BUDGET_FROM = "2027-01-03";
 
 /** The longest `prompt`, characters. */
 export const HISTORY_PROMPT_MAX = 240;
@@ -1135,6 +1145,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-lner-a2-raven": [
     { date: "2026-12-29", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Raven Class, the LNER's Pacific designed by Vincent Raven." },
+    { date: "2027-01-02", kind: "changed", by: "Claude Opus 5.6", prompt: "Add more of its historical liveries: works grey and the North Eastern Railway's Saxony green." },
   ],
   "proc-vehicle-lner-a3": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with its own boiler, cab, running gear and tender." },
@@ -1521,8 +1532,20 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-skoda-24tr": [
     { date: "2026-12-23", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the Skoda 24Tr trolleybus with the Citybus body." },
   ],
+  "proc-vehicle-skoda-24tr-citelis": [
+    { date: "2027-01-02", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the Skoda 24Tr trolleybus with the Citelis body, versions 1A and 1B, in the livery of Zlin and another city." },
+  ],
+  "proc-vehicle-skoda-25tr": [
+    { date: "2027-01-01", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the Skoda 25Tr trolleybus in the liveries of Zlin, Brno and Plzen." },
+  ],
+  "proc-vehicle-skoda-30tr": [
+    { date: "2027-01-02", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the Skoda 30Tr trolleybus in the livery of Zlin and another city." },
+  ],
   "proc-vehicle-skoda-706-rto": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (rounded nose, split windscreen, chrome grille)." },
+  ],
+  "proc-vehicle-sntf-flirt": [
+    { date: "2027-01-02", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Stadler FLIRT of the Algerian railway SNTF." },
   ],
   "proc-vehicle-sncf-141r": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild 141 R 1199 with short folded deflectors, a domed bolted door, pierced disc drivers, large cylinders and full pipework." },
@@ -1632,6 +1655,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-up-fef-3": [
     { date: "2027-01-01", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Union Pacific FEF-3, the big American express steam locomotive." },
+    { date: "2027-01-02", kind: "changed", by: "Claude Opus 5.6", prompt: "Add real and fantasy liveries and more road numbers: black 8444, 837 and 839, two-tone grey 844, 8444 and 843, a maroon 842 and a yellow and brown 838." },
   ],
   "proc-vehicle-us-caboose": [
     { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with open steps, tall ladder hoops, arched and gabled cupola roofs, railway heralds and sprung trucks." },
@@ -1734,6 +1758,9 @@ export function historyTableProblems(ids: Iterable<string>, table: HistoryTable 
       if (e.by !== "manual" && !makerVersion(e.by)) out.push(`${at}: "${e.by}" is not a model name with its version, nor "manual"`);
       if (!e.prompt.trim()) out.push(`${at}: no prompt`);
       if (e.prompt.length > HISTORY_PROMPT_MAX) out.push(`${at}: a prompt over ${HISTORY_PROMPT_MAX} characters`);
+      if (e.budget === undefined) {
+        if (e.kind !== "changed" && e.date >= HISTORY_BUDGET_FROM) out.push(`${at}: no triangle budget`);
+      } else if (!Number.isInteger(e.budget) || e.budget <= 0) out.push(`${at}: the triangle budget is not a positive whole number`);
     });
   }
   return out;

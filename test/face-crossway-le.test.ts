@@ -5,9 +5,9 @@
 import { describe, expect, it } from "vitest";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
-import { roadTriangleBudget } from "../generator/rig";
 import { worldBus } from "../generator/worldBusKit";
 import { crosswayLeSpec } from "../generator/worldBuses2";
+import { streetBudgetOf } from "../generator/triangleBudget";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 const DIRS: V3[] = [[1, 0.1, 0.05], [-1, 0.1, 0.05], [0.6, 0.4, 1], [-0.6, 0.6, -1]];
@@ -94,7 +94,7 @@ describe.each(VARIANTS)("the Crossway LE $version in $livery", ({ livery, versio
   });
 
   it("keeps its budget and closes", () => {
-    expect(l.m.exteriorTriangleCount()).toBeLessThanOrEqual(roadTriangleBudget(l.m.rig));
+    expect(l.m.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(l.m));
     expect(findCoplanarOverlaps(l.glb)).toEqual([]);
     for (const d of DIRS) expect(insideSeen(l.ts.map((t) => t.p as Tri), d, 0.05), d.join()).toEqual([]);
   });

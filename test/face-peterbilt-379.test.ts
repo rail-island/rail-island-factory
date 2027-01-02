@@ -7,6 +7,7 @@ import { collectTriangles, loadCommodities, parseGlb } from "../generator/glbTri
 import type { MeshBuilder } from "../generator/meshBuilder";
 import { P379 } from "../generator/peterbilt379Cab";
 import { peterbilt379, peterbilt379Lod } from "../generator/worldTrucks";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 const tris = (m: MeshBuilder) => { const { json, bin } = parseGlb(m.toGlb("t")); return collectTriangles(json, bin, {}); };
 const BODIES = ["dryVan", "flatbed"] as const;
@@ -105,7 +106,7 @@ describe("the Peterbilt 379", () => {
     const z = tris(m).flatMap((t) => t.p).map((p) => p[2]);
     expect(Math.abs(Math.max(...z) + Math.min(...z))).toBeLessThan(1e-5);
     expect(Math.max(...z) - Math.min(...z)).toBeCloseTo(2.87, 2);
-    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     const glb = m.toGlb("t");
     const loads = loadCommodities(glb);
     expect(loads.length).toBe(body === "flatbed" ? 5 : 0);

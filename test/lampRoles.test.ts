@@ -93,7 +93,7 @@ const REDRAWN = [
   "obb-4010",
   "cr-crh380d",
   "cr-crh5a",
-  "hha-dt1",
+  "hha-dt1", "sntf-flirt",
   "hha-dt2",
   "hha-dt3", "ir-mumbai-emu", "ir-memu",
   "hha-dt4", "lisbon-metro-ml95",

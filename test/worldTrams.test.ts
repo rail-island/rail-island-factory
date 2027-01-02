@@ -8,7 +8,7 @@
 
 import { describe, expect, it } from "vitest";
 import { WORLD_TRAM_SPECS, WORLD_TRAMS_RIGHT_ONLY, WORLD_TRAMS_WITHOUT_DOORS } from "../generator/worldTrams";
-import { checkSpec, tramLength, tramLodBudget, tramTriangleBudget } from "../generator/worldTramKit";
+import { checkSpec, tramLength, tramLodBudget } from "../generator/worldTramKit";
 import { DESIGNS } from "../generator/generate";
 import { OPENTTD_TABLE } from "../generator/openttdTable";
 import { proceduralId } from "../generator/modelId";
@@ -16,6 +16,7 @@ import { collectTriangles, parseGlb, type Tri } from "../generator/glbTriangles"
 import { coverageCombinations, paramCombinations } from "../generator/design";
 import { TRAM_COLLECTOR_TOP } from "../generator/collector";
 import { LOD_GLASS } from "../generator/lodKit";
+import { streetBudgetOf } from "../generator/triangleBudget";
 import { sample } from "./catalogCache";
 
 const span = (ts: readonly Tri[], axis: number): [number, number] => {
@@ -63,8 +64,8 @@ describe("the world trams", () => {
         const m = t.build(params);
         const { json, bin } = parseGlb(m.toGlb(t.id));
         const ts = collectTriangles(json, bin);
-        // a rigid tram's budget is a road vehicle's 10,000, and 5,000 more a joint
-        expect(m.triangleCount() - m.interiorTriangleCount()).toBeLessThanOrEqual(tramTriangleBudget(s.sections.length));
+        // by its length and joints (generator/triangleBudget.ts)
+        expect(m.triangleCount() - m.interiorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
         expect(m.interiorTriangleCount()).toBeLessThanOrEqual(2_000);
         // on the rail, centred, as long as its bodies (couplers and lamps beyond them)
         const L = tramLength(s);

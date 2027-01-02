@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { bus1, bus1Lod } from "../generator/cityBuses";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
+import { streetBudgetOf } from "../generator/triangleBudget";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 const m = bus1();
@@ -69,7 +70,7 @@ describe("Bus 1", () => {
   it("keeps its length and budget, closes, and is mint and blue from afar", () => {
     const xs = ts.filter((t) => t.material === "mint" || t.material === "body").flatMap((t) => t.p.map((q) => q[0]!));
     expect(Math.max(...xs) - Math.min(...xs)).toBeCloseTo(11.3, 1);
-    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(findCoplanarOverlaps(glb)).toEqual([]);
     for (const d of [[1, 0.1, 0.05], [-1, 0.1, 0.05], [0.6, 0.4, 1], [-0.6, 0.6, -1]] as V3[]) expect(insideSeen(ts.map((t) => t.p as Tri), d, 0.05), d.join()).toEqual([]);
     const low = parseGlb(bus1Lod().toGlb("low", "vehicle"));

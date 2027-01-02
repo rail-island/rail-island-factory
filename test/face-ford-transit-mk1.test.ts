@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { fordTransitMk1, fordTransitMk1Lod } from "../generator/worldTrucks";
+import { streetBudgetOf } from "../generator/triangleBudget";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 const van = (() => { const { json, bin } = parseGlb(fordTransitMk1().toGlb("t")); return collectTriangles(json, bin, {}); })();
@@ -91,7 +92,7 @@ describe("the Ford Transit Mk1", () => {
   it("stays closed, in budget and without flicker, near and far", () => {
     const [m, lod] = [fordTransitMk1(), fordTransitMk1Lod()];
     for (const b of [m, lod]) expect(findCoplanarOverlaps(b.toGlb("t"))).toEqual([]);
-    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(lod.budgetTriangleCount()).toBeLessThanOrEqual(100);
     const near = van.map((t) => t.p as Tri);
     for (const d of [[0, 0.4, 1], [0.6, 0.6, -1], [-0.6, 0.4, -1], [1, 0.1, 0.05], [-1, 0.1, 0.05]] as V3[]) {

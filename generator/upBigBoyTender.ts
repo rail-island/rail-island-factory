@@ -10,11 +10,13 @@
 // - the foot tucked in behind a full-depth front ending at 4.6; lettering 5.4 to 9.5, 0.37 m high, centre 2.68 m
 
 import type { Vec3 } from "./meshCore.ts";
+import type { MaterialSpec } from "./meshBuilder.ts";
 import type { LocoSpec } from "./steamLoco.ts";
 import { mirrored, type Pt, type Steam } from "./steamParts.ts";
 import { strokeText, strokeWidth } from "./strokeFont.ts";
 import { ngon, type MeshBuilder, type Ring } from "./meshBuilder.ts";
-import { steamLocoLod } from "./lodSteam.ts";
+import { sidePlates, steamLocoLod, steamLodSpec } from "./lodSteam.ts";
+import { fitLod } from "./lodKit.ts";
 import { knuckleCoupler } from "./usHoodKit.ts";
 import { BIG_BOY_PALETTE, bent, boss, endHeads, face, heads, onSideOf, ribbon, wheel } from "./upBigBoyParts.ts";
 
@@ -35,7 +37,19 @@ const WATER: Pt[] = [[HALF, 2.15], [HALF, 4.02], [1.585, 4.1], [1.54, 4.16], [1.
 /** Below them, tucked in over the wheels. */
 const TUCK: Pt[] = [[1.28, FOOT], [1.36, 1.3], [HALF, 2.15]];
 
-function tank(t: Steam, shift: number): void {
+/** A livery on the tank (the FEF-3's, upFef3Liveries.ts); without one it is the Big Boy's black. */
+export interface TenderDress {
+  palette: Record<string, MaterialSpec>;
+  /** Stripes along the whole tank between its foot and the joint at 3.68 m: lower and upper edge, material. */
+  stripes?: Array<[number, number, string]>;
+  /** The material of UNION PACIFIC, or null for a name the livery draws itself. */
+  lettering: string | null;
+  draw?: (t: Steam) => void;
+  /** What the distant model shows, where it is not the stripes. */
+  lodStripes?: Array<[number, number, string]>;
+}
+
+function tank(t: Steam, shift: number, dress?: TenderDress): void {
   const m = t.m;
   const [a, b] = TANK;
   m.scope("tank", () => {
@@ -58,9 +72,12 @@ function tank(t: Steam, shift: number): void {
     for (const s of [-1, 1]) {
       const strip = (x0: number, x1: number, y0: number, y1: number) => face(m, "band", [[t.X(x0), y0, s * 1.604], [t.X(x1), y0, s * 1.604], [t.X(x1), y1, s * 1.604], [t.X(x0), y1, s * 1.604]], [0, 0, s]);
       strip(a + 0.05, 6.9, 3.68, 3.695);
-      strip(a + 0.05, 5.2, 2.92, 2.93);
-      for (const x of [7.3, 10.7]) strip(x - 0.008, x + 0.008, 2.17, 3.68);
-      strip(a + 0.05, a + 0.1, 1.18, 3.68);
+      // painted over where a livery has its stripes
+      if (!dress) {
+        strip(a + 0.05, 5.2, 2.92, 2.93);
+        for (const x of [7.3, 10.7]) strip(x - 0.008, x + 0.008, 2.17, 3.68);
+      }
+      strip(a + 0.05, a + 0.1, dress ? 3.63 : 1.18, 3.68);
       const top: Pt[] = [];
       for (let k = 0; k < 24; k++) top.push([a + 0.35 + k * 0.265, 3.7 - 0.05]);
       for (let k = 0; k < 22; k++) top.push([7.9 + k * 0.27, 3.96]);
@@ -72,13 +89,18 @@ function tank(t: Steam, shift: number): void {
       t.sideBox("notice", s, 1.15, 1.4, 1.58, 1.67, HALF - 0.01, HALF + 0.006);
     }
   });
-  m.scope("lettering", () => {
+  if (dress) m.scope("livery", () => {
+    for (const s of [-1, 1]) for (const [y0, y1, mt] of dress.stripes ?? []) face(m, mt, [[t.X(a + 0.07), y0, s * 1.606], [t.X(b - 0.05), y0, s * 1.606], [t.X(b - 0.05), y1, s * 1.606], [t.X(a + 0.07), y1, s * 1.606]], [0, 0, s]);
+    dress.draw?.(t);
+  });
+  const letters = dress ? dress.lettering : "plateText";
+  if (letters) m.scope("lettering", () => {
     const h = 0.37, w = 0.215, gap = 0.1;
     // the two words with a narrower space than the font's own
     for (const s of [-1, 1]) for (const p of (s < 0 ? [["UNION", 6.24], ["PACIFIC", 8.42]] : [["PACIFIC", 6.6], ["UNION", 8.78]]) as Array<[string, number]>) {
       const width = strokeWidth(p[0], w, gap);
       const u0 = t.X(p[1] + shift) - (s * width) / 2;
-      m.facets("plateText", strokeText(p[0], u0, 2.495, h, w, gap, s < 0, 0.062).map((q): Vec3 => [q[0], q[1], s * 1.606]), [0, 0, s]);
+      m.facets(letters, strokeText(p[0], u0, 2.495, h, w, gap, s < 0, 0.062).map((q): Vec3 => [q[0], q[1], s * (dress ? 1.611 : 1.606)]), [0, 0, s]);
     }
   });
 }
@@ -214,11 +236,11 @@ function truck(t: Steam, b: { x0: number; x1: number; y: number }): void {
   }
 }
 
-/** The tender; `shift` sets its lettering further back (the FEF-3's, upFef3.ts). */
-export function bigBoyTenderSpec(shift = 0): LocoSpec {
+/** The tender; `shift` sets its lettering further back and `dress` paints it (the FEF-3's, upFef3.ts). */
+export function bigBoyTenderSpec(shift = 0, dress?: TenderDress): LocoSpec {
   return {
     title: "UP Big Boy tender",
-    palette: BIG_BOY_PALETTE,
+    palette: dress?.palette ?? BIG_BOY_PALETTE,
     heads: [0, TENDER_LENGTH],
     beams: { front: false, rear: false },
     frame: { x0: 0.5, x1: 13.9, top: 1.0 },
@@ -230,7 +252,7 @@ export function bigBoyTenderSpec(shift = 0): LocoSpec {
       ownWheel: (m, s, w, X, ay, phi) => wheel(m, s, w.d, X, ay, phi, w.sides),
     },
     extras: (t) => {
-      tank(t, shift);
+      tank(t, shift, dress);
       topside(t);
       rear(t);
       underframe(t);
@@ -239,14 +261,22 @@ export function bigBoyTenderSpec(shift = 0): LocoSpec {
 }
 
 /** Its distant model: the tank with its lower water space, the oil bunker's lid and the wheels by the kit's adapter. */
-export function bigBoyTenderLod(budget: number): MeshBuilder {
-  const spec = bigBoyTenderSpec();
-  return steamLocoLod({
+export function bigBoyTenderLod(budget: number, dress?: TenderDress): MeshBuilder {
+  const spec = bigBoyTenderSpec(0, dress);
+  const far: LocoSpec = {
     ...spec,
     prisms: [
       { name: "bunker", x0: TANK[0], x1: STEP[1] - 0.4, half: [[1.3, FOOT], [HALF, 2.0], [HALF, 3.8], [1.2, 4.32]] },
       { name: "water space", x0: STEP[1] - 0.4, x1: TANK[1], half: [[1.3, FOOT], [HALF, 2.0], [HALF, 4.05], [1.45, 4.2]] },
       { name: "oil bunker", x0: 0.95, x1: 7.2, half: [[1.12, 4.3], [1.12, 4.64]], mat: "works" },
     ],
-  }, budget);
+  };
+  const stripes = (dress?.lodStripes ?? dress?.stripes ?? []).filter((q) => q[1] - q[0] > 0.2);
+  if (!stripes.length) return steamLocoLod(far, budget);
+  const lod = steamLodSpec(far);
+  const X = (x: number) => TENDER_LENGTH / 2 - x;
+  lod.parts.push({ draw: (m) => m.scope("livery", () => {
+    for (const [y0, y1, mt] of stripes) sidePlates(m, mt, [[X(TANK[1]), y0], [X(TANK[0]), y0], [X(TANK[0]), y1], [X(TANK[1]), y1]], HALF + 0.015);
+  }) });
+  return fitLod(lod, budget);
 }

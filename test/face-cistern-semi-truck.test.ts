@@ -6,6 +6,7 @@ import { findCoplanarOverlaps } from "../generator/coplanar";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import type { MeshBuilder } from "../generator/meshBuilder";
 import { cisternSemiTruck, cisternSemiTruckLod } from "../generator/manTgsTanker";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 const tris = (m: MeshBuilder) => { const { json, bin } = parseGlb(m.toGlb("t")); return collectTriangles(json, bin, {}); };
 const all = tris(cisternSemiTruck());
@@ -84,7 +85,7 @@ describe("the cistern semi-truck", () => {
       expect(findCoplanarOverlaps(b.toGlb("t"))).toEqual([]);
       expect(b.rig!.sections!.map((s) => s.pivot)[1]).toEqual([3.1, 1.15, 0]);
     }
-    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(lod.budgetTriangleCount()).toBeLessThanOrEqual(200);
   });
 });

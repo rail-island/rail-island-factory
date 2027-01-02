@@ -47,6 +47,9 @@ Second batch, `worldBuses2.ts`:
 | `veh-solaris-urbino-iv` | Solaris Urbino IV | city; Urbino 18 articulated | 12 x 2.55 x 3.07 (CNG, electric 3.33); 18 | 2.7 / 8.6; 2.7 / 8.6 / 14.6 | 3; 4 | 2014 / 95; 145 | 8,670; 12,382 |
 | `veh-irisbus-crossway-le` | Irisbus Crossway LE (draft) | low entry | 11.995 x 2.55 x 3.052 | 2.673 / 8.703 | 2; 3 (LE City) | 2007 / 95 | 9,502 (LE); 9,712 (LE City) |
 | `veh-skoda-24tr` | Skoda 24Tr | city, trolley | 11.99 x 2.5 x 2.92 (roof gear 3.5) | 2.71 / 8.83 | 3 | 2004 / 99 | about 9,700 |
+| `veh-skoda-24tr-citelis` | Skoda 24Tr Citelis | city, trolley | 11.99 x 2.5 x 3 (hood 3.46) | 2.71 / 8.83 | 3 | 2005 / 99 | about 9,800 |
+| `veh-skoda-25tr` | Skoda 25Tr | city, trolley, articulated | 17.9 x 2.5 x 3 (hood 3.47) | 2.71 / 8.065 / 14.74 | 4 | 2007 / 150 | about 14,200 |
+| `veh-skoda-30tr` | Skoda 30Tr | city, trolley | 12.18 x 2.55 x 2.92 (roof gear 3.4) | 2.47 / 8.65 | 4 | 2010 / 92 | about 9,500 |
 | `veh-sor-nb12` | SOR NB 12 | city | 12 x 2.55 x 3 | 2.8 / 8.7 | 3 | 2010 / 100 | 2,956 |
 | `veh-ikarus-55` | Ikarus 55 | coach | 9.5 x 2.5 x 3 | 2 / 6.7 | 1 | 1953 / 41 | 2,564 |
 | `veh-laz-695` | LAZ-695 | city | 9.19 x 2.5 x 3 | 2.3 / 6.5 | 2 | 1956 / 67 | 2,871 |
@@ -183,11 +186,19 @@ the SOR CN 12's and the SOR NS's `length` and `fuel`, the TEDOM C 12's `fuel`, t
   hood alone; 10.9 t against the C 12 G's 11.6 t, both 210 kW).
 
 - **Skoda 24Tr** (a player's request): the trolleybus on the Citybus 12M's body, the first 22 of the type; the
-  Citelis-bodied ones are not modelled. `skoda24tr.ts` draws the ends and sides through `citybus.ts`
+  Citelis-bodied ones are a design of their own, below. `skoda24tr.ts` draws the ends and sides through `citybus.ts`
   (`Citybus.own`: its marks in place of the bus's) and the roof itself; the poles are the kit's, on a base of its own
   (`WorldBusSpec.trolley` `hinge`, `tip`). `livery` (title "Livery") `zlin` ("DSZO Zlín", default: No. 203), `plzen`
   ("PMDP Plzeň": No. 503), `marienbad` ("MDML 52": Marianske Lazne's, a white roof and rear corners on orange and blue) or
   `prototype` ("MDML 51": the white prototype).
+- **Skoda 24Tr Citelis** (a player's request): the 24Tr on the Citelis 12M's body. `version` is `1b` (default: the hood over the
+  whole roof) or `1a` (the traction container); `skoda24trCitelis.ts` draws the roofs, marks and liveries `zlin` (default),
+  `plzen` and `teplice` over `citelisSpec`.
+- **Skoda 25Tr** (a player's request): the articulated trolleybus on the Citelis 18M's body, as built from 2007 on.
+  `skoda25tr.ts` draws its roof, marks and liveries `brno` (default), `plzen` and `zlin` over `citelisSpec`.
+- **Skoda 30Tr** (a player's request): the trolleybus on the SOR NB 12's body, 159 built in 2010-2020. `skoda30tr.ts` draws the
+  whole body itself (`veh-sor-nb12` is still a kit bus), with the liveries `zlin` (default: No. 223), `hradec` ("DPMHK Hradec",
+  No. 22) and `teplice` ("Arriva Teplice", No. 179).
 - **TEDOM Kronos 123** (a player's request): the C 12's forerunner, 17 built in 2004-2006 (Czech
   Wikipedia's figures: 11.99 m, 3.333 m over the CNG bottles, 27-29 seats and 88-95 standing, 210 kW). Its ends
   and paint are its own (`tedomKronos.ts`, [recognisable-buses.md](recognisable-buses.md)); its doors, windows
@@ -338,7 +349,7 @@ trolleybuses the resistor one; the rest keep the derived bus diesel.
 ## Checking
 
 `pnpm exec vitest run test/worldBuses2.test.ts test/worldFleet.test.ts`: every bus's size,
-axles, sections and joints, budgets (exterior 10,000, an articulated bus 15,000 with one joint and 20,000 with two, interior 1,500, the distant model 100 a
+axles, sections and joints, budgets (exterior by length, [vehicles.md](vehicles.md#budget), interior 1,500, the distant model 100 a
 section) for its sampled parameter combinations; every bonnet's windscreen on the shell's
 front and its fenders clear of the tyre at lock; the half cab's body carried to the nose; the
 raised deck's height; the finish parameters changing colours only. The shared vehicle suites
