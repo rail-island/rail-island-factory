@@ -1,7 +1,7 @@
 # Cable car cabins
 
-**Covers** - the procedural cable car cabins (the aerial tramway car, the small gondola and the parametric chairlift chair), the reference GLBs and photos they reproduce, their dimensions, the rope, door-sill and seat datums the webapp hangs them by, the ropes the game draws for them, the chair's parameters, the triangle budget and the deviations from the references.
-**Code** - `generator/cableCabins.ts`, `generator/chairliftChair.ts`, `generator/gondolaCabin.ts`, `generator/ulriksbanenCabin.ts`, `test/face-gondola-cabin.test.ts`, `test/face-ulriksbanen-cabin.test.ts`, `test/chairlift.test.ts`, `test/referenceModels.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`
+**Covers** - the procedural cable car cabins (the aerial tramway car, the small gondola, the classic cabin and the parametric chairlift chair), the reference GLBs and photos they reproduce, their dimensions, the rope, door-sill and seat datums the webapp hangs them by, the ropes the game draws for them, the chair's parameters, the triangle budget and the deviations from the references.
+**Code** - `generator/cableCabins.ts`, `generator/chairliftChair.ts`, `generator/gondolaCabin.ts`, `generator/ulriksbanenCabin.ts`, `generator/classicCabin.ts`, `test/face-gondola-cabin.test.ts`, `test/face-cabin-classic.test.ts`, `test/face-ulriksbanen-cabin.test.ts`, `test/chairlift.test.ts`, `test/referenceModels.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`
 **See also** - [world-cabins.md](world-cabins.md) (the ten world cabins on the cabin kit), [vehicles.md](vehicles.md) (the `sweep` primitive, `vehicleParts.ts`), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [export.md](export.md), [source-tree.md](source-tree.md)
 
 ## The designs
@@ -12,7 +12,9 @@
 | `veh-gondola-cabin` | Small Gondola | `db/cablecar/glb/gondola-cabin.glb` | `assets/gondola-cabin/` | 2.09 * 4.89 * 2.08 m | about 7,800 |
 | `veh-chairlift-chair` | Chairlift Chair | none (new design) | `assets/chairlift/` | 2.40-4.40 * 3.80 * 0.90 m (by seats; 1.10 with the bubble) | 4,500-7,400 |
 
-Both stand in for the hand-authored GLBs of the same names in the webapp's model
+| `veh-cabin-classic` (listed in `legacyVehicles.ts`, group `cablecar`) | Classic Cable Car Cabin | none | `assets/cabin-classic/` | 3.47 * 6.68 * 2.74 m | about 6,200 |
+
+The first two stand in for the hand-authored GLBs of the same names in the webapp's model
 database (`rail-island-webapp/db/cablecar/`), so they keep those models' axes and
 bounding boxes (`test/referenceModels.test.ts` allows 10% per axis); the tramway car, redrawn from
 photographs, keeps only the height. `CABLE_CABINS` lists them with `CABLE_CABIN_CATALOG` (category
@@ -31,13 +33,14 @@ the station's boarding platform is built to). The models are drawn so both stay 
 |---|---|---|---|---|---|
 | tramway car | y 0 .. 6.93 | 6.66 (the sheaves' tread) | 0.961 (meta 0.9603) | 0.25 | 0.036 (meta 0.0361) |
 | gondola | y -0.10 .. 4.795 | 4.14 (grip jaws) | 0.866 (meta 0.866) | 0.43 | 0.108 (meta 0.109) |
+| classic cabin | y 0 .. 6.68 | 5.80 (the wheels' tread, the socket's jaws) | 0.8683 | 0.42 | 0.0629 |
 
-The constants are `ULRIKSBANEN.rope` and `GONDOLA.rope` / `GONDOLA.sill`; change a
+The constants are `ULRIKSBANEN.rope`, `CLASSIC.rope` / `CLASSIC.sill` and `GONDOLA.rope` / `GONDOLA.sill`; change a
 datum only together with the meta entry.
 
 **No cabin draws its rope**: the game draws every rope of a line from the cabin's
 `game.ropes` ([world-cabins.md](world-cabins.md#ropes)). The gondola, the chair and the
-classic cabin (`legacyVehicles.ts`) state one haul rope at the datum (`ONE_HAUL_ROPE`); the
+classic cabin (`classicCabin.ts`) state one haul rope at the datum (`ONE_HAUL_ROPE`); the
 tramway car its track rope under the sheaves and its haul rope through the grip beside the
 carriage (model x 0.72, y 6.23: `TRAMWAY_ROPES`, the catalog's yaw 90 turning model +x to the
 game's -z). All four keep `ropeway: "circulating"`, the counts the game has always offered them.
@@ -68,6 +71,16 @@ wide flat perforated floor (0.78 of the waist) with a guide rail; a low red rim 
 from the roof to stand 0.42 m on the door's side of the rope, with five rungs; the grip closes on y 4.14 under two running wheels.
 Deviations: the arm is about a tenth shorter than photographed (the game's rope height), no resort lettering is drawn.
 `test/face-gondola-cabin.test.ts` checks the features.
+
+## Classic cabin
+
+Cabin 2 of the Predigtstuhlbahn at Bad Reichenhall (Bleichert, 1928, still in service), measured from `assets/cabin-classic/`: a
+twelve-sided pavilion, 3.40 x 2.67 m, red under a riveted ivory window band, number on both ends, rope along **x**, door on +z;
+see-through panes over poles and ceiling ribs; a seamed roof with plate, battery box and guard rail; red boxes under the floor. An
+A-frame stands beside the rope, its knee leaning in to the pin of the carriage: eight wheels, track brake, haul rope socket, tall housing.
+Deviations: the real line is a jig-back on a track rope with the haul rope under it, the game draws one haul rope, which the
+wheels ride and the socket grips; the hanger is an eighth short, which keeps rope and sill as far apart as before.
+`test/face-cabin-classic.test.ts` checks the features.
 
 ## Chairlift chair
 

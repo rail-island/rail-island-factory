@@ -32,9 +32,8 @@ Detailed geometry, budgets and references for Castle and Pagoda are documented i
 
 ## Air, water and rope
 
-The classic cabin has a glazed body, rounded corners, cream framing, red lining,
-four hanger braces and a two-wheel rope carriage. Body dimensions follow the old
-native model (3.78 by 2.58 m); the rope wheels are at y=5.62 m.
+The classic cabin keeps its registry entry in `legacyVehicles.ts`; it is drawn by
+`generator/classicCabin.ts` after a real one ([cable-cabins.md](cable-cabins.md#classic-cabin)).
 
 The Boeing 737-800 now lives with the other aircraft in `aircraft.ts`
 ([aircraft.md](aircraft.md)); it still faces -X with yaw 0. The four-funnel ocean liner is 269 m long with a 28 m
