@@ -1,7 +1,7 @@
 # North American freight cars and the San Francisco cable car
 
 **Covers** - the cupola caboose (`proc-vehicle-us-caboose`), the 50 ft boxcar (`proc-vehicle-us-boxcar`), the double-stack well car (`proc-vehicle-us-well-car`) and the San Francisco cable car (`proc-vehicle-sf-cable-car`): measures, parameters, the double-stack gauge, deviations and tests.
-**Code** - `generator/usFreight.ts` (`US_FREIGHT`), `generator/usCaboose.ts` and `generator/usCabooseParts.ts` (the caboose), `generator/sfCableCar.ts` with its `Kit`, `Ends` and `Roof` modules (the cable car), `generator/usHoodKit.ts` (`paintedSweep`, `knuckleCoupler`), `test/usTransit.test.ts`, `test/face-us-caboose.test.ts`, `test/face-sf-cable-car.test.ts`, `assets/us-caboose/`, `assets/us-boxcar/`, `assets/us-well-car/`, `assets/sf-cable-car/`
+**Code** - `generator/usFreight.ts` (`US_FREIGHT`), `generator/usCaboose.ts` and `generator/usCabooseParts.ts` (the caboose), `generator/usBoxcar.ts`, `generator/usBoxcarPaint.ts` and `generator/usBoxcarUnder.ts` (the boxcar), `generator/sfCableCar.ts` with its `Kit`, `Ends` and `Roof` modules (the cable car), `generator/usHoodKit.ts` (`paintedSweep`, `knuckleCoupler`), `test/usTransit.test.ts`, `test/face-us-caboose.test.ts`, `test/face-us-boxcar.test.ts`, `test/face-sf-cable-car.test.ts`, `assets/us-caboose/`, `assets/us-boxcar/`, `assets/us-well-car/`, `assets/sf-cable-car/`
 **See also** - [loads.md](loads.md), [us-transit.md](us-transit.md), [loading-gauge.md](loading-gauge.md), [wagons.md](wagons.md), [trams.md](trams.md)
 
 ## The designs
@@ -9,7 +9,7 @@
 | id | title | parameters (default first) | over couplers | triangles |
 |---|---|---|---|---|
 | `proc-vehicle-us-caboose` | Cupola caboose | `livery`: `santaFe` (red), `unionPacific` (yellow) | 11.10 m | 14,200 / 10,700 |
-| `proc-vehicle-us-boxcar` | 50 ft boxcar | `livery`: `boxcarRed`, `railbox` | 16.87 m | 9,300 / 8,200 |
+| `proc-vehicle-us-boxcar` | 50 ft boxcar | `livery`: `boxcarRed`, `railbox` | 16.87 m | 15,600 / 15,400 |
 | `proc-vehicle-us-well-car` | Double-stack well car | - (its two containers a hidden `goods` load part, [loads.md](loads.md)) | 19.35 m | 8,700 at rest / 13,300 loaded |
 | `proc-vehicle-sf-cable-car` | San Francisco cable car | `livery`: `powell` (Powell Street car), `california` (California Street car) | 8.38 m / 9.22 m | 9,800 / 10,400 |
 
@@ -38,21 +38,20 @@ body and length with it, so it is not a finish parameter.
   reservoir and brake gear below. The distant model keeps the body between its platforms, the
   overhanging roof, the cupola, every side window and the Santa Fe stripe.
 - **Boxcar** - a 1970s 70-ton Plate C car measured from photographs (assets/us-boxcar/SOURCES.md):
-  the body 15.7 m long, its eave at 4.42 m and the shallow roof ridge at 15 ft 1 in; seven exterior
-  hat-section posts (11 cm out, sloping flanks) each side of the door and the side sill; the diagonal-panel roof (ten panels, seam caps
-  across and a raised diagonal in each, chevrons seen from above); improved Dreadnaught ends with six
-  broad ribs, the end sill and striker; short side and end ladders at the corners with the sill
-  steps; on the B end (-x) the vertical brake wheel, its housing, the brake step and the chain; the
-  underframe's centre sill, bolsters, reservoir, AB valve and brake cylinder; its own three-piece
-  70-ton trucks (33 in wheels, 5 ft 8 in wheelbase, cast side frames with spring nests, roller
-  bearings, bolster and friction wedges). The livery chooses the car as photographed:
+  the body 15.7 m long, the top chord at 4.42 m and the shallow roof ridge at 15 ft 1 in; six exterior
+  hat-section posts each side of a door post; the bare metal diagonal-panel roof (seam caps and
+  pressed chevrons) overhanging the ends; a side sill deepest between the trucks, stepping or tapering up over them;
+  Dreadnaught ends, rungs and sill steps at the corners, an end ladder, the crossover platform; on the B end (-x) the
+  brake wheel, its housing and the chain; uncoupling levers and hoses; the centre sill, reservoir, AB valve, brake cylinder
+  and train line; its own three-piece 70-ton trucks (33 in wheels, 5 ft 8 in wheelbase, coil springs, turning
+  bearing caps). The livery chooses the car as photographed:
   `boxcarRed` is Southern Pacific's Hydra-Cushion car SP 245516 - a 16 ft double sliding door
-  (two ribbed leaves locking in the middle, the track reaching both ways), posts 0.775 m apart,
-  "SOUTHERN PACIFIC" right of the door, "HYDRA-CUSHION" in yellow, the reporting marks and the
-  conspicuity reflectors; `railbox` is RBOX 33646 - a 10 ft single door painted black opening
-  toward the right end, posts 0.87 m apart, "rail box" lettering with its outline logo, "next load",
-  the red and blue X and "any road". The lettering reads alike on both sides (u from the viewer's
-  left) and is repeated on the faces of the posts it crosses. Both liveries keep the same extent.
+  (two ribbed leaves locking in the middle, the track reaching both ways), posts 0.734 m apart, ends of six broad ribs,
+  "SOUTHERN PACIFIC" in heavy capitals with taller initials right of the door, "HYDRA-CUSHION" in yellow, the reporting
+  marks and the conspicuity reflectors; `railbox` is RBOX 33646 - a 10 ft single door painted black opening
+  toward the right end, posts 0.87 m apart, ends of ten ribs, a deeper sill, "rail box" lettering with its outline logo,
+  "next load", the red and blue X and "any road". The lettering reads alike on both sides (u from the viewer's
+  left) and follows the sheets and posts it crosses. Both liveries keep the same extent.
 - **Well car** - a stand-alone 40 ft car of TTX's DTTX 45xxxx series (Gunderson's Husky-Stack
   type) measured from DTTX 455501 side-on at 43.9 px/m (assets/us-well-car/SOURCES.md): 17.7 m over
   the end sills, trucks at 52 ft centres. The side girders are 1.0 m deep plates from 0.2 m above
@@ -63,8 +62,8 @@ body and length with it, so it is not a finish parameter.
   the truck with its raised cover, perforated walkways across the well's end, across the car's end
   and along the chords, flared container guides at the well's corners, the end ladders whose stiles
   rise above the platform as grab irons, the sill steps and grab irons, the angle cock and hose; the
-  B end (-x) carries the brake wheel on its stand, the reservoir and the AB valve. The trucks are the
-  boxcar's 70-ton trucks. The car is TTX yellow with DTTX 455501's lettering on both sides alike (u
+  B end (-x) carries the brake wheel on its stand, the reservoir and the AB valve. The trucks are
+  70-ton trucks. The car is TTX yellow with DTTX 455501's lettering on both sides alike (u
   from the viewer's left): "40", the reporting marks in their black panel, the red TTX mark with
   "FORWARD THINKING", the data and stencil, the conspicuity reflectors. The cargo is a 40 ft
   high-cube container (12.19 by 2.44 by 2.9 m) in the well (`single`, the default, blue), a second
@@ -87,7 +86,7 @@ body and length with it, so it is not a finish parameter.
 
 ## Deviations
 
-- The well car rides on the boxcar's 70-ton trucks (33 in wheels, 5 ft 8 in wheelbase), where the
+- The well car rides on 70-ton trucks (33 in wheels, 5 ft 8 in wheelbase), where the
   real car's 100-ton trucks have 36 in wheels and a 5 ft 10 in wheelbase.
 - UP 25687 is drawn with the pipe hoops and boards over its ladders that the preserved car has lost (as on its sisters 25599 and 25590).
 - The cable car's grip into the slot is a lever and a shank; its wheels stand on the game's standard gauge (the real cars run on 3 ft 6 in), and the truck centres are estimated (the photographs hide the trucks).
@@ -101,3 +100,5 @@ section, headlamp and rear tail lamp against the California car's two grip secti
 `test/face-us-caboose.test.ts` (the caboose): the hoops over the roof, the arched and the gabled roofs
 and their overhang, the cupola's place and panes, the open steps, both ends' fittings, the heralds,
 the lamps and the distant model.
+`test/face-us-boxcar.test.ts` (the boxcar): the posts' places, the sill's depth between and over the trucks, the
+door leaves and their ribs, the ends' ribs, the grey overhanging roof, the lettering's sizes and the distant model.
