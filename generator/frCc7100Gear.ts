@@ -30,8 +30,8 @@ export const HALF = 9.46;
 
 const pair = (e: number, a: number, b: number): [number, number] => (e > 0 ? [a, b] : [-b, -a]);
 
-/** One bogie, the one at end e, every x given as the distance from the locomotive's middle. */
-function bogie(m: MeshBuilder, e: number): void {
+/** One bogie, the one at end e, every x given as the distance from the locomotive's middle. `plain` (the NS 1300's, whose skirt covers it) leaves out the sand boxes, the step box, the tall coils with their posts, the crank discs behind the sole bar and the rail guards. */
+export function cc7100Bogie(m: MeshBuilder, e: number, plain = false): void {
   // eighteen sides from 0 degrees on: the wheel stands on a flat
   const r = WHEEL_R, N = 18, ay = r * Math.cos(Math.PI / N);
   const X = (x: number): number => e * x;
@@ -81,7 +81,7 @@ function bogie(m: MeshBuilder, e: number): void {
     for (const x of [6.35, 4.1, 2.95]) box("underframe", x - 0.33, x + 0.33, 0.28, 0.9, [-0.63, 0.63]);
   });
   for (const s of [-1, 1]) m.scope(s > 0 ? "right gear" : "left gear", () => {
-    m.scope("sand box", () => {
+    if (!plain) m.scope("sand box", () => {
       // flat in the middle, its upper and lower edges bevelled, a hinged lid on top
       const q = (k: number): Ring => ([[0.95, 0.46 + k], [1.2, 0.42 + k], [1.4 - k, 0.58], [1.4 - k, 0.74], [1.28 - k, 0.865], [0.95, 0.865]] as const).map((p): [number, number] => [s * p[0], p[1]]);
       m.sweep("sandBox", "x", q(0), X(7.85), q(0.05), X(8.33));
@@ -108,6 +108,7 @@ function bogie(m: MeshBuilder, e: number): void {
       }
       // the body's tall coils on their posts
       for (const c of [[5.87, 0.86], [3.44, 0.72]] as const) {
+        if (plain) continue;
         coil(m, "spring", X(c[0]), s * 1.3, c[1], Y0 - 0.01, 0.105, c[0] > 5 ? 3 : 2, 5);
         lug("bogie", c[0] - 0.12, c[0] + 0.12, c[1] - 0.05, c[1], s, 1.06, 1.42);
         lug("bogie", c[0] - 0.09, c[0] + 0.09, 0.46, c[1] - 0.05, s, 1.06, 1.38);
@@ -120,7 +121,7 @@ function bogie(m: MeshBuilder, e: number): void {
       poly("bogie", [[5.78, 0.58], [5.78, 0.7], [5.24, 0.56], [5.24, 0.46]], side(s, 1.07, 1.3));
       poly("bogie", [[3.36, 0.56], [3.36, 0.68], [3.0, 0.54], [3.0, 0.46]], side(s, 1.07, 1.3));
     });
-    m.scope("step box", () => {
+    if (!plain) m.scope("step box", () => {
       // open to the outside, the frame its back: a floor, a top and two cheeks (CC 7107, CC 7121)
       const z = side(s, 1.06, 1.45);
       box("bogie", 6.03, 6.47, 0.37, 0.39, z);
@@ -132,8 +133,8 @@ function bogie(m: MeshBuilder, e: number): void {
     });
     m.scope("brake gear", () => {
       // the crank discs on the frame, the levers, the cylinder along the side in its cradle
-      for (const c of [[5.46, 1.06], [4.2, 1.07]] as const) boss(m, "boxCover", "z", ngon(8, 0.085, 0, X(c[0]), c[1]), s * 1.06, s * 1.2);
-      poly("boxCover", [[5.5, 0.99], [5.5, 1.12], [5.24, 1.01], [5.24, 0.95]], side(s, 1.06, 1.14));
+      if (!plain) for (const c of [[5.46, 1.06], [4.2, 1.07]] as const) boss(m, "boxCover", "z", ngon(8, 0.085, 0, X(c[0]), c[1]), s * 1.06, s * 1.2);
+      if (!plain) poly("boxCover", [[5.5, 0.99], [5.5, 1.12], [5.24, 1.01], [5.24, 0.95]], side(s, 1.06, 1.14));
       poly("bogie", [[4.24, 1.13], [4.1, 1.13], [4.02, 0.72], [4.12, 0.72]], side(s, 1.19, 1.25));
       bar("bogie", [4.15, 1.0, s * 1.24], [3.56, 1.1, s * 1.16], 0.024, 4);
       bar("bogie", [4.3, 0.76, s * 1.26], [3.9, 0.78, s * 1.25], 0.035, 5);
@@ -143,7 +144,7 @@ function bogie(m: MeshBuilder, e: number): void {
       // the long lever behind the middle box
       poly("bogie", [[4.2, 0.32], [4.3, 0.32], [4.34, 0.78], [4.24, 0.78]], side(s, 1.28, 1.34));
     });
-    m.scope("rail guard", () => {
+    if (!plain) m.scope("rail guard", () => {
       poly("bogie", [[8.02, 0.12], [8.16, 0.12], [8.22, 0.46], [8.06, 0.46]], side(s, 0.69, 0.86));
     });
   });
@@ -161,6 +162,21 @@ const HEAD: ReadonlyArray<Pt> = (() => {
   out.push([0.95, 0.808], [0.672, 0.815]);
   return out;
 })();
+
+/** The draw hook and the screw coupling on the beam's face f at end e. */
+export function cc7100Coupling(m: MeshBuilder, e: number, f: number): void {
+  m.scope("coupling", () => {
+    const P = (x: number, h: number, z: number): Vec3 => [e * x, h, z];
+    block(m, "bogie", ...pair(e, f - 0.005, f + 0.045), 0.88, 1.12, -0.15, 0.15);
+    m.rod("plunger", P(f + 0.03, 1.0, 0), P(9.2, 1.0, 0), 0.05, 6);
+    m.rod("plunger", P(9.18, 0.99, 0), P(9.27, 1.1, 0), 0.042, 6);
+    for (const z of [-0.075, 0.075]) { m.rod("plunger", P(9.12, 0.96, z), P(9.15, 0.72, z), 0.022, 4, false); m.rod("plunger", P(9.15, 0.72, z), P(9.2, 0.45, z * 0.6), 0.02, 4); }
+    m.rod("plunger", P(9.15, 0.72, -0.13), P(9.15, 0.72, 0.13), 0.032, 6);
+    m.rod("plunger", P(9.15, 0.72, -0.12), P(9.15, 0.4, -0.14), 0.016, 4, false);
+    m.prism("plunger", ngon(6, 0.045, 0, e * 9.15, -0.14), 0.33, 0.42);
+    m.rod("plunger", P(9.2, 0.45, -0.05), P(9.2, 0.45, 0.05), 0.022, 5);
+  });
+}
 
 function headstock(m: MeshBuilder, e: number): void {
   const f = BEAM_X, y = 1.015;
@@ -190,17 +206,7 @@ function headstock(m: MeshBuilder, e: number): void {
       });
     });
   });
-  m.scope("coupling", () => {
-    const P = (x: number, h: number, z: number): Vec3 => [e * x, h, z];
-    block(m, "bogie", ...pair(e, f - 0.005, f + 0.045), 0.88, 1.12, -0.15, 0.15);
-    m.rod("plunger", P(f + 0.03, 1.0, 0), P(9.2, 1.0, 0), 0.05, 6);
-    m.rod("plunger", P(9.18, 0.99, 0), P(9.27, 1.1, 0), 0.042, 6);
-    for (const z of [-0.075, 0.075]) { m.rod("plunger", P(9.12, 0.96, z), P(9.15, 0.72, z), 0.022, 4, false); m.rod("plunger", P(9.15, 0.72, z), P(9.2, 0.45, z * 0.6), 0.02, 4); }
-    m.rod("plunger", P(9.15, 0.72, -0.13), P(9.15, 0.72, 0.13), 0.032, 6);
-    m.rod("plunger", P(9.15, 0.72, -0.12), P(9.15, 0.4, -0.14), 0.016, 4, false);
-    m.prism("plunger", ngon(6, 0.045, 0, e * 9.15, -0.14), 0.33, 0.42);
-    m.rod("plunger", P(9.2, 0.45, -0.05), P(9.2, 0.45, 0.05), 0.022, 5);
-  });
+  cc7100Coupling(m, e, f);
   m.scope("hoses", () => {
     // the two brake hoses over the beam with their yellow cocks, hanging beside the coupling
     for (const z0 of [0.28, -0.24]) {
@@ -221,8 +227,8 @@ function headstock(m: MeshBuilder, e: number): void {
 /** Everything under the body; the bogies turn, the headstocks and the box between stay with the body. */
 export function cc7100Gear(m: MeshBuilder): void {
   m.scope("bogies", () => {
-    m.scope("rear bogie", () => m.bogie(() => bogie(m, -1)));
-    m.scope("front bogie", () => m.bogie(() => bogie(m, 1)));
+    m.scope("rear bogie", () => m.bogie(() => cc7100Bogie(m, -1)));
+    m.scope("front bogie", () => m.bogie(() => cc7100Bogie(m, 1)));
   });
   m.scope("equipment box", () => {
     for (const s of [-1, 1]) {
@@ -257,7 +263,7 @@ export const PANTO = 4.67;
 const BASE = 3.99, FOOT = 0.32, ARM = 1.422, FOLD = 0.14;
 
 /** The Faiveley diamond: wide knee tubes, doubled lower arms, upper arms with a brace, the broad head. */
-function diamond(m: MeshBuilder, xc: number, lift: number): void {
+export function cc7100Diamond(m: MeshBuilder, xc: number, lift: number): void {
   const mat = "pantograph", h = FOLD + (RAIL_COLLECTOR_TOP - 0.05 - BASE - FOLD) * lift, top = BASE + h;
   const w = FOOT + Math.sqrt(ARM * ARM - (h / 2) * (h / 2)), ky = BASE + h / 2;
   m.scope("arms", () => {
@@ -285,7 +291,7 @@ function diamond(m: MeshBuilder, xc: number, lift: number): void {
   });
 }
 
-function pantographBase(m: MeshBuilder, e: number): void {
+export function cc7100PantographBase(m: MeshBuilder, e: number): void {
   const xc = e * PANTO;
   m.scope("insulators", () => {
     for (const d of [-0.66, 0.66]) for (const z of [-0.58, 0.58]) {
@@ -308,9 +314,9 @@ function pantographBase(m: MeshBuilder, e: number): void {
 /** Both pantographs, the front folded and the rear raised, and the line along the roof's right edge. */
 export function cc7100RoofGear(m: MeshBuilder): void {
   for (const e of [-1, 1]) m.scope(e > 0 ? "front pantograph" : "rear pantograph", () => {
-    pantographBase(m, e);
-    if (e < 0) liftable(m, "pantograph", (mm, lift) => diamond(mm, -PANTO, lift));
-    else diamond(m, PANTO, 0);
+    cc7100PantographBase(m, e);
+    if (e < 0) liftable(m, "pantograph", (mm, lift) => cc7100Diamond(mm, -PANTO, lift));
+    else cc7100Diamond(m, PANTO, 0);
   });
   m.scope("high voltage line", () => {
     for (const x of [4.2, 3.33, 2.46, 1.59, 0.69, -0.2, -1.03, -2.3, -3.65]) {
