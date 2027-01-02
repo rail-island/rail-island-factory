@@ -1,7 +1,7 @@
 # World ships: cargo and service
 
 **Covers** - the 49 cargo and service ships of the world fleet: container ships, tankers, gas and bulk carriers, ro-ro, heavy-lift and general cargo ships, river cargo, tugs, fishing vessels, icebreakers and research ships, offshore, rescue and pilot craft; their sizes, datums, parameters and deviations.
-**Code** - `generator/worldShipsCargo.ts`, `generator/feederShip.ts`, `generator/productTanker.ts`, `generator/cableLayer.ts`, `generator/harbourTug.ts`, `generator/craneVessel.ts`, `generator/worldShipsService.ts` (on `generator/hullKit.ts`)
+**Code** - `generator/worldShipsCargo.ts`, `generator/feederShip.ts`, `generator/productTanker.ts`, `generator/lngMoss.ts`, `generator/cableLayer.ts`, `generator/harbourTug.ts`, `generator/craneVessel.ts`, `generator/worldShipsService.ts` (on `generator/hullKit.ts`)
 **See also** - [loads.md](loads.md), [world-ships.md](world-ships.md) (the kit, datums, budgets, OpenTTD and checks), [world-ships-passenger.md](world-ships-passenger.md), [world-fleet.md](world-fleet.md)
 
 Sizes are the built model's: length over the hull (a bowsprit or a stern wheel aside), the
@@ -22,7 +22,7 @@ in `assets/ship-<name>/SOURCES.md`.
 | `veh-ship-seawise-giant` | Seawise Giant | 458.4 x 68.8 x 70.6 | 24.6 (0.3484) | raked / transom | 11115 (99) | - |
 | `veh-ship-aframax` | Aframax Tanker | 245.0 x 42.0 x 50.9 | 14.8 (0.2909) | bulbous / transom | 9074 (99) | livery: red, navy, black |
 | `veh-ship-product-tanker` | Product Tanker | 183.0 x 32.2 x 47.4 | 12.0 (0.2532) | bulbous / transom | 20046 (99) | livery: red, navy, green |
-| `veh-ship-lng-moss` | Moss LNG Carrier | 290.0 x 48.0 x 60.8 | 11.5 (0.1891) | bulbous / transom | 16260 (99) | - |
+| `veh-ship-lng-moss` | Moss LNG Carrier | 285.3 x 43.9 x 57.8 | 11.5 (0.199) | bulbous / transom | 24843 (98) | - |
 | `veh-ship-lng-qmax` | Q-Max LNG Carrier | 345.0 x 53.8 x 63.0 | 12.0 (0.1905) | bulbous / transom | 9130 (99) | - |
 | `veh-ship-lpg-carrier` | LPG Carrier | 120.0 x 19.6 x 32.6 | 7.2 (0.2209) | bulbous / transom | 7071 (99) | - |
 | `veh-ship-chemical-tanker` | Chemical Tanker | 183.0 x 32.0 x 44.6 | 11.5 (0.2576) | bulbous / transom | 8925 (99) | livery: red, navy, green, black |
@@ -103,15 +103,12 @@ Notes:
   the manifold, one hose crane on the centre line, two deck tanks with light masts and an A-shaped foremast. Red is
   painted after Celsius Richmond, navy after MP MR Tanker 2; no photograph of a green sister was found. It carries no
   name or mark. The hull under water is guessed.
-- **Gas carriers**: the Moss carrier is drawn after the photographed Gulf Energy: five tank
-  covers nearly touching at a 40 m pitch, each a skirt from the deck to the walkway round the
-  sphere's equator (4 m up, closed, railed) and a dome 12 m over it (`spheres` with `cap` and
-  `ring`); the pipe rack over their crowns from the house to the forecastle, its cargo and vapour
-  lines on cross beams, resting on legs on each cover and on braced trestles in the gaps with
-  their vent masts; the tank domes with their gooseneck vents; the fire main and deck line on
-  supports; the manifolds, the cargo machinery house to starboard with its hose crane; the
-  accommodation tower with the funnel on a low deckhouse aft of it; the forward mast on its
-  deckhouse. Its distant model, as before, has room for the hull and the five covers only. The Q-Max's membrane trunk deck with its domes, walkway, vent
+- **Gas carriers**: the Moss carrier (`lngMoss.ts`, its own body plan, `test/face-ship-lng-moss.test.ts`) is Gulf Energy, built
+  1978 at Quincy, measured by one fit of eight photographs: five plain sphere covers without a skirt or an equator walkway,
+  the pipe rack to starboard of their crowns on V-braced trestles, brown vents (two bent forward), the manifold on both
+  sides between the third and fourth covers with a crane tower to starboard, a slim white tower with few round ports under
+  a bridge deck on webs across the whole ship, a casing with green louvres aft and the blue funnel. No name or mark. The
+  hull under water is guessed. The Q-Max's membrane trunk deck with its domes, walkway, vent
   masts and compressor house; a
   pressurised LPG carrier with three pairs of cylindrical tanks (the list's "LPG Carrier" is
   read as that type, not a 225 m VLGC).

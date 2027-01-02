@@ -1,7 +1,7 @@
 # World ships
 
 **Covers** - the hull kit the 100 ships of the world fleet are built on: the spec record, the hull forms (bows, sterns, sections, sheer, raised decks, twin hulls, a lifted hydrofoil hull), the paint bands and the waterline, the deck furniture, the detail items and the sailing rigs, the distant model, budgets, axes and datums, game properties, OpenTTD cargo, sounds, references and checks. The designs themselves are listed in [world-ships-cargo.md](world-ships-cargo.md) and [world-ships-passenger.md](world-ships-passenger.md).
-**Code** - `generator/hullKit.ts`, `generator/worldShips.ts`, `generator/worldShipsCargo.ts`, `generator/feederShip.ts`, `generator/productTanker.ts`, `generator/cableLayer.ts`, `generator/harbourTug.ts`, `generator/craneVessel.ts`, `generator/worldShipsService.ts`, `generator/worldShipsPassenger.ts`, `generator/elbePaddle.ts`, `generator/worldShipsSmall.ts`, `generator/cuttySark.ts`, `generator/ssGreatBritain.ts`, `test/worldShips.test.ts`, the ships' blocks of `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts`
+**Code** - `generator/hullKit.ts`, `generator/worldShips.ts`, `generator/worldShipsCargo.ts`, `generator/feederShip.ts`, `generator/productTanker.ts`, `generator/lngMoss.ts`, `generator/cableLayer.ts`, `generator/harbourTug.ts`, `generator/craneVessel.ts`, `generator/worldShipsService.ts`, `generator/worldShipsPassenger.ts`, `generator/elbePaddle.ts`, `generator/worldShipsSmall.ts`, `generator/cuttySark.ts`, `generator/ssGreatBritain.ts`, `test/worldShips.test.ts`, the ships' blocks of `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts`
 **See also** - `.agents/skills/ship/SKILL.md` (the checklist), [ships.md](ships.md) (the three older ships and the station-and-band hull the kit copies), [world-fleet.md](world-fleet.md) (the harness), [game-properties.md](game-properties.md) (`draftFrac`), [sounds.md](sounds.md), [lod.md](lod.md), [../specs/2026-11-05-world-vehicle-fleet.md](../specs/2026-11-05-world-vehicle-fleet.md)
 
 ## The family
@@ -172,7 +172,7 @@ neighbours' planes, so no two coplanar faces fight.
 
 | ship | triangles | reached |
 |---|---|---|
-| ocean ships over 150 m | 25,000 | 3,900 (PCTC) to 19,400 (MSC Gulsun) |
+| ocean ships over 150 m | 25,000 | 3,900 (PCTC) to 24,800 (Moss LNG carrier) |
 | ships up to 150 m | 15,000 | 2,600 (SR.N4) to 9,800 (Hurtigruten) |
 | small craft (`small`) | 4,000 | 1,100 (gondola) to 3,900 (junk) |
 | distant model | 100 | 30 to 99 |
