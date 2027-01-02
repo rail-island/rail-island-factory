@@ -9,14 +9,21 @@ the measurements they rest on and the known differences from the photographs.
 
 ## alstom-citadis
 
-The Citadis 402 as built for **Bordeaux** (`generator/tramCitadisBordeaux.ts`), measured on a true side view (81 px/m) and a
-head-on photograph (268 px/m). Front and tail are the same (two cabs): one bowed windscreen from a smile-shaped dark
-bumper (foot 0.63 m) up into the roof, 2.6 m back at the crown; a single head lamp in a round boss at 0.86 m; slate
-pillars whose edges stand 0.9 m behind the tip; red and amber lamps low in the corners. Side: a leaf-shaped cab window,
-the slate arch rising round it from the chin to the roof, silver below 1.1 m, black round the glass, the slate cove above;
-seven sections of 7.55, 5.9, 4.4, 5.9, 4.4, 5.9 and 7.55 m; doors 1 + 2 + 1 + 2 + 1. **Dublin** and **Dubai** wear their
-colours on this nose, with the lettering painted out: their own cars have other noses. Simplified: no dark crest over the
-first door, no slate sill behind the nose, no route map lettering on the sides.
+The Citadis 402 of three cities: the sides, roof and bogies are shared (`generator/tramCitadis402.ts`), each `livery` has its
+own nose, paint and trim. Front and tail are the same (two cabs). Made to 37,000 triangles; 24,000 to 27,000 are used.
+- **All**: seven sections of 7.55, 5.9, 4.4, 5.9, 4.4, 5.9 and 7.55 m; doors 1 + 2 + 1 + 2 + 1; skirts down to 0.22 m over every
+  bogie, with the covers' seams; ribbed bellows; a deck of hatches and louvred units between low fairings on the roof.
+- **Bordeaux** (`tramCitadisBordeaux.ts`; a true side view at 81 px/m, a head-on photograph at 268 px/m): one bowed windscreen from a
+  smile-shaped dark bumper (foot 0.63 m) up into the roof, 2.6 m back at the crown; a single head lamp in a round boss at 0.86 m;
+  a crescent cab window, the slate arch rising round it from the chin to the roof; silver below 1.1 m, black round the glass, a
+  slate cove; wide grey-brown bellows nearly flush with the sides.
+- **Dublin** (`tramCitadisDublin.ts`): a flat raked windscreen between lilac-silver pillars; a five-sided cab window; an arched intake
+  and a camera pod over it; oval lamp units in a yellow swoop that runs on as the line under the windows; a grey bumper with round red
+  lamps; doors of dark glass to the floor; stepped dark notches over the bogie covers.
+- **Dubai** (`tramCitadisDubai.ts`; 2.65 m wide): a prow at 1.05 m; a black mask from the silver bumper over lamps and windscreen, folded
+  back to a slanting edge behind the cab window; an anthracite hood; white over silver, a red mark behind the mask, grey dunes.
+- **Differs**: no dark crest over Bordeaux's first door and no operator's lettering (coloured lines only); the roofs are laid out from
+  oblique views; Dubai's cars take current from the ground, the model keeps its pantograph; from afar the doors take the body's paint.
 
 ## animal-tram-bobtail
 

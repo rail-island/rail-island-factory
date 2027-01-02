@@ -11,7 +11,7 @@ import {
   arm, bogies, classic, diamond, doorsAt, g, jacobs, lay, liveryParam, lowFloor, lrv, NO_COLLECTOR, pole, portals, pusherPlate, secDoors, tramDesign, guided, truck, vintage, doubleDeck,
   type WorldTram,
 } from "./worldTramShapes.ts";
-import { bordeauxCitadisSpec } from "./tramCitadisBordeaux.ts";
+import { citadis402Spec } from "./tramCitadis402.ts";
 import { baselCombinoSpec } from "./tramCombinoBasel.ts";
 import { viennaUlfCarSpec } from "./tramUlfVienna.ts";
 import { cobraSpec } from "./tramCobra.ts";
@@ -489,7 +489,7 @@ export function florenceSirioSpec(p?: ParamValues): WorldTramSpec {
 
 export const CITADIS_PARAMS: readonly ParamSpec[] = [liveryParam(["bordeaux", "Bordeaux"], ["dublin", "Dublin"], ["dubai", "Dubai"])];
 
-/** The Dubai Tram's nose (worldTramsWorld.ts; the confirmed Citadis 402 has its own, tramCitadisBordeaux.ts): a rounded bumper, the screen raked back from it, its corners leaning in under a hood. */
+/** The Dubai Tram's nose (worldTramsWorld.ts; the confirmed Citadis 402 has its own, tramCitadis402.ts): a rounded bumper, the screen raked back from it, its corners leaning in under a hood. */
 const CITADIS_NOSE: EndShape = {
   plan: [[0, 0.58], [0.3, 0.79], [0.7, 0.92], [1.2, 0.98], [1.7, 1]],
   upper: [[0, 0.44], [0.5, 0.68], [1.0, 0.86], [1.5, 0.96], [1.95, 1]],
@@ -524,7 +524,7 @@ export function citadis402(colors: Record<string, string>, paint: WorldTramSpec[
 }
 
 export function alstomCitadisSpec(p?: ParamValues): WorldTramSpec {
-  return bordeauxCitadisSpec(String(resolveParams(CITADIS_PARAMS, p).livery));
+  return citadis402Spec(String(resolveParams(CITADIS_PARAMS, p).livery));
 }
 
 export const CITADIS_X05_PARAMS: readonly ParamSpec[] = [liveryParam(["sydney", "Sydney"], ["nice", "Nice"])];
