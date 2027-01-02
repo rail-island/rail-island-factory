@@ -898,6 +898,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-jnr-dd51": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with corrected hood and cab proportions, lamps in square housings, fitted end beams and frames and tanks below the walkway." },
   ],
+  "proc-vehicle-jnr-ef58": [
+    { date: "2027-01-02", kind: "created", by: "Claude Opus 5.6", prompt: "Add the JNR EF58, Japan's streamlined express electric locomotive.", budget: 16000 },
+  ],
   "proc-vehicle-jnr-ef66": [
     { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the keeled nose, hood and lamp housings measured from four locomotives, its three own bogies and crossed-arm pantographs." },
   ],
