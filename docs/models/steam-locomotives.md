@@ -25,12 +25,12 @@ locomotive, as coupled behind it.
 | `veh-csd-556-0` | `csd_556_0`, `csd_556_0#t` | `unit` | 1'E, 14.67 m | 5 axles on two bogies, 9.0 m | 15,950 / 7,400 |
 | `veh-csd-636` | `csd_636`, `tender/csd_636tend` | `unit` | (1'C)C Mallet, 15.2 m | 4 axles on two bogies, 7.37 m | 15,950 / 6,350 |
 | `veh-csd-386` | `csd_386`, `tender/csd_386tend` | `unit` | streamlined 2'C1', 15.22 m | streamlined, 4 axles, 8.59 m | 12,100 / 4,100 |
-| `veh-csd-m112` | `csd_m112` | - | two-axle steam railcar, 8.4 m | - | 4,400 |
+| `veh-csd-m112` | `csd_m112` | - | two-axle baggage locomotive with its van, 8.4 m | - | 15,850 |
 
 Running numbers (`number` in each spec, on both cab sides and the smokebox
 door): `433.049`, `456.025`, `475.179`, `477.043`, `498.106`,
 `556.0506`, `636.001` (a real number, but no photograph of it was found), `386.001`
-(the only one of its class) and `M 112.001` (illustrative). Steam locomotives carry the pre-1988 class
+(the only one of its class) and `M 112.001` (photographed at Polna in 1938). Steam locomotives carry the pre-1988 class
 number with a dot and no check digit; the stroke font gained `.` and `M`.
 
 ## Source and coordinates
@@ -44,7 +44,7 @@ boiler (`kotel`, `boiler`, `base`), cab, tanks and bunkers (`cab`, `tendr`,
 `pas`), smoke deflectors (`air`, `pas`, `gear`), chimney and domes (`k1`..`k4`,
 `other`, `funnel`, `domes`), cylinders (`cylinder`, `steam`, `cyl`, `fore`);
 wheel positions come from the XML's ground notches where it has them (556.0,
-477.0, 636, 386, M112) and from the BMP otherwise. Wheel diameters and strokes
+477.0, 636, 386) and from the BMP otherwise. Wheel diameters and strokes
 are the classes' published dimensions where the texture allows them
 (`SOURCES.md` in each folder).
 
@@ -139,6 +139,9 @@ undersides (`Steam.sideFrame`), never seen from above the rails.
   ("On curves"), each turning about its own axles' mean rather than the real
   Mallet's hinge, where the rear engine is fixed to the boiler. Three-cylinder
   classes (386, 477.0, 498.1) show only their outside cylinders.
+- The M 112.0 follows the photographs, not the drawing: both axles and the chimney 0.2 m further back, 1,015 mm
+  wheels, no second stack. Its link motion (two eccentrics, link, hanger, valve rod) is the module's own, moved by
+  the gear kit's `moreMotion` hook.
 - Smoke deflector plates that lean inward in the XML are drawn upright; a
   concave plate is drawn as two convex slabs.
 
@@ -166,7 +169,7 @@ chimney feet buried in the boiler, and the deviations above.
 | 556.0 / T | 7 / 3 | 1.518 / 3.819 |
 | 636 / tender | 6 / 3 | 1.284 / 3.725 |
 | 386 / tender | 4 / 2 | 3.200 / 3.856 |
-| M112 | 6 | 0.840 |
+| M112 | 6 | 1.617 |
 
 These are the first authored geometry's measurements; no landmark was moved to
 improve a score. Three annotations were corrected after the first run because

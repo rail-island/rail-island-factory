@@ -252,6 +252,18 @@ photograph exists: measured on a side drawing and three photographs that are nam
   (sisters of class 387.0). **Simplified**: 3.05 m wide and 4.66 m high for the game's gauge (really about 3.3 and
   4.75 m); rivets are left out; the inside cylinder is not drawn.
 
+## csd-m112
+
+A baggage locomotive of 1880, half engine, half van (`generator/csdM112.ts`; M 112.001 at Polna, 1938).
+
+- **Front**: a thin tall chimney on a flared foot with a ring, a smokebox whose door plate bellies forward and runs down
+  to the beam, a dark nook before the side tanks, a tall bell of a dome with its spring balance behind it.
+- **Body**: one low tank and cab side to 2.11 m, a wide open cab, the boarded van with a sliding door on rollers, one
+  arched roof over both (0.12 m out at the sides, 0.2 m at the rear); two long footboards along the van only.
+- **Running gear**: outside plate frames with a tie bar and a brace; the front axle driven by a fly crank outside two
+  eccentrics, the cylinder behind it, the second axle only carrying.
+- **Differs**: colours, ends, right side and the cab's fittings are guessed; the lower footboards stop at the buffers.
+
 ## proc-vehicle-tra-ct270
 
 Taiwan's C57 as CT273 (`generator/traCt270*.ts`, `test/face-tra-ct270.test.ts`; "The CT270" in [jnr-locos.md](jnr-locos.md)): a red "CT273" plate

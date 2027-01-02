@@ -291,8 +291,23 @@ export interface RunningGearSpec {
    * plain bars by default.
    */
   rodShape?: (m: MeshBuilder, s: number, name: RodName, at: ReadonlyArray<readonly [number, number]>, z0: number, z1: number) => void;
+  /**
+   * More moving pieces of each engine side than the kit knows (the CSD M 112.0's link motion):
+   * on side s, the driving axle's model x and y and the crank angle at every sample of the
+   * cycle, the first at rest. None by default.
+   */
+  moreMotion?: (s: number, axle: readonly [number, number], phis: readonly number[]) => ReadonlyArray<MotionPiece>;
   /** With `outerFacesOnly`: the tyres' treads in this material, where the tyre's face is painted (German engines' red wheels); the "tyre" paint by default. */
   treadMat?: string;
+}
+
+/** A moving piece of `moreMotion`: the joint it turns about (model x, y) and its angle at every sample, drawn as it stands at the first. */
+export interface MotionPiece {
+  name: string;
+  at: ReadonlyArray<readonly [number, number]>;
+  /** Radians, counter-clockwise seen from the right; left out for a piece that only slides. */
+  turn?: readonly number[];
+  draw: (m: MeshBuilder) => void;
 }
 
 /** The pieces of the motion a `rodShape` draws. */
@@ -909,6 +924,15 @@ export class RunningGear {
           const x2 = sx + es.d * (engine.valve ? Math.abs(es.cyl.near - es.leverX) + 0.15 : 0.3);
           m.sweep("rod", "x", rod, Math.min(sx, x2), rod, Math.max(sx, x2));
         }, false);
+      }
+      if (spec.moreMotion) {
+        for (const p of spec.moreMotion(s, es.axle, thetas.map((t) => es.phi(t)))) {
+          const node = `${p.name}-${sfx}`;
+          part(node, [p.at[0]![0], p.at[0]![1], 0], () => p.draw(m));
+          tracks.push({ node, path: "translation", values: p.at.flatMap((q) => [q[0], q[1], 0]) });
+          const turn = p.turn;
+          if (turn) tracks.push({ node, path: "rotation", values: turn.flatMap((a) => quatZ(a - turn[0]!)) });
+        }
       }
     }
   }
