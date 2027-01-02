@@ -5,6 +5,7 @@ import { geP42dc, geP42dcLod } from "../generator/usP42dc";
 import { P42_LENGTH, P42_TIP, P42_W } from "../generator/usP42dcShell";
 import { readTriangles } from "../generator/renderGlbThumb";
 import { insideSeen } from "./collision";
+import { expectEmittersOnMouths } from "./emitterCheck";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 
 const LIVERIES = ["phaseV", "phaseIII", "via"];
@@ -35,6 +36,16 @@ function box(livery: string, mat: string, keep: (p: readonly number[]) => boolea
   const pts = TRIS.get(livery)!.filter((t) => t.material === mat && t.p.every(keep)).flatMap((t) => t.p);
   return [0, 1, 2].map((k): [number, number] => [Math.min(...pts.map((p) => p[k]!)), Math.max(...pts.map((p) => p[k]!))]);
 }
+
+describe("the GE P42DC's exhaust", () => {
+  it("lets its smoke out of the slot's mouth on the roof", () => {
+    for (const livery of LIVERIES) {
+      const m = geP42dc({ livery });
+      expect(m.emitters().length).toBe(1);
+      expectEmittersOnMouths(m.emitters(), TRIS.get(livery)!.flatMap((t) => t.p.flatMap((p) => [...p])), livery);
+    }
+  });
+});
 
 describe("the GE P42DC's face", () => {
   it("is a vee of flat plate: upright below, bent back at the headlights, raked with the windscreen", () => {

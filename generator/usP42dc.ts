@@ -194,6 +194,8 @@ function roof(m: MeshBuilder, l: P42Livery): void {
     m.prism("slatDark", ngon(10, 0.2, 0, X(17.7), 0), 4.405, 4.42);
   });
   exhaust(m, X(13.6), 0, 4.34, 4.44, 0.95, 0.36);
+  // the slot's open mouth inside its rim: where the smoke rises from
+  m.scope("exhaust", () => block(m, "slatDark", X(13.6) - 0.4, X(13.6) + 0.4, 4.42, 4.446, -0.12, 0.12));
   m.scope("horns", () => {
     block(m, "roofGrey", X(9.3), X(8.95), roofY(0.3) - 0.05, roofY(0.3) + 0.035, 0.1, 0.62);
     for (const [z, e] of [[0.2, 1], [0.36, 1], [0.52, -1]] as Pt[]) horn(m, e, X(9.12), z, 4.435);
