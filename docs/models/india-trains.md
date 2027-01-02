@@ -1,7 +1,7 @@
 # India's trains
 
 **Covers** - the twenty Indian designs of the eight-country plan: the Vande Bharat, the Namo Bharat (RRTS), the Mumbai suburban EMU and the MEMU, the Delhi Metro RS1; the WDM-2, WDP-4D and WDG-4G diesels; the WAM-4, WAP-4, WAP-7 / WAG-9, WAP-5 and WAG-12B electrics; the WP, WG, Fairy Queen and Darjeeling B class steam engines; the LHB and ICF coaches; the BOXN / BCNA wagons. Their kits, figures, deviations and tests.
-**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMumbaiEmuFace`, `inMumbaiEmuCar`, `inMemu`, `inMemuFace`, `inMemuCar`, `inMemuText`, `inDelhiMetro`, `inDelhiMetroNose`, `inDelhiMetroCar`, `inWdm2`, `inWdm2Text`, `inWdp4d`, `inWdp4dGear`, `inWdp4dText`, `inWdg4g`, `inWdg4gText`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWpParts`, `inWpNose`, `inWpBody`, `inWpMotion`, `inWpTender`, `inWpLod`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-dmrc-rs1.test.ts`, `test/face-ir-icf-coach.test.ts`, `test/face-ir-memu.test.ts`, `test/face-ir-mumbai-emu.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `test/face-ir-wdg4g.test.ts`, `test/face-ir-wdp4d.test.ts`, `test/face-ir-wdm2.test.ts`, `test/face-ir-wp.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
+**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMumbaiEmuFace`, `inMumbaiEmuCar`, `inMemu`, `inMemuFace`, `inMemuCar`, `inMemuText`, `inDelhiMetro`, `inDelhiMetroNose`, `inDelhiMetroCar`, `inWdm2`, `inWdm2Text`, `inWdp4d`, `inWdp4dGear`, `inWdp4dText`, `inWdg4g`, `inWdg4gText`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWpParts`, `inWpNose`, `inWpBody`, `inWpMotion`, `inWpTender`, `inWpLod`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inLhbBogie`, `inLhbMarks`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-dmrc-rs1.test.ts`, `test/face-ir-icf-coach.test.ts`, `test/face-ir-lhb-coach.test.ts`, `test/face-ir-memu.test.ts`, `test/face-ir-mumbai-emu.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `test/face-ir-wdg4g.test.ts`, `test/face-ir-wdp4d.test.ts`, `test/face-ir-wdm2.test.ts`, `test/face-ir-wp.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
 **See also** - [us-diesels.md](us-diesels.md) (the hood kit whose parts the diesels borrow), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md), [loading-gauge.md](loading-gauge.md)
 
 The catalog had no Indian train before. Every design is filed under India.
@@ -27,7 +27,7 @@ The catalog had no Indian train before. Every design is filed under India.
 | `proc-vehicle-ir-wg` | IR WG | steam | `unit` | 2-8-2, 1.562 m drivers; 15.05 + 8.8 m (`generator/inWg.ts`) |
 | `proc-vehicle-eir-fairy-queen` | Fairy Queen | steam kit, own parts (`generator/inFairyQueen.ts`) | `unit` | 2-2-2WT of 1855, 1.83 m driver, outside cylinders; 7.7 m + 4.7 m four-wheeled tender |
 | `proc-vehicle-dhr-b-class` | DHR B class | steam, 610 mm gauge | `unit` (both the engine) | 0-4-0ST, 0.66 m drivers, 1.68 m wheelbase, 5.75 m over couplers |
-| `proc-vehicle-ir-lhb-coach` | IR LHB coach | coach (`generator/inLhbCoach.ts`), knuckle couplers | `unit` (`ac3`, `chairCar`), `livery` (`rajdhani`, `shatabdi`, `humsafar`, `tejas`) | 23.54 m body, 24.0 m over couplers, 3.24 m wide; 160 km/h |
+| `proc-vehicle-ir-lhb-coach` | IR LHB coach | coach (`generator/inLhbCoach.ts`), knuckle couplers | `unit` (`ac3`, `chairCar`), `livery` (`rajdhani`, `shatabdi`, `humsafar`, `tejas`) | 23.54 m body, 24.0 m over couplers, 3.23 m wide; 160 km/h |
 | `proc-vehicle-ir-icf-coach` | IR ICF coach | coach (`generator/inIcfCoach.ts`), side buffers and screw coupling | `unit` (`sleeper`, `general`), `livery` (`blue`, `maroon`) | 21.337 m body, 22.3 m over buffers, 3.21 m wide; 110 km/h |
 | `proc-vehicle-ir-boxn-wagon` | IR BOXN / BCNA wagon | wagon | `unit` (`open`, `covered`) | 10.71 m and 15.43 m |
 
@@ -142,13 +142,13 @@ The catalog had no Indian train before. Every design is filed under India.
   corner panel, sloping bolted steam chests, outside plate frames. The gear uses the kit's `planes` and `linkage`: on the
   game's wheelsets the frames and motion stand 0.1 m outside the real ones. "N F" on the left, its Devanagari form on the
   right (as on the sister engines). Guessed: the backhead's small fittings. Test: `test/face-dhr-b-class.test.ts`.
-- **LHB coach.** Measured on photographs (`assets/ir-lhb-coach/SOURCES.md`; Tejas 3A side fitted
-  projectively, 1.87 m window pitch): the 3A has nine 1.2 m by 0.86 m windows (round-cornered) and its louvred toilet window in
-  the end panel beyond the door; the chair car eight 1.38 m windows and a shallow toilet window inside
-  the door. The grey lower band reaches 1.75 m; the red and blue liveries' end panels are grey below a diagonal from the door's foot to
-  the roof; two roof AC packages, sealed gangways, folding steps. Still simplified: the bogies are the
-  kit's generic two-axle bogie (not the FIAT frame), the Humsafar's wave graphics are straight bands
-  and the Tejas's yellow-to-orange fade is three bands.
+- **LHB coach** (`generator/inLhbCoach.ts`, measurements in its header; `inLhbBogie.ts`, `inLhbMarks.ts`;
+  assets/ir-lhb-coach/SOURCES.md). Each livery is one photographed coach. 3A: nine 1.2 m windows, louvred toilet windows in
+  the end panels; chair car: eight of 1.38 m, a shallow light inside each door. Rajdhani: the Bhubaneswar Rajdhani's B4 with
+  its boards; Shatabdi: 12017's chair car; Humsafar: the Udaipur City coach, its hills drawn height by height; Tejas: a fade
+  of eight bands, flush plug doors. FIAT bogies with coil springs and dampers, the air conditioners in wells at the roof's
+  ends. Guessed: the numbers, liveries on the type not photographed, the end wall's small fittings, the undersides of the
+  far half. 3.23 m wide (published 3.24 m) for the gauge. Test: `test/face-ir-lhb-coach.test.ts`.
 - **BOXN / BCNA wagons** (`generator/inBoxnWagon.ts`, shared parts in `inBoxnParts.ts`; assets/ir-boxn-wagon/SOURCES.md).
   The BOXN is ER 43031: twelve bays between hat-section stanchions, two flap doors a side filling two bays each
   under a hinge beam, ribs running on round the ends. The BCNA keeps its 15.43 m; its shapes come from photographs
