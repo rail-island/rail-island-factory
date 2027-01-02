@@ -1130,6 +1130,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-lner-a2-raven": [
     { date: "2026-12-29", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Raven Class, the LNER's Pacific designed by Vincent Raven." },
+    { date: "2027-01-02", kind: "changed", by: "Claude Opus 5.6", prompt: "Add more of its historical liveries: works grey and the North Eastern Railway's Saxony green." },
   ],
   "proc-vehicle-lner-a3": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with its own boiler, cab, running gear and tender." },
@@ -1516,8 +1517,20 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-skoda-24tr": [
     { date: "2026-12-23", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the Skoda 24Tr trolleybus with the Citybus body." },
   ],
+  "proc-vehicle-skoda-24tr-citelis": [
+    { date: "2027-01-02", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the Skoda 24Tr trolleybus with the Citelis body, versions 1A and 1B, in the livery of Zlin and another city." },
+  ],
+  "proc-vehicle-skoda-25tr": [
+    { date: "2027-01-01", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the Skoda 25Tr trolleybus in the liveries of Zlin, Brno and Plzen." },
+  ],
+  "proc-vehicle-skoda-30tr": [
+    { date: "2027-01-02", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the Skoda 30Tr trolleybus in the livery of Zlin and another city." },
+  ],
   "proc-vehicle-skoda-706-rto": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (rounded nose, split windscreen, chrome grille)." },
+  ],
+  "proc-vehicle-sntf-flirt": [
+    { date: "2027-01-02", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Stadler FLIRT of the Algerian railway SNTF." },
   ],
   "proc-vehicle-sncf-141r": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild 141 R 1199 with short folded deflectors, a domed bolted door, pierced disc drivers, large cylinders and full pipework." },
@@ -1627,6 +1640,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-up-fef-3": [
     { date: "2027-01-01", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Union Pacific FEF-3, the big American express steam locomotive." },
+    { date: "2027-01-02", kind: "changed", by: "Claude Opus 5.6", prompt: "Add real and fantasy liveries and more road numbers: black 8444, 837 and 839, two-tone grey 844, 8444 and 843, a maroon 842 and a yellow and brown 838." },
   ],
   "proc-vehicle-van-hool-exquicity": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked tram nose between silver lines, covered wheels, roof fairing, tapering rear window)." },

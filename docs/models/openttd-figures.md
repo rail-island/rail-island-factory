@@ -135,7 +135,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `us-well-car` | Double-stack well car | train RAIL | 1984 | 80 GOOD | 48 / 15 | 1 | - |
 | `sf-cable-car` | San Francisco cable car | road | 1888* | 60 PASS | 48 / 24 | 2 | - |
 | `up-big-boy` | UP Big Boy | train RAIL | 1941 | 0 PASS | 163 / 104 | 2 | with tender |
-| `up-fef-3` | UP FEF-3 | train RAIL | 1944 | 0 PASS | 223 / 191 | 2 | with tender |
+| `up-fef-3` | UP FEF-3 | train RAIL | 1944 | 0 PASS | 223 / 191 | 14 | with tender, and the same in each livery |
 | `prr-k4s` | PRR K4s | train RAIL | 1914 | 0 PASS | 112 / 58 | 2 | with tender |
 | `nyc-hudson-j1` | NYC J-1 / J-3a Hudson | train RAIL | 1927 | 0 PASS | 156 / 118 | 2 | with tender, Commodore Vanderbilt with tender, J-1c with long tender, J-1e with long tender, J-3a with tender, J-3a with long tender |
 | `nyc-hudson` | NYC J-3a Hudson | train RAIL | 1938 | 0 PASS | 140 / 80 | 2 | with tender |
@@ -269,6 +269,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `sbb-giruno` | SBB Giruno | train ELRL | 2019 | 40 PASS | 99 / 32 | 2 | 8 cars |
 | `sbb-fv-dosto` | SBB FV-Dosto | train ELRL | 2018 | 90 PASS | 95 / 35 | 2 | 8 cars |
 | `sbb-flirt` | SBB FLIRT | train ELRL | 2004 | 50 PASS | 81 / 31 | 2 | 4 cars |
+| `sntf-flirt` | SNTF FLIRT | train ELRL | 2009 | 34 PASS | 69 / 29 | 3 | 4 cars |
 | `sbb-kiss` | SBB KISS | train ELRL | 2012 | 90 PASS | 100 / 45 | 2 | 6 cars |
 | `rhb-allegra` | RhB Allegra | train ELRL | 2010 | 40 PASS | 80 / 38 | 2 | 3 cars |
 | `sbb-re460` | SBB Re 460 | train ELRL | 1992 | 0 PASS | 219 / 132 | 1 | - |
