@@ -73,6 +73,7 @@ const REDRAWN = [
   "ir-wdg4g",
   "ir-wdp4d",
   "db-v200",
+  "db-120",
   "cr-hxd3c",
   "cr-crh6a",
   "cr-crh3c",
