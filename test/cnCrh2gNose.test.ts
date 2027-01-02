@@ -1,4 +1,4 @@
-// The CRH2G's nose (generator/cnCrh2g.ts, docs/models/china-units.md "The CRH2G's body"):
+// The CRH2G's nose (generator/cnCrh2gHull.ts, docs/models/china-units-3.md "The CRH2G's body"):
 // one smooth, continuous surface from the skirt over the low snout and the long bonnet to the roof, the
 // coupler hatch only a seam outline flush in it - never a lump, lip or knob at the tip (the user's
 // complaint about the bulges on several high-speed noses).
@@ -33,8 +33,8 @@ function frontAt(tris: ReadonlyArray<readonly [V, V, V]>, h: number, zMax: numbe
 describe("the CRH2G's nose", () => {
   const all = readTriangles(designGlb("proc-vehicle-cr-crh2g", { unit: "endCar" }));
   const tipX = triBounds(all).max[0];
-  // the shell, without the painted lines laid 1 cm proud over it (the hatch's seam, the characters): paint, not shape
-  const tris = all.filter((t) => t.material !== "hatchSeam" && t.material !== "ink").map((t) => t.p as readonly [V, V, V]);
+  // the shell without the wiper and the characters laid on it, and without the dark things under it
+  const tris = all.filter((t) => !["wiperArm", "whiteInk", "under", "bogieFrame"].includes(t.material)).map((t) => t.p as readonly [V, V, V]);
   // the centre line's profile: d behind the tip by height, 0.55 - 2.5 m over the rail
   const H = Array.from({ length: 40 }, (_, i) => 0.55 + i * 0.05);
   const D = H.map((h) => tipX - frontAt(tris, h, 0.3));

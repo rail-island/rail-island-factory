@@ -1,7 +1,7 @@
 # China's units: bodies
 
 **Covers** - how the first eight of China's multiple units are drawn (the sixteen added later are in [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md)), measured from its photographs: the Fuxing CR400AF and CR400BF, the CRH380A, CRH2A, CRH3C, CRH5A, the CR200J and the CRH6A - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCr400af.ts`, `generator/cnCr400afNose.ts`, `generator/cnCr400afCar.ts`, `generator/cnCr400bf.ts`, `generator/cnCr400bfHull.ts`, `generator/cnCr400bfNose.ts`, `generator/cnCr400bfCar.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh380aNose.ts`, `generator/cnCrh2aTrain.ts`, `generator/cnCrh2aNose.ts`, `generator/cnCrh2aCar.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3cTrain.ts`, `generator/cnCrh3cNose.ts`, `generator/cnCrh3cCar.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCrh5aNose.ts`, `generator/cnCrh5aCar.ts`, `generator/cnCr200j.ts`, `generator/cnCr200jNose.ts`, `generator/cnCr200jCar.ts`, `generator/cnCrh6a.ts`, `generator/cnCrh6aNose.ts`, `generator/cnCrh6aCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/face-cr-cr400af.test.ts`, `test/face-cr-cr400bf.test.ts`, `test/cnCrh380aNose.test.ts`, `test/face-cr-crh2a.test.ts`, `test/face-cr-crh3c.test.ts`, `test/face-crh380a.test.ts`, `test/crh5aNose.test.ts`, `test/face-cr-crh5a.test.ts`, `test/face-cr200j.test.ts`, `test/face-cr-crh6a.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnCr400af.ts`, `generator/cnCr400afNose.ts`, `generator/cnCr400afCar.ts`, `generator/cnCr400bf.ts`, `generator/cnCr400bfHull.ts`, `generator/cnCr400bfNose.ts`, `generator/cnCr400bfCar.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh380aNose.ts`, `generator/cnCrh2aTrain.ts`, `generator/cnCrh2aNose.ts`, `generator/cnCrh2aCar.ts`, `generator/cnCrh3cTrain.ts`, `generator/cnCrh3cNose.ts`, `generator/cnCrh3cCar.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCrh5aNose.ts`, `generator/cnCrh5aCar.ts`, `generator/cnCr200j.ts`, `generator/cnCr200jNose.ts`, `generator/cnCr200jCar.ts`, `generator/cnCrh6a.ts`, `generator/cnCrh6aNose.ts`, `generator/cnCrh6aCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/face-cr-cr400af.test.ts`, `test/face-cr-cr400bf.test.ts`, `test/cnCrh380aNose.test.ts`, `test/face-cr-crh2a.test.ts`, `test/face-cr-crh3c.test.ts`, `test/face-crh380a.test.ts`, `test/crh5aNose.test.ts`, `test/face-cr-crh5a.test.ts`, `test/face-cr200j.test.ts`, `test/face-cr-crh6a.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units-2.md](china-units-2.md) (the CR300AF, CR300BF, CR450AF, CR450BF, CRH380B, CRH380CL and CRH380D), [china-units-3.md](china-units-3.md) (the CRH1A, CRH1E, CRH2E, CRH2G, CRH3A, CRH5G, CRH6F, DJJ1 and DJJ2), [china-locos.md](china-locos.md) (the locomotives, coach and wagons), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CR400AF's body
@@ -61,8 +61,8 @@ it) and cars (`cnCrh2aCar.ts`), measured with cameras fitted to seven photograph
 The nose is 8.2 m long: the oval coupler cover, one slope to the canopy (the tail 4.8 m back), a deep blue
 crescent under the glass, the hollow flank, the pointed apron under the cover, the cab's window at 5.1 - 5.9 m,
 the CRH swirl and letters ahead of the door at 8.3 m. The set is CRH2A-2377 (Motan 2019): a flat roof with two
-grey lines, pantographs on cars 3 and 5 of eight, the front one raised. The older drawing in `cnCrh2a.ts`
-(a cab face joining 9.2 m back) stays for the CRH2G, which takes its body and layout from it; the CRH2E shares this drawing (`Crh2aNoseOwn`).
+grey lines, pantographs on cars 3 and 5 of eight, the front one raised. The CRH2G takes its body,
+bogies and gear from it; the CRH2E shares this drawing (`Crh2aNoseOwn`).
 
 ## The CRH3C's body
 
