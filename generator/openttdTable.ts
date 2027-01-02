@@ -241,7 +241,21 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-ge-v8": loco(ELRL, { presets: presets(...each("livery", "fepasa", "olive", "fepasaBlue", "fepasaWhite", "papoAmarelo", "rffsa")) }),
   "proc-vehicle-prr-gg1": loco(ELRL, { presets: presets(...each("livery", "tuscan", "pennCentral")) }),
   "proc-vehicle-up-big-boy": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
-  "proc-vehicle-up-fef-3": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
+  "proc-vehicle-up-fef-3": loco(RAIL, {
+    // the black engines share one tender, the two with yellow lines another
+    presets: presets({ unit: "tender" }, ...each("livery", "black8444", "black837", "black839", "grey844", "grey8444", "grey843", "maroon842", "yellow838"), ...["grey844", "grey843", "maroon842", "yellow838"].map((livery) => ({ unit: "tender", livery }))),
+    formations: [
+      formation("with tender", {}, { unit: "tender" }),
+      formation("Black 8444 with tender", { livery: "black8444" }, { unit: "tender" }),
+      formation("Black 837 with tender", { livery: "black837" }, { unit: "tender" }),
+      formation("Black 839 with tender", { livery: "black839" }, { unit: "tender" }),
+      formation("Greyhound 844 with tender", { livery: "grey844" }, { unit: "tender", livery: "grey844" }),
+      formation("Greyhound 8444 with tender", { livery: "grey8444" }, { unit: "tender", livery: "grey844" }),
+      formation("Greyhound 843 with tender", { livery: "grey843" }, { unit: "tender", livery: "grey843" }),
+      formation("Fantasy 842 with tender", { livery: "maroon842" }, { unit: "tender", livery: "maroon842" }),
+      formation("Fantasy 838 with tender", { livery: "yellow838" }, { unit: "tender", livery: "yellow838" }),
+    ],
+  }),
   "proc-vehicle-prr-k4s": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-nyc-hudson-j1": loco(RAIL, { presets: presets({ unit: "tender" }, ...each("version", "j1d", "commodore", "j1c", "j1e", "j3a", "j3late"), { version: "j1c", unit: "tender" }, { version: "j3a", unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" }), formation("Commodore Vanderbilt with tender", { version: "commodore" }, { version: "commodore", unit: "tender" }), formation("J-1c with long tender", { version: "j1c" }, { version: "j1c", unit: "tender" }), formation("J-1e with long tender", { version: "j1e" }, { version: "j1e", unit: "tender" }), formation("J-3a with tender", { version: "j3a" }, { version: "j3a", unit: "tender" }), formation("J-3a with long tender", { version: "j3late" }, { version: "j3late", unit: "tender" })] }),
   "proc-vehicle-nyc-hudson": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),

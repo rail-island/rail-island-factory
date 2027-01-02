@@ -1617,6 +1617,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-up-fef-3": [
     { date: "2027-01-01", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Union Pacific FEF-3, the big American express steam locomotive." },
+    { date: "2027-01-02", kind: "changed", by: "Claude Opus 5.6", prompt: "Add real and fantasy liveries and more road numbers: black 8444, 837 and 839, two-tone grey 844, 8444 and 843, a maroon 842 and a yellow and brown 838." },
   ],
   "proc-vehicle-van-hool-exquicity": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked tram nose between silver lines, covered wheels, roof fairing, tapering rear window)." },
