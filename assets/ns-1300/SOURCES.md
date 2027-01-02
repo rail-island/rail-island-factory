@@ -1,7 +1,7 @@
 # NS 1300 source references
 
 **Covers** - provenance of the NS 1300 model (`proc-vehicle-ns-1300`): photographs of the class in both modelled liveries and the published figures.
-**Code** - `generator/nl1300.ts` (registered in `generator/nlLocos.ts`)
+**Code** - `generator/nl1300.ts`, `generator/ns1300Body.ts`, `generator/ns1300Gear.ts` (registered in `generator/nlLocos.ts`)
 **See also** - [the reference](../../docs/models/netherlands-trains.md)
 
 ## Photographs
@@ -19,8 +19,9 @@ Downloaded from Wikimedia Commons at 1280 px wide (the Dutch article's gallery),
 | `photo-e-loc-1312.jpg` | E-loc 1312.jpg | https://commons.wikimedia.org/wiki/File:E-loc_1312.jpg | The original uploader was Adjudant at Dutch Wikipedia | CC BY 2.5 | 1312 in the 1970s grey and yellow (not modelled): the diamond pantographs before the life extension, the body shape |
 
 The model's running numbers: 1302 (turquoise, as photographed at Stroe) and 1312 (yellow, the museum unit).
-The turquoise colour itself and the lining's colour are not in a colour photograph here: the lining is drawn
-pale yellow (light strips in the 1952 photograph), the band between the strips dark blue.
+The turquoise colour itself and the lining's colour are not in a colour photograph here: the lining is drawn as
+bright metal (strips as light as the windscreen's frame in the 1952 photograph), the band between the strips dark blue.
+All seven photographs were measured together (one camera each, solved over shared points; 1.3 - 2.6 px rms).
 
 ## Published figures
 

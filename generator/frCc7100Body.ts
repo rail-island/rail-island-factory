@@ -287,7 +287,7 @@ function bandFace(m: MeshBuilder, sp: ShellSpec, e: number, plate: string): void
 }
 
 /** A ring of n quads between two circles about (z, y), each at its own |x|. */
-function cone(m: MeshBuilder, mat: string, e: number, z: number, y: number, r0: number, x0: number, r1: number, x1: number, k: number): void {
+export function cone(m: MeshBuilder, mat: string, e: number, z: number, y: number, r0: number, x0: number, r1: number, x1: number, k: number): void {
   for (let i = 0; i < k; i++) {
     const a = (i / k) * Math.PI * 2, b = ((i + 1) / k) * Math.PI * 2, c = (a + b) / 2;
     const P = (r: number, x: number, t: number): Vec3 => [e * x, y + r * Math.sin(t), z + r * Math.cos(t)];
@@ -295,7 +295,8 @@ function cone(m: MeshBuilder, mat: string, e: number, z: number, y: number, r0: 
     m.facets(mat, [P(r0, x0, a), P(r0, x0, b), P(r1, x1, b), P(r0, x0, a), P(r1, x1, b), P(r1, x1, a)], [e * Math.max(0.05, slope), out * (1 - slope) * Math.sin(c), out * (1 - slope) * Math.cos(c)]);
   }
 }
-const disc = (m: MeshBuilder, mat: string, e: number, z: number, y: number, r: number, x: number, k: number): void => {
+/** A flat disc facing out of end e. */
+export const disc = (m: MeshBuilder, mat: string, e: number, z: number, y: number, r: number, x: number, k: number): void => {
   const q = ngon(k, r, 0, z, y);
   m.facets(mat, q.slice(2).flatMap((p, i): Vec3[] => [[e * x, q[0]![1], q[0]![0]], [e * x, q[i + 1]![1], q[i + 1]![0]], [e * x, p[1], p[0]]]), [e, 0, 0]);
 };
