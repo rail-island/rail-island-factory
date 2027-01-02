@@ -1,7 +1,7 @@
 # North American freight cars and the San Francisco cable car
 
 **Covers** - the cupola caboose (`proc-vehicle-us-caboose`), the 50 ft boxcar (`proc-vehicle-us-boxcar`), the double-stack well car (`proc-vehicle-us-well-car`) and the San Francisco cable car (`proc-vehicle-sf-cable-car`): measures, parameters, the double-stack gauge, deviations and tests.
-**Code** - `generator/usFreight.ts` (`US_FREIGHT`), `generator/usCaboose.ts` and `generator/usCabooseParts.ts` (the caboose), `generator/usBoxcar.ts`, `generator/usBoxcarPaint.ts` and `generator/usBoxcarUnder.ts` (the boxcar), `generator/sfCableCar.ts` with its `Kit`, `Ends` and `Roof` modules (the cable car), `generator/usHoodKit.ts` (`paintedSweep`, `knuckleCoupler`), `test/usTransit.test.ts`, `test/face-us-caboose.test.ts`, `test/face-us-boxcar.test.ts`, `test/face-sf-cable-car.test.ts`, `assets/us-caboose/`, `assets/us-boxcar/`, `assets/us-well-car/`, `assets/sf-cable-car/`
+**Code** - `generator/usFreight.ts` (`US_FREIGHT`), `generator/usCaboose.ts` and `generator/usCabooseParts.ts` (the caboose), `generator/usBoxcar.ts`, `generator/usBoxcarPaint.ts` and `generator/usBoxcarUnder.ts` (the boxcar), `generator/usWellCar.ts`, `generator/usWellCarTruck.ts` and `generator/usWellCarLoad.ts` (the well car and its containers), `generator/sfCableCar.ts` with its `Kit`, `Ends` and `Roof` modules (the cable car), `generator/usHoodKit.ts` (`paintedSweep`, `knuckleCoupler`), `test/usTransit.test.ts`, `test/face-us-caboose.test.ts`, `test/face-us-boxcar.test.ts`, `test/face-us-well-car.test.ts`, `test/face-sf-cable-car.test.ts`, `assets/us-caboose/`, `assets/us-boxcar/`, `assets/us-well-car/`, `assets/sf-cable-car/`
 **See also** - [loads.md](loads.md), [us-transit.md](us-transit.md), [loading-gauge.md](loading-gauge.md), [wagons.md](wagons.md), [trams.md](trams.md)
 
 ## The designs
@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | `proc-vehicle-us-caboose` | Cupola caboose | `livery`: `santaFe` (red), `unionPacific` (yellow) | 11.10 m | 14,200 / 10,700 |
 | `proc-vehicle-us-boxcar` | 50 ft boxcar | `livery`: `boxcarRed`, `railbox` | 16.87 m | 15,600 / 15,400 |
-| `proc-vehicle-us-well-car` | Double-stack well car | - (its two containers a hidden `goods` load part, [loads.md](loads.md)) | 19.35 m | 8,700 at rest / 13,300 loaded |
+| `proc-vehicle-us-well-car` | Double-stack well car | - (its two containers a hidden `goods` load part, [loads.md](loads.md)) | 19.35 m | 11,400 at rest / 15,970 loaded |
 | `proc-vehicle-sf-cable-car` | San Francisco cable car | `livery`: `powell` (Powell Street car), `california` (California Street car) | 8.38 m / 9.22 m | 9,800 / 10,400 |
 
 The freight cars are wagons (`WAGON_CATALOG`) on two freight trucks with knuckle couplers; the
@@ -52,30 +52,22 @@ body and length with it, so it is not a finish parameter.
   toward the right end, posts 0.87 m apart, ends of ten ribs, a deeper sill, "rail box" lettering with its outline logo,
   "next load", the red and blue X and "any road". The lettering reads alike on both sides (u from the viewer's
   left) and follows the sheets and posts it crosses. Both liveries keep the same extent.
-- **Well car** - a stand-alone 40 ft car of TTX's DTTX 45xxxx series (Gunderson's Husky-Stack
-  type) measured from DTTX 455501 side-on at 43.9 px/m (assets/us-well-car/SOURCES.md): 17.7 m over
-  the end sills, trucks at 52 ft centres. The side girders are 1.0 m deep plates from 0.2 m above
-  the rail to the top chord at 1.25 m (a box section 0.28 m wide with its lip), their bottoms flat
-  over 12.3 m and sloping up over 0.8 m to 0.68 m under the end structures; stiffeners inside at the
-  floor's seven cross-bearers, X braces in the six bays between them, the container pedestals with
-  their locating cones at the 40 ft corners. Each end structure has the well's end wall, the box over
-  the truck with its raised cover, perforated walkways across the well's end, across the car's end
-  and along the chords, flared container guides at the well's corners, the end ladders whose stiles
-  rise above the platform as grab irons, the sill steps and grab irons, the angle cock and hose; the
-  B end (-x) carries the brake wheel on its stand, the reservoir and the AB valve. The trucks are
-  70-ton trucks. The car is TTX yellow with DTTX 455501's lettering on both sides alike (u
-  from the viewer's left): "40", the reporting marks in their black panel, the red TTX mark with
-  "FORWARD THINKING", the data and stencil, the conspicuity reflectors. The cargo is a 40 ft
-  high-cube container (12.19 by 2.44 by 2.9 m) in the well (`single`, the default, blue), a second
-  on inter-box connectors on it (`double`, oxide red), or none: corrugated sides (0.278 m pitch) and
-  blind end, a ribbed roof, the door end at -x with two leaves, hinges and four locking bars with
-  their keepers and handles, the eight corner castings with their apertures, the owner's code and
-  number (RIXU, valid check digits) and the high-cube stripes. The distant model is the girders' box,
-  the two containers over the well (a hidden load part, stepped as the full model's) and the trucks. Its load is the
-  double stack, pivoted on the well's deck and stepped ([loads.md](loads.md)): the lower box from
-  the first tonne, the upper one (on its inter-box connectors) at more than half full. The boxes
-  stand for anything boxed or bagged: `goods`, `steel`, `lumber`, `cement`, `grain`. It reaches 6.18 m: this design is held
-  to the `usDoubleStack` gauge (3.3 by 6.2 m; [loading-gauge.md](loading-gauge.md)).
+- **Well car** - DTTX 455501, a stand-alone 40 ft car of TTX's DTTX 455000 series (a 48 ft Gunderson car of 1994
+  shortened by 8 ft), measured side-on at 44 px/m (assets/us-well-car/SOURCES.md). The side plates are 16.3 m long, upright
+  from the top at 1.26 m to a crease at 0.91 m and leaning in below it to 0.28 m; their ends slope up to 0.77 m over the
+  trucks, which stand at +-7.65 m with their inner wheels beside the slope. Raised walkways flare out over the well's ends;
+  beyond the plates the ends are low: a platform at 1.13 m with thin corner posts, a step, treads at the sides, and on the B
+  end (-x) the reservoir, the control valve and the brake wheel. The well is open between seven cross-bearers and crossed
+  flat bars, with a shelf, ribs and pipes along the plates. TTX ochre, both sides alike (u from the viewer's left): "40",
+  the 2.58 m black panel holding "DTTX 455501", the red TTX mark with "FORWARD THINKING", the load limit, yellow reflectors
+  along the top, the consolidated stencil; stencils too small to read are dashes. The trucks are its own 70-ton ones
+  (33 in wheels, 5 ft 8 in), which the wheels' span and the stencilled load limit agree on. The distant model keeps the sloping plates,
+  the dark well, the raised walkways, the low ends, the number panel and the TTX mark.
+  The load is the double stack, a hidden load part pivoted on the well's deck and stepped ([loads.md](loads.md)): a blue 40 ft
+  high-cube container (12.19 by 2.44 by 2.9 m) from the first tonne, a red one on inter-box connectors at more than half full:
+  corrugated sides and blind end, door end at -x, castings, the owner's code RIXU (invented), number, size code, high-cube
+  stripes and caution plates. The boxes stand for anything boxed or bagged: `goods`, `steel`, `lumber`, `cement`, `grain`. It reaches
+  6.18 m: this design is held to the `usDoubleStack` gauge (3.3 by 6.2 m; [loading-gauge.md](loading-gauge.md)).
 - **Cable car** - measured from photographs (assets/sf-cable-car/SOURCES.md). The published 8 ft are over the bumper and
   the running boards; the body is 2.10 m wide. `powell` is the single-ended Powell Street car 24 (27 ft 6 in): the open
   grip section at the front (+X, 3.0 m), the closed saloon (4.17 m), the open rear platform with its folding gate on the left
@@ -86,8 +78,8 @@ body and length with it, so it is not a finish parameter.
 
 ## Deviations
 
-- The well car rides on 70-ton trucks (33 in wheels, 5 ft 8 in wheelbase), where the
-  real car's 100-ton trucks have 36 in wheels and a 5 ft 10 in wheelbase.
+- The well car's end platforms, floor and hand brake follow the articulated cars of the same builder (no photograph shows
+  DTTX 455501 from the end or from above), and its containers are high-cube ones where the photographed stack is 8 ft 6 in high.
 - UP 25687 is drawn with the pipe hoops and boards over its ladders that the preserved car has lost (as on its sisters 25599 and 25590).
 - The cable car's grip into the slot is a lever and a shank; its wheels stand on the game's standard gauge (the real cars run on 3 ft 6 in), and the truck centres are estimated (the photographs hide the trucks).
 
@@ -102,3 +94,5 @@ and their overhang, the cupola's place and panes, the open steps, both ends' fit
 the lamps and the distant model.
 `test/face-us-boxcar.test.ts` (the boxcar): the posts' places, the sill's depth between and over the trucks, the
 door leaves and their ribs, the ends' ribs, the grey overhanging roof, the lettering's sizes and the distant model.
+`test/face-us-well-car.test.ts` (the well car): the plate's slope and crease, the trucks' place, the open floor, the low
+platforms, the flared walkways, the number panel round its lettering, the hand brake, the containers and the distant model.
