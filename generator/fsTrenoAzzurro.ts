@@ -5,8 +5,7 @@
 import { MeshBuilder, type MaterialSpec } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { c, KIT_PALETTE } from "./czElectricKit.ts";
-import { ELECTRIC_LOCO_CATALOG } from "./cd163.ts";
-import { enumParam } from "./emuParts.ts";
+import { EMU_CATALOG, enumParam } from "./emuParts.ts";
 import { articulate } from "./tramKit.ts";
 import { fitLod, LOD_GLASS, lodBogie, lodRoofBox, type LodPart, type LodRect, type LodShell } from "./lodKit.ts";
 import { coachLod } from "./lodClassic.ts";
@@ -96,6 +95,7 @@ export const FS_TRENO_AZZURRO_DESIGNS: ProceduralDesign[] = [
       weight: 110, power: 3780, maxspeed: 140, accel: null,
       variants: [{ params: { unit: "coach" }, weight: 40, power: 0, maxspeed: 160 }, { params: { unit: "firstClass" }, weight: 40, power: 0, maxspeed: 160 }],
     },
-    catalog: ELECTRIC_LOCO_CATALOG, references: "fs-treno-azzurro",
+    // a unit, as the power cars that come with their coaches are: the coaches carry an interior and opening doors
+    catalog: EMU_CATALOG, references: "fs-treno-azzurro",
   },
 ];

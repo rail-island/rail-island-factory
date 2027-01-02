@@ -178,7 +178,7 @@ function hatch(m: MeshBuilder, s: number, a: number, b: number, y0: number, y1: 
   const on = onSide(s), n: Vec3 = [0, 0, s], t = 0.008;
   surfaceDecal(m, "seam", on, n, [rect(a, y0, b, y0 + t), rect(a, y1 - t, b, y1), rect(a, y0 + t, a + t, y1 - t), rect(b - t, y0 + t, b, y1 - t)], 0.004);
   surfaceDecal(m, "black", on, n, [[a + 0.05, y1 + 0.01], [b - 0.09, y1 + 0.01], [a + 0.05, y0 - 0.04], [b - 0.09, y0 - 0.04]].map(([x, y]) => rect(x!, y!, x! + 0.04, y! + 0.03)), 0.006);
-  if (handles) for (const x of [a + 0.13, b - 0.13]) m.rod("blue", on(x, y0 + 0.25, 0.04), on(x, y0 + 0.62, 0.04), 0.013, 5);
+  if (handles) for (const x of [a + 0.13, b - 0.13]) m.rod("blue", on(x, y0 + 0.25, 0.034), on(x, y0 + 0.62, 0.034), 0.013, 5);
 }
 
 function rightSide(m: MeshBuilder): void {
@@ -205,13 +205,13 @@ function rightSide(m: MeshBuilder): void {
     m.rod("silver", on(6.94, 2.0, 0.035), on(7.12, 2.0, 0.035), 0.013, 5);
   });
   m.scope("handrails", () => {
-    for (const x of [6.79, 7.53]) { m.rod("blue", on(x, 1.17, 0.07), on(x, 2.95, 0.07), 0.018, 6); for (const y of [1.19, 2.93]) m.rod("blue", on(x, y, -0.02), on(x, y, 0.08), 0.018, 5); }
+    for (const x of [6.79, 7.53]) { m.rod("blue", on(x, 1.17, 0.032), on(x, 2.95, 0.032), 0.016, 6); for (const y of [1.19, 2.93]) m.rod("blue", on(x, y, -0.02), on(x, y, 0.04), 0.016, 5); }
   });
   m.scope("steps", () => {
     const [a, b] = [6.89, 7.45];
     surfaceDecal(m, "black", on, n, [roundRect(a + 0.05, b - 0.05, 1.5, 1.7, 0.08), roundRect(a + 0.05, b - 0.05, 1.14, 1.34, 0.08)], 0.005);
     block(m, "blue", a + 0.01, b - 0.01, 0.4, CAB_FOOT + 0.02, ...side(s, 1.26, 1.34));
-    for (const y of [1.49, 1.13, 0.78, 0.45]) block(m, "iron", a, b, y - 0.03, y, ...side(s, 1.3, 1.6));
+    for (const y of [1.49, 1.13, 0.78, 0.45]) block(m, "iron", a, b, y - 0.03, y, ...side(s, 1.3, 1.55));
   });
   m.scope("marks", () => {
     word(m, "yellow", on, n, "A", 6.02, 2.27, 0.15, 0.004);
@@ -283,15 +283,15 @@ function frontGear(m: MeshBuilder): void {
   m.scope("corner steps and rails", () => {
     for (const s of [-1, 1]) {
       block(m, "blue", 8.06, 8.44, 0.36, CAB_FOOT + 0.02, ...side(s, 1.2, 1.26));
-      for (const y of [1.1, 0.72, 0.42]) block(m, "iron", 8.05, 8.45, y - 0.028, y, ...side(s, 1.18, 1.56));
+      for (const y of [1.1, 0.72, 0.42]) block(m, "iron", 8.05, 8.45, y - 0.028, y, ...side(s, 1.18, 1.55));
       // the looped rail at the beam's corner, the short one on the side
       const z = s * 1.235, X = 8.49;
       m.rod("blue", [X, BEAM_TOP - 0.1, z], [X, 2.02, z], 0.017, 6);
       m.rod("blue", [X, 2.02, z], [X - 0.05, 2.09, z], 0.017, 6);
       m.rod("blue", [X - 0.05, 2.09, z], [faceX(2.09) - 0.02, 2.09, z], 0.017, 6);
       const P = onSide(s);
-      m.rod("blue", P(7.96, 1.5, 0.05), P(7.96, 2.1, 0.05), 0.015, 5);
-      for (const y of [1.52, 2.08]) m.rod("blue", P(7.96, y, -0.01), P(7.96, y, 0.06), 0.015, 5);
+      m.rod("blue", P(7.96, 1.5, 0.032), P(7.96, 2.1, 0.032), 0.015, 5);
+      for (const y of [1.52, 2.08]) m.rod("blue", P(7.96, y, -0.01), P(7.96, y, 0.04), 0.015, 5);
     }
   });
 }

@@ -54,6 +54,7 @@ export const CAB_TABLE: Readonly<Record<string, DeclaredCab>> = {
   [v("mtr-m-train")]: { cars: { aCar: true, bCar: false, cCar: false, dCar: false } },
   [v("tgv")]: { cars: { set: false } },
   [v("fs-etr300")]: { cars: { kitchenCar: false } },
+  [v("fs-treno-azzurro")]: { driver: "electric-classic" }, // a locomotive in the unit group, with its coaches
   [v("talgo-iii")]: { cars: { endCar: false, train: false } },
   [v("dr-sbahn-berlin")]: { cars: { drivingTrailer: true } },
   [v("db-dosto")]: { cars: { drivingTrailer: true } },
