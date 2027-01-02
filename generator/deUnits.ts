@@ -14,7 +14,7 @@ import { ICE_T, ICE_T_DISTANT, ICE_T_OBB } from "./deIceT.ts";
 import { BR423, br423 } from "./deBr423.ts";
 import { BR642, BR642_PARAMS, db642, db642Lod } from "./deBr642.ts";
 import { BR650, BR650_PARAMS, db650, db650Lod } from "./deBr650.ts";
-import { VT98 } from "./deVt98.ts";
+import { VT98, VT98_ORIENT } from "./deVt98.ts";
 import { SVT877, SVT877_DB } from "./deSvt877.ts";
 import { ICE2_DESIGN, dbIce2, dbIce2Lod } from "./deIce2.ts";
 
@@ -33,8 +33,8 @@ export function dbIceT(v?: ParamValues): MeshBuilder { return buildSeries(v?.liv
 export function dbIceTLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(ICE_T_DISTANT, P.iceT, v); }
 export function db423(v?: ParamValues): MeshBuilder { return br423(P.br423, v); }
 export function db423Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(BR423, P.br423, v); }
-export function dbVt98(v?: ParamValues): MeshBuilder { return buildSeries(VT98, P.vt98, v); }
-export function dbVt98Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(VT98, P.vt98, v); }
+export function dbVt98(v?: ParamValues): MeshBuilder { return buildSeries(v?.livery === "orientRed" ? VT98_ORIENT : VT98, P.vt98, v); }
+export function dbVt98Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(v?.livery === "orientRed" ? VT98_ORIENT : VT98, P.vt98, v); }
 export function drgSvt877(v?: ParamValues): MeshBuilder { return buildSeries(v?.livery === "dbVt04" ? SVT877_DB : SVT877, P.svt877, v); }
 export function drgSvt877Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(v?.livery === "dbVt04" ? SVT877_DB : SVT877, P.svt877, v); }
 
