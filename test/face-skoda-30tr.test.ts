@@ -7,7 +7,7 @@ import { SKODA30 } from "../generator/skoda30tr";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { TRAM_COLLECTOR_TOP } from "../generator/collector";
-import { roadTriangleBudget } from "../generator/rig";
+import { streetBudgetOf } from "../generator/triangleBudget";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 const L = SKODA30.length;
@@ -92,7 +92,7 @@ describe("the Skoda 30Tr", () => {
     for (const { value } of SKODA30TR_PARAMS[0]!.values) {
       const livery = value as string;
       const { m, glb, ts } = load({ livery });
-      expect(m.exteriorTriangleCount(), livery).toBeLessThanOrEqual(roadTriangleBudget(m.rig));
+      expect(m.exteriorTriangleCount(), livery).toBeLessThanOrEqual(streetBudgetOf(m));
       expect(skoda30trLod({ livery }).triangleCount(), livery).toBeLessThanOrEqual(200);
       expect(findCoplanarOverlaps(glb), livery).toEqual([]);
       for (const d of [[1, 0.1, 0.05], [-1, 0.1, 0.05], [0.6, 0.4, 1]] as V3[]) expect(insideSeen(ts.map((t) => t.p as Tri), d, 0.05), `${livery} ${d}`).toEqual([]);
