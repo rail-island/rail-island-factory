@@ -1,7 +1,7 @@
 # Germany's trains
 
 **Covers** - the twenty German designs of the eight-country plan: the ICE 3, ICE 4, ICE T and ICE 2, the S-Bahn BR 423, the Desiro 642, the RegioShuttle 650, the Uerdingen railbus VT 98 and the Fliegender Hamburger; the BR 103, 101, 120, E 18, E 94, V 200 and 218 locomotives; the 01, 52 and Prussian P 8 steam engines; the Intercity coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts` (with `deIceTNose.ts`, `deIceTCar.ts`), `deBr423.ts` (with `deBr423Nose.ts`, `deBr423Car.ts`), `deBr642.ts` (with `deBr642Nose.ts`, `deBr642Car.ts`), `deBr650.ts`, `deVt98.ts` (with `deVt98End.ts`, `deVt98Car.ts`), `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr103Body.ts`, `deBr103Under.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE18Body.ts`, `deE18Gear.ts`, `deE94.ts`, `deE94Gear.ts`, `deV200.ts`, `deV200Skin.ts`, `deV200Body.ts`, `deV200Under.ts`, `deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deSteamP8Parts.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `deIcCoachBody.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/face-drg-e18.test.ts`, `test/iceTrains.test.ts`, `test/face-db-ice3.test.ts`, `test/face-db-423.test.ts`, `test/face-db-650.test.ts`, `test/face-db-ic-coach.test.ts`, `test/face-drg-svt877.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
+**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts` (with `deIceTNose.ts`, `deIceTCar.ts`), `deBr423.ts` (with `deBr423Nose.ts`, `deBr423Car.ts`), `deBr642.ts` (with `deBr642Nose.ts`, `deBr642Car.ts`), `deBr650.ts`, `deVt98.ts` (with `deVt98End.ts`, `deVt98Car.ts`), `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr103Body.ts`, `deBr103Under.ts`, `deBr101.ts`, `deBr101Body.ts`, `deBr101Car.ts`, `deBr120.ts`, `deE18.ts`, `deE18Body.ts`, `deE18Gear.ts`, `deE94.ts`, `deE94Gear.ts`, `deV200.ts`, `deV200Skin.ts`, `deV200Body.ts`, `deV200Under.ts`, `deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deSteamP8Parts.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `deIcCoachBody.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/face-drg-e18.test.ts`, `test/face-db-101.test.ts`, `test/iceTrains.test.ts`, `test/face-db-ice3.test.ts`, `test/face-db-423.test.ts`, `test/face-db-650.test.ts`, `test/face-db-ic-coach.test.ts`, `test/face-drg-svt877.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [steam-locomotives.md](steam-locomotives.md), [world-coaches.md](world-coaches.md), [foreign-units.md](foreign-units.md) (the ICE 1), [mainline-electrics.md](mainline-electrics.md)
 
 The catalog already had the DB 111, 212 and 628, the Dosto, the ICE 1, the DR 243,
@@ -122,12 +122,13 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
   9.6 m apart with axle beams, coils, cylinders and sand boxes under the skirt. TEE is 103 237-4 as delivered
   (black emblem, buffer fairings, apron), orient red 103 228-3 (light panel), traffic red 103 233-3 (white band,
   grey skirt), the last two with the open buffer beam.
-- **BR 101** (`deBr101.ts`). The nearly flat face leaning about 15 degrees below the
-  windscreen and 27 degrees across it; the black-framed windscreen widening as it wraps;
-  below 1.3 m the open headstock between red corner fairings; rectangular twin-lens lamps.
-  The smooth side with the cab door and window; grey roof slopes in three sections with
-  filter windows; the module draws the pantographs (knees inward). Traffic red and the light
-  grey "50 years of IC" scheme of 101 013.
+- **BR 101** (`deBr101.ts`, ends `deBr101Body.ts`, sides, roof and gear `deBr101Car.ts`). Measured with cameras fitted
+  over four photographs (`assets/db-101/SOURCES.md`): one flat face 2.33 m wide with crisp upright edges, leaning 11
+  degrees at its foot and 31 across the rectangular two-pane windscreen, smooth corner panels back to a crease before the
+  slanted cab window; clear lamp units at the outer edges; an open headstock between corner fairings with step
+  openings. Grey roof slopes in three sections with filter windows, lids over them, pantographs knees inward on the deck;
+  bogies 11.0 m apart. Traffic red is 101 104-8; the light grey "50 years of IC" 101 013-1 has its emblem in a gap
+  of the red stripe behind one cab's door.
 - **BR 120** (`deBr120.ts`). Upright to 2.0 m, then about 12 and 18 degrees of rake; the
   upper side walls chamfered the whole length, holding the filter grilles, a louvre and a
   silver panel (no machine-room windows); orient red with the light grey bib, traffic red
