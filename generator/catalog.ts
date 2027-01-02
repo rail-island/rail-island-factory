@@ -501,7 +501,7 @@ function gameWithSounds(design: ProceduralDesign, fields: CatalogFields): { game
   const yawed = Math.abs(fields.yaw ?? 0) % 180 === 90;
   const hullStuds =
     fields.category === "Ships" ? shipHullStuds(design, () => measuredExtent(design, defaultValues(design))[yawed ? 2 : 0]) : undefined;
-  const out = withSounds(game, design, { category: fields.category, group: fields.group, traction: tractionOf(fields), hullStuds });
+  const out = withSounds(game, design, { category: fields.category, group: fields.group, traction: tractionOf(fields), hullStuds, year: yearOf(proceduralId(design.id))?.year });
   return out ? { game: out as ExportedGame } : {};
 }
 

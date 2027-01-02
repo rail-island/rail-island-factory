@@ -85,7 +85,7 @@ export const CN_LOCOS: ProceduralDesign[] = [
   { id: "proc-vehicle-cr-ss1", title: "CR SS1 Shaoshan", build: crSs1, buildLod: crSs1Lod, game: locoGame(138, 3780, 90), catalog: E, references: "cr-ss1" },
   { id: "proc-vehicle-cr-ss8", title: "CR SS8 Shaoshan", build: crSs8, buildLod: crSs8Lod, game: locoGame(88, 3600, 170), catalog: E, references: "cr-ss8" },
   { id: "proc-vehicle-cr-df4", title: "CR DF4 Dongfeng", build: crDf4, buildLod: crDf4Lod, params: DF4_PARAMS, game: locoGame(138, 2430, 100), catalog: D, loadingGauge: "us", references: "cr-df4" },
-  { id: "proc-vehicle-cr-df11", title: "CR DF11 Dongfeng", build: crDf11, buildLod: crDf11Lod, game: locoGame(138, 3040, 170), catalog: D, references: "cr-df11" },
+  { id: "proc-vehicle-cr-df11", title: "CR DF11 Dongfeng", build: crDf11, buildLod: crDf11Lod, game: locoGame(138, 3040, 170), catalog: D, loadingGauge: "us", references: "cr-df11" },
   { id: "proc-vehicle-cr-df8b", title: "CR DF8B Dongfeng", build: crDf8b, buildLod: crDf8bLod, game: locoGame(138, 3100, 100), catalog: D, loadingGauge: "us", references: "cr-df8b" },
   { id: "proc-vehicle-cr-df12", title: "CR DF12 Dongfeng", build: crDf12, buildLod: crDf12Lod, params: [...DF12_PARAMS], game: locoGame(138, 2430, 100), catalog: D, loadingGauge: "us", references: "cr-df12" },
   { id: "proc-vehicle-cr-ss4", title: "CR SS4 Shaoshan", build: crSs4, buildLod: crSs4Lod, game: locoGame(184, 6400, 100), catalog: E, references: "cr-ss4" },

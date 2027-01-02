@@ -10,11 +10,12 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
-| `photo-eanos-plzen1.jpg` | Eanos Plzen1.jpg | https://commons.wikimedia.org/wiki/File:Eanos_Plzen1.jpg | PetrS. | CC BY-SA 3.0 | CD Cargo Eanos 5377 (CZ-CDC, the unit 31 54 5377 1xx beside 5377 100-0, whose number the model carries): side layout - left end bay, door, five bays, door, wide right end bay - stanchions, doors, markings, hand brake wheel, reservoir and brake bow, colour; projective fit over the body ends and bogie centres (residuals 0.15 m) |
+| `photo-eanos-plzen1.jpg` | Eanos Plzen1.jpg | https://commons.wikimedia.org/wiki/File:Eanos_Plzen1.jpg | PetrS. | CC BY-SA 3.0 | CD Cargo Eanos 5377 of 1999 with two doors a side, the unit drawn before 2027: general form, hand brake wheel, reservoir |
 | `photo-eanos-plzen2.jpg` | Eanos Plzen2.jpg | https://commons.wikimedia.org/wiki/File:Eanos_Plzen2.jpg | PetrS. | CC BY-SA 3.0 | the builder's plate (Tatravagonka Poprad, 1999): maker and year |
-| `photo-eanos-plzen3.jpg` | Eanos Plzen3.jpg | https://commons.wikimedia.org/wiki/File:Eanos_Plzen3.jpg | PetrS. | CC BY-SA 3.0 | the Y25 bogie and the body's foot at 326 px/m over the 920 mm wheel: frame heights, springs, axle box, Lenoir link, the painted 10.70m bogie pitch and the UIC St. patch |
-| `photo-2017-10-19-347-31-54-5377-850-8-at-bahnhof-tulln-an-der-dona.jpg` | 2017-10-19 (347) 31 54 5377 850-8 at Bahnhof Tulln an der Donau.jpg | https://commons.wikimedia.org/wiki/File:2017-10-19_(347)_31_54_5377_850-8_at_Bahnhof_Tulln_an_der_Donau.jpg | GT1976 | CC BY-SA 4.0 | sister unit of the same type (5377) in NACCO blue: the end wall, corner and top chord in three-quarter view; its side has one door only (a later batch), not used for the door layout |
-| `photo-szatymaz-cz-cdc-eanos-31-54-5380-496-7-teherkocsi-2023-12-22.jpg` | Szatymaz CZ-ČDC Eanos 31 54 5380 496-7 teherkocsi 2023-12-22.JPG | https://commons.wikimedia.org/wiki/File:Szatymaz_CZ-%C4%8CDC_Eanos_31_54_5380_496-7_teherkocsi_2023-12-22.JPG | Beroesz | CC BY-SA 2.5 hu | today's CD Cargo paint and the CD Cargo logo's size and place (on a later Eanos of type 5380, one door a side), the coal load showing over the top |
+| `photo-eanos-plzen3.jpg` | Eanos Plzen3.jpg | https://commons.wikimedia.org/wiki/File:Eanos_Plzen3.jpg | PetrS. | CC BY-SA 3.0 | the Y25 bogie and the body's foot at 347 px/m over the 1.80 m wheelbase: frame heights, springs, axle box, Lenoir link, the painted 10.70m bogie pitch |
+| `photo-eanos-plzen4.jpg` | Eanos Plzen4.jpg | https://commons.wikimedia.org/wiki/File:Eanos_Plzen4.jpg | PetrS. | CC BY-SA 3.0 | the bogie's spring, axle box cover and Lenoir link close up |
+| `photo-2017-10-19-347-31-54-5377-850-8-at-bahnhof-tulln-an-der-dona.jpg` | 2017-10-19 (347) 31 54 5377 850-8 at Bahnhof Tulln an der Donau.jpg | https://commons.wikimedia.org/wiki/File:2017-10-19_(347)_31_54_5377_850-8_at_Bahnhof_Tulln_an_der_Donau.jpg | GT1976 | CC BY-SA 4.0 | 31 54 5377 850-8 in NACCO blue: the end wall's two stanchions, wedge-shaped rib and corner, one door a side |
+| `photo-szatymaz-cz-cdc-eanos-31-54-5380-496-7-teherkocsi-2023-12-22.jpg` | Szatymaz CZ-ČDC Eanos 31 54 5380 496-7 teherkocsi 2023-12-22.JPG | https://commons.wikimedia.org/wiki/File:Szatymaz_CZ-%C4%8CDC_Eanos_31_54_5380_496-7_teherkocsi_2023-12-22.JPG | Beroesz | CC BY-SA 2.5 hu | the main reference, 31 54 5380 496-7 in wine red: camera solved on it; side layout, door, stanchions, rim, grab rails, lettering, logo, number, colours, coal showing over the rim |
 
 ## Figures and drawings
 
@@ -26,5 +27,5 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 
 ## Running number
 
-`31 54 5377 100-0` (CZ-CDC), legible on `photo-eanos-plzen1.jpg` on the wagon coupled to the
-photographed one; its check digit verifies (`uicCheckDigitOk`, test/cdCargoEanos.test.ts).
+`31 54 5380 496-7` (CZ-CDC), read from the main photograph and its title; its check digit verifies
+(`uicCheckDigitOk`, test/cdCargoEanos.test.ts). Until the 2027 redraw the model carried `31 54 5377 100-0`.

@@ -177,7 +177,7 @@ model.
 
 | Design | Load parts (commodities, steps) | Bed |
 | --- | --- | --- |
-| Eas, Ua open wagons | coal, iron-ore, grain, stone, sand heaps; logs (wood: Eas 15, a bundle a step; Ua 13, a log a step) | floor 1.1 m |
+| Eas, Ua open wagons | coal, iron-ore, grain, stone, sand heaps; logs (wood: Eas 15, its type Eanos 16, a bundle a step; Ua 13, a log a step) | floor 1.24 m, Ua 1.1 m |
 | Nas flat wagon | logs (wood, 13), tubes (steel, 5), cable reels (goods, 6), lumber (4 x 2 bundles, 2 high: 16), cement (14 x 2 pallets: 14) | deck 1.2 m |
 | Sqns container wagon | the Maersk 40 ft box (containers, 2: the box, its livery) | pins 1.3 m |
 | Pao flat wagon | nine 0.7 m tubes on two bolsters (steel, 9), 18 logs between stakes (wood, 9), four cable reels (goods, 4), lumber (3 x 2, 2 high: 12), cement (10 x 2 pallets, 7 tiers: 10) | deck 1.2 m |

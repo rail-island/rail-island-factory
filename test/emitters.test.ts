@@ -31,6 +31,7 @@ const SMOKERS = [
   "proc-vehicle-passenger-ferry",
   // redrawn once without their smoke
   "proc-vehicle-cd-750",
+  "proc-vehicle-cr-df11",
   "proc-vehicle-cr-df12",
   "proc-vehicle-cr-df8b",
   "proc-vehicle-cr-hxn5",

@@ -1,7 +1,7 @@
 # Switzerland's trains
 
 **Covers** - the twenty Swiss designs of the eight-country plan: the RAe TEE II, the Roter Pfeil, the ICN, the Giruno, the FV-Dosto, SBB's FLIRT and KISS and the Rhaetian Railway's Allegra; the Re 460, Re 4/4 II, Re 6/6, Ae 6/6, Ce 6/8 II Krokodil and Ae 8/14 Landi; on the metre gauge the RhB Ge 4/4 III and Ge 6/6 I Krokodil and the MGB HGe 4/4 II; the EW IV, IC 2000 and Glacier Express coaches. Their kits, figures, deviations and tests.
-**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/sbbRaeTee.ts`, `generator/sbbRaeTeeNose.ts`, `generator/sbbRaeTeeCar.ts`, `generator/roterPfeil.ts`, `generator/roterPfeilNose.ts`, `generator/roterPfeilCar.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/sbbKiss.ts`, `generator/sbbKissNose.ts`, `generator/sbbKissCar.ts`, `generator/sbbFvDosto.ts`, `generator/sbbFvDostoNose.ts`, `generator/sbbFvDostoCar.ts`, `generator/sbbIcn.ts`, `generator/sbbIcnNose.ts`, `generator/sbbIcnCar.ts`, `generator/sbbGiruno.ts`, `generator/sbbGirunoNose.ts`, `generator/sbbGirunoSkin.ts`, `generator/sbbGirunoCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `generator/sbbEw4Coach.ts`, `generator/sbbEw4CoachBody.ts`, `generator/glacierCoach.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/face-sbb-roter-pfeil.test.ts`, `test/face-sbb-ew4-coach.test.ts`, `test/glacierExpress.test.ts`, `test/face-glacier-express.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
+**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/sbbRaeTee.ts`, `generator/sbbRaeTeeNose.ts`, `generator/sbbRaeTeeCar.ts`, `generator/roterPfeil.ts`, `generator/roterPfeilNose.ts`, `generator/roterPfeilCar.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/sbbKiss.ts`, `generator/sbbKissNose.ts`, `generator/sbbKissCar.ts`, `generator/sbbFvDosto.ts`, `generator/sbbFvDostoNose.ts`, `generator/sbbFvDostoCar.ts`, `generator/sbbIcn.ts`, `generator/sbbIcnNose.ts`, `generator/sbbIcnCar.ts`, `generator/sbbGiruno.ts`, `generator/sbbGirunoNose.ts`, `generator/sbbGirunoSkin.ts`, `generator/sbbGirunoCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `generator/sbbEw4Coach.ts`, `generator/sbbEw4CoachBody.ts`, `generator/glacierCoach.ts`, `generator/sbbIc2000.ts`, `generator/sbbIc2000Shell.ts`, `generator/sbbIc2000Side.ts`, `generator/sbbIc2000End.ts`, `generator/sbbIc2000Under.ts`, `test/face-sbb-ic2000.test.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/face-sbb-roter-pfeil.test.ts`, `test/face-sbb-ew4-coach.test.ts`, `test/glacierExpress.test.ts`, `test/face-glacier-express.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
 **See also** - [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md) (the FLIRT's Dutch sister)
 
 The catalog had no Swiss train before. Every design is filed under Switzerland.
@@ -97,21 +97,12 @@ exact shapes, which end of the roof the drawing shows.
   window rows between them; the louvred locker is on the left side only. From four cars up the second is first class (a
   yellow line) and the third has a blank lower panel. A pantograph on each end car in the lowered roof. Guessed: the
   roof from above, the middle cars' right sides, the "1" of the first class. Test: `test/face-sbb-kiss.test.ts`.
-- **IC 2000.** Its own layout on the coach kit (`ic2000Layout`, docs/models/world-coaches.md),
-  measured on the four photographs in `assets/sbb-ic2000/`: the body's bottom (0.45 m between
-  the bogies) steps up to 1.15 m over the 5.4 m end sections; the doors stand in the lower
-  deck where it meets them, 7.0 m from the coupling planes, each in a coral strip from the
-  bottom to the roof's edge with the lounge window over the door and three dashes across the
-  roof, and a blue strip with the class numeral toward the middle. Upper deck: three windows
-  over each end section, five (first class, 2.0 m pitch, 13 a side) or six (second class,
-  1.75 m, 14 a side) between the doors; lower deck five windows between the doors and two
-  stair slits in each end section. Paint: anthracite lower body to 1.43 m, a dark line between
-  the decks (2.5-2.7 m), the roof's grey from 3.73 m over the upper windows' heads; the first
-  class car's yellow length of that line across its door strips is read from the Siegershausen
-  photograph. The ends have rounded corners, the gangway's seal round the outline and the upper
-  deck's gangway door. Left out: the first class car's one side with four lower windows, the
-  Bt control car, AD and dining cars, the windows' rounded corners. Numbers: A 50 85 16-94 073-3,
-  B 50 85 26-94 101-0 (check digits per UIC).
+- **IC 2000.** Its own modules (`sbbIc2000.ts` and its `Shell`, `Side`, `End`, `Under`), measured through cameras solved
+  on A 16-94 055-0, A 16-94 082-4 and B 26-94 068-1. The side is upright to 2.95 m and bends into the roof; the upper
+  windows bend with it, white stands to 3.58 m between them. First class has 13 upper windows a side, the middle one over
+  each bogie narrow, second class 14; five below. Both sides read alike: emblem at the reader's left, grilles at the right.
+  The bogie's bearings are inside the wheels. 055-0 ran under test-run advertising, left out; some A cars have four lower
+  windows. Guessed: the tail lamps' place, the roof from above, the end wall's lower half. Test: `test/face-sbb-ic2000.test.ts`.
 - **FV-Dosto.** Its own modules (`sbbFvDosto.ts`, `sbbFvDostoNose.ts`, `sbbFvDostoCar.ts`), measured through cameras
   solved on 502 403, 502 203 and 502 405 (the drawn unit). The nose is raked back about 45 degrees: the screen's foot
   0.5 m behind the coupling plane at 2.2 m, the cab's roof (4.33 m) reached 3.95 m back. The upper windows bend with the
