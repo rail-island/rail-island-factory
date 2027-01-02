@@ -105,6 +105,11 @@ export interface NoseSpec {
   layers: NoseLayer[];
   /** Base columns per half: face, corner arc, straight run, side. */
   cols?: [number, number, number, number];
+  /**
+   * Further base columns (|u|) where a layer's edge stands upright (`inside` turning on |u| itself): the
+   * layers are read just inside each column, so such an edge costs no refinement.
+   */
+  cuts?: number[];
   /** How far (m) a layer boundary may depart from a straight line within a column. */
   tolerance?: number;
   /** Where two boundaries cross within a sliver, only the rows holding the crossing take one paint (else the sliver's every row does). */
@@ -169,7 +174,11 @@ export class CabNose {
   /** The pieces drawn so far, by scope name: material, triangles, normal. */
   private readonly out = new Map<string, Array<[string, Vec3[], Vec3]>>();
 
+  /** How far inside a base column its cells read the layers (only with `cuts`). */
+  private nudge = 0;
+
   constructor(readonly m: MeshBuilder, readonly s: NoseSpec) {
+    if (s.cuts) this.nudge = 1e-5;
     this.yBot = s.rows[0]!;
     this.yTop = s.rows[s.rows.length - 1]!;
     this.memo = s.shared?.memo ?? new Map();
@@ -342,6 +351,10 @@ export class CabNose {
     for (let i = 1; i <= cc; i++) half.push(1 + i / cc);
     for (let i = 1; i <= cs; i++) half.push(2 + i / cs);
     for (let i = 1; i <= cd; i++) half.push(3 + i / cd);
+    if (this.s.cuts) {
+      half.push(...this.s.cuts);
+      half.sort((p, q) => p - q);
+    }
     const base = [...half.slice(1).map((u) => -u).reverse(), ...half];
     const tol = this.s.tolerance ?? 0.012;
     const out = new Set(base.map((u) => +u.toFixed(7)));
@@ -359,7 +372,7 @@ export class CabNose {
       refine(li, um, ub, depth + 1);
     };
     for (let li = 0; li < this.s.layers.length; li++)
-      for (let i = 0; i + 1 < base.length; i++) refine(li, base[i]!, base[i + 1]!, 0);
+      for (let i = 0; i + 1 < base.length; i++) refine(li, base[i]! + this.nudge, base[i + 1]! - this.nudge, 0);
     return { base, all: [...out].sort((p, q) => p - q) };
   }
 
@@ -420,8 +433,8 @@ export class CabNose {
             mid.set(li, iv);
           }
         });
-        const A = this.paint(sa, active, mid);
-        const B = this.paint(sb, active, mid);
+        const A = this.paint(sa === ua ? sa + this.nudge : sa, active, mid);
+        const B = this.paint(sb === ub ? sb - this.nudge : sb, active, mid);
         const same = A.length === B.length && A.every((x, i) => x.id === B[i]!.id);
         if (!same && depth < 5) {
           emit(sa, um, depth + 1);

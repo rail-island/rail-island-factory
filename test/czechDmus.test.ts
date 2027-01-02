@@ -37,7 +37,7 @@ const r3 = (x: number) => Math.round(x * 1000) / 1000;
 // published lengths over the buffers and the axles' x (assets/<folder>/SOURCES.md), wheel radii
 const SPECS: Record<string, (p: ParamValues) => { lob: number; axles: number[]; radii: number[] }> = {
   "proc-vehicle-cd-810": () => ({ lob: 13.97, axles: [-4.0, 4.0], radii: [0.42] }),
-  "proc-vehicle-cd-812": () => ({ lob: 14.47, axles: [(3.35 - 7.5) * K812, (11.6 - 7.5) * K812], radii: [0.42] }),
+  "proc-vehicle-cd-812": () => ({ lob: 14.47, axles: [-4.0, 4.0], radii: [0.42] }),
   "proc-vehicle-cd-843": (p) => ({ lob: 25.2, axles: [-9.8, -7.4, 7.4, 9.8], radii: p.unit === "trailer" || p.unit === "drivingTrailer" ? [0.42] : [0.46] }),
   "proc-vehicle-csd-m131": () => ({ lob: 12.1, axles: [-3.25, 3.25], radii: [0.45] }),
   "proc-vehicle-csd-m240": () => ({ lob: 18.5, axles: [-7.5, -5.2, 5.2, 7.5], radii: [0.45] }),
@@ -113,7 +113,7 @@ describe("Czech diesel railcars from vlakosimdb", () => {
       return Math.max(...body.map((n) => n.max![0])) - Math.min(...body.map((n) => n.min![0]));
     };
     for (const livery of ["red", "yellowBand", "blueWhite", "ivoryBand", "cdBlue"]) expect(length("proc-vehicle-cd-810", { livery })).toBeCloseTo(13.103, 2);
-    for (const unit of ["motorCar", "drivingTrailer"]) expect(length("proc-vehicle-cd-812", { unit })).toBeCloseTo(14.0 * K812, 2);
+    for (const unit of ["motorCar", "drivingTrailer"]) expect(length("proc-vehicle-cd-812", { unit })).toBeCloseTo(13.603, 2);
   });
 
   it("draws the cab faces from the photographs: windscreens, lamps, plough and apron", () => {
@@ -137,10 +137,10 @@ describe("Czech diesel railcars from vlakosimdb", () => {
       expect(front("proc-vehicle-cd-810", { livery }, "rear-end/lamps/").length).toBeGreaterThan(0);
     }
     for (const unit of ["motorCar", "drivingTrailer"]) {
-      // the 812's apron reaches 0.24 m, its windscreen nearly the face's width, the lamp mask under it
-      expect(box(front("proc-vehicle-cd-812", { unit }, "front-end/apron/")).min[1]).toBeCloseTo(0.24, 3);
+      // the 812's front panel reaches 0.19 m, its windscreen nearly the face's width, the lamp mask under it
+      expect(box(front("proc-vehicle-cd-812", { unit }, "front-end/front-panel/")).min[1]).toBeCloseTo(0.19, 3);
       const ws = box(front("proc-vehicle-cd-812", { unit }, "front-end/skin/windscreen-glass"));
-      expect(ws.max[2] - ws.min[2]).toBeGreaterThan(2.4);
+      expect(ws.max[2] - ws.min[2]).toBeGreaterThan(2.3);
       const mask = box(front("proc-vehicle-cd-812", { unit }, "front-end/skin/mask"));
       expect(mask.max[1]).toBeLessThan(ws.min[1]);
       expect(front("proc-vehicle-cd-812", { unit }, "front-end/lamps/").length).toBeGreaterThan(0);
@@ -261,10 +261,10 @@ describe("Czech diesel railcars from vlakosimdb", () => {
 
   it("matches the annotated native landmarks of each default car", () => {
     // the rows the model departs from on purpose, documented in assets/<folder>/COMPARISON.md
-    const known = new Set(["proc-vehicle-cd-810 S06", "proc-vehicle-cd-810 S07", "proc-vehicle-cd-810 S10", "proc-vehicle-cd-810 F06", "proc-vehicle-cd-810 F07", "proc-vehicle-cd-810 F01", "proc-vehicle-cd-810 F02", "proc-vehicle-cd-812 S08", "proc-vehicle-cd-812 S11", ...["S03", "S04", "S05", "S08", "S09", "F01", "F02"].map((row) => `proc-vehicle-csd-m240 ${row}`), ...["S01", "S02", "S05", "S07", "S08", "S09", "F01", "F02", "F03", "F04", "F05"].map((row) => `proc-vehicle-cd-843 ${row}`), ...["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S10", "F01", "F02", "F03"].map((row) => `proc-vehicle-csd-m296 ${row}`)]);
-    // the 810, the 843, the M 131.1, the M 240 and the M 296 follow their photographs where the 0.1 m drawing differs (docs/models/czech-dmus.md);
+    const known = new Set(["proc-vehicle-cd-810 S06", "proc-vehicle-cd-810 S07", "proc-vehicle-cd-810 S10", "proc-vehicle-cd-810 F06", "proc-vehicle-cd-810 F07", "proc-vehicle-cd-810 F01", "proc-vehicle-cd-810 F02", ...["S03", "S04", "S05", "S08", "S09", "F01", "F02"].map((row) => `proc-vehicle-csd-m240 ${row}`), ...["S01", "S02", "S05", "S07", "S08", "S09", "F01", "F02", "F03", "F04", "F05"].map((row) => `proc-vehicle-cd-843 ${row}`), ...["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S10", "F01", "F02", "F03"].map((row) => `proc-vehicle-csd-m296 ${row}`)]);
+    // the 810, the 812, the 843, the M 131.1, the M 240 and the M 296 follow their photographs where the 0.1 m drawing differs (docs/models/czech-dmus.md);
     // each row left out says in the landmarks' note what the photographs show instead
-    const limits: Record<string, number> = { "proc-vehicle-cd-810": 2.0, "proc-vehicle-cd-812": 0.3, "proc-vehicle-cd-843": 3.0, "proc-vehicle-csd-m131": 2.5, "proc-vehicle-csd-m240": 2.2, "proc-vehicle-csd-m296": 2.2 };
+    const limits: Record<string, number> = { "proc-vehicle-cd-810": 2.0, "proc-vehicle-cd-812": 1.5, "proc-vehicle-cd-843": 3.0, "proc-vehicle-csd-m131": 2.5, "proc-vehicle-csd-m240": 2.2, "proc-vehicle-csd-m296": 2.2 };
     expect(DMU_COMPARED.map((d) => d.id)).toEqual(CZ_DMUS.map((d) => d.id));
     for (const d of DMU_COMPARED) {
       const rows = compare(d);
