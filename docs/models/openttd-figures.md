@@ -269,6 +269,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `sbb-giruno` | SBB Giruno | train ELRL | 2019 | 40 PASS | 99 / 32 | 2 | 8 cars |
 | `sbb-fv-dosto` | SBB FV-Dosto | train ELRL | 2018 | 90 PASS | 95 / 35 | 2 | 8 cars |
 | `sbb-flirt` | SBB FLIRT | train ELRL | 2004 | 50 PASS | 81 / 31 | 2 | 4 cars |
+| `sntf-flirt` | SNTF FLIRT | train ELRL | 2009 | 34 PASS | 69 / 29 | 3 | 4 cars |
 | `sbb-kiss` | SBB KISS | train ELRL | 2012 | 90 PASS | 100 / 45 | 2 | 6 cars |
 | `rhb-allegra` | RhB Allegra | train ELRL | 2010 | 40 PASS | 80 / 38 | 2 | 3 cars |
 | `sbb-re460` | SBB Re 460 | train ELRL | 1992 | 0 PASS | 219 / 132 | 1 | - |

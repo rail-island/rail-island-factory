@@ -17,6 +17,19 @@ import { BODY, JOIN } from "./sbbFlirtNose.ts";
 type At = (d: number) => number;
 export type FlirtCar = "lead" | "rear" | "middle";
 
+/** Another railway's paint on the same cars (the SNTF FLIRT's, sntfFlirt.ts); without it they are SBB's. */
+export interface FlirtCarStyle {
+  skirt: string;
+  /** The roof's slopes from the side's top edge up to the crown's, and the crown. */
+  slopes: ReadonlyArray<{ mat: string; to: number }>;
+  crown: string;
+  /** The dark panels behind the cab: spans at the foot, heights of foot and head. */
+  panels: readonly Pt[];
+  panelY: Pt;
+  /** All the paint on one side of a car. */
+  side: (m: MeshBuilder, X: At, e: number, s: number, car: FlirtCar, length: number) => void;
+}
+
 // ---------------------------------------------------------------------------
 // layout: the car joints at 20.58, 36.68 and 52.78 m, the sides fitted between them
 
@@ -40,22 +53,22 @@ const MIDDLE_BANDS: Pt[] = [[0.02, 4.28], [5.8, 9.98], [11.52, 15.58]];
 // paint on the upright sides
 
 /** A convex polygon [d, y] on side s, `proud` off the side. */
-function flat(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud: number): void {
+export function flat(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud: number): void {
   const z = s * (BODY.W + proud), pts: Vec3[] = [];
   for (let i = 1; i + 1 < poly.length; i++) for (const k of [0, i, i + 1]) pts.push([X(poly[k]![0]), poly[k]![1], z]);
   m.facets(mat, pts, [0, 0, s]);
 }
-const rect = (d0: number, d1: number, y0: number, y1: number): Pt[] => [[d0, y0], [d1, y0], [d1, y1], [d0, y1]];
-function rounded(d0: number, d1: number, y0: number, y1: number, r: number): Pt[] {
+export const rect = (d0: number, d1: number, y0: number, y1: number): Pt[] => [[d0, y0], [d1, y0], [d1, y1], [d0, y1]];
+export function rounded(d0: number, d1: number, y0: number, y1: number, r: number): Pt[] {
   const out: Pt[] = [], c: ReadonlyArray<readonly [number, number, number]> = [[d1 - r, y0 + r, -90], [d1 - r, y1 - r, 0], [d0 + r, y1 - r, 90], [d0 + r, y0 + r, 180]];
   for (const k of c) for (let i = 0; i <= 3; i++) { const a = ((k[2] + 30 * i) * Math.PI) / 180; out.push([k[0] + r * Math.cos(a), k[1] + r * Math.sin(a)]); }
   return out;
 }
 /** Triangles read from the left, [u, v] from (d, y) on side s of a car whose front lies at e. */
-function read(m: MeshBuilder, X: At, e: number, s: number, mat: string, tris: readonly Pt[], d: number, y: number, proud = 0.005): void {
+export function read(m: MeshBuilder, X: At, e: number, s: number, mat: string, tris: readonly Pt[], d: number, y: number, proud = 0.005): void {
   m.facets(mat, tris.map((t): Vec3 => [X(d - s * e * t[0]), y + t[1], s * (BODY.W + proud)]), [0, 0, s]);
 }
-const letters = (text: string, h: number, w: number, gap: number, stroke: number): Pt[] => strokeText(text, 0, 0, h, w, gap, false, stroke).map((t): Pt => [t[0], t[1]]);
+export const letters = (text: string, h: number, w: number, gap: number, stroke: number): Pt[] => strokeText(text, 0, 0, h, w, gap, false, stroke).map((t): Pt => [t[0], t[1]]);
 const fan = (poly: readonly Pt[]): Pt[] => { const out: Pt[] = []; for (let i = 1; i + 1 < poly.length; i++) out.push(poly[0]!, poly[i]!, poly[i + 1]!); return out; };
 
 /** The railway's red field with its white arrows and "SBB CFF FFS" behind it, `d` its left end as read. */
@@ -137,7 +150,8 @@ const COWL_END = 6.0;
 /** The well between the red bands. */
 const WELL = 3.955, LIP = 0.98;
 
-function roof(m: MeshBuilder, X: At, car: FlirtCar, length: number): void {
+function roof(m: MeshBuilder, X: At, car: FlirtCar, length: number, own?: FlirtCarStyle): void {
+  const dark = own ? own.crown : "roofDark";
   const end = car !== "middle", from = end ? JOIN : 0, e = Math.sign(X(0) - X(1));
   const cube = (mat: string, d0: number, d1: number, y0: number, y1: number, z0: number, z1: number): void => block(m, mat, Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1)), y0, y1, z0, z1);
   /** A strip along the roof between two points of its section. */
@@ -147,18 +161,28 @@ function roof(m: MeshBuilder, X: At, car: FlirtCar, length: number): void {
   };
   const crown: Pt[] = [BODY.edge, ...BODY.deck], well: Pt[] = [BODY.edge, [BODY.edge[0] + 0.028, 1.06], [BODY.edge[0] + 0.03, 1.0], [WELL, LIP], [WELL, 0]];
   for (const s of [1, -1]) m.scope(s > 0 ? "slope right" : "slope left", () => {
-    strip("white", s, from, length, [BODY.S, BODY.W], BODY.red);
-    strip("red", s, from, length, BODY.red, BODY.edge);
-    if (end) for (let i = 0; i + 1 < crown.length; i++) strip("roofDark", s, JOIN, COWL_END, crown[i]!, crown[i + 1]!);
-    for (let i = 0; i + 1 < well.length; i++) strip(i < 3 ? "roofDark" : "roofGrey", s, end ? COWL_END : 0, length, well[i]!, well[i + 1]!);
+    if (own) {
+      let foot: number = BODY.S;
+      for (const q of own.slopes) {
+        const cuts = foot < BODY.red[0] && q.to > BODY.red[0] ? [foot, BODY.red[0], q.to] : [foot, q.to];
+        for (let i = 0; i + 1 < cuts.length; i++) strip(q.mat, s, from, length, [cuts[i]!, slopeZ(cuts[i]!)], [cuts[i + 1]!, slopeZ(cuts[i + 1]!)]);
+        foot = q.to;
+      }
+    } else {
+      strip("white", s, from, length, [BODY.S, BODY.W], BODY.red);
+      strip("red", s, from, length, BODY.red, BODY.edge);
+    }
+    if (end) for (let i = 0; i + 1 < crown.length; i++) strip(dark, s, JOIN, COWL_END, crown[i]!, crown[i + 1]!);
+    for (let i = 0; i + 1 < well.length; i++) strip(i < 3 ? dark : "roofGrey", s, end ? COWL_END : 0, length, well[i]!, well[i + 1]!);
     // the long joint in the white slope, the rivets behind the cab
-    onSlope(m, X, s, "seamDark", from, length - 0.01, 0, 3.525, 3.537, 0.003);
+    if (!own) onSlope(m, X, s, "seamDark", from, length - 0.01, 0, 3.525, 3.537, 0.003);
     if (end) {
       onSlope(m, X, s, "seamDark", JOIN - 0.007, JOIN + 0.007, 0, BODY.S + 0.001, 3.525, 0.003);
       onSlope(m, X, s, "seamDark", 4.6, 4.612, 0, BODY.S + 0.02, 3.52, 0.003);
       for (let i = 0; i < 6; i++) onSlope(m, X, s, "slotDark", 2.75 + i * 0.4, 2.785 + i * 0.4, 0, 3.66, 3.685, 0.004);
       // four dark panels slanting over the stripe, the crown's edge black over them
-      for (const p of ROOF_PANELS) { onSlope(m, X, s, "seamDark", p[0], p[1], 0.68, 3.62, BODY.edge[0] - 0.002, 0.004); onSlope(m, X, s, "roofPanel", p[0] + 0.03, p[1] - 0.03, 0.64, 3.64, BODY.edge[0] - 0.012, 0.009); }
+      if (own) for (const p of own.panels) { onSlope(m, X, s, "seamDark", p[0], p[1], 0.62, own.panelY[0], own.panelY[1], 0.004); onSlope(m, X, s, "roofPanel", p[0] + 0.03, p[1] - 0.03, 0.58, own.panelY[0] + 0.02, own.panelY[1] - 0.012, 0.009); }
+      else for (const p of ROOF_PANELS) { onSlope(m, X, s, "seamDark", p[0], p[1], 0.68, 3.62, BODY.edge[0] - 0.002, 0.004); onSlope(m, X, s, "roofPanel", p[0] + 0.03, p[1] - 0.03, 0.64, 3.64, BODY.edge[0] - 0.012, 0.009); }
       vent(m, X, s, 15.6);
     } else {
       vent(m, X, s, 1.9); vent(m, X, s, length - 1.3);
@@ -168,7 +192,7 @@ function roof(m: MeshBuilder, X: At, car: FlirtCar, length: number): void {
   if (end) m.scope("cowl end", () => {
     const x = X(COWL_END), pts: Vec3[] = [], ring: Pt[] = [...crown, ...[...crown].reverse().map((p): Pt => [p[0], -p[1]])];
     for (let i = 1; i + 1 < ring.length; i++) pts.push([x, ring[0]![0], ring[0]![1]], [x, ring[i]![0], ring[i]![1]], [x, ring[i + 1]![0], ring[i + 1]![1]]);
-    m.facets("roofDark", pts, [-e, 0, 0]);
+    m.facets(dark, pts, [-e, 0, 0]);
   });
   for (const d of end ? [length] : [0, length]) m.scope("end wall", () => endWall(m, X, d, d === 0 ? -1 : 1, e));
   const fanAt = (d: number, y: number, r: number): void => { m.prism("slotDark", ngon(14, r, 0, X(d), 0), y - 0.05, y + 0.012); m.prism("roofGrey", ngon(8, r * 0.28, 0, X(d), 0), y, y + 0.03); };
@@ -246,20 +270,20 @@ function sheet(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[
 
 /** Half the kit's opening in the skirt over a bogie: the skirts are closed again outside the wheels' arch and in front of the joints' bogies. */
 export const OPENING = 2.03;
-function underfloor(m: MeshBuilder, X: At, car: FlirtCar, trucks: readonly number[], length: number): void {
+function underfloor(m: MeshBuilder, X: At, car: FlirtCar, trucks: readonly number[], length: number, skirt = "grey"): void {
   const end = car !== "middle", H = BODY.grey, W = BODY.W, B = BODY.B;
   const a = trucks[0]! + OPENING, b = trucks[1]! - OPENING;
   for (const s of [1, -1]) m.scope("skirt", () => {
     if (end) {
       // the motor bogie's arch, 0.93 m high, its ends slanting down to the hem
       const d = trucks[0]!;
-      sheet(m, X, s, "grey", [[JOIN, B], [d - 1.75, B], [d - 0.92, 0.93], [d - 0.92, H], [JOIN, H]], W - 0.045, W);
-      sheet(m, X, s, "grey", [[d + 1.68, B], [a, B], [a, H], [d + 0.74, H], [d + 0.74, 0.93]], W - 0.045, W);
-      sheet(m, X, s, "grey", [[d - 0.92, 0.93], [d + 0.74, 0.93], [d + 0.74, H], [d - 0.92, H]], W - 0.045, W);
-    } else sheet(m, X, s, "grey", rect(0, a, B, H), W - 0.045, W);
-    sheet(m, X, s, "grey", rect(b, length, B, H), W - 0.045, W);
+      sheet(m, X, s, skirt, [[JOIN, B], [d - 1.75, B], [d - 0.92, 0.93], [d - 0.92, H], [JOIN, H]], W - 0.045, W);
+      sheet(m, X, s, skirt, [[d + 1.68, B], [a, B], [a, H], [d + 0.74, H], [d + 0.74, 0.93]], W - 0.045, W);
+      sheet(m, X, s, skirt, [[d - 0.92, 0.93], [d + 0.74, 0.93], [d + 0.74, H], [d - 0.92, H]], W - 0.045, W);
+    } else sheet(m, X, s, skirt, rect(0, a, B, H), W - 0.045, W);
+    sheet(m, X, s, skirt, rect(b, length, B, H), W - 0.045, W);
     // the round filler caps and labels along the grey
-    for (const d of end ? [7.75, 13.2] : [3.2, 12.6]) { flat(m, X, s, "seamDark", ngon(12, 0.08, 0, d, 0.75).map((p): Pt => [p[0], p[1]]), 0.004); flat(m, X, s, "grey", ngon(12, 0.066, 0, d, 0.75).map((p): Pt => [p[0], p[1]]), 0.007); }
+    for (const d of end ? [7.75, 13.2] : [3.2, 12.6]) { flat(m, X, s, "seamDark", ngon(12, 0.08, 0, d, 0.75).map((p): Pt => [p[0], p[1]]), 0.004); flat(m, X, s, skirt, ngon(12, 0.066, 0, d, 0.75).map((p): Pt => [p[0], p[1]]), 0.007); }
     for (const d of end ? [6.75, 7.2, 12.0, 17.3] : [2.6, 6.8, 9.0, 14.2]) flat(m, X, s, "signWhite", rect(d, d + 0.07, 0.86, 0.9), 0.004);
   });
   m.scope("frame", () => {
@@ -274,12 +298,12 @@ function underfloor(m: MeshBuilder, X: At, car: FlirtCar, trucks: readonly numbe
 }
 
 /** All a car carries besides the kit's own body: XB the place of d behind its body's front end. */
-export function carFittings(m: MeshBuilder, XB: At, car: FlirtCar, bodyLength: number, trucks: readonly number[]): void {
+export function carFittings(m: MeshBuilder, XB: At, car: FlirtCar, bodyLength: number, trucks: readonly number[], own?: FlirtCarStyle): void {
   const end = car !== "middle", from = end ? JOIN : 0;
   const X: At = (d) => XB(d - from), e = Math.sign(XB(0) - XB(1)), length = bodyLength + from;
-  m.scope("side paint", () => { for (const s of [1, -1]) m.scope(s > 0 ? "right" : "left", () => sidePaint(m, X, e, s, car, length)); });
-  m.scope("roof", () => roof(m, X, car, length));
-  m.scope("underfloor", () => underfloor(m, X, car, trucks.map((d) => d + from), length));
+  m.scope("side paint", () => { for (const s of [1, -1]) m.scope(s > 0 ? "right" : "left", () => (own ? own.side(m, X, e, s, car, length) : sidePaint(m, X, e, s, car, length))); });
+  m.scope("roof", () => roof(m, X, car, length, own));
+  m.scope("underfloor", () => underfloor(m, X, car, trucks.map((d) => d + from), length, own?.skirt));
 }
 
 // ---------------------------------------------------------------------------

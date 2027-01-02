@@ -26,6 +26,20 @@ export const NUMBER = "523 021";
 const NAME = "La Veveyse";
 type At = (d: number) => number;
 
+/** Another railway's paint on the same cab (the SNTF FLIRT's, sntfFlirt.ts); without it the cab is SBB's. */
+export interface FlirtNoseStyle {
+  /** The paint under the seam, and the seam's height. */
+  foot: string;
+  seam: number;
+  /** The stripe over the side window, its upper and lower edge at each of the pillar's stations, as places among the corner's columns (0 the windscreen's edge, 3 the window's arch). */
+  stripe: { mat: string; edges: ReadonlyArray<readonly [number, number]> };
+  /** The panel under the windscreen, the crown over it. */
+  panel: string;
+  crown: string;
+  /** The number on that panel: its text, colour, foot, height, width of a figure, gap and stroke. */
+  number: { text: string; mat: string; y: number; h: number; w: number; gap: number; stroke: number };
+}
+
 // ---------------------------------------------------------------------------
 // tables
 
@@ -193,18 +207,22 @@ function sillAt(z: number): Vec3 {
   return mix(a, b, Math.max(0, (z - a[2]) / (b[2] - a[2])));
 }
 /** Its columns from the hem's turned edge up: hem, apron, the white's foot, the seam, the lamps, the windscreen's foot or the side window's sill. */
-const LOWER: Grid = COLUMNS.map((z, i): Vec3[] => {
+const lowerGrid = (seam: number): Grid => COLUMNS.map((z, i): Vec3[] => {
   const at = (y: number, back = 0): Vec3 => [skinD(z, y) + back, y, z];
   const top: Vec3 = i < SHARES.length ? SCREEN[0]![i]! : i < 10 ? PILLAR[0]![i - 6]! : sillAt(z);
   const last = i === COLUMNS.length - 1, hem = last ? BODY.B : HEM - 0.07 * Math.max(0, (z - 1.2) / 0.24);
-  return [at(hem - (last ? 0 : 0.05), last ? 0 : 0.1), at(hem), at(APRON), at(edgeAt(WHITE_FOOT, z)), at(SEAM), at(1.66), at(Math.min(1.9, top[1] - 0.001)), top];
+  return [at(hem - (last ? 0 : 0.05), last ? 0 : 0.1), at(hem), at(APRON), at(edgeAt(WHITE_FOOT, z)), at(seam), at(1.66), at(Math.min(1.9, top[1] - 0.001)), top];
 });
+const LOWER: Grid = lowerGrid(SEAM);
 /** The recess behind the buffers takes the apron's upper cells between these columns. */
 const RECESS_END = 14;
 const LOWER_SKIN: readonly Tri[] = cells(LOWER, 1, (i, j) => (i < POCKET && j < 3 ? "" : j === 2 && i < RECESS_END ? "" : j < 3 ? "grey" : (i < 4 && j >= 5) || (i < 6 && j === 6) ? "red" : "white"));
+/** Another railway's lower skin: one paint up to the seam, white over it, the panel's cells under the windscreen in the panel's own. */
+const styledSkin = (own: FlirtNoseStyle): readonly Tri[] => cells(lowerGrid(own.seam), 1, (i, j) => (i < POCKET && j < 3 ? "" : j === 2 && i < RECESS_END ? "" : j < 4 ? own.foot : (i < 4 && j >= 5) || (i < 6 && j === 6) ? own.panel : "white"));
 /** The white cells, which the red panel's slanting edges are laid over. */
 const WHITE_SKIN: readonly Tri[] = LOWER_SKIN.filter((t) => t.mat === "white");
 const PILLAR_SKIN: readonly Tri[] = cells(PILLAR, -1, (_k, j) => (j === 0 ? "red" : "white"));
+const WHITE_PILLAR: readonly Tri[] = cells(PILLAR, -1, () => "white");
 /** Under the side window's arch: its edge, a rim, the glass down to the sill's rim, the sill. */
 const SIDE: Grid = PILLAR.map((row, k): Vec3[] => {
   const o = row[3]!, foot = LOWER[columnOf(k)]![7]!, rim = Math.min(0.055, (o[1] - foot[1]) / 3), h = o[1] - foot[1];
@@ -216,11 +234,20 @@ const SIDE_SKIN: readonly Tri[] = cells(SIDE, -1, (k, j) => (k >= WINDOW_END ? "
 // ---------------------------------------------------------------------------
 // what is laid on them
 
-function glazing(m: MeshBuilder, X: At, e: number): void {
+function glazing(m: MeshBuilder, X: At, e: number, own?: FlirtNoseStyle): void {
   for (const s of [1, -1]) {
     m.scope("windscreen", () => put(m, X, e, cells(SCREEN, -1, (k, j) => (k >= 1 && k < 6 && j < 5 ? "screenGlass" : "maskBlack")), s));
-    m.scope("dome", () => put(m, X, e, cells(CROWN, -1, (k, j) => (k === 2 && j < 2 ? "display" : k >= 5 || j >= RIDGE ? "roofDark" : "maskBlack")), s));
-    m.scope("pillar", () => put(m, X, e, PILLAR_SKIN, s));
+    m.scope("dome", () => put(m, X, e, cells(CROWN, -1, (k, j) => (own ? (k === 2 && j < RIDGE ? "display" : k === 4 && j < 2 ? "display" : own.crown) : k === 2 && j < 2 ? "display" : k >= 5 || j >= RIDGE ? "roofDark" : "maskBlack")), s));
+    m.scope("pillar", () => {
+      if (!own) return put(m, X, e, PILLAR_SKIN, s);
+      put(m, X, e, WHITE_PILLAR, s);
+      const polys: Pt[][] = [], at = (k: number, u: number): Pt => { const j = Math.min(2, Math.floor(u)), p = mix(PILLAR[k]![j]!, PILLAR[k]![j + 1]!, u - j); return [p[0], p[1]]; };
+      for (let k = 0; k + 1 < PILLAR.length; k++) {
+        const a = own.stripe.edges[k]!, b = own.stripe.edges[k + 1]!, p = at(k, a[1]), q = at(k + 1, b[1]), t = at(k + 1, b[0]), o = at(k, a[0]);
+        for (const c of [[p, q, t], [p, t, o]]) polys.push(areaOf(c) > 0 ? c : [c[0]!, c[2]!, c[1]!]);
+      }
+      lay(m, X, e, s, WHITE_PILLAR, 0, own.stripe.mat, polys, 0.004);
+    });
     m.scope("cab side window", () => {
       put(m, X, e, SIDE_SKIN, s);
       const on = (mat: string, poly: Pt[], proud: number): void => lay(m, X, e, s, SIDE_SKIN, 0, mat, [poly], proud);
@@ -238,7 +265,7 @@ function glazing(m: MeshBuilder, X: At, e: number): void {
     const p = mix(row(i), row(i + 1), t), u = minus(row(i + 1), row(i)), l = Math.hypot(u[0], u[1]);
     return [X(p[0] - (proud * u[1]) / l), p[1] + (proud * u[0]) / l, e * z];
   };
-  m.scope("destination", () => {
+  if (!own) m.scope("destination", () => {
     // the dark display between the brows, its lit line's number and destination
     const flat = (mat: string, tris: readonly Pt[], proud: number): void => m.facets(mat, tris.map((t): Vec3 => place(CROWN, -t[0], 2 + t[1], proud)), [e, 0.5, 0]);
     flat("displayLit", [[-0.5, 0.3], [-0.36, 0.3], [-0.36, 0.78], [-0.5, 0.3], [-0.36, 0.78], [-0.5, 0.78], [-0.36, 0.3], [-0.14, 0.3], [-0.14, 0.78], [-0.36, 0.3], [-0.14, 0.78], [-0.36, 0.78]], 0.006);
@@ -265,11 +292,12 @@ function glazing(m: MeshBuilder, X: At, e: number): void {
 }
 
 /** The red panel, the almond lamps, the number and the name. */
-function paint(m: MeshBuilder, X: At, e: number): void {
+function paint(m: MeshBuilder, X: At, e: number, own?: FlirtNoseStyle): void {
+  const skin = own ? styledSkin(own) : LOWER_SKIN, white = own ? skin.filter((t) => t.mat === "white" || t.mat === own.panel) : WHITE_SKIN;
   for (const s of [1, -1]) {
-    const front = (mat: string, polys: ReadonlyArray<readonly Pt[]>, proud: number): void => lay(m, X, e, s, LOWER_SKIN, 2, mat, polys, proud);
-    const flank = (mat: string, polys: ReadonlyArray<readonly Pt[]>, proud: number): void => lay(m, X, e, s, LOWER_SKIN, 0, mat, polys, proud);
-    m.scope("red panel", () => lay(m, X, e, s, WHITE_SKIN, 2, "red", [[[0, 1.612], [0.25, 1.614], [0.478, 1.63], [0.59, 1.917], [0, 1.917]], [[0, 1.917], [0.59, 1.917], [0.683, 1.929], [0, 1.929]], [[0, 1.929], [0.683, 1.929], [0.778, 2.183], [0.655, 2.2], [0, 2.2]]], 0.004));
+    const front = (mat: string, polys: ReadonlyArray<readonly Pt[]>, proud: number): void => lay(m, X, e, s, skin, 2, mat, polys, proud);
+    const flank = (mat: string, polys: ReadonlyArray<readonly Pt[]>, proud: number): void => lay(m, X, e, s, skin, 0, mat, polys, proud);
+    m.scope("red panel", () => lay(m, X, e, s, white, 2, own ? own.panel : "red", [[[0, 1.612], [0.25, 1.614], [0.478, 1.63], [0.59, 1.917], [0, 1.917]], [[0, 1.917], [0.59, 1.917], [0.683, 1.929], [0, 1.929]], [[0, 1.929], [0.683, 1.929], [0.778, 2.183], [0.655, 2.2], [0, 2.2]]], 0.004));
     m.scope(s > 0 ? "lamp right" : "lamp left", () => {
       front("lampPod", [[[0.478, 1.628], [0.63, 1.64], [0.76, 1.665], [0.93, 1.718], [1.015, 1.76], [1.043, 1.788], [1.02, 1.83], [0.96, 1.872], [0.88, 1.9], [0.75, 1.917], [0.59, 1.918]]], 0.008);
       front("lampRing", [disc(0.672, 1.783, 0.105, 0.112, 14)], 0.012);
@@ -280,8 +308,10 @@ function paint(m: MeshBuilder, X: At, e: number): void {
     m.scope("cab marks", () => {
       // the unit's name under the window, the door's round lock, the socket's lid under the seam, the jacking marks
       const at = (d: number, y: number) => (t: Pt): Pt => [d - s * e * (t[0] + t[1] * 0.2), y + t[1]];
-      const w = strokeWidth(NAME, 0.044, 0.014);
-      flank("lettering", threes(strokeText(NAME, -w / 2, 0, 0.115, 0.044, 0.014, false, 0.016).map((t): Pt => [t[0], t[1]])).map((t) => t.map(at(1.75, 1.7))), 0.005);
+      if (!own) {
+        const w = strokeWidth(NAME, 0.044, 0.014);
+        flank("lettering", threes(strokeText(NAME, -w / 2, 0, 0.115, 0.044, 0.014, false, 0.016).map((t): Pt => [t[0], t[1]])).map((t) => t.map(at(1.75, 1.7))), 0.005);
+      }
       flank("seamDark", [disc(2.3, 1.62, 0.052, 0.09, 12)], 0.004);
       flank("lockPale", [disc(2.3, 1.62, 0.044, 0.08, 12)], 0.007);
       flank("seamDark", [[[2.285, 1.575], [2.315, 1.575], [2.315, 1.665], [2.285, 1.665]]], 0.01);
@@ -291,7 +321,13 @@ function paint(m: MeshBuilder, X: At, e: number): void {
     });
     m.scope("front number", () => {
       // seen from ahead its left half is the +Z side of a car facing +X
-      const w = strokeWidth(NUMBER, 0.038, 0.014), k = s * e;
+      const k = s * e, n = own?.number;
+      if (n) {
+        const w = strokeWidth(n.text, n.w, n.gap);
+        front(n.mat, threes(strokeText(n.text, -w / 2, n.y, n.h, n.w, n.gap, false, n.stroke).map((t): Pt => [-k * (t[0] + (t[1] - n.y - n.h / 2) * 0.16), t[1]])), 0.008);
+        return;
+      }
+      const w = strokeWidth(NUMBER, 0.038, 0.014);
       const tris = threes(strokeText(NUMBER, -w / 2, 1.735, 0.075, 0.038, 0.014, false, 0.0125).map((t): Pt => [t[0], t[1]]));
       front("lettering", tris.map((t) => t.map((q): Pt => [-k * (q[0] - 0.02), q[1]])), 0.008);
     });
@@ -299,11 +335,12 @@ function paint(m: MeshBuilder, X: At, e: number): void {
 }
 
 /** The dark joints: the seam over the bumper, the bumper's middle flap. */
-function seams(m: MeshBuilder, X: At): void {
+function seams(m: MeshBuilder, X: At, own?: FlirtNoseStyle): void {
+  const grid = own ? lowerGrid(own.seam) : LOWER;
   m.scope("seams", () => {
     for (const s of [1, -1]) {
-      for (let i = 0; i + 1 < LOWER.length; i++) { const a = LOWER[i]![4]!, b = LOWER[i + 1]![4]!; m.rod("seamDark", [X(a[0]), a[1], s * a[2]], [X(b[0]), b[1], s * b[2]], 0.009, 4); }
-      const a = LOWER[POCKET]![3]!, b = LOWER[POCKET]![4]!;
+      for (let i = 0; i + 1 < grid.length; i++) { const a = grid[i]![4]!, b = grid[i + 1]![4]!; m.rod("seamDark", [X(a[0]), a[1], s * a[2]], [X(b[0]), b[1], s * b[2]], 0.009, 4); }
+      const a = grid[POCKET]![3]!, b = grid[POCKET]![4]!;
       m.rod("seamDark", [X(a[0]), a[1], s * a[2]], [X(b[0]), b[1], s * b[2]], 0.008, 4);
     }
   });
@@ -434,13 +471,13 @@ function coupler(m: MeshBuilder, X: At, e: number): void {
 }
 
 /** The cab from the coupler's face to its joint with the coach body, X the place of d behind the bumper's corners. */
-export function drawFlirtNose(m: MeshBuilder, X: At): void {
+export function drawFlirtNose(m: MeshBuilder, X: At, own?: FlirtNoseStyle): void {
   const e = Math.sign(X(0) - X(1));
   m.scope("nose", () => {
-    m.scope("skin", () => { for (const s of [1, -1]) put(m, X, e, LOWER_SKIN, s); });
-    paint(m, X, e);
-    glazing(m, X, e);
-    seams(m, X);
+    m.scope("skin", () => { for (const s of [1, -1]) put(m, X, e, own ? styledSkin(own) : LOWER_SKIN, s); });
+    paint(m, X, e, own);
+    glazing(m, X, e, own);
+    seams(m, X, own);
     mirrors(m, X);
     frontGear(m, X, e);
   });

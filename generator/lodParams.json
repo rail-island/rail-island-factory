@@ -1608,7 +1608,8 @@
     "livery"
   ],
   "proc-vehicle-lner-a2-raven": [
-    "unit"
+    "unit",
+    "livery"
   ],
   "proc-vehicle-lner-a3": [
     "unit",
@@ -2257,6 +2258,16 @@
   "proc-vehicle-skoda-24tr": [
     "livery"
   ],
+  "proc-vehicle-skoda-24tr-citelis": [
+    "version",
+    "livery"
+  ],
+  "proc-vehicle-skoda-25tr": [
+    "livery"
+  ],
+  "proc-vehicle-skoda-30tr": [
+    "livery"
+  ],
   "proc-vehicle-skoda-706-rt": [
     "body"
   ],
@@ -2317,6 +2328,10 @@
   "proc-vehicle-sncf-z20500": [
     "unit",
     "cars",
+    "livery"
+  ],
+  "proc-vehicle-sntf-flirt": [
+    "unit",
     "livery"
   ],
   "proc-vehicle-solaris-tramino": [
