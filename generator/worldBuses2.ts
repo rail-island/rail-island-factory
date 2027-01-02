@@ -16,6 +16,7 @@ import { D2U, D2U_FACES, d2uExtras } from "./bussingD2u.ts";
 import { SKODA24_LIVERIES, skoda24trShape } from "./skoda24tr.ts";
 import { SKODA24_CITELIS_LIVERIES, skoda24trCitelisShape, type Skoda24Version } from "./skoda24trCitelis.ts";
 import { SKODA25_AXLES, SKODA25_LENGTH, SKODA25_LIVERIES, skoda25trShape } from "./skoda25tr.ts";
+import { AXER, AXER_LIVERIES, axerShape } from "./karosaAxer.ts";
 import { SKODA30, SKODA30_LIVERIES, skoda30trShape } from "./skoda30tr.ts";
 import { tedomC12Shape } from "./tedomC12.ts";
 import { tedomKronosShape } from "./tedomKronos.ts";
@@ -517,6 +518,18 @@ export function skoda30trSpec(p?: ParamValues): WorldBusSpec {
   return { ...base, ...skoda30trShape(v.livery as string) };
 }
 
+/**
+ * The Karosa C 956 Axer 12M (assets/karosa-axer/): the interurban coach of 2002-2006 on the 900 series'
+ * body, with a door ahead of each axle. Its shape and liveries are karosaAxer.ts.
+ */
+export const AXER_PARAMS = liveryParam(...AXER_LIVERIES);
+
+export function axerSpec(p?: ParamValues): WorldBusSpec {
+  const v = resolveParams(AXER_PARAMS, p);
+  const base = lowFloor({ length: AXER.length, width: AXER.width, height: 3.1, axles: [{ at: AXER.axles[0] }, { at: AXER.axles[1], drive: true }], doors: [], livery: {} });
+  return { ...base, ...axerShape(v.livery as string) };
+}
+
 export const NB12_PARAMS = liveryParam(["dpp", "DPP Praha"], ["dpmb", "DPMB Brno"]);
 
 export function nb12Spec(p?: ParamValues): WorldBusSpec {
@@ -788,6 +801,8 @@ export function tedomKronos(p?: ParamValues): MeshBuilder { return worldBus(kron
 export function tedomKronosLod(p?: ParamValues): MeshBuilder { return worldBusLod(kronosSpec(p)); }
 export function skoda30tr(p?: ParamValues): MeshBuilder { return worldBus(skoda30trSpec(p)); }
 export function skoda30trLod(p?: ParamValues): MeshBuilder { return worldBusLod(skoda30trSpec(p)); }
+export function karosaAxer(p?: ParamValues): MeshBuilder { return worldBus(axerSpec(p)); }
+export function karosaAxerLod(p?: ParamValues): MeshBuilder { return worldBusLod(axerSpec(p)); }
 export function sorNb12(p?: ParamValues): MeshBuilder { return worldBus(nb12Spec(p)); }
 export function sorNb12Lod(p?: ParamValues): MeshBuilder { return worldBusLod(nb12Spec(p)); }
 export function sorCn12(p?: ParamValues): MeshBuilder { return worldBus(cn12Spec(p)); }
@@ -840,6 +855,7 @@ export const WORLD_BUS_SPECS_2: readonly WorldBus[] = [
   { id: "veh-skoda-25tr", title: "Skoda 25Tr", spec: skoda25trSpec, build: skoda25tr, buildLod: skoda25trLod, params: SKODA25TR_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(17.7, 240, 65), references: "skoda-25tr" },
   { id: "veh-tedom-kronos-123", title: "TEDOM Kronos 123", spec: kronosSpec, build: tedomKronos, buildLod: tedomKronosLod, params: KRONOS_PARAMS, lodTriangles: 200, game: g(11.3, 210, 80, [{ params: { fuel: "diesel" }, weight: 10.7 }]), references: "tedom-kronos-123" },
   { id: "veh-skoda-30tr", title: "Skoda 30Tr", spec: skoda30trSpec, build: skoda30tr, buildLod: skoda30trLod, params: SKODA30TR_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(10.8, 160, 65), references: "skoda-30tr" },
+  { id: "veh-karosa-axer", title: "Karosa Axer", spec: axerSpec, build: karosaAxer, buildLod: karosaAxerLod, params: AXER_PARAMS, lodTriangles: 200, game: g(11.4, 228, 100), references: "karosa-axer" },
   { id: "veh-sor-nb12", title: "SOR NB 12", spec: nb12Spec, build: sorNb12, buildLod: sorNb12Lod, params: NB12_PARAMS, finishParams: ["livery"], game: g(11.0, 213, 80), references: "sor-nb12" },
   { id: "veh-sor-cn12", title: "SOR CN 12", spec: cn12Spec, build: sorCn12, buildLod: sorCn12Lod, params: CN12_PARAMS, finishParams: ["livery"], game: g(9.7, 194, 90, [{ params: { fuel: "cng" }, weight: 10.5, power: 213 }, { params: { version: "bn" }, weight: 8.8 }, { params: { version: "bn", fuel: "cng" }, weight: 9.6, power: 213 }]), references: "sor-cn12" },
   { id: "veh-sor-cn85", title: "SOR CN 8.5", spec: cn85Spec, build: sorCn85, buildLod: sorCn85Lod, params: CN85_PARAMS, finishParams: ["livery"], game: g(7.8, 137, 100), references: "sor-cn85" },

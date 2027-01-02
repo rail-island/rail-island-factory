@@ -404,6 +404,25 @@ as Brno No. 3615, Plzen No. 523 and Zlin No. 400. 17.9 m, axles at 2.71, 8.065 a
   on the skirt and the advertisements are left out. The prototype on the Citybus body and the 2005-2007 version with a flat
   container (Zlin 401-406) are not modelled.
 
+## karosa-axer
+
+`generator/karosaAxer.ts`, the Karosa C 956 Axer 12M of 2002-2006 (type C 956.1074): CSAD Uherske Hradiste as photographed at
+Zlin's bus station, VYDOS BUS (Boskovice), DP Decin No. 303 and KAD. 11.99 x 2.5 m, axles at 2.355 and 8.625 m (published). The left
+side was measured on a photograph in Jilemnice, the door side on another there and on Olomouc's, each by a projective fit over the axles.
+
+- **Front**: a windscreen wrapped round the corners between a black brow with two clear lamps and a black band whose foot lifts
+  to the corners; a plain lid with a pressed slot each side of the K; a smooth bumper standing out of it, its wide mouth
+  narrowing down, a second mouth under the plate, two round lamps a side (the outer higher) over two small ones.
+- **Side**: black windows from 1.79 to 2.91 m, the band's front corner dropping under the driver's window; two lockers under it;
+  a belt line at 1.13 m; a front door with a low light at the knee, a middle door ahead of the rear axle (two leaves, one on
+  VYDOS's); a tall louvre behind the rear axle on the door side, a short one over the belt line on the left.
+- **Roof**: a long air conditioner over the middle, one hatch ahead of it and two behind.
+- **Tail**: a black window field with the makers' names at its foot, four louvres parted in the middle, a lid, lamps of five
+  lights round the corners, a small upright pair of lamps high beside the window.
+- **Differs**: the skirt is level where the real one rises behind the rear axle; the tails of CSAD Uherske Hradiste, Decin and KAD
+  and VYDOS's left side were not photographed and follow the sides seen; the names are in the stroke font, without
+  their accents; on the door side they stand ahead of the middle door. The 12.8M is not modelled.
+
 ## skoda-30tr
 
 `generator/skoda30tr.ts`, the whole body of the SOR NB 12 as a trolleybus: Zlin No. 223 and 227, Hradec Kralove No. 22, Teplice
