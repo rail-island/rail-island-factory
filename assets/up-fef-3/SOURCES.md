@@ -1,7 +1,7 @@
 # up-fef-3 references
 
 **Covers** - provenance of the `up-fef-3` model's references: photographs and published figures.
-**Code** - `generator/upFef3.ts`
+**Code** - `generator/upFef3.ts`, `generator/upFef3Liveries.ts`
 **See also** - [the reference](../../docs/models/us-steam.md), [the Big Boy](../up-big-boy/SOURCES.md) (the tender)
 
 ## Photographs
@@ -27,6 +27,14 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 - **loco-info.com, UP FEF-1 to FEF-3** - engine 222.6 t, 4,027 kW estimated, 193 km/h; wheelbase 15.49 m, coupled 6.71 m.
 - **42 in truck wheels** - Trains magazine on the class; the Denver photograph gives 1.07 m.
 - **Running number** - 844, the engine photographed (its number boards read X-844).
+
+## Liveries
+
+- **Wikipedia, "Union Pacific 844"** - the two-tone grey: yellow lines and black trim, from 1949 silver lines instead; the
+  engine ran as 8444 from 1962 to 1989, and as 8444 wore the grey once more in the late 1980s.
+- **Scale model makers' catalogue pictures of the class** - which parts each livery paints, and the numbers 837, 839, 842, 843
+  and 838. They are not free to copy, so none is stored here. No freely licensed photograph of a grey FEF-3 was found.
+- **Invented** - 842 in maroon, gold and red and 838 in brown, yellow and red never ran; they follow fantasy paints of model makers.
 
 ## Measurements
 

@@ -5915,9 +5915,109 @@
         "size": 4,
         "page": 2
       },
+      "proc-vehicle-up-fef-3?formation=Black 837 with tender": {
+        "id": 1358,
+        "size": 5,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?formation=Black 839 with tender": {
+        "id": 1363,
+        "size": 5,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?formation=Black 8444 with tender": {
+        "id": 1353,
+        "size": 5,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?formation=Fantasy 838 with tender": {
+        "id": 1388,
+        "size": 5,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?formation=Fantasy 842 with tender": {
+        "id": 1383,
+        "size": 5,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?formation=Greyhound 843 with tender": {
+        "id": 1378,
+        "size": 5,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?formation=Greyhound 844 with tender": {
+        "id": 1368,
+        "size": 5,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?formation=Greyhound 8444 with tender": {
+        "id": 1373,
+        "size": 5,
+        "page": 2
+      },
       "proc-vehicle-up-fef-3?formation=with tender": {
         "id": 1262,
         "size": 5,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?livery=black837": {
+        "id": 1309,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?livery=black839": {
+        "id": 1313,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?livery=black8444": {
+        "id": 1305,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?livery=grey843": {
+        "id": 1325,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?livery=grey843&unit=tender": {
+        "id": 1341,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?livery=grey844": {
+        "id": 1317,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?livery=grey844&unit=tender": {
+        "id": 1337,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?livery=grey8444": {
+        "id": 1321,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?livery=maroon842": {
+        "id": 1329,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?livery=maroon842&unit=tender": {
+        "id": 1345,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?livery=yellow838": {
+        "id": 1333,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-up-fef-3?livery=yellow838&unit=tender": {
+        "id": 1349,
+        "size": 4,
         "page": 2
       },
       "proc-vehicle-up-fef-3?unit=tender": {

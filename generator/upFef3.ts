@@ -1,5 +1,6 @@
 // The Union Pacific FEF-3 4-8-4 (ALCO, 1944) as 844 runs in excursion service (photographed in October 2016): smoke
-// deflectors, graphite smokebox, polished cylinder covers, white tyres and running-board edge. Drawn on the steam
+// deflectors, graphite smokebox, polished cylinder covers, white tyres and running-board edge; its other liveries and
+// numbers are upFef3Liveries.ts. Drawn on the steam
 // kit's running gear (steamLoco.ts, steamGear.ts) with a body of its own; the fourteen-wheel tender is the Big Boy's
 // pattern (upBigBoyTender.ts). See docs/models/us-steam.md.
 //
@@ -11,36 +12,20 @@
 // - deflectors 0.85 to 6.87, 4.28 m high, their foot sweeping forward to 1.02 m; running board 2.64 m
 // - stack casing 1.9 to 3.7; the one long dome 6.2 to 10.0; turret 12.7 to 14.0; cab 17.6 to 19.7
 
-import { ngon, type MaterialSpec, type MeshBuilder, type Ring } from "./meshBuilder.ts";
+import { ngon, type MeshBuilder, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import type { LocoSpec } from "./steamLoco.ts";
 import { mirrored, type Pt, Steam } from "./steamParts.ts";
 import { bar } from "./steamGear.ts";
 import { lying, pipe, turned } from "./fr241pParts.ts";
-import { steamLodSpec } from "./lodSteam.ts";
+import { sidePlates, steamLodSpec } from "./lodSteam.ts";
 import { LOD_GLASS, fitLod, lodPolygon, lodSideBox } from "./lodKit.ts";
-import { BIG_BOY_PALETTE, around, bent, boss, clip, endHeads, face, flange, heads, legend, onSideOf, ribbon, wheel } from "./upBigBoyParts.ts";
+import { FEF3_DEFAULT, fef3Livery, panel, type Fef3Livery } from "./upFef3Liveries.ts";
+import { around, bent, boss, clip, endHeads, face, flange, heads, legend, onSideOf, ribbon, wheel } from "./upBigBoyParts.ts";
 import { boxTop, rodShape } from "./upBigBoy.ts";
 import { bigBoyTenderLod, bigBoyTenderSpec } from "./upBigBoyTender.ts";
 
 const inches = (v: number) => Math.round(v * 25.4) / 1000;
-export const FEF3_NUMBER = "844";
-
-/** The Big Boy's black, with 844's bright parts: white tyres and board edge, polished cylinder covers, pale graphite front. */
-export const FEF3_PALETTE: Record<string, MaterialSpec> = {
-  ...BIG_BOY_PALETTE,
-  smokebox: { color: "#66686a", metallic: 0.2, roughness: 0.55 },
-  door: { color: "#77797a", metallic: 0.2, roughness: 0.55 },
-  tyre: { color: "#d8d7d0", roughness: 0.55 },
-  polished: { color: "#b4b7b9", metallic: 0.5, roughness: 0.25 },
-  edge: { color: "#d8d7d0", roughness: 0.5 },
-  // the motion kept bright for the excursions
-  rod: { color: "#a9abaa", metallic: 0.35, roughness: 0.4 },
-  flute: { color: "#7c7f80", metallic: 0.3, roughness: 0.5 },
-  steel: { color: "#8f9294", metallic: 0.3, roughness: 0.45 },
-  brass: { color: "#b8924a", metallic: 0.4, roughness: 0.35 },
-};
-
 const LENGTH = 19.84;
 const LEAD: Pt = [1.78, 4.14];
 const DRIVERS = [5.91, 8.145, 10.38, 12.615];
@@ -92,7 +77,20 @@ function hump(t: Steam, name: string, mt: string, half: number, foot: number, ro
   });
 }
 
-function boiler(t: Steam): void {
+/** The jacket between two stations, its facets painted by their height where the livery bands it. */
+function jacketCourse(t: Steam, x0: number, r0: number, x1: number, r1: number, l: Fef3Livery): void {
+  if (!l.jacket) return hoop(t, "jacket", x0, r0, x1, r1);
+  const [a, b, c] = [ring(r0), ring(r1), ring(R.full)];
+  for (let k = 0; k < N; k++) {
+    const e = (k + 1) % N;
+    // by the widest course, so that a stripe keeps its facet along the whole cone
+    const y = (c[k]![1] + c[e]![1]) / 2;
+    const mt = l.jacket.find((q) => y > q[0] && y < q[1])?.[2] ?? "jacket";
+    face(t.m, mt, [[t.X(x0), a[k]![1], a[k]![0]], [t.X(x0), a[e]![1], a[e]![0]], [t.X(x1), b[e]![1], b[e]![0]], [t.X(x1), b[k]![1], b[k]![0]]], [0, y - BY, (c[k]![0] + c[e]![0]) / 2]);
+  }
+}
+
+function boiler(t: Steam, l: Fef3Livery): void {
   const m = t.m;
   const [x0, x1] = FEF3_SMOKEBOX;
   m.scope("smokebox", () => {
@@ -115,19 +113,20 @@ function boiler(t: Steam): void {
     bent(t, "black", [[x0 - 0.1, 3.2, -0.22], [x0 - 0.1, 3.02, -0.42], [x0 - 0.05, 3.1, -0.74]], 0.014, 3);
   });
   m.scope("jacket", () => {
-    hoop(t, "paint", x1 + 0.08, R.first, 10.4, R.full);
-    hoop(t, "paint", 10.4, R.full, CAB[0] + 0.2, R.full);
-    for (const x of [7.4, 8.9, 10.4, 11.9, 13.3]) hoop(t, "band", x - 0.025, jacket(x) + 0.008, x + 0.025, jacket(x) + 0.008);
-    for (const x of [15.2, 16.5]) hoop(t, "band", x - 0.015, R.full + 0.006, x + 0.015, R.full + 0.006);
+    jacketCourse(t, x1 + 0.08, R.first, 10.4, R.full, l);
+    jacketCourse(t, 10.4, R.full, CAB[0] + 0.2, R.full, l);
+    if (l.jacket) return;
+    for (const x of [7.4, 8.9, 10.4, 11.9, 13.3]) hoop(t, "hoop", x - 0.025, jacket(x) + 0.008, x + 0.025, jacket(x) + 0.008);
+    for (const x of [15.2, 16.5]) hoop(t, "hoop", x - 0.015, R.full + 0.006, x + 0.015, R.full + 0.006);
   });
   // the double stack in one casing, its rear falling to the smokebox
   m.emit("smoke", [t.X(2.75), 4.94, 0], 0.28);
-  hump(t, "stack casing", "works", 0.5, 4.2, [[STACK[0], 0.72, 4.84], [STACK[0] + 0.1, 0.94, 4.93], [STACK[1] - 0.35, 1, 4.93], [STACK[1] - 0.15, 0.94, 4.86], [STACK[1], 0.84, 4.5]]);
+  hump(t, "stack casing", "stackCasing", 0.5, 4.2, [[STACK[0], 0.72, 4.84], [STACK[0] + 0.1, 0.94, 4.93], [STACK[1] - 0.35, 1, 4.93], [STACK[1] - 0.15, 0.94, 4.86], [STACK[1], 0.84, 4.5]]);
   m.scope("stack mouths", () => {
     for (const x of [2.38, 3.02]) face(m, "inside", ngon(12, 0.25, 0, t.X(x), 0).map((p): Vec3 => [p[0], 4.936, p[1]]), [0, 1, 0]);
   });
   const [d0, d1] = FEF3_DOME;
-  hump(t, "sand and steam dome", "paint", 0.62, 4.2, [[d0, 0.5, 4.64], [d0 + 0.07, 0.76, 4.8], [d0 + 0.24, 0.94, TOP - 0.015], [d0 + 0.5, 1, TOP], [d1 - 0.5, 1, TOP], [d1 - 0.24, 0.94, TOP - 0.015], [d1 - 0.07, 0.76, 4.8], [d1, 0.5, 4.64]]);
+  hump(t, "sand and steam dome", "dome", 0.62, 4.2, [[d0, 0.5, 4.64], [d0 + 0.07, 0.76, 4.8], [d0 + 0.24, 0.94, TOP - 0.015], [d0 + 0.5, 1, TOP], [d1 - 0.5, 1, TOP], [d1 - 0.24, 0.94, TOP - 0.015], [d1 - 0.07, 0.76, 4.8], [d1, 0.5, 4.64]]);
   m.scope("dome hatches", () => {
     for (const x of [7.0, 8.0]) t.cylY("band", x, 0, TOP - 0.01, TOP + 0.035, 0.2, 10);
   });
@@ -230,7 +229,7 @@ function pilot(t: Steam): void {
 }
 
 /** What stands on the smokebox front: headlight with its number plate, shield, marker lamps, bell and number boards. */
-function crown(t: Steam): void {
+function crown(t: Steam, l: Fef3Livery): void {
   const m = t.m;
   const x0 = FEF3_SMOKEBOX[0];
   m.scope("headlight", () => {
@@ -239,7 +238,7 @@ function crown(t: Steam): void {
     face(m, "lampHead", ngon(12, 0.16, 0, 0, y).map((p): Vec3 => [t.X(x0 - 0.425), p[1], p[0]]), [1, 0, 0]);
     // the small number plate at the engine's right of the lamp
     m.slab("board", [[t.X(x0 - 0.36), y - 0.1, 0.22], [t.X(x0 - 0.36), y - 0.1, 0.5], [t.X(x0 - 0.36), y + 0.07, 0.5], [t.X(x0 - 0.36), y + 0.07, 0.22]], [-0.06, 0, 0]);
-    legend(m, "plateText", FEF3_NUMBER, [t.X(x0 - 0.36), y - 0.015, 0.36], [0, 0, -1], [0, 1, 0], [1, 0, 0], 0.085);
+    legend(m, "plateText", l.number, [t.X(x0 - 0.36), y - 0.015, 0.36], [0, 0, -1], [0, 1, 0], [1, 0, 0], l.number.length > 3 ? 0.075 : 0.085);
     t.box("works", x0 - 0.32, x0 - 0.1, y - 0.06, y + 0.02, 0.1, 0.4);
   });
   m.scope("shield emblem", () => {
@@ -252,7 +251,7 @@ function crown(t: Steam): void {
     fan(1, 0, "white");
     fan(1, -0.012, "band", -1);
     fan(0.9, 0.004, "board");
-    legend(m, "plateText", FEF3_NUMBER, [X + 0.004, yc - 0.065, 0], [0, 0, -1], [0, 1, 0], [1, 0, 0], 0.11);
+    legend(m, "plateText", l.number, [X + 0.004, yc - 0.065, 0], [0, 0, -1], [0, 1, 0], [1, 0, 0], l.number.length > 3 ? 0.08 : 0.11);
     for (const y of [3.1, 3.05]) face(m, "plateText", [[X + 0.009, y, -0.09], [X + 0.009, y, 0.09], [X + 0.009, y + 0.026, 0.09], [X + 0.009, y + 0.026, -0.09]], [1, 0, 0]);
     t.box("works", x0 - 0.29, x0 - 0.08, 3.0, 3.1, -0.04, 0.04);
   });
@@ -279,14 +278,37 @@ function crown(t: Steam): void {
       const c: Vec3 = [t.X(x0 + 0.12), 4.55, s * 0.72];
       const P = (p: number, q: number): Vec3 => [c[0] + u[0] * p, c[1] + q, c[2] + u[2] * p];
       m.slab("board", [P(-0.37, -0.135), P(0.37, -0.135), P(0.37, 0.135), P(-0.37, 0.135)], [-n[0] * 0.13, 0, -n[2] * 0.13]);
-      legend(m, "plateText", `X-${FEF3_NUMBER}`, c, u, [0, 1, 0], n, 0.17, 0.034);
+      legend(m, "plateText", l.boards, c, u, [0, 1, 0], n, 0.17, 0.034);
       t.box("works", x0 + 0.12, x0 + 0.3, 4.12, 4.44, s * 0.66 - 0.04, s * 0.66 + 0.04);
     }
   });
 }
 
+/** The deflector's foot moved in by `d`, the distance shrinking to under half at the toe. */
+function sweptLine(foot: Pt[], d: number): Pt[] {
+  const n = (i: number): Pt => {
+    const [p, q] = [foot[i]!, foot[i + 1]!];
+    const L = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    return [(q[1] - p[1]) / L, -(q[0] - p[0]) / L];
+  };
+  return foot.map((p, i): Pt => {
+    const [u, v] = [n(Math.max(0, i - 1)), n(Math.min(foot.length - 2, i))];
+    const L = Math.hypot(u[0] + v[0], u[1] + v[1]);
+    const k = (d * (1 - 0.6 * Math.max(0, (i - 1) / (foot.length - 2)))) / L;
+    return [p[0] + (u[0] + v[0]) * k, p[1] + (u[1] + v[1]) * k];
+  });
+}
+
+/** The railroad's shield on a deflector: a blue chief over red and white bars. */
+function shield(t: Steam, s: number, x: number, y: number): void {
+  const at = (pts: Pt[]): Pt[] => pts.map((p): Pt => [x + p[0], y + p[1]]);
+  panel(t, "white", s, at([[0, -0.36], [0.2, -0.25], [0.3, -0.05], [0.3, 0.3], [-0.3, 0.3], [-0.3, -0.05], [-0.2, -0.25]]), 1.612);
+  panel(t, "shieldBlue", s, at([[-0.26, 0.08], [0.26, 0.08], [0.26, 0.26], [-0.26, 0.26]]), 1.617);
+  for (const z of [-0.2, 0, 0.2]) panel(t, "panelRed", s, at([[z - 0.04, z === 0 ? -0.3 : -0.17], [z + 0.04, z === 0 ? -0.3 : -0.17], [z + 0.04, 0.04], [z - 0.04, 0.04]]), 1.617);
+}
+
 /** The big smoke deflectors: a flat plate over the cylinders curling in at the top, its foot sweeping down ahead of them. */
-function deflectors(t: Steam): void {
+function deflectors(t: Steam, l: Fef3Livery): void {
   const m = t.m;
   const [a, b] = WING;
   const D = 0.025;
@@ -318,8 +340,15 @@ function deflectors(t: Steam): void {
       face(m, "black", nose.map((p): Vec3 => [t.X(p[0]), p[1], s * (1.6 - D)]), [0, 0, -s]);
       // the plate's front edge and the bead along the sweep
       t.sideBox("band", s, a - 0.02, a + 0.015, 1.02, 3.86, 1.56, 1.612);
-      bent(t, "band", onSideOf(s, foot.slice(1).map((p): [number, number, number] => [p[0], p[1], 1.6])), 0.018, 4);
-      heads(t, "band", s, [...Array.from({ length: 26 }, (_, k): Pt => [1.0 + k * 0.225, 2.78]), ...Array.from({ length: 12 }, (_, k): Pt => [0.93, 1.15 + k * 0.22])], 1.604, 0.014);
+      bent(t, "line", onSideOf(s, foot.slice(1).map((p): [number, number, number] => [p[0], p[1], 1.6])), 0.018, 4);
+      // a livery's stripes follow the foot, closer together toward its toe
+      for (const [d0, d1, mt] of l.deflector ?? []) {
+        const [p, q] = [sweptLine(foot, d0), sweptLine(foot, d1)];
+        for (let i = 0; i + 1 < foot.length; i++) panel(t, mt, s, [p[i]!, p[i + 1]!, q[i + 1]!, q[i]!], 1.607);
+      }
+      for (const [y0, y1, mt] of l.deflectorLines ?? []) panel(t, mt, s, [[2.9, y0], [b, y0], [b, y1], [2.9 + (y1 - y0), y1]], 1.607);
+      if (l.shield) shield(t, s, 1.72, 3.28);
+      heads(t, "band", s, [...(l.deflector ? [] : Array.from({ length: 26 }, (_, k): Pt => [1.0 + k * 0.225, 2.78])), ...Array.from({ length: 12 }, (_, k): Pt => [0.93, 1.15 + k * 0.22])], 1.604, 0.014);
       // the irons holding it off the smokebox
       for (const [x, y] of [[1.5, 3.1], [1.5, 3.8], [3.6, 3.8], [5.8, 3.8]] as Pt[]) m.rod("works", [t.X(x), y, s * (skin(x < 4.6 ? R.smokebox : jacket(x), y) - 0.02)], [t.X(x), y, s * 1.58], 0.03, 4, false);
       bent(t, "handrail", onSideOf(s, [[1.35, 4.1, 0.72], [1.35, 4.36, 0.9], [1.35, 4.3, 1.16]]), 0.022);
@@ -393,11 +422,11 @@ function sides(t: Steam): void {
 
 // --- the cab --------------------------------------------------------------------------------------
 
-function cab(t: Steam): void {
+function cab(t: Steam, l: Fef3Livery): void {
   const m = t.m;
   const [x0, x1] = CAB;
   m.scope("cab", () => {
-    t.section("paint", x0, x1, mirrored(CAB_HALF));
+    t.section("cabSide", x0, x1, mirrored(CAB_HALF));
     m.scope("roof", () => {
       // its front edge reaches forward toward the crown
       const sec = mirrored([[1.615, 3.93], [1.56, 4.18], [1.35, 4.43], [0.92, 4.63], [0.4, 4.71], [0, 4.72]]);
@@ -412,11 +441,18 @@ function cab(t: Steam): void {
       t.sideBox("band", s, 18.62, 18.67, 3.01, 3.79, z - 0.004, z + 0.022);
       t.sideBox("deck", s, 18.67, 19.38, 2.95, 3.02, z, z + 0.015);
       t.endPanel("glass", 1, x0, s * 1.4 - 0.1, s * 1.4 + 0.1, 3.15, 3.8);
-      legend(m, "plateText", FEF3_NUMBER, [t.X(18.62), 2.62, s * 1.604], [s, 0, 0], [0, 1, 0], [0, 0, s], 0.33, 0.06);
-      heads(t, "band", s, [[17.7, 2.35], [17.7, 2.75], [17.7, 3.15], [17.7, 3.55], [19.58, 2.35], [19.58, 2.75]], 1.606);
+      for (const [y0, y1, mt] of l.cab ?? []) panel(t, mt, s, [[x0 + 0.02, y0], [x1 - 0.02, y0], [x1 - 0.02, y1], [x0 + 0.02, y1]], 1.607);
+      if (l.plaque) {
+        panel(t, "gold", s, [[18.06, 2.38], [19.18, 2.38], [19.18, 2.86], [18.06, 2.86]], 1.607);
+        panel(t, "panelRed", s, [[18.1, 2.42], [19.14, 2.42], [19.14, 2.82], [18.1, 2.82]], 1.612);
+      }
+      const banded = Boolean(l.cab ?? l.plaque);
+      legend(m, "cabText", l.number, [t.X(18.62), l.cab ? 2.6 : 2.62, s * (banded ? 1.613 : 1.604)], [s, 0, 0], [0, 1, 0], [0, 0, s], 0.33, 0.06);
+      const low: Pt[] = l.cab ? [] : [[17.7, 2.35], [17.7, 2.75], [19.58, 2.35], [19.58, 2.75]];
+      heads(t, "band", s, [...low, [17.7, 3.15], [17.7, 3.55]], 1.606);
       // the white lower edge, the apron and the ladder
       t.sideBox("edge", s, x0, x1, 2.206, 2.246, z, z + 0.018);
-      m.slab("paint", [[18.0, 2.2], [19.55, 2.2], [19.55, 1.8], [19.1, 1.5]].map((p): Vec3 => [t.X(p[0]!), p[1]!, s * 1.56]), [0, 0, -s * 0.05]);
+      m.slab("cabSide", [[18.0, 2.2], [19.55, 2.2], [19.55, 1.8], [19.1, 1.5]].map((p): Vec3 => [t.X(p[0]!), p[1]!, s * 1.56]), [0, 0, -s * 0.05]);
       for (const x of [19.3, 19.62]) t.sideBox("works", s, x - 0.02, x + 0.02, 0.5, 2.18, 1.42, 1.48);
       for (const y of [0.52, 0.86, 1.2, 1.54]) t.sideBox("works", s, 19.32, 19.6, y, y + 0.035, 1.38, 1.52);
       bent(t, "handrail", onSideOf(s, [[19.74, 1.3, 1.54], [19.74, 3.7, 1.54], [19.66, 3.78, 1.54]]), 0.02);
@@ -475,8 +511,8 @@ function truckFrame(t: Steam, b: { x0: number; x1: number; y: number }): void {
   const m = t.m;
   if (b.x0 < 5) {
     for (const s of [-1, 1]) {
-      t.sideBox("works", s, b.x0, b.x1, 0.46, 0.7, 0.5, 0.62);
-      for (const x of LEAD) t.sideBox("works", s, x - 0.2, x + 0.2, 0.32, 0.9, 0.44, 0.63);
+      t.sideBox("truck", s, b.x0, b.x1, 0.46, 0.7, 0.5, 0.62);
+      for (const x of LEAD) t.sideBox("truck", s, x - 0.2, x + 0.2, 0.32, 0.9, 0.44, 0.63);
     }
     return;
   }
@@ -484,24 +520,25 @@ function truckFrame(t: Steam, b: { x0: number; x1: number; y: number }): void {
   for (const s of [-1, 1]) {
     const outer: Pt[] = [[14.2, 1.16], [14.75, 1.2], [a - 0.42, 1.3], [a - 0.2, 1.42], [a + 0.2, 1.42], [(a + c) / 2, 1.28], [c - 0.2, 1.42], [c + 0.2, 1.42], [c + 0.5, 1.26], [18.1, 1.16]];
     const inner: Pt[] = [[14.2, 0.96], [14.75, 0.88], [a - 0.42, 0.62], [a - 0.24, 1.14], [a + 0.24, 1.14], [(a + c) / 2, 0.54], [c - 0.24, 1.14], [c + 0.24, 1.14], [c + 0.5, 0.6], [18.1, 0.8]];
-    ribbon(t, "works", s, outer, inner, 0.94, 1.16);
+    ribbon(t, "truck", s, outer, inner, 0.94, 1.16);
     for (const x of [a, c]) {
-      t.sideBox("works", s, x - 0.19, x + 0.19, 0.3, 0.92, 0.9, 1.2);
+      t.sideBox("truck", s, x - 0.19, x + 0.19, 0.3, 0.92, 0.9, 1.2);
       boss(m, "bearing", s, t.X(x), 0.53, 0.14, 1.19, 1.25, 10);
       m.rod("band", [t.X(x), 0.9, s * 1.05], [t.X(x), 1.18, s * 1.05], 0.09, 8, false);
     }
     bent(t, "pipe", onSideOf(s, [[a - 0.72, 0.8, 1.2], [a - 0.58, 1.4, 1.22], [a - 0.25, 1.49, 1.22], [c + 0.25, 1.49, 1.22], [c + 0.6, 1.26, 1.22], [c + 0.75, 0.7, 1.2]]), 0.032);
   }
-  t.box("works", 14.2, 14.45, 0.94, 1.16, -1.0, 1.0);
-  t.box("works", 17.95, 18.1, 0.8, 1.16, -1.0, 1.0);
+  t.box("truck", 14.2, 14.45, 0.94, 1.16, -1.0, 1.0);
+  t.box("truck", 17.95, 18.1, 0.8, 1.16, -1.0, 1.0);
 }
 
 /** The engine. */
-export function fef3Spec(): LocoSpec {
+export function fef3Spec(livery = FEF3_DEFAULT): LocoSpec {
+  const l = fef3Livery(livery);
   const C = FEF3_CYLINDER;
   return {
     title: "UP FEF-3",
-    palette: FEF3_PALETTE,
+    palette: l.palette,
     heads: [0, LENGTH],
     beams: { front: false, rear: false },
     frame: { x0: 0.95, x1: 18.0, top: 1.7 },
@@ -524,34 +561,35 @@ export function fef3Spec(): LocoSpec {
       cylinderDressing: (m, s) => cylinderBlock(m, s),
     },
     extras: (t) => {
-      boiler(t);
+      boiler(t, l);
       pilot(t);
-      crown(t);
-      deflectors(t);
+      crown(t, l);
+      deflectors(t, l);
       sides(t);
-      cab(t);
+      cab(t, l);
     },
   };
 }
 
 /** The engine, or its tender: the Big Boy's fourteen-wheeler, its name set further back. */
-export function fef3Unit(unit: string): LocoSpec {
-  if (unit !== "tender") return fef3Spec();
-  const big = bigBoyTenderSpec(1.2);
+export function fef3Unit(unit: string, livery = FEF3_DEFAULT): LocoSpec {
+  if (unit !== "tender") return fef3Spec(livery);
+  const big = bigBoyTenderSpec(1.2, fef3Livery(livery).tender);
   return { ...big, title: "UP FEF-3 tender" };
 }
 
 /** The distant model: boiler, domes, cab and wheels by the kit's adapter; the deflectors, pump casing, pilot and cylinders added. */
-export function fef3Lod(unit: string, budget: number): MeshBuilder {
-  if (unit === "tender") return bigBoyTenderLod(budget);
-  const full = fef3Spec();
+export function fef3Lod(unit: string, budget: number, livery = FEF3_DEFAULT): MeshBuilder {
+  const l = fef3Livery(livery);
+  if (unit === "tender") return bigBoyTenderLod(budget, l.tender);
+  const full = fef3Spec(livery);
   const spec: LocoSpec = {
     ...full,
     gear: { ...full.gear, engines: [] },
-    boiler: { x0: FEF3_SMOKEBOX[0], x1: CAB[0] + 0.1, y: BY, r: 1.22, smokebox: FEF3_SMOKEBOX[1] - FEF3_SMOKEBOX[0] },
-    domes: [{ x: (FEF3_DOME[0] + FEF3_DOME[1]) / 2, top: TOP, r: 0.6, len: FEF3_DOME[1] - FEF3_DOME[0] - 0.2 }],
+    boiler: { x0: FEF3_SMOKEBOX[0], x1: CAB[0] + 0.1, y: BY, r: 1.22, smokebox: FEF3_SMOKEBOX[1] - FEF3_SMOKEBOX[0], paint: "jacket" },
+    domes: [{ x: (FEF3_DOME[0] + FEF3_DOME[1]) / 2, top: TOP, r: 0.6, len: FEF3_DOME[1] - FEF3_DOME[0] - 0.2, mat: "dome" }],
     runningBoard: { profile: [[2.4, BOARD], [CAB[0], BOARD]], half: BOARD_HALF, valance: 0.06, valanceMat: "edge" },
-    cab: { x0: CAB[0], x1: CAB[1], half: CAB_HALF, roofY: 4.16, windows: [{ x0: 18.01, x1: 19.36, y0: 3.0, y1: 3.8 }] },
+    cab: { x0: CAB[0], x1: CAB[1], half: CAB_HALF, mat: "cabSide", roofY: 4.16, windows: [{ x0: 18.01, x1: 19.36, y0: 3.0, y1: 3.8 }] },
     prisms: [{ name: "firebox", x0: 13.9, x1: 17.4, half: [[1.34, 1.62], [1.3, 2.55]], mat: "sheet" }],
   };
   const X = (x: number) => LENGTH / 2 - x;
@@ -560,16 +598,27 @@ export function fef3Lod(unit: string, budget: number): MeshBuilder {
   lod.parts.push({ draw: (m) => m.scope("smoke deflectors", () => {
     // both faces of each plate: the near one's outside, the far one's inside
     for (const s of [-1, 1]) for (const e of [1, -1]) {
-      const at = (p: Pt): Vec3 => [X(p[0]), p[1], s * 1.6];
+      // the lining 3 cm in: in one plane with the paint the two would flicker
+      const at = (p: Pt): Vec3 => [X(p[0]), p[1], s * (e > 0 ? 1.6 : 1.57)];
       lodPolygon(m, e > 0 ? "paint" : "black", ([[1.05, 4.2], [0.85, 3.9], [0.85, 1.05], [1.15, 1.05], [2.1, 2.55], [6.87, 2.64], [6.87, 4.2]] as Pt[]).slice(0, 4).map(at), [0, 0, s * e]);
       lodPolygon(m, e > 0 ? "paint" : "black", ([[1.05, 4.2], [1.15, 1.05], [2.1, 2.55]] as Pt[]).map(at), [0, 0, s * e]);
       lodPolygon(m, e > 0 ? "paint" : "black", ([[1.05, 4.2], [2.1, 2.55], [6.87, 2.64], [6.87, 4.2]] as Pt[]).map(at), [0, 0, s * e]);
     }
   }) });
-  lod.parts.push({ draw: (m) => m.scope("stack casing", () => side(m, "works", [[3.7, 4.35], [1.9, 4.35], [1.9, 4.92], [3.5, 4.92]], 0.48)) });
+  lod.parts.push({ draw: (m) => m.scope("stack casing", () => side(m, "stackCasing", [[3.7, 4.35], [1.9, 4.35], [1.9, 4.92], [3.5, 4.92]], 0.48)) });
   lod.parts.push({ draw: (m) => m.scope("pump casing", () => side(m, "casting", [[1.6, DECK], [0.72, DECK], [0.72, 2.5], [1.6, 2.5]], 1.0)) });
   lod.parts.push({ draw: (m) => m.scope("pilot", () => side(m, "casting", [[0.95, 0.13], [0.03, 0.13], [0.35, DECK], [0.95, DECK]], 1.04)) });
   lod.parts.push({ draw: (m) => m.scope("cylinders", () => side(m, "casting", [[3.75, 0.62], [2.42, 0.62], [2.42, 2.04], [3.75, 2.04]], 1.56)) });
+  // the broad stripes along the deflectors, the cab and the boiler's upright facet
+  const wide = (q: [number, number, string]) => q[1] - q[0] > 0.25;
+  const stripes: Array<[number, number, number, number, string, number?]> = [
+    ...(l.jacket ?? []).map((q): [number, number, number, number, string, number] => [WING[1], CAB[0], Math.max(2.86, q[0]), Math.min(3.74, q[1]), q[2], 1.14]).filter((q) => q[3] > q[2]),
+    ...(l.deflector ?? []).filter(wide).map((q): [number, number, number, number, string] => [2.3, WING[1], BOARD + q[0], BOARD + q[1], q[2]]),
+    ...(l.cab ?? []).filter(wide).map((q): [number, number, number, number, string] => [CAB[0], CAB[1], q[0], q[1], q[2]]),
+  ];
+  if (stripes.length) lod.parts.push({ optional: 48, draw: (m) => m.scope("livery", () => {
+    for (const [x0, x1, y0, y1, mt, half] of stripes) sidePlates(m, mt, [[X(x1), y0], [X(x0), y0], [X(x0), y1], [X(x1), y1]], half ?? 1.615);
+  }) });
   lod.parts.push({ optional: 30, draw: (m) => m.scope("headlight", () => lodPolygon(m, LOD_GLASS, [[X(0.7), 3.22, -0.18], [X(0.7), 3.22, 0.18], [X(0.7), 3.58, 0.18], [X(0.7), 3.58, -0.18]], [1, 0, 0])) });
   return fitLod(lod, budget);
 }
