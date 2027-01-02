@@ -1,15 +1,14 @@
 # San Francisco cable car source references
 
 **Covers** - provenance of the San Francisco cable car model (`proc-vehicle-sf-cable-car`): photographs and published dimensions.
-**Code** - `generator/usFreight.ts`
+**Code** - `generator/sfCableCar.ts`, `generator/sfCableCarEnds.ts`, `generator/sfCableCarRoof.ts`, `generator/sfCableCarKit.ts`
 **See also** - [the reference](../../docs/models/us-freight.md)
 
 ## Photographs
 
-Downloaded from Wikimedia Commons (`pnpm refs:fetch`). The model's Powell livery is car 24's (with car 19's
-maroon destination sign); the California car is drawn from the California Street photograph (its car 55
-wears a special green livery: only its layout, dash scrolls and letterboards are taken from it; the
-standard maroon car behind it gives the paint).
+Downloaded from Wikimedia Commons (`pnpm refs:fetch`). The model's Powell livery is car 24, its roof and
+rear platform from the cars of the same build (23 and 25) and car 14; the California livery is car 58, its
+letterboards and grip sections from car 57 (car 55 wears a special green livery: only its layout is used).
 
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
@@ -18,6 +17,17 @@ standard maroon car behind it gives the paint).
 | `photo-cable-car-19-on-hyde-street-july-2023.jpg` | Cable car 19 on Hyde Street, July 2023.JPG | https://commons.wikimedia.org/wiki/File:Cable_car_19_on_Hyde_Street,_July_2023.JPG | Pi.1415926535 | CC BY-SA 4.0 | Powell car 19 head-on: three end windows over the dash, the dash's layout, the bumper and fender, the clerestory's end window under its hood, the roof lamp |
 | `photo-sfcablecar-at-lombardst-cropped.jpg` | Sfcablecar at lombardst cropped.jpg | https://commons.wikimedia.org/wiki/File:Sfcablecar_at_lombardst_cropped.jpg | Aude | CC BY-SA 2.5 | Powell car 21, left three-quarter: the four arched saloon windows, the blue band's label, the iron brackets under the eave, the hooded clerestory |
 | `photo-cable-cars-on-california-street-close-to-drumm.jpg` | Cable Cars on California Street close to Drumm.jpg | https://commons.wikimedia.org/wiki/File:Cable_Cars_on_California_Street_close_to_Drumm.jpg | SaarPro | CC0 | California Street cars: the double-ended layout (grip sections at both ends of the saloon), the dash with its scrolls, the eave letterboards VAN NESS AVENUE / CALIFORNIA STREET / MARKET STREET; the standard maroon car behind for the paint |
+| `photo-6408-sfocablecarturntable.jpg` | 6408-SFOCableCarTurntable.jpg | https://commons.wikimedia.org/wiki/File:6408-SFOCableCarTurntable.jpg | EditorASC | CC BY 3.0 | Powell car 526 (1960s) from the right: the same hooded roof, the right side like the left |
+| `photo-cable-car-no-25-and-alcatraz-island.jpg` | Cable Car No. 25 and Alcatraz Island.jpg | https://commons.wikimedia.org/wiki/File:Cable_Car_No._25_and_Alcatraz_Island.jpg | Thomas Wolf, www.foto-tw.de | CC BY-SA 3.0 | Powell car 25 head-on, 466 px/m over the 8 ft of its bumper: every width and height of the front, the two-level hooded clerestory, the bell |
+| `photo-cable-cars-at-bay-and-taylor-turntable-20250625.jpg` | Cable cars at Bay and Taylor turntable 20250625.jpg | https://commons.wikimedia.org/wiki/File:Cable_cars_at_Bay_and_Taylor_turntable_20250625.jpg | Evan0512 | CC BY-SA 4.0 | Powell car 21's grip section side-on: the benches, the levers, the poles and their brackets |
+| `photo-san-francisco-cable-car-no-21-on-bay-and-taylor-turntable-in.jpg` | San Francisco cable car No 21 on Bay and Taylor turntable in 2022.jpg | https://commons.wikimedia.org/wiki/File:San_Francisco_cable_car_No_21_on_Bay_and_Taylor_turntable_in_2022.jpg | Didier Duforest | CC BY-SA 4.0 | Powell car 21, front right three-quarter: the front truck, the fender, the running board's straps |
+| `photo-san-francisco-cable-car-no-58-california-street-in-2022-a.jpg` | San Francisco cable car No 58 California Street in 2022-a.jpg | https://commons.wikimedia.org/wiki/File:San_Francisco_cable_car_No_58_California_Street_in_2022-a.jpg | Didier Duforest | CC BY-SA 4.0 | California car 58 from above: the number, the dash's scrolls, the single-level clerestory with its rounded ends |
+| `photo-cable-car-57-at-california-and-leavenworth-20250612.jpg` | Cable car 57 at California and Leavenworth 20250612.jpg | https://commons.wikimedia.org/wiki/File:Cable_car_57_at_California_and_Leavenworth_20250612.jpg | Evan0512 | CC BY-SA 4.0 | California car 57, left side: the four windows, the letterboard's text, the label on the blue band |
+| `photo-san-francisco-cable-car-no-57-at-stop-at-end-of-california-s.jpg` | San Francisco cable car no. 57 at stop at end of California St. 1.JPG | https://commons.wikimedia.org/wiki/File:San_Francisco_cable_car_no._57_at_stop_at_end_of_California_St._1.JPG | BrokenSphere | CC BY-SA 4.0 | California car 57's grip section close: the benches, levers, black pole feet and the varnished ends |
+| `photo-cablecar21-powell-end.jpg` | CableCar21 powell end.jpg | https://commons.wikimedia.org/wiki/File:CableCar21_powell_end.jpg | Anton Zelenov | CC BY-SA 3.0 | Powell car 21, front three-quarter: the end windows, the dash, the roof's edge |
+| `photo-market-st-cable-car-san-francisco-2014-15110048106.jpg` | Market St Cable Car San Francisco 2014 (15110048106).jpg | https://commons.wikimedia.org/wiki/File:Market_St_Cable_Car_San_Francisco_2014_(15110048106).jpg | Mobilus In Mobili | CC BY 2.0 | Powell car 14 from behind: the rear dash's outline and banners, the bumper, the poles, the tail lamps |
+| `photo-powell-car-23-side-2022.jpg` | San Francisco (CA, USA), Powell-Mason Cable Car Turnaround -- 2022 -- 2982.jpg | https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Powell-Mason_Cable_Car_Turnaround_--_2022_--_2982.jpg | Dietmar Rabich | CC BY-SA 4.0 | Powell car 23 near side-on: the grip section and its posts, the closely spaced windows, the hooded roof and its board, the front truck |
+| `photo-powell-car-23-rear-2022.jpg` | San Francisco (CA, USA), Powell-Mason Cable Car Turnaround -- 2022 -- 2975.jpg | https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Powell-Mason_Cable_Car_Turnaround_--_2022_--_2975.jpg | Dietmar Rabich | CC BY-SA 4.0 | Powell car 23, rear three-quarter: the rear platform, its folding gate on the left side, the steps, the rail, the rear hood |
 
 ## Published figures
 

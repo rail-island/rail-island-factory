@@ -17,6 +17,7 @@ const REDRAWN = [
   "pioneer-zephyr",
   "us-caboose",
   "budd-rdc",
+  "nyc-r160",
   "cd-742", "csd-t679-0", "db-212", "obb-1012", "obb-1116", "cr-cr200j", "csd-m131", "cd-704", "muv-69", "cd-710",
   "ncrtc-namo-bharat", "cr-crh3a", "sbb-kiss", "sbb-rae-tee", "sbb-roter-pfeil", "obb-railjet", "obb-1040", "db-ice2", "cr-cr450af", "iveco-s-way",
   "cr-crh1e", "emd-f40ph", "br-class-390", "ns-v250", "db-e10", "dr-52", "shinkansen-e5", "obb-nightjet",
@@ -25,6 +26,7 @@ const REDRAWN = [
   "sncf-x3800",
   "sncf-bb67400",
   "sncf-bb27000",
+  "db-101",
   "cd-812",
   "cd-814",
   "cr-crh1a",
@@ -71,6 +73,7 @@ const REDRAWN = [
   "ir-wdg4g",
   "ir-wdp4d",
   "db-v200",
+  "db-120",
   "cr-hxd3c",
   "cr-crh6a",
   "cr-crh3c",
@@ -82,6 +85,7 @@ const REDRAWN = [
   "renfe-333",
   "mgb-hge442",
   "obb-1142",
+  "obb-1110",
   "obb-4020",
   "obb-1099",
   "obb-1144",
@@ -120,6 +124,7 @@ const REDRAWN = [
   "ns-3700",
   "db-vt98",
   "obb-2043",
+  "sf-cable-car",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {

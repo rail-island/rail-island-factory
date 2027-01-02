@@ -133,13 +133,12 @@ seen only from the side. Simplified: the doors open on the right alone, with dar
 
 ## sf-cable-car
 
-`generator/usFreight.ts`; Powell car 24 (`powell`) and California Street car 55's layout (`california`).
-- **Front**: three flats in plan (0.13 m deep), an arched window with two guard rods on each, a notched gold lining on the dash, the
-  number over a ringed lamp, a bowed black bumper, a cream fender plank with a tow hole; the clerestory's three-sided end under its hood.
-- **Side**: open benches between varnished posts and white poles; the saloon's cream window band with four arched windows; a roof with
-  bowed, drooping ends and a thin maroon edge.
-- **Tail**: Powell has an open platform behind the bowed dash with a tail lamp; California repeats the front.
-- **Differs**: no photograph shows Powell's tail (its bow is taken from the front); the advertisement frames are blank.
+`generator/sfCableCar.ts`, `test/face-sf-cable-car.test.ts`; Powell car 24 (`powell`) and California Street car 58 (`california`).
+- **Front**: three tall framed windows filling the end, Powell's under almost flat arches with two guard rods in the outer ones, California's square; Powell's white dash with lining, number, ringed lamp, yellow sign and poster, California's maroon one with its folded scrolls; a bowed black bumper, a cream fender plank with a tow hole.
+- **Side**: outward-facing slatted benches between varnished posts, white poles on black brackets and iron scrolls; four tall saloon windows under flat arches, close together between narrow white posts; a maroon panel over the blue band with the railway's name.
+- **Roof**: Powell's clerestory steps down at each end over a low arched hood with a purple light, the bell on the front one, POWELL & MASON STS. on boards at the sides; California's stands alone with rounded ends, its stops in gold on maroon letterboards.
+- **Tail**: Powell's open platform behind a white dash with maroon banners (cars 14 and 23), a varnished rail, poles to the roof, a folding gate on the left side and steps; California repeats the front.
+- **Differs**: car 24's own rear is not photographed; the advertisements are simplified shapes; the truck centres are estimates; "TWO STANDEES ONLY" on the risers is left out.
 
 ## siemens-combino
 
