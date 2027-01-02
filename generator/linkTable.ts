@@ -191,6 +191,10 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-jnr-dd51": [
     { title: "Wikipedia: JNR Class DD51", url: "https://en.wikipedia.org/wiki/JNR_Class_DD51" },
   ],
+  "proc-vehicle-jnr-ef58": [
+    { title: "Wikipedia: JNR Class EF58", url: "https://en.wikipedia.org/wiki/JNR_Class_EF58" },
+    { title: "Wikipedia: EF58 (Japanese)", url: "https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84EF58%E5%BD%A2%E9%9B%BB%E6%B0%97%E6%A9%9F%E9%96%A2%E8%BB%8A" },
+  ],
   "proc-vehicle-jnr-ef66": [
     { title: "Wikipedia: JNR Class EF66", url: "https://en.wikipedia.org/wiki/JNR_Class_EF66" },
   ],

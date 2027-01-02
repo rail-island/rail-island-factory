@@ -433,6 +433,7 @@
     "proc-vehicle-jnr-c62": 156,
     "proc-vehicle-jnr-d51": 157,
     "proc-vehicle-jnr-dd51": 159,
+    "proc-vehicle-jnr-ef58": 959,
     "proc-vehicle-jnr-ef66": 158,
     "proc-vehicle-jnr-ohafu33": 951,
     "proc-vehicle-jr-e235": 149,
@@ -3602,6 +3603,26 @@
       "proc-vehicle-jnr-dd51?livery=hokutosei": {
         "id": 5848,
         "size": 6
+      },
+      "proc-vehicle-jnr-ef58?": {
+        "id": 1393,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-jnr-ef58?livery=aodaisho": {
+        "id": 1405,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-jnr-ef58?livery=brown": {
+        "id": 1397,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-jnr-ef58?livery=sleeper": {
+        "id": 1401,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-jnr-ef66?": {
         "id": 5830,

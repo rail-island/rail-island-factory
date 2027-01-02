@@ -798,6 +798,10 @@ bare steel with a blue belt and yellow door heads. Detail in [tra-emu500.md](tra
 
 Held by `test/face-fs-e656.test.ts`; listed in [fs-e656.md](fs-e656.md#measurements).
 
+## JNR EF58 (`jnr-ef58`)
+
+Held by `test/face-jnr-ef58.test.ts`; listed in [jnr-ef58.md](jnr-ef58.md#measurements).
+
 ## FS ETR 300 Settebello (`fs-etr300`)
 
 Held by `test/face-fs-etr300.test.ts`; listed in [fs-etr300.md](fs-etr300.md#the-end).
