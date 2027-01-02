@@ -21,7 +21,7 @@ import { COACH_CATALOG } from "./csdCoaches.ts";
 import { enumParam } from "./emuParts.ts";
 import { GLACIER, glacierCoach, glacierCoachLod } from "./glacierCoach.ts";
 import { DB_IC, icCoachModel, icCoachModelLod } from "./deIcCoach.ts";
-import { NS_ICR } from "./nlIcrCoach.ts";
+import { NS_ICR, icrModel, icrModelLod } from "./nlIcrCoach.ts";
 import { IR_LHB, lhbCoach, lhbCoachLod } from "./inLhbCoach.ts";
 import { IR_ICF, icfCoach, icfCoachLod } from "./inIcfCoach.ts";
 import { CR_25 } from "./cnCoach25.ts";
@@ -577,8 +577,8 @@ export function sncfCorail(v?: ParamValues): MeshBuilder { return buildCoach(SNC
 export function sncfCorailLod(v?: ParamValues): MeshBuilder { return buildCoachLod(SNCF_CORAIL, P.corail, v); }
 export function sncfGrandConfort(v?: ParamValues): MeshBuilder { return buildCoach(SNCF_GRAND_CONFORT, P.grandConfort, v); }
 export function sncfGrandConfortLod(v?: ParamValues): MeshBuilder { return buildCoachLod(SNCF_GRAND_CONFORT, P.grandConfort, v); }
-export function nsIcr(v?: ParamValues): MeshBuilder { return buildCoach(NS_ICR, P.nsIcr, v); }
-export function nsIcrLod(v?: ParamValues): MeshBuilder { return buildCoachLod(NS_ICR, P.nsIcr, v); }
+export function nsIcr(v?: ParamValues): MeshBuilder { return icrModel(P.nsIcr, v); }
+export function nsIcrLod(v?: ParamValues): MeshBuilder { return icrModelLod(P.nsIcr, v); }
 export function sbbEw4(v?: ParamValues): MeshBuilder { return ew4Model(P.ew4, v); }
 export function sbbEw4Lod(v?: ParamValues): MeshBuilder { return ew4ModelLod(P.ew4, v); }
 export function sbbIc2000(v?: ParamValues): MeshBuilder { return buildCoach(SBB_IC2000, P.ic2000, v); }

@@ -34,6 +34,8 @@ const COVERED = new Set([
   "proc-vehicle-obb-2016",
   // the steps under its doors before the outer wheels and the yaw dampers' brackets over them (photo-howrah-barmer, photo-mumbai-tejas)
   "proc-vehicle-ir-lhb-coach",
+  // the folding steps under both its doors hang over the bogies' outer wheels (photo-icr-deuren-brussel-z-1, photo-icr-a-brussel-z)
+  "proc-vehicle-ns-icr-coach",
   // the cab doors' ladders and steps over the outer wheels
   "proc-vehicle-sncf-cc6500", "proc-vehicle-sncf-bb22200", "proc-vehicle-sncf-bb27000", "proc-vehicle-sncf-bb67400", "proc-vehicle-sncf-cc72000",
   "proc-vehicle-br-class-47", "proc-vehicle-cr-hxd1", "proc-vehicle-cr-hxd2", "proc-vehicle-ir-icf-coach", "proc-vehicle-ns-plan-v",
