@@ -129,26 +129,27 @@ describe("the wide bodies' shapes", () => {
 
   it("gives the Beluga its cargo bulge, low cockpit and AIRBUS BELUGA titles", () => {
     const t = tris("proc-vehicle-airbus-beluga");
-    // the bulge: about 7.7 m wide and its crown at 11.6 m, over the A300's 5.6 m lower lobe
-    expect(slice(t, -2, 9, 6).width).toBeGreaterThan(7.5);
-    expect(slice(t, -2, 9, 6).top).toBeGreaterThan(11.4);
+    // the bulge: 7.40 m wide (the three-view's dimension) and its crown at 12.17 m, over the A300's 5.6 m lower lobe
+    expect(slice(t, -2, 9, 6).width).toBeGreaterThan(7.35);
+    expect(slice(t, -2, 9, 6).width).toBeLessThan(7.5);
+    expect(slice(t, 17, 17.5, 6).top).toBeCloseTo(12.17, 1);
     expect(slice(t, 18, 20, 2.5, 4.5).width).toBeLessThan(5.8);
     // the cockpit windscreen sits low on the nose, under the forehead
-    const glass = t.filter((tr) => tr.color[0] < 0.02 && tr.color[2] < 0.03 && tr.p.every((p) => p[0] > 25));
+    const glass = t.filter((tr) => tr.material === "glass" && tr.p.every((p) => p[0] > 24));
     expect(glass.length).toBeGreaterThan(20);
     expect(Math.max(...glass.flatMap((tr) => tr.p.map((p) => p[1])))).toBeLessThan(5.6);
-    // the titles: navy strokes along both sides of the bulge
-    const titles = t.filter((tr) => tr.color[2] > 0.05 && tr.color[0] < 0.01 && tr.p.every((p) => p[1] > 7 && p[1] < 9.1 && p[0] > -7 && p[0] < 16));
+    // the titles: pale AIRBUS and dark BELUGA letters along both sides of the bulge
+    const titles = t.filter((tr) => /^title|^airbusBlue$/.test(tr.material) && tr.p.every((p) => p[1] > 6.9 && p[1] < 9.3 && p[0] > -7 && p[0] < 17.3));
     expect(titles.filter((tr) => tr.p[0]![2] > 0).length).toBeGreaterThan(200);
     expect(titles.filter((tr) => tr.p[0]![2] < 0).length).toBeGreaterThan(200);
   });
 
   it("tucks the Beluga's cockpit low under a slanted forehead", () => {
     const t = tris("proc-vehicle-airbus-beluga");
-    // 1.5 m behind the tip the cockpit roof is still low (5.5 m), 3.5 m behind it
-    // the forehead has climbed to about 8 m rather than standing as a dome
+    // 1.5 m behind the tip the cockpit roof is still low (4.7 m), 3.5 m behind it
+    // the forehead has climbed to over 7.5 m rather than standing as a dome
     expect(slice(t, 26.3, 26.8).top).toBeLessThan(5.8);
-    expect(slice(t, 24.2, 24.8).top).toBeGreaterThan(7.6);
+    expect(slice(t, 24.2, 24.8).top).toBeGreaterThan(7.2);
     expect(slice(t, 24.2, 24.8).top).toBeLessThan(9.2);
     // the bill is narrow: 3 m behind the tip it is under 4 m wide
     expect(slice(t, 24.9, 25.4, 2, 5).width).toBeLessThan(4);
@@ -156,12 +157,14 @@ describe("the wide bodies' shapes", () => {
 
   it("cuts the Beluga's blue tail along a straight diagonal, not in whole triangles", () => {
     const t = tris("proc-vehicle-airbus-beluga");
-    const blue = t.filter((tr) => tr.color[2] > 0.05 && tr.color[0] < 0.01 && tr.p.every((p) => Math.abs(p[2]) > 0.6 && Math.abs(p[2]) < 4 && p[0] < -10));
+    // the photographs: 45 degrees up and back from the keel, 35.74 m behind the nose at y = 0
+    const front = (y: number): number => 56.15 / 2 - 35.74 - y;
+    const hull = t.filter((tr) => tr.p.every((p) => Math.abs(p[2]) > 0.6 && Math.abs(p[2]) < 4 && p[0] < -10 && p[0] > -24));
+    const blue = hull.filter((tr) => tr.material === "airbusBlue");
     expect(blue.length).toBeGreaterThan(50);
-    for (const tr of blue) for (const p of tr.p) expect(p[0]).toBeLessThanOrEqual(-16 - 0.8 * (p[1] - 2) + 1e-4);
+    for (const tr of blue) for (const p of tr.p) expect(p[0]).toBeLessThanOrEqual(front(p[1]) + 1e-4);
     // and the white skin right ahead of the cut reaches the plane
-    const white = t.filter((tr) => tr.color[0] > 0.8 && tr.p.every((p) => Math.abs(p[2]) > 0.6 && p[0] < -10));
-    expect(white.some((tr) => tr.p.some((p) => Math.abs(p[0] - (-16 - 0.8 * (p[1] - 2))) < 1e-4))).toBe(true);
+    expect(hull.some((tr) => tr.material === "white" && tr.p.some((p) => Math.abs(p[0] - front(p[1])) < 1e-4))).toBe(true);
   });
 });
 

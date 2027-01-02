@@ -6,7 +6,7 @@ two-seat airplane), the reference GLBs and photos they reproduce,
 their axes, datums, sizes and triangle budget, the airline liveries of the A380 and the
 737, the small airplane's colours, the retractable-gear parts, the body/decal technique they are built with, and where
 they deviate from the references.
-**Code** - `generator/aircraft.ts`, `generator/a380.ts`, `generator/aeroA10.ts`, `generator/boeing737.ts`, `generator/lightJet.ts`, `generator/strokeFont.ts` (the Beluga's titles), `generator/meshCore.ts` (`sweep`, `loft`, `slab`, `facets`, `part`), `generator/vehicleParts.ts` (`block`), `test/referenceModels.test.ts`, `test/aircraft.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`, `.agents/skills/aircraft/SKILL.md`
+**Code** - `generator/aircraft.ts`, `generator/a380.ts`, `generator/aeroA10.ts`, `generator/airbusBeluga.ts`, `generator/boeing737.ts`, `generator/lightJet.ts`, `generator/strokeFont.ts` (the Beluga's small lettering), `generator/meshCore.ts` (`sweep`, `loft`, `slab`, `facets`, `part`), `generator/vehicleParts.ts` (`block`), `test/referenceModels.test.ts`, `test/aircraft.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`, `.agents/skills/aircraft/SKILL.md`
 **See also** - [vehicles.md](vehicles.md) (the road and rail vehicles, `sweep`, parts), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [export.md](export.md), [source-tree.md](source-tree.md)
 
 ## The designs
@@ -184,11 +184,11 @@ separate import step.
 | `proc-vehicle-boeing-747` | 70.66 / 64.44 / 19.41 | neutral, British Airways, Lufthansa, KLM |
 | `proc-vehicle-airbus-beluga` | 56.15 / 44.84 / 17.24 | Airbus Transport International white and blue |
 
-### How the wide bodies are shaped
+### How the MD-11 and the 747 are shaped
 
 A wide-body fuselage section is the outline of two egg-shaped **lobes** (`hullSec`):
-the lower lobe is the round fuselage, the upper one the 747's upper deck or the
-Beluga's cargo bulge (the MD-11 has none). The outline is their convex hull with
+the lower lobe is the round fuselage, the upper one the 747's upper deck
+(the MD-11 has none). The outline is their convex hull with
 the switch between the lobes blended over 0.3 m, so the join is a smooth, slightly
 waisted flank and the seam never jumps between section points from one station to
 the next. Point k of every section sits where the outline's normal is at
@@ -202,13 +202,13 @@ tail cone. Because a blended section can be slightly concave, the windscreen
 
 Reference dimensions used (metres, gear down):
 
-| | MD-11 | 747-400 | Beluga A300-600ST |
-|---|---|---|---|
-| fuselage | 6.02 round, keel 1.99 | 6.5 wide, main deck crown 8.95, hump crown 10.42 | A300 lobe 5.64 under a 7.7 m bulge, crown 11.62 |
-| nose tip height | 4.25 | 4.55 | 3.95 (lowered cockpit) |
-| wing | LE sweep ~38 deg, crank at 9.4 m, upper and lower winglets | LE sweep ~40 deg, crank at 12 m, winglets canted out 29 deg | LE sweep ~32 deg, crank at 8.6 m, wingtip fences |
-| engines (semi-span) | 8.6 and the centre engine through the fin root | 11.9 and 21.0 | 7.6 |
-| gear | nose, two 4-wheel bogies (track 10.6), 2-wheel centre leg | nose, wing bogies at 5.5 and body bogies at 1.9 | nose, two 4-wheel bogies (track 9.6) |
+| | MD-11 | 747-400 |
+|---|---|---|
+| fuselage | 6.02 round, keel 1.99 | 6.5 wide, main deck crown 8.95, hump crown 10.42 |
+| nose tip height | 4.25 | 4.55 |
+| wing | LE sweep ~38 deg, crank at 9.4 m, upper and lower winglets | LE sweep ~40 deg, crank at 12 m, winglets canted out 29 deg |
+| engines (semi-span) | 8.6 and the centre engine through the fin root | 11.9 and 21.0 |
+| gear | nose, two 4-wheel bogies (track 10.6), 2-wheel centre leg | nose, wing bogies at 5.5 and body bogies at 1.9 |
 
 The MD-11 has the DC-10's round nose, a long tail cone ending under the centre
 engine, the centre engine on a broad fairing with the fin rising from its top,
@@ -226,23 +226,26 @@ winglets and four four-wheel main bogies. British Airways has a blue belly and
 simplified Union flag tail; Lufthansa has a white fuselage and blue fin with a
 simplified white crane ring.
 
-The Beluga's front is unlike an ordinary airliner's: the lower fuselage runs
-forward as a long, narrow bill whose chin rises gently over the last 17 m to a
-low tip (4.4 m), and the cockpit sits tucked low on top of it, below the
-fuselage's upper line. Right above the windscreen the cargo door's forehead
-slants up and back at about 50 degrees and rounds over into the bulge's crown,
-which runs level and slopes down over the raised tail cone. The Beluga's lobes
-are keyframed curves from tip to tail. Its section is an inverted pear (the
-bulge's lobe over the A300's). It has the A300-600's wingtip fences, the
-enlarged fin and the endplate fins on the tailplane. The livery is white with the
-tail cone and fin in Airbus blue. The blue starts behind a slanted plane (a
-livery's `cut`, drawn by `cutBody`, which clips every skin triangle the plane
-crosses), so its edge is one straight diagonal from the keel at x = -16 up and
-back, not a staircase of whole triangles. "AIRBUS BELUGA" titles run along the bulge on
-both sides, drawn with the stroke font (`strokeFont.ts`) and split into short
-triangles (`splitLong`) so the flat letters follow the curved skin. It has no
-passenger windows or airline selector. The other wide bodies omit operator
+They omit operator
 titles and detailed logos. All finishes remain below 10,000 triangles (the
 British Airways 747 is the largest, about 9,900), with finite geometry, real
 bounding dimensions and no coplanar material overlaps checked in
 `test/aircraft.test.ts`.
+
+### The Airbus Beluga
+
+`generator/airbusBeluga.ts` draws F-GSTD ("4") from a dimensioned three-view and
+photographs (`assets/airbus-beluga/`); the measurements are at the head of the module.
+
+- **Body**: one half section per station, the 7.40 m bulge (crown at 12.17 m) flaring in
+  to a crease on the A300's 5.64 m tube; ahead of the windscreen it blends into a plain
+  oval. The cargo door's forehead climbs at 55 degrees right over the lowered cockpit.
+- **Paint is cut, not laid on**: panes, the door's seam, the blue band and the fin's arcs
+  are regions (`paint`) the faces are split by, so every edge is exact. The band runs at
+  45 degrees from the keel into the fin; the tail cone and the rudder's foot are white.
+- **Titles** are bold mitred letters of its own (`LETTERS`), cut along the hull's faces
+  (`decals`): AIRBUS nearest the nose on both sides.
+- **The port door** is a flush panel in the skin's colour: the real aeroplane has none
+  there, but the game docks its jet bridge at it ([boarding-door.md](boarding-door.md)).
+- It has no passenger windows and no airline selector. `test/face-airbus-beluga.test.ts`
+  holds its features.
