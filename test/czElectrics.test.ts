@@ -125,7 +125,7 @@ describe("Czech electric locomotives from vlakosimdb", () => {
     expect(CD110_LIVERIES.cd110.number).toBe("110 038-7");
     expect(CD130_LIVERIES.cd130.number).toBe("130 036-7");
     expect(CD130_LIVERIES.cd123No019.number).toBe("123 019-2");
-    expect(CD140_NUMBER).toBe("140 040-7");
+    expect(CD140_NUMBER).toBe("140 004-3");
     expect(CD169_NUMBER).toBe("169 001-5");
   });
 

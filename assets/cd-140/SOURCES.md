@@ -1,7 +1,7 @@
-# CD 140 040 source references
+# CD 140 source references
 
 **Covers** - provenance of the Skoda 12E "bobina" native files, dimensions, the coordinate conversion and reconstruction choices.
-**Code** - `generator/cd140.ts`, `generator/czElectricKit.ts`, `generator/czElectricComparison.ts`, `native/landmarks.json`.
+**Code** - `generator/cd140.ts`, `generator/cd140Body.ts`, `generator/cd140Under.ts`, `generator/cd140Roof.ts`, `generator/czElectricKit.ts`, `generator/czElectricComparison.ts`, `native/landmarks.json`.
 **See also** - [photographs](PHOTOS.md), [comparison](COMPARISON.md), [the model's reference](../../docs/models/cz-electrics.md).
 
 ## Original evidence
@@ -50,4 +50,32 @@ source's x flipped, so its raised pantograph is at -X), row r -> y = 6.0 - r / 1
 
 ## Running number
 
-140 040-7: the vlakosimdb model's name; the check digit by the 1988 scheme.
+140 004-3: the photographed locomotive, E 499.004, whose full number stands on its side
+(photo-140-004-praha-vrsovice-2019-05-02-02); the check digit by the 1988 scheme. The model was
+140 040-7, the vlakosimdb model's name, until it was redrawn from photographs: none of 140 040 in
+this paint was found.
+
+## The redraw
+
+The shape, paint, lettering, roof and running gear follow the photographs of 140 004, measured with
+fitted cameras (axle boxes, portholes and plates as known points). Coordinates and profiles above
+describe the native drawing, which the comparison still uses; where the photographs contradict it,
+`native/landmarks.json` gives the reason. 140 004 is lettered 15.60 m over the buffers; the model
+keeps the published 15.74 m. A guess: the red lens in the foot of each lower lamp, because no
+photograph shows the tail lamps lit.
+
+## Photographs
+
+The first three photographs are described in [PHOTOS.md](PHOTOS.md); these were added for the redraw.
+
+| File | Commons title | Page | Author | Licence | Use |
+|---|---|---|---|---|---|
+| `photo-bobina-digital.jpg` | Bobina digital.jpg | https://commons.wikimedia.org/wiki/File:Bobina_digital.jpg | Original uploader was Rainerhaufe at de.wikipedia | CC BY-SA 3.0 | 140 004: paint, the side without a door, whiskers, ladder, sand boxes, pantographs, roof edge |
+| `photo-czech-raildays-2015-cd-140-e499-004-05.jpg` | Czech Raildays 2015. ČD 140, E499.004 (05).jpg | https://commons.wikimedia.org/wiki/File:Czech_Raildays_2015._%C4%8CD_140,_E499.004_(05).jpg | Miďonek | CC BY-SA 3.0 | 140 004 head-on: screens, whiskers, lamps, plate, buffer beam, couplings, plough |
+| `photo-czech-raildays-2015-cd-140-e499-004-04.jpg` | Czech Raildays 2015. ČD 140, E499.004 (04).jpg | https://commons.wikimedia.org/wiki/File:Czech_Raildays_2015._%C4%8CD_140,_E499.004_(04).jpg | Miďonek | CC BY-SA 3.0 | 140 004: cab end, door side, portholes, stripes, the front pantograph, lettering |
+| `photo-140-004-praha-vrsovice-2019-05-02-01.jpg` | 140 004 Praha Vrsovice 2019-05-02 01.jpg | https://commons.wikimedia.org/wiki/File:140_004_Praha_Vrsovice_2019-05-02_01.jpg | PetrS. | CC BY-SA 4.0 | 140 004 side-on, scale 159 px/m at the axle boxes: door, portholes, stripes, ladder, bogie, sand boxes, front pantograph |
+| `photo-140-004-praha-vrsovice-2019-05-02-02.jpg` | 140 004 Praha Vrsovice 2019-05-02 02.jpg | https://commons.wikimedia.org/wiki/File:140_004_Praha_Vrsovice_2019-05-02_02.jpg | PetrS. | CC BY-SA 4.0 | 140 004 side-on at the other end: the cab window without a door, ladder, bogie, the full number CZ-CD 90 54 3 140 004-3 |
+| `photo-140-004-praha-vrsovice-2019-05-02-03.jpg` | 140 004 Praha Vrsovice 2019-05-02 03.jpg | https://commons.wikimedia.org/wiki/File:140_004_Praha_Vrsovice_2019-05-02_03.jpg | PetrS. | CC BY-SA 4.0 | 140 004: battery box and sand boxes between the bogies, lettering |
+| `photo-litovel-predmesti-8.jpg` | Litovel předměstí (8).jpg | https://commons.wikimedia.org/wiki/File:Litovel_p%C5%99edm%C4%9Bst%C3%AD_(8).jpg | V0lkanic | CC BY-SA 4.0 | 140 099 side-on, full length: positions along the body (paint not used) |
+| `photo-e499004olomouc2.jpg` | E499004olomouc2.jpg | https://commons.wikimedia.org/wiki/File:E499004olomouc2.jpg | PetrS. | CC BY-SA 3.0 | 140 004 head-on from a distance: the end's outline, screens, whiskers, lamps, buffers, plough; the widths and heights were measured here |
+| `photo-e499004olomouc.jpg` | E499004olomouc.jpg | https://commons.wikimedia.org/wiki/File:E499004olomouc.jpg | User:PetrS. | CC BY-SA 3.0 | 140 004 in service, rear pantograph raised and the front one folded: the pose, the sides and the running gear |

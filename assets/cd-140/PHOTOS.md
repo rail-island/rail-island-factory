@@ -1,6 +1,6 @@
 # CD 140 - reference photos
 
-One fixed model: 140 040 (vlakosimdb `cd_140_040`).
+One fixed model: 140 004 (E 499.004). Its own photographs are listed in [SOURCES.md](SOURCES.md); the three below show sister locomotives.
 
 All files were downloaded from Wikimedia Commons (960 px thumbnails, saved as JPEG quality 85). Titles are given in ASCII transliteration; the page URL is the exact percent-encoded title.
 
