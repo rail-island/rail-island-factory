@@ -12,6 +12,7 @@ const REDRAWN = [
   "jnr-dd51",
   "csd-t499",
   "odakyu-gse",
+  "hankyu-9000",
   "pioneer-zephyr",
   "budd-rdc",
   "cd-742", "csd-t679-0", "db-212", "obb-1012", "obb-1116", "cr-cr200j", "csd-m131", "cd-704", "muv-69", "cd-710",
