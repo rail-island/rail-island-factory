@@ -30,6 +30,8 @@ const FAMILIES = [...DESIGNS.values()].filter((d) => KIT_FAMILY_MODULES.has(desi
  * ladders under a cab door or a vestibule, a pilot, an apron or a nose skirt over the wheels.
  */
 const COVERED = new Set([
+  // the steps under its doors before the outer wheels and the yaw dampers' brackets over them (photo-howrah-barmer, photo-mumbai-tejas)
+  "proc-vehicle-ir-lhb-coach",
   // the cab doors' ladders and steps over the outer wheels
   "proc-vehicle-sncf-cc6500", "proc-vehicle-sncf-bb22200", "proc-vehicle-sncf-bb27000", "proc-vehicle-sncf-bb67400", "proc-vehicle-sncf-cc72000",
   "proc-vehicle-br-class-47", "proc-vehicle-cr-hxd1", "proc-vehicle-cr-hxd2", "proc-vehicle-ir-icf-coach", "proc-vehicle-ns-plan-v",

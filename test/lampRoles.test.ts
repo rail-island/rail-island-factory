@@ -118,7 +118,7 @@ describe("lamp roles of redrawn vehicles", () => {
   });
 
   // hauled coaches have tail lamps only
-  it.each(["cd-green-white-coach", "csd-bdmtee", "sbb-ew4-coach"])("%s has tail lamps the game can light", (name) => {
+  it.each(["cd-green-white-coach", "csd-bdmtee", "sbb-ew4-coach", "ir-lhb-coach"])("%s has tail lamps the game can light", (name) => {
     const roles = Object.values(DESIGNS.get(`proc-vehicle-${name}`)!.build(undefined).lamps()?.materials ?? {}).map((l) => l.role);
     expect(roles).toEqual(["tail"]);
   });
