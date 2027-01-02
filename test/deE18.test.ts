@@ -32,8 +32,8 @@ describe("DRG E 18", () => {
     for (const t of clip.tracks) {
       const [, , z, w] = t.values.slice(-4) as [number, number, number, number];
       const turns = (-2 * Math.atan2(z, w)) / (2 * Math.PI);
-      // a whole number of spoke pitches: 16 spokes on a driver, 10 on a pony wheel
-      const spokes = t.node === "wheelset-1" || t.node === "wheelset-2" ? 10 : 16;
+      // a whole number of spoke pitches: 6 spokes on a driver, 10 on a pony wheel
+      const spokes = t.node === "wheelset-1" || t.node === "wheelset-2" ? 10 : 6;
       const pitch = turns * spokes;
       expect(Math.abs(pitch - Math.round(pitch))).toBeLessThan(1e-6);
     }
