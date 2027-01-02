@@ -23,7 +23,7 @@ const LENGTH = 11.99;
 const AXLES = [2.71, 8.83] as const;
 
 /** Where the poles turn: metres from the nose, and above the road. */
-const POLES = { at: 5.4, hinge: 3.42 } as const;
+export const POLES = { at: 5.4, hinge: 3.42 } as const;
 
 // --- the liveries ----------------------------------------------------------------------
 
@@ -57,13 +57,13 @@ export const SKODA24_LIVERIES: ReadonlyArray<[string, string]> = [["zlin", "DSZO
 
 /** The Zlin operator's mark, 0.36 m wide: two hooked arrows turning round a ring; as lines, one upper half and its half turn. */
 const ZLIN_HALF: readonly Pt[] = [[-0.105, 0.052], [-0.18, 0.052], [-0.135, 0.115], [0.01, 0.115], [0.075, 0.09], [0.11, 0.03], [0.11, -0.052]];
-const ZLIN_MARK: ReadonlyArray<readonly Pt[]> = [
+export const ZLIN_MARK: ReadonlyArray<readonly Pt[]> = [
   ZLIN_HALF, ZLIN_HALF.map(([a, y]): Pt => [-a, -y]),
   [...disc(0.05, 10), disc(0.05, 10)[0]!],
 ];
 
 /** The bars of `lines`, each a convex quad [a, y] about the origin, `w` wide, meeting at their joints without overlap in depth. */
-function bars(lines: ReadonlyArray<readonly Pt[]>, w: number, k = 1): Pt[][] {
+export function bars(lines: ReadonlyArray<readonly Pt[]>, w: number, k = 1): Pt[][] {
   return lines.flatMap((line) => line.slice(1).map((q, i): Pt[] => {
     const p = line[i]!;
     const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
@@ -73,7 +73,7 @@ function bars(lines: ReadonlyArray<readonly Pt[]>, w: number, k = 1): Pt[][] {
   }));
 }
 
-const fan = (ring: readonly Pt[]): Pt[] => ring.slice(1, -1).flatMap((p, i) => [ring[0]!, p, ring[i + 2]!]);
+export const fan = (ring: readonly Pt[]): Pt[] => ring.slice(1, -1).flatMap((p, i) => [ring[0]!, p, ring[i + 2]!]);
 
 /** The winged arrow of the Skoda badge in a disc of radius 1: the arrow's shaft and head, three feathers. */
 const ARROW: ReadonlyArray<Pt[]> = [
@@ -83,10 +83,10 @@ const ARROW: ReadonlyArray<Pt[]> = [
   [[0.1, -0.28], [0.34, -0.28], [0.42, 0.34], [0.16, 0.16]],
 ];
 
-function badge(n: CabNose, r: number): void {
-  n.plate("chrome", 0, 0.735, disc(r, 12), 0.032, 0.03);
-  n.plate("frame", 0, 0.735, disc(r * 0.8, 10), 0.036, 0.02);
-  for (const p of ARROW) n.plate("chrome", 0, 0.735, p.map(([a, y]): Pt => [a * r * 0.78, y * r * 0.78]), 0.04, 0.02);
+export function badge(n: CabNose, r: number, y = 0.735, proud = 0): void {
+  n.plate("chrome", 0, y, disc(r, 12), 0.032 + proud, 0.03);
+  n.plate("frame", 0, y, disc(r * 0.8, 10), 0.036 + proud, 0.02);
+  for (const p of ARROW) n.plate("chrome", 0, y, p.map(([a, y]): Pt => [a * r * 0.78, y * r * 0.78]), 0.04 + proud, 0.02);
 }
 
 // --- the ends --------------------------------------------------------------------------
@@ -114,7 +114,7 @@ function rearMarks(m: MeshBuilder, n: CabNose, l: Livery): void {
 }
 
 /** Convex outlines [u, y] painted on side `sd`, `proud` off it, each within one straight piece of the section. */
-function paintSide(c: CityCtx, sd: number, mat: string, shapes: ReadonlyArray<readonly Pt[]>, proud: number): void {
+export function paintSide(c: CityCtx, sd: number, mat: string, shapes: ReadonlyArray<readonly Pt[]>, proud: number): void {
   c.m().facets(mat, shapes.flatMap((p) => fan(p)).map(([u, y]): Vec3 => [c.x(u), y, sd * (halfWidth(c.frame.section, y) + proud)]), [0, 0, sd]);
 }
 
@@ -146,10 +146,11 @@ function sideMarks(c: CityCtx, sd: number, l: Livery): void {
 /** A hood's outline [z, y]: upright-ish sides leaning in from `foot` to `top` with a bevelled shoulder. */
 const hoodRing = (half: number, foot: number, top: number, lean: number): Ring => [[-half, foot], [half, foot], [half - lean, top - 0.05], [half - lean - 0.06, top], [-half + lean + 0.06, top], [-half + lean, top - 0.05]];
 
-function roof(c: CityCtx): void {
+/** The roof; `acLift` raises the air conditioner for a body whose roof is higher (skoda24trCitelis.ts). */
+export function roof(c: CityCtx, acLift = 0): void {
   const foot = 2.87;
   const TOP = 3.32;
-  roofHood(c, "air conditioning", "ac", foot, [[0.66, 0.34, 2.97], [0.78, 0.4, 3.04], [1.12, 0.4, 3.05], [1.22, 0.36, 2.98]], [0.7, 1.2]);
+  roofHood(c, "air conditioning", "ac", foot, [[0.66, 0.34, 2.97 + acLift], [0.78, 0.4, 3.04 + acLift], [1.12, 0.4, 3.05 + acLift], [1.22, 0.36, 2.98 + acLift]], [0.7, 1.2]);
   // the traction container's hood, its front sloping back, and the lid on it
   c.d.roofItem(c.x(5.0), c.x(1.35), -1.12, 1.12, foot, TOP, "pod");
   c.d.fit("traction container", c.x(3.2), () => {
@@ -179,7 +180,7 @@ function roof(c: CityCtx): void {
 }
 
 /** The poles' gear in the gap: a dark base, and for each pole its turntable, the pair of springs and the cable loop; the hooks they are tied under. */
-function poleGear(c: CityCtx): void {
+export function poleGear(c: CityCtx): void {
   const { at, hinge } = POLES;
   c.d.fit("pole base", c.x(at), () => {
     const m = c.m();

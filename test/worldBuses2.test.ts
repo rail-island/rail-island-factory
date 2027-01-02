@@ -28,9 +28,9 @@ const span = (ts: readonly Tri[], axis: number): [number, number] => {
 };
 
 describe("the later world buses", () => {
-  it("are 83 designs in the catalog's buses besides the camello, each with its OpenTTD entry", () => {
-    expect(LATER).toHaveLength(83);
-    expect(new Set(LATER.map((b) => b.id)).size).toBe(83);
+  it("are 86 designs in the catalog's buses besides the camello, each with its OpenTTD entry", () => {
+    expect(LATER).toHaveLength(86);
+    expect(new Set(LATER.map((b) => b.id)).size).toBe(86);
     for (const b of LATER) {
       const id = proceduralId(b.id);
       expect(DESIGNS.has(id), id).toBe(true);
@@ -50,9 +50,9 @@ describe("the later world buses", () => {
         const ts = collectTriangles(glb.json, glb.bin);
         expect(m.triangleCount() - m.interiorTriangleCount()).toBeLessThanOrEqual(roadTriangleBudget(m.rig));
         expect(m.interiorTriangleCount()).toBeLessThanOrEqual(1_500);
-        // the body: as long as the bus, bumpers aside (a refined bus's bumpers, plates, displays
-        // and badges stand proud of its ends; a bonnet's bumper is its nose); as wide; on the road
-        const fittings = ["frame", "glass", "rubber", "hub", "pole", "plate", "chrome", "reflector", "sign", "signText", "marker", ...(spec.detail ? ["bumper"] : [])];
+        // the body: as long as the bus, bumpers aside (a refined bus's bumpers, plates, displays,
+        // badges and a trolleybus's poles and rope reels stand proud of its ends; a bonnet's bumper is its nose); as wide; on the road
+        const fittings = ["frame", "glass", "rubber", "hub", "pole", "tip", "plate", "chrome", "reflector", "sign", "signText", "marker", "reel", "reelBox", ...(spec.detail ? ["bumper"] : [])];
         const OUTSIDE = (t: Tri) => !fittings.includes(t.material) && !t.material.startsWith("lamp");
         const [x0, x1] = span(ts.filter(OUTSIDE), 0);
         expect(x1 - x0).toBeCloseTo(spec.length, 1);

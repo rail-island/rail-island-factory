@@ -758,11 +758,14 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-sor-cn85": pax(57, null, { presets: presets(...each("livery", "arriva", "kad")) }),
   "proc-vehicle-sor-cn12": pax(90, null, { presets: presets(...each("version", "bn"), ...each("length", "123"), ...each("fuel", "cng"), ...each("livery", "arrivaMorava", "transdev", "csadSemily")) }), // approx.
   "proc-vehicle-skoda-24tr": pax(99, null, { presets: presets(...each("livery", "plzen", "marienbad", "prototype")) }),
+  "proc-vehicle-skoda-24tr-citelis": pax(99, null, { presets: presets(...each("version", "1a"), ...each("livery", "plzen", "teplice")) }),
+  "proc-vehicle-skoda-25tr": pax(150, null, { presets: presets(...each("livery", "plzen", "zlin")) }),
   "proc-vehicle-tedom-c12": pax(100, null, { presets: presets(...each("livery", "jablonec", "bratislava"), ...each("fuel", "diesel")) }), // approx.
   "proc-vehicle-tedom-kronos-123": pax(116, null, { presets: presets(...each("livery", "dpmljOrange", "busline", "mielec", "bardejov", "praha"), ...each("fuel", "diesel")) }),
   "proc-vehicle-irisbus-crossway-le": pax(95, null, { presets: presets(...each("version", "city"), ...each("livery", "dpmb", "dpp", "veolia")) }), // approx.
   "proc-vehicle-solaris-urbino-iv": pax(95, null, { variants: [at({ length: "18" }, { capacity: 145 })], presets: presets(...each("length", "18"), ...each("drive", "cng", "electric"), ...each("livery", "dpo", "mpk")) }), // approx.
   "proc-vehicle-sor-ns": pax(95, null, { variants: [at({ length: "18" }, { capacity: 150 })], presets: presets(...each("length", "18"), ...each("fuel", "cng"), ...each("livery", "dpb", "dpmk", "pmdp")) }), // approx.
+  "proc-vehicle-skoda-30tr": pax(92, null, { presets: presets(...each("livery", "hradec", "teplice")) }),
   "proc-vehicle-sor-nb12": pax(100, null, { presets: presets(...each("livery", "dpmb")) }), // approx.
   "proc-vehicle-ikarus-55": pax(41, null, { presets: presets() }), // approx.
   "proc-vehicle-laz-695": pax(67, null, { presets: presets() }), // approx.
