@@ -1,7 +1,7 @@
 # CSD coaches
 
 **Covers** - the nine CSD passenger coaches and vans transferred from vlakosimdb, as seven CSD designs (CSD A and B are one parametric model) plus the CSD livery of the Bmo double-deck coach: their sources and photographs, the shared coach builder, running numbers, the per-coach choices and deviations, the native-raster comparison and its tests.
-**Code** - `generator/csdCoaches.ts`, `generator/csdBalm.ts`, `generator/csdBalmEnd.ts`, `generator/csdGreenCoach.ts`, `generator/csdBam.ts`, `generator/csdBamEnd.ts`, `generator/csdBdmtee.ts`, `generator/csdDsk.ts`, `generator/csdCoachParts.ts`, `generator/coachTransfers.ts`, `generator/strokeFont.ts`, `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`, `test/csdCoaches.test.ts`, `assets/csd-*/`
+**Code** - `generator/csdCoaches.ts`, `generator/csdBalm.ts`, `generator/csdBalmEnd.ts`, `generator/csdGreenCoach.ts`, `generator/csdBam.ts`, `generator/csdBamEnd.ts`, `generator/csdBdmtee.ts`, `generator/csdBe31.ts`, `generator/csdDsk.ts`, `generator/csdCoachParts.ts`, `generator/coachTransfers.ts`, `generator/strokeFont.ts`, `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`, `test/csdCoaches.test.ts`, `assets/csd-*/`
 **See also** - [vehicles.md](vehicles.md), [bmo-double-deck.md](bmo-double-deck.md), [cd-green-white.md](cd-green-white.md), [parameters.md](parameters.md), [skyscrapers.md](skyscrapers.md) ("Flicker"), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md), [the railroad-vehicle skill](../../.agents/skills/railroad-vehicle/SKILL.md)
 
 ## The designs
@@ -26,7 +26,7 @@ vlakosimdb vehicles (each with its design, parameters, native folder and centre)
 | `veh-csd-balm` | CSD Balm | the M 240.0 railcar's trailer, drawn from photographs in a module of its own: the railcar's rounded, domed ends with one curved pane round each corner, cream skirts with open step wells | 18.50 m | bogies 12.70 m apart, 2.30 m wheelbase | about 15,600 |
 | `veh-csd-bam` | CSD Bam | 22 m trailer coach, red with a cream window band, rounded ends, a grey apron and a domed grey roof, twelve large windows between the end doors | 22.20 m | bogies 14.80 m apart, 2.80 m wheelbase | about 15,800 |
 | `veh-csd-bdmtee` | CSD Bdmtee | 26.4 m green commuter coach with two double doors a side set in from the ends; own module `csdBdmtee.ts` on the Y-family body with the bogie of [cd-green-white.md](cd-green-white.md)'s Bdmtee, `test/face-csd-bdmtee.test.ts` | 26.40 m | bogies 19.00 m apart, 2.50 m wheelbase | about 15,700 |
-| `veh-csd-be31` | CSD Be31 | two-axle coach with narrower enclosed end vestibules (side and end doors), seven windows and a toilet | 15.50 m | two axles 9.40 m apart, leaf springs | about 3,900 |
+| `veh-csd-be31` | CSD Be31 | two-axle coach of the Ce 3-22 series, drawn from photographs of Ce 3-2252: narrower vestibules under a full-width roof, seven windows a side; own module `csdBe31.ts`, `test/face-csd-be31.test.ts` | 13.68 m | two axles 8.00 m apart, leaf springs | about 15,800 |
 | `veh-csd-bi20` | CSD Bi20 | short two-axle compartment coach: a door to each of six compartments, brass window frames, open end platforms with railings and side steps | 12.60 m | two axles 7.90 m apart, a queen-post truss | about 3,700 |
 | `veh-bmo-double-deck-coach` (`livery=csd`) | Bmo Double-Deck Coach | blue and grey double-deck coach (see [bmo-double-deck.md](bmo-double-deck.md)): a body dropped between the bogies, six upper and six lower windows, double doors with canopies, single-level ends, yellow emblem wings | 26.80 m | bogies 19.80 m apart, 2.50 m wheelbase | about 14,700 |
 | `veh-csd-dsk` | CSD Dsk | two-axle planked guard's van (class Ds-k, 1948-1951): posts and two braces a side in the body's green, a sliding door under a hood, glazed lookout duckets, a stove chimney and a railed platform at the +X end; own module `csdDsk.ts`, `test/face-csd-dsk.test.ts` | 10.50 m | two axles 6.20 m apart | about 7,800 |
@@ -44,9 +44,8 @@ at most 1600 px) listed with author, licence and what they show in its
 confirmed, among others, the Balm's cream skirt and lining, the green Y coach's
 centre inscription and the Bmo's dropped centre. They also caught one mismatch:
 the Balm and Bam door leaves are cream above and red below (as the native BMPs
-paint them too), not one colour; the leaves now follow the body's bands. Be31 and
-Bi20 have no photograph of their own type: Be31 keeps close-ups of the
-similar Ce 3-2252 (the ventilator hoods over its windows, now modelled), Bi20 a
+paint them too), not one colour; the leaves now follow the body's bands. Bi20 has
+no photograph of its own type and keeps a
 Prussian compartment coach as a type reference (the footboard under the doors,
 now modelled). Most photographs show later
 liveries; the colours follow the native BMPs.
@@ -127,7 +126,7 @@ sides, centred where its native BMP has the inscription, in yellow
 | Bam | Bam 5159 | photograph (older national numbering) |
 | Bdmtee | 50 54 22-44 268-9 | photograph (a later Bdmtee275 rebuild of the type) |
 | Bmo | 50 54 26-18 134-1 | photograph (now Bmto292); the large "CSD" sits between the emblem wings |
-| Be31 | Be 2-4157 | illustrative, no photograph of the type |
+| Be31 | Be 3-2252 | photographed as Ce 3-2252; `Be` and the numeral 2 are its class after 1956 (inferred) |
 | Bi20 | Bi 3-1820 | illustrative, no photograph of the type |
 | Dsk | 30 54 940 5 127-2 | photographed as Da-k of CD Cargo; `Ds-k` and `CSD` are its class and owner before 1983 (inferred) |
 
@@ -142,9 +141,9 @@ the next multiple of ten), which the tests verify; the older national numbers
   (y = 1.0 m; 1.04 m on the Balm, from its photographs). The coarse end BMPs put the heads 2.0 to
   2.1 m apart; their annotations carry a 2.5-pixel tolerance for that.
 - **Lamps** are round 0.2 m lenses (red tail lamps on A, B, Bdmtee; white with a
-  red centre on Bmo; white on the railcar trailers and Be31) where the BMPs paint
+  red centre on Bmo; white on the railcar trailers; the Be31's are its square red end signals) where the BMPs paint
   1 to 3 pixel patches.
-- **Wheels** are 0.90 m on the bogie coaches and Be31/Bi20 (0.84 m on Balm, 0.94 m on
+- **Wheels** are 0.90 m on the bogie coaches and Bi20 (0.84 m on Balm, 0.94 m on the Be31, 0.94 m on
   Bam, from its photographs, 1.00 m on the Dsk, from its photographs). The XML wheels are flat
   boxes; the radii follow the native side textures and the body floors.
 - **Balm** (`csdBalm.ts`, `csdBalmEnd.ts`) follows its photographs, not the raster, and shares the
@@ -159,6 +158,10 @@ the next multiple of ten), which the tests verify; the older national numbers
   joint, undivided panes 2, 7 and 13, roller gangway, corner recess, foot tabs with a bar to each door.
   The four torpedo ventilators on the roof's shoulders stand for the XML's seven boxes on the crown.
   Paint and lettering stay CSD's; the class sign and foot signs are the photographed ones in its yellow.
+- **Be31** (`csdBe31.ts`) follows its photographs: 8 m wheelbase (lettered on the solebar; the XML has
+  9.4 m), 13.68 m over the buffers scaled from it (XML 15.5 m), seven windows a side, the one at the +X
+  end of the left side the toilet's (the raster's extra narrow window is dropped, with its two comparison
+  rows; the side rows carry 12 px). No roof ventilators: each window has its own hood under the eaves.
 - **Bi20** has no buffers in its XML: the model adds standard buffers 0.3 m
   beyond each platform. Its platforms are a floor frame with three side steps
   each (the steps the native side BMP paints on the XML's solid block).
@@ -168,7 +171,7 @@ the next multiple of ten), which the tests verify; the older national numbers
   (`assets/csd-dsk/SOURCES.md`); the left side has no toilet window.
 - **Bi20 footboards** run under the compartment doors at 0.94..0.98 m and
   1.54 m from the centreline (the native side's dark line, the photographed
-  compartment coach); **Be31 window hoods** follow native rows 7..8.
+  compartment coach).
 - **Not modelled**: the smaller inscriptions (the native textures do not resolve
   them), the Bmo's monogram as a drawn emblem (its "CSD" is lettering), roof
   ribs, and brake rigging. Underframe boxes follow the XML elevation, 2.0 to 2.3 m wide.
@@ -199,7 +202,7 @@ photographic accuracy. Mean absolute error over (left, top, width, height):
 | Balm | 44 | 0.442 | 2.340 (follows its photographs) |
 | Bam | 48 | 0.419 | 2.584 (follows its photographs) |
 | Bdmtee | 56 | 0.197 | 1.717 (follows its photographs) |
-| Be31 | 36 | 0.524 | 0.524 |
+| Be31 | 34 | 0.555 | 1.804 (follows its photographs) |
 | Bi20 | 32 | 0.215 | 0.215 |
 | Bmo | 60 | 0.212 | 1.999 (follows its photographs) |
 | Dsk | 21 | 0.467 | 1.030 |

@@ -44,7 +44,8 @@ const MECHANICS: Record<string, { length: number; axles: number[] }> = {
   "csd_balm": { length: 18.5, axles: [-7.5, -5.2, 5.2, 7.5] },
   "csd_bam": { length: 22.2, axles: [-8.8, -6.0, 6.0, 8.8] },
   "csd_bdmtee": { length: 26.4, axles: [-10.75, -8.25, 8.25, 10.75] },
-  "csd_be31": { length: 15.5, axles: [-4.7, 4.7] },
+  // the photographed coach: 8 m wheelbase lettered on its solebar, not the XML's 15.5 m and 9.4 m
+  "csd_be31": { length: 13.68, axles: [-4, 4] },
   "csd_bi20": { length: 12.6, axles: [-3.9, 4.0] },
   "csd_bmo": { length: 26.8, axles: [-11.15, -8.65, 8.65, 11.15] },
   "cd_bmo_1": { length: 26.8, axles: [-11.15, -8.65, 8.65, 11.15] },

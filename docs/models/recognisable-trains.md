@@ -888,3 +888,13 @@ photographs ([SOURCES.md](../../assets/csd-t499/SOURCES.md)).
 `generator/cd814.ts` and `cd814Cab.ts` (the cab); held by `test/face-cd-814.test.ts`. A deep raked screen under a silver cap,
 the silver mask with four lamps and the regionova sign, a front panel set back between cheeks, a narrow round-cornered cab
 window beside the door; the 814's green hump over a bulged apron, the 914's yellow bowl between two green points.
+
+## CSD Be31 (`csd-be31`)
+
+`generator/csdBe31.ts`; the coach Ce 3-2252, measurements at the head of the module, photographs in
+[SOURCES.md](../../assets/csd-be31/SOURCES.md); held by `test/face-csd-be31.test.ts`.
+
+- **Ends**: vestibules 2.4 m wide, the roof standing 0.3 m out over their doors with a dark underside; an end door
+  behind two gate wings and a bridge plate; a ladder on one side, a step board on the other; a step stage on the roof.
+- **Sides**: beaded panels of 0.81 m; seven metal-framed windows, the last pair closer; shaded white lettering.
+- **Below**: 2.5 m leaf springs on shackles, W-shaped axle guards, a truss with one post, battery box, dynamo, pipes.

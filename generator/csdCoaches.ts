@@ -12,12 +12,13 @@ import { Coach, px, type Box, type Pt, type Volume } from "./csdCoachParts.ts";
 import { BALM_NUMBER, csdBalm } from "./csdBalm.ts";
 import { BAM_NUMBER, csdBam } from "./csdBam.ts";
 import { csdBdmtee } from "./csdBdmtee.ts";
+import { BE31_NUMBER, csdBe31 } from "./csdBe31.ts";
 import { csdDsk, DSK_NUMBER } from "./csdDsk.ts";
 import { csdClassicGreenCoach } from "./csdGreenCoach.ts";
 import type { DoorMotion } from "./doors.ts";
 import { type CatalogFields, type ParamSpec } from "./design.ts";
 
-export { csdBalm, csdClassicGreenCoach, csdBam, csdBdmtee, csdDsk };
+export { csdBalm, csdClassicGreenCoach, csdBam, csdBdmtee, csdBe31, csdDsk };
 
 /** The game-catalog fields of the coaches: rail vehicles in their own pool. */
 export const COACH_CATALOG: CatalogFields = {
@@ -40,7 +41,7 @@ export const RUNNING_NUMBERS = {
   balm: BALM_NUMBER,
   bam: BAM_NUMBER,
   bdmtee: { number: "50 54 22-44 268-9", source: "legible on photo-bdmtee-50-54-22-44-268-9-side-brno-2009.jpg (a later Bdmtee275 rebuild of the type)" },
-  be31: { number: "Be 2-4157", source: "illustrative: no photo of the type; the national format of the photographed Ddk 6-3777 and Bam 5159" },
+  be31: BE31_NUMBER,
   bi20: { number: "Bi 3-1820", source: "illustrative: no photo of the type; the national format of the photographed Ddk 6-3777 and Bam 5159" },
   dsk: DSK_NUMBER,
 } as const;
@@ -181,107 +182,6 @@ export const CLASSIC_GREEN_PARAMS: readonly ParamSpec[] = [
     ],
   },
 ];
-
-// --- Be31 (15.5 m two-axle coach with end vestibules) ----------------------------
-
-export function csdBe31(): MeshBuilder {
-  const H = 4;
-  const c = new Coach(
-    {
-      green: { color: "#0f5a42", roughness: 0.55 },
-      roof: { color: "#8b8d96", roughness: 0.75 },
-      solebar: { color: "#6f7080", roughness: 0.7 },
-      frame: { color: "#0b3a2c", roughness: 0.5 },
-    },
-    7.8,
-  );
-  const m = c.m;
-  const rect = (hw: number, y0: number, y1: number): Pt[] => [[hw, y0], [-hw, y0], [-hw, y1], [hw, y1]];
-  const main: Volume = { name: "main", section: rect(1.5, 1.1, 3.3), plan: [[1.4, 1.5], [14.2, 1.5]], bands: [[1.1, 3.3, "green"]] };
-  const vest = (a: number, b: number): Volume => ({ name: "vestibule", section: rect(1.2, 1.1, 3.3), plan: [[a, 1.2], [b, 1.2]], bands: [[1.1, 3.3, "green"]] });
-  const entrances = [
-    { box: [5, 7, 14, 29] as PxBox, glass: [7, 8, 12, 18] as PxBox },
-    { box: [142, 7, 151, 29] as PxBox, glass: [144, 8, 149, 18] as PxBox },
-  ];
-  const vestibules = [vest(0.4, 1.4), vest(14.2, 15.2)];
-  // each end vestibule's door swings inward on its outer jamb, through a doorway
-  vestibules.forEach((v, i) => doorways(c, v, H, [entrances[i]!]));
-  const roof: Volume = {
-    name: "roof",
-    section: [[-1.5, 3.3], [-1.4, 3.5], [-1.3, 3.6], [-1, 3.7], [0, 3.8], [1, 3.7], [1.3, 3.6], [1.4, 3.5], [1.5, 3.3]],
-    plan: [[0.4, 1.2], [0.6, 1.4], [1.4, 1.5], [14.2, 1.5], [15.0, 1.4], [15.2, 1.2]],
-    top: [[0.4, 3.3], [0.5, 3.6], [0.7, 3.7], [1.2, 3.8], [14.4, 3.8], [14.9, 3.7], [15.1, 3.6], [15.2, 3.3]],
-    bands: [[3.3, 3.9, "roof"]],
-  };
-  m.scope("body", () => {
-    m.scope("main", () => c.volume(main));
-    m.scope("vestibules", () => vestibules.forEach((v) => c.volume(v)));
-    m.scope("roof", () => c.volume(roof));
-    onSides(
-      c,
-      windows(c, main, H, [[[15, 9, 21, 18], "frosted"], ...Array.from({ length: 7 }, (_, k): PxBox => [26 + 17 * k, 9, 37 + 17 * k, 18])], { fw: 0.07 }),
-      (s) =>
-        entrances.forEach((d, i) =>
-          m.scope(`vestibule door ${i + 1}`, () => {
-            const v = vestibules[i]!;
-            c.door(v, s, px(d.box, H), "green", {
-              opens: { kind: "swing", leaves: 1, from: i === 0 ? "low" : "high" },
-              leafWork: (clip) => {
-                const w = clip(px(d.glass, H));
-                if (w) c.m.scope("window", () => c.window(v, s, w, { fw: 0.04 }));
-              },
-            });
-          }),
-        ),
-      (s) =>
-        m.scope("class marks", () => {
-          for (const x of [3.25, 12.15]) c.numeral(main, s, "2", x, 1.48, 0.4);
-        }),
-      numberPlate(c, main, 8.2, 1.45, RUNNING_NUMBERS.be31.number, 0.1),
-      // the ventilator hood over each compartment window: native rows 7..8
-      // (the hoods of the Ce 3-2252 detail photograph)
-      (s) =>
-        m.scope("window hoods", () => {
-          for (let k = 0; k < 7; k++) c.sidePanel(main, "frame", s, px([29 + 17 * k, 7, 34 + 17 * k, 9], H), 0.05, 0.06);
-        }),
-    );
-  });
-  for (const e of [-1, 1])
-    m.scope(endName(e), () => {
-      const v = vestibules[e > 0 ? 1 : 0]!;
-      const fb = (b: PxBox) => (e > 0 ? mirror(fpx(b, H)) : fpx(b, H));
-      const head = e > 0 ? 15.55 : 0.05;
-      const wall = e > 0 ? 15.2 : 0.4;
-      m.scope("end door", () => {
-        c.door(v, e, fb([11, 7, 19, 29]), "green", { end: true });
-        m.scope("window", () => c.window(v, e, fb([12, 9, 18, 18]), { end: true, fw: 0.04 }));
-      });
-      m.scope("lamps", () => {
-        for (const [k, z] of [-0.95, 0.95].entries()) m.scope(`lamp ${k + 1}`, () => lamp(c, v, e, z, 1.65, 0.08, "lampHead"));
-      });
-      m.scope("buffers", () => c.buffers(e, head, wall));
-      m.scope("coupling", () => c.coupling(e, head + -e * 0.02, wall));
-      m.scope("steps", () => {
-        const [x0, x1] = e > 0 ? [14.2, 15.3] : [0.3, 1.4];
-        for (const s of sides) {
-          for (const y of [0.35, 0.65]) block(m, "steel", c.X(x0), c.X(x1), y, y + 0.05, ...side(s, 1.1, 1.45));
-          for (const x of [x0 + 0.03, x1 - 0.09]) block(m, "underframe", c.X(x), c.X(x + 0.06), 0.33, 1.1, ...side(s, 1.12, 1.2));
-        }
-        block(m, "underframe", c.X(x0 + 0.1), c.X(x1 - 0.1), 0.9, 1.1, -1.2, 1.2);
-      });
-    });
-  m.scope("underframe", () => {
-    for (const s of sides) block(m, "solebar", c.X(0.3), c.X(15.3), 0.9, 1.1, ...side(s, 1.3, 1.48));
-    block(m, "underframe", c.X(0.3), c.X(15.3), 0.9, 1.1, -0.95, 0.95);
-    const tank = ngon(12, 0.2, 0, c.X(10.5), 0.55);
-    m.sweep("underframe", "z", tank, -1.0, tank, 1.0);
-  });
-  m.scope("running gear", () => {
-    m.scope("axle 1", () => c.axle(3.1, 0.45, 0.95));
-    m.scope("axle 2", () => c.axle(12.5, 0.45, 0.95));
-  });
-  return m;
-}
 
 // --- Bi20 (12.6 m compartment coach with open end platforms) --------------------
 
