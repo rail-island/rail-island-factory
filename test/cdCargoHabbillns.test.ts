@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { CD_CARGO_HABBILLNS, HABBILLNS_NUMBER, HABBILLNS_PARAMS } from "../generator/cdCargoHabbillns";
+import { CD_CARGO_HABBILLNS, HABBILLNS_NUMBER, HABBILLNS_NUMBER_2002, HABBILLNS_PARAMS } from "../generator/cdCargoHabbillns";
 import { CZ_MODERN } from "../generator/czModern";
 import { designGlb } from "../generator/generate";
 import { uicCheckDigit } from "../generator/csdCoaches";
@@ -11,16 +11,16 @@ const ID = "proc-vehicle-cd-cargo-habbillns";
 const LIVERIES = HABBILLNS_PARAMS[0]!.values.map((v) => v.value);
 
 describe("CD Cargo Habbillns (docs/models/cd-cargo-habbillns.md)", () => {
-  it("is a draft wagon of the recent Czech registry with a valid running number", () => {
+  it("is a wagon of the recent Czech registry with a valid running number", () => {
     expect(CZ_MODERN).toContain(CD_CARGO_HABBILLNS);
     expect(CD_CARGO_HABBILLNS.id).toBe(ID);
     expect(LIVERIES).toEqual(["cdCargo", "cd"]);
-    expect(uicCheckDigit(HABBILLNS_NUMBER.full)).toBe(Number(HABBILLNS_NUMBER.full.slice(-1)));
+    for (const n of [HABBILLNS_NUMBER, HABBILLNS_NUMBER_2002]) expect(uicCheckDigit(n.full)).toBe(Number(n.full.slice(-1)));
     expect(canStroke("Habbillnss")).toBe(true);
   });
 
   for (const livery of LIVERIES)
-    it(`${livery}: 23.264 m over buffers, 3.04 m wide, 4.27 m high, Y25 bogies 17.1 m apart, no z-fighting, within budget`, () => {
+    it(`${livery}: 23.264 m over buffers, 3.04 m wide, 4.27 m high, Y25 bogies 17.70 m apart, no z-fighting, within budget`, () => {
       const glb = designGlb(ID, { livery });
       const { json, bin } = parseGlb(glb);
       const tris = collectTriangles(json, bin);
