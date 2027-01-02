@@ -149,6 +149,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-airbus-a380": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its tall forehead, low cockpit, long swept fin, gull-bent wing and 22-wheel gear." },
   ],
+  "proc-vehicle-airbus-h145": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it as the five-blade version with its cabin glazing, shrouded tail rotor, skids, and ambulance and police liveries measured from photographs.", budget: 10_000 },
+  ],
   "proc-vehicle-alstom-citadis": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it as Bordeaux's Citadis with its own front, side and rear shapes (egg-shaped nose, single lamp, slate arch)." },
     { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", budget: 37_000, prompt: "Redraw the weakest rebuilt tram to the new length-based budget: skirts to the street, a detailed roof and sides, and Dublin's and Dubai's own noses." },
@@ -226,6 +229,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-bmo-double-deck-coach": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with a smoothly curved roof, heavy sprung bogies, light blue paint and photographed ends." },
   ],
+  "proc-vehicle-boeing-737": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the nose, cockpit windows, doors, engines, wings, gear and airline liveries measured from photographs.", budget: 10_000 },
+  ],
   "proc-vehicle-br-9f": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 92203 and 92220 with their tenders." },
   ],
@@ -264,6 +270,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-br-ic225": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with the raked wedge and blunt end of the Class 91, the Mark 4 coach and the driving van trailer." },
+  ],
+  "proc-vehicle-br-mk1-coach": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the curved sides, sliding window lights, gangway ends, roof ventilators, bogies and each coach's own door layout measured from photographs.", budget: 16_000 },
   ],
   "proc-vehicle-bristol-lodekka": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (half cab, bonnet, open rear platform)." },
@@ -385,6 +394,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-cd-cargo-744": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with bevelled hood ends, a curved dark plough, slim lamp wedges, coil-sprung bogies, one glazed cab band and guard plates on the walkway." },
+  ],
+  "proc-vehicle-cd-cargo-habbillns": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the sliding walls, ribbed ends, locking gear, roof, sole bars, bogies and lettering measured from photographs.", budget: 16_000 },
   ],
   "proc-vehicle-cd-comfortjet": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its upright two-pane front, a V-shaped grille, a small cab window, separate buffers and hoses, a slatted roof and its coach layouts." },
@@ -614,6 +626,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-csd-t679-0": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as T 679.019, with its rounded nose, wrap-round cab windows, cream cab, curved point and brown band." },
     { date: "2026-12-23", kind: "changed", by: "Claude Opus 5.6", prompt: "The red tail lamps should light in the game again." },
+  ],
+  "proc-vehicle-cta-5000": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the swept front, recessed end door, wide windscreens, brushed steel sides, red-framed trucks and underfloor boxes measured from photographs.", budget: 16_000 },
   ],
   "proc-vehicle-curitiba-biarticulado": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (black hood and triangular lamps, slanted cab window, five high doors, rounded rear window)." },
@@ -1712,6 +1727,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-us-caboose": [
     { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with open steps, tall ladder hoops, arched and gabled cupola roofs, railway heralds and sprung trucks." },
+  ],
+  "proc-vehicle-us-well-car": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the creased side plates, open braced well, low end platforms, trucks, markings and containers measured from photographs.", budget: 16_000 },
   ],
   "proc-vehicle-van-hool-exquicity": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked tram nose between silver lines, covered wheels, roof fairing, tapering rear window)." },
