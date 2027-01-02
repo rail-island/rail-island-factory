@@ -6,7 +6,7 @@ two-seat airplane), the reference GLBs and photos they reproduce,
 their axes, datums, sizes and triangle budget, the airline liveries of the A380 and the
 737, the small airplane's colours, the retractable-gear parts, the body/decal technique they are built with, and where
 they deviate from the references.
-**Code** - `generator/aircraft.ts`, `generator/a380.ts`, `generator/aeroA10.ts`, `generator/lightJet.ts`, `generator/strokeFont.ts` (the Beluga's titles), `generator/meshCore.ts` (`sweep`, `loft`, `slab`, `facets`, `part`), `generator/vehicleParts.ts` (`block`), `test/referenceModels.test.ts`, `test/aircraft.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`, `.agents/skills/aircraft/SKILL.md`
+**Code** - `generator/aircraft.ts`, `generator/a380.ts`, `generator/aeroA10.ts`, `generator/boeing737.ts`, `generator/lightJet.ts`, `generator/strokeFont.ts` (the Beluga's titles), `generator/meshCore.ts` (`sweep`, `loft`, `slab`, `facets`, `part`), `generator/vehicleParts.ts` (`block`), `test/referenceModels.test.ts`, `test/aircraft.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`, `.agents/skills/aircraft/SKILL.md`
 **See also** - [vehicles.md](vehicles.md) (the road and rail vehicles, `sweep`, parts), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [export.md](export.md), [source-tree.md](source-tree.md)
 
 ## The designs
@@ -23,7 +23,7 @@ saved maps: never rename one.**
 |---|---|---|---|---|---|
 | `veh-aero-a10` | `aero-a10.glb` | `assets/aero-a10/` | fuselage on Z, nose +Z, wings on X | 14.17 / 3.57 / 10.23 | about 8 600 (10 852); `aeroA10.ts`, `test/face-aero-a10.test.ts` |
 | `veh-airbus-a380` | `airbus-a380.glb` | `assets/airbus-a380/` | fuselage on Z, nose +Z, wings on X | 78.86 / 23.50 / 74.30 | about 8 400, a livery up to 10 000 (16 748); `a380.ts`, `test/face-airbus-a380.test.ts` |
-| `veh-boeing-737` | (the earlier factory model) | - | fuselage on X, nose -X, wings on Z | 39.48 / 12.55 / 35.78 | about 4 500 |
+| `veh-boeing-737` | (the earlier factory model) | `assets/boeing-737/` | fuselage on X, nose -X, wings on Z | 39.48 / 12.55 / 35.78 | about 7 500, a livery up to 9 000; `boeing737.ts`, `test/face-boeing-737.test.ts` |
 | `veh-light-jet` | `light-jet.glb` | `assets/light-jet/` | fuselage on X, nose +X, wings on Z | 17.56 / 4.31 / 14.58 | about 8 700 (15 064); `lightJet.ts`, `test/face-light-jet.test.ts` |
 | `veh-small-airplane` | `assets/small-airplane/small-airplane.glb` (community model, not a game asset) | `assets/small-airplane/` | fuselage on Z, nose +Z, wings on X | 8.76 / 2.17 / 7.46 | about 3 050 (20 006) |
 
@@ -56,21 +56,13 @@ from one onto the other; windows, doors and titles are cut along the faces they 
 
 ### Boeing 737-800
 
-The narrow-body airliner at its real size: 39.5 m long, 35.8 m across the winglets,
-12.55 m to the fin tip, nose at -X (yaw 0), as the earlier model it replaces. It is
-drawn nose at +X and turned 180 degrees about Y by `TurnedBuilder`, a `MeshBuilder`
-whose frame maps (x, y, z) to (-x, y, -z). The fuselage is 32-point ovals (exponent
-2.1): a two-station parallel cabin 3.76 m wide, a tail cone sweeping up to the APU
-exhaust, and the nose from `b737Nose()` - superellipse closing curves for the crown
-(falling from x = 14.2 through the windscreen), the sides (from 13.2) and the keel
-(rising from 12.0) to a radome tip 2.7 m up, eleven stations densest at the tip. Two
-flat windscreen panes on the nose and two side panes a side, cabin windows every
-0.508 m broken by the two overwing exits, the forward and aft doors, a belly fairing.
-The cranked wing has 6 degrees of dihedral and blended winglets; three flap-track
-fairings a side; CFM56 nacelles with the flat-bottomed intake (`NacelleSpec.squash`)
-on short pylons ahead of the leading edge; the tailplane and the fin with its dorsal
-fillet. The gear part has a twin-wheel nose leg and two twin-wheel main legs (track
-5.72 m, wheelbase 15.6 m).
+Drawn by its own module, `generator/boeing737.ts`, whose header holds the measurements: the
+three-view and photographs in `assets/boeing-737/`, at the real size (nose -X, yaw 0). The
+pointed nose under a low six-pane cockpit in bare metal frames, 46 windows, the doors and
+overwing exits, the cranked wing with blended winglets and three flap-track fairings a side,
+CFM56-7B engines flat underneath, the fin with its long fillet, and main wheels that close
+their own wells. Like the A380's, a livery's fields are cut into the faces by `paint`, which
+here also draws the cockpit panes and the wheel wells.
 
 ### Light jet
 
@@ -126,7 +118,7 @@ schemes, with simplified tail emblems and no titles:
 | design | liveries |
 |---|---|
 | A380 | with the registration as photographed, no title: `neutral`, `emirates` (A6-EDY, UAE flag from the belly up the fin), `singapore` (9V-SKK, gold bird on navy, navy, orange and gold bands), `qantas` (VH-OQJ, red tail, white kangaroo, silver edge), `lufthansa` (D-AIMA, the crane's yellow disc on the navy fin, grey belly), `britishAirways` (G-XLEA, navy belly and engines, speedmarque, waving flag fin) |
-| 737 | `neutral` (navy fin and winglets), `ryanair` (blue belly, engines and fin, yellow harp), `southwest` (Heart: bold blue over silver, sunrise yellow and warm red stripes), `united` (2019: runway grey belly, rhapsody blue swoop, blue fin with globe, blue engines), `klm` (sky blue over white, dark blue cheatline, white crown), `turkish` (red fin with white roundel) |
+| 737 | with the registration as photographed, no title: `neutral` (navy fin and winglets), `ryanair` (EI-DYV, navy below a yellow line, on the engines too, yellow harp), `southwest` (N8309C, blue all over, yellow and red swept up into the fin), `united` (N37267, grey below the navy swoop, sky blue globe on the fin, blue engines), `klm` (PH-BXZ, blue over a dark line and a grey belly, white fin with the crown), `turkish` (TC-JHO, white, grey keel and tulip, red fin and winglets with the white bird) |
 
 A `Livery` (`aircraft.ts`) gives the fuselage paint `skin(s, a)` by section height
 (s = the sine of a section edge's angle, -1 keel to 1 crown) and position along the

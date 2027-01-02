@@ -38,7 +38,7 @@ and in `export/catalog.json` (`triangles`).
   by `body` (open sweeps) and closed by `fan` (a cone to a tip, or a flat cap).
   Fins and winglets are `fin` lofts through airfoil rings at rising heights.
 - **A good nose** is not a cone from a point: give the crown, the sides and
-  the keel their own superellipse closing curves (see `b737Nose()`), sample
+  the keel their own superellipse closing curves (see `hull()` in `generator/boeing737.ts`), sample
   the stations densest near the tip, and close with a short `fan` to a tip only
   a few centimetres beyond the last station. Check it from the side, the front
   and three-quarters.
@@ -62,8 +62,8 @@ The game hides the node named exactly `gear` in flight. Fixed gear: no parts.
 
 - Real size in metres, +Y up, wheels on y = 0 (the light jet keeps its
   reference's datum). Keep the axes of the model a design replaces - the game's
-  yaw is measured off them. The 737 is drawn nose +X in a `TurnedBuilder`,
-  which turns it to the nose -X of the model it replaced (yaw 0).
+  yaw is measured off them. The 737 points its nose at -X (yaw 0),
+  as the model it replaced did.
 - Ids are stored in saved maps: never rename one.
 - State the game properties on the design: `game: { weight, power, maxspeed,
   accel }` and the airport class `sizeClass` (`small`, `medium`, `big`); the build

@@ -49,7 +49,7 @@ describe("air, water and rope LODs", () => {
     for (const m of ["aeBlack", "aeGreen", "white", LOD_GLASS]) expect(mats(a380, { livery: "emirates" }).has(m)).toBe(true);
     const b737 = AIRCRAFT.find((d) => d.id === "proc-vehicle-boeing-737")!;
     for (const m of ["frBlue", "white", LOD_GLASS]) expect(mats(b737, { livery: "ryanair" }).has(m)).toBe(true);
-    for (const m of ["wnBlue", "wnSilver", "wnRed", "wnYellow"]) expect(mats(b737, { livery: "southwest" }).has(m)).toBe(true);
+    for (const m of ["wnBlue", "wnRed", "wnYellow"]) expect(mats(b737, { livery: "southwest" }).has(m)).toBe(true);
     const beluga = AIRCRAFT.find((d) => d.id === "proc-vehicle-airbus-beluga")!;
     expect(mats(beluga).has("airbusBlue")).toBe(true);
   });
