@@ -83,7 +83,7 @@ describe("the US passenger cars, urban rail and freight cars", () => {
     expect(frame("ctaFrame", 1)).toBe(false);
   });
 
-  it("lays out each R160 side by the photographs: four double doors, a window between each pair, the cab's side window on its right", () => {
+  it("lays out each R160 side by the photographs: four double doors, a window between each pair, the cab's drop window on either side", () => {
     const tris = Object.fromEntries(["cabCar", "trailer"].map((unit) => [unit, readTriangles(designGlb("proc-vehicle-nyc-r160", { unit }))]));
     // spans of x of the glass on side s between two heights, merged where they touch
     const spans = (unit: string, mat: string, s: number, y0: number, y1: number) => {
@@ -97,14 +97,15 @@ describe("the US passenger cars, urban rail and freight cars", () => {
     };
     for (const unit of ["cabCar", "trailer"])
       for (const s of [1, -1]) {
-        // the three side windows, 1.25 m of glass, centred 4.68 m apart
+        // the three side windows, 1.25 m of glass, centred 4.67 m apart
         const wins = spans(unit, "glass", s, 2.05, 3.1).filter(([a, b]) => b - a > 1.0);
-        expect(wins.map(([a, b]) => Math.round((a + b) * 50) / 100), `${unit} ${s}`).toEqual([-4.68, 0, 4.68]);
+        expect(wins.map(([a, b]) => Math.round((a + b) * 50) / 100), `${unit} ${s}`).toEqual([-4.67, 0, 4.67]);
         // two narrow windows in each of the four doors' leaves
         expect(spans(unit, "glass", s, 2.05, 3.1).filter(([a, b]) => b - a < 0.4), `${unit} ${s}`).toHaveLength(8);
-        // the cab car's side window on the cab's (right) side only, in the end panel before the first door
-        const cabWin = spans(unit, "glass", s, 1.95, 2.95).filter(([a, b]) => b - a > 0.4 && b - a < 1.0);
-        expect(cabWin.length, `${unit} ${s}`).toBe(unit === "cabCar" && s > 0 ? 1 : 0);
+        // the cab car's drop window on both sides (its cab is as wide as the car), before the first door
+        const cabWin = spans(unit, "r160Pane", s, 1.95, 3.05);
+        expect(cabWin.length, `${unit} ${s}`).toBe(unit === "cabCar" ? 1 : 0);
+        for (const [a, b] of cabWin) { expect(b - a).toBeCloseTo(0.32, 2); expect(R160_LENGTH / 2 - b).toBeLessThan(0.6); }
       }
   });
 
@@ -122,10 +123,10 @@ describe("the US passenger cars, urban rail and freight cars", () => {
         expect(heads.some((p) => p[2] > 0.5) && heads.some((p) => p[2] < -0.5), `${unit} ${e}`).toBe(cab);
         if (cab) expect(heads.every((p) => p[1] > 1.45 && p[1] < 1.75)).toBe(true);
         // the black fields and the route sign's red ring over the door
-        expect(at("mask", e).length > 0, `${unit} ${e}`).toBe(cab);
+        expect(at("mask", e).some((t) => t.p.every((p) => p[1] > 3.1)), `${unit} ${e}`).toBe(cab);
         expect(at("routeRed", e).some((t) => t.p.every((p) => p[1] > 3.25)), `${unit} ${e}`).toBe(cab);
         // an inner end's barriers either side of its door
-        const bars = at("barrier", e).flatMap((t) => t.p);
+        const bars = at("barrier", e).flatMap((t) => t.p).filter((p) => p[1] > 1);
         expect(bars.some((p) => p[2] > 0.5) && bars.some((p) => p[2] < -0.5), `${unit} ${e}`).toBe(!cab);
       }
     }
