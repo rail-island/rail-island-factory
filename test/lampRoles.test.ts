@@ -18,6 +18,7 @@ const REDRAWN = [
   "us-caboose",
   "budd-rdc",
   "nyc-r160",
+  "cta-5000",
   "cd-742", "csd-t679-0", "db-212", "obb-1012", "obb-1116", "cr-cr200j", "csd-m131", "cd-704", "muv-69", "cd-710",
   "ncrtc-namo-bharat", "cr-crh3a", "sbb-kiss", "sbb-rae-tee", "sbb-roter-pfeil", "obb-railjet", "obb-1040", "db-ice2", "cr-cr450af", "iveco-s-way",
   "cr-crh1e", "emd-f40ph", "br-class-390", "ns-v250", "db-e10", "dr-52", "shinkansen-e5", "obb-nightjet",

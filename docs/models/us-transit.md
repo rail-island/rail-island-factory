@@ -1,7 +1,7 @@
 # North American passenger cars and urban rail
 
-**Covers** - the Budd RDC (`proc-vehicle-budd-rdc`), the New York subway's R160 (`proc-vehicle-nyc-r160`) and the Chicago 'L' 5000-series (`proc-vehicle-cta-5000`): the car builder the metro cars share (also drawing the Pioneer Zephyr's coach and observation car), measures, variants, deviations and tests.
-**Code** - `generator/usTransit.ts` (`US_TRANSIT`, `drawCar`, `CarDef`), `generator/usBuddRdc.ts`, `usBuddRdcEnd.ts`, `usBuddRdcUnder.ts` (the RDC), `generator/nycR160.ts`, `nycR160Body.ts`, `nycR160Ends.ts`, `nycR160Under.ts` (the R160), `generator/carbodyKit.ts`, `test/usTransit.test.ts`, `test/face-budd-rdc.test.ts`, `test/face-nyc-r160.test.ts`, `assets/budd-rdc/`, `assets/nyc-r160/`, `assets/cta-5000/`
+**Covers** - the Budd RDC (`proc-vehicle-budd-rdc`), the New York subway's R160 (`proc-vehicle-nyc-r160`) and the Chicago 'L' 5000-series (`proc-vehicle-cta-5000`): the car builder that draws the Pioneer Zephyr's coach and observation car, measures, variants, deviations and tests.
+**Code** - `generator/usTransit.ts` (`US_TRANSIT`, `drawCar`, `CarDef`), `generator/usBuddRdc.ts`, `usBuddRdcEnd.ts`, `usBuddRdcUnder.ts` (the RDC), `generator/nycR160.ts`, `nycR160Body.ts`, `nycR160Ends.ts`, `nycR160Under.ts` (the R160), `generator/cta5000.ts`, `cta5000Body.ts`, `cta5000Ends.ts`, `cta5000Under.ts` (the 5000-series), `generator/carbodyKit.ts`, `test/usTransit.test.ts`, `test/face-budd-rdc.test.ts`, `test/face-nyc-r160.test.ts`, `test/face-cta-5000.test.ts`, `assets/budd-rdc/`, `assets/nyc-r160/`, `assets/cta-5000/`
 **See also** - [pioneer-zephyr.md](pioneer-zephyr.md), [us-carbodies.md](us-carbodies.md), [us-freight.md](us-freight.md), [loading-gauge.md](loading-gauge.md), [doors.md](doors.md), [interiors.md](interiors.md)
 
 ## The designs
@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | `proc-vehicle-budd-rdc` | Budd RDC | `variant`: `rdc1` (all coach), `rdc2` (a baggage section) | 25.91 m | 15,000 - 15,950 |
 | `proc-vehicle-nyc-r160` | NYC Subway R160 | `unit`: `cabCar`, `trailer` | 18.35 m | 14,600 - 15,950 |
-| `proc-vehicle-cta-5000` | Chicago 'L' 5000-series | fixed | 14.63 m | about 9,300 |
+| `proc-vehicle-cta-5000` | Chicago 'L' 5000-series | fixed | 14.63 m | 15,873 |
 
 All on the US loading gauge ([loading-gauge.md](loading-gauge.md)): the RDC is a
 diesel unit (group `unit`), the subway cars electric metro cars (`METRO_CATALOG`), both
@@ -64,36 +64,33 @@ trucks a Jacobs bogie replaces.
   trucks stand 1.95 m from each body end: 7 ft wheelbase, 34 in wheels, air springs, the third-rail beam
   with its red fuses and shoe. The distant model keeps the folded side, the black field, the windscreen,
   the windows, the trucks and the underfloor block.
-- **5000-series** - a married-pair car measured on the photographs in `assets/cta-5000/` (SOURCES.md:
-  the face at 211 px/m, the sides by projective fits over the doors and the car's ends). Bare stainless,
-  no stripes: fluted panels under the windows (1.08 - 1.88 m, plain beside the doors and at the ends), a
-  ribbed roof, a gutter at the eave. The cab (+X) end is the fibreglass bonnet, painted lighter, a little
-  narrower than the body (`ctaCabEnd`: its corners swept 0.2 m back, its top rolling into the roof):
-  two big rounded windscreens (the operator's wider) with a slot and bar under each and a parked wiper,
-  the end door with its window in a raised frame, grab posts and the safety chains, the LED destination
-  sign over it, four marker lamps a side in the roof line (white, blue, amber, red outward), head and
-  tail lamps, the number on the door, the anticlimber, the crew's stirrup steps under the corners. The other end is the plain end the car couples
-  to its mate with: the end door with a tall window, grab posts, chains and curved grab handles by the
-  corners. The two sides differ: behind the cab window (a tall framed window with its sash) the left
-  side has a wide framed window, the right side a narrow dark one and a slot; each side then has two
-  double doors 3.15 m either side of the middle (leaf windows with rounded corners), three framed
-  windows between them (transom bars, the side sign in the middle one's upper light) and a framed and
-  a narrow dark window at the plain end. The CTA roundel under the cab window, the number (5636) and
-  the amber door lamps by the doors at the forward side on the left, the rear side on the right. The
-  trucks (`ctaTruck`, 33 ft 6 in centres, 7 ft wheelbase, 28 in wheels): an outside frame over
-  chevron springs, the traction motors, disc brakes, and on each side the shoe beam with its
-  third-rail collector shoe beyond the outer axle; under the floor the propulsion and auxiliary
-  inverters, the braking resistor's grille box, batteries, compressor and air reservoirs. The distant
-  model is a flat-ended box with one glass band.
+- **5000-series** - its own modules: `cta5000Body.ts` (section, paints, laying parts on the section),
+  `cta5000.ts` (sides, roof, distant model), `cta5000Ends.ts`, `cta5000Under.ts`; the cab car of a married
+  pair as 5636. Measured on the photographs in `assets/cta-5000/` (SOURCES.md): the face nearly head-on at
+  Grand and 18th Street (about 500 px/m), its plan on 5009, the sides by projective fits on 5636 (left) and
+  5003 (right). The side bulges from 1.32 m out at the floor to 1.42 m at the windows, doors included; a cove
+  runs over the gutter into a ribbed roof that carries no equipment. Brushed stainless, twelve ribs in
+  relief under the windows. The cab end (`ctaBonnet`) is a pale painted bonnet on it: a flat middle field,
+  a panel either side swept back from a crease, the edge rolled over 0.12 m into side and roof. The door
+  stands 0.26 m deep in a round-headed recess behind four chains on gate posts; two equal broad windscreens
+  with round corners; head and tail lamps and four markers a side (white, blue, amber, red outward) sunk in
+  bowls cut through the panel; the red destination sign, the run number, the bowed anticlimber, the stirrup
+  steps, the coupler with its tag and the pilot on struts. The plain end (`ctaPlainEnd`) is the same shape
+  in steel, with a window either side of the door, three curved bars a side and the drawbar. The two sides
+  are one layout turned end for end: a framed window behind the left cab window, a bare one and a grille
+  behind the right; each has two double doors 3.15 m from the middle, three framed windows between them
+  (the side sign in the middle one), a narrow window at the plain end, the number over the three door
+  lamps, the roundel under the cab window. Trucks with inside frames (33 ft 8 in centres, 6 ft 6 in
+  wheelbase, 28 in wheels) show the whole wheel, the red shoe beam between them; the cases under the floor
+  differ by side.
 
 ## Deviations
 
 - The cars' interiors beyond the generic cabin are not drawn. The R160's
   truck centres (13.95 m) are measured on the delivery photograph, not a published figure; guessed on
   it: the right side's underfloor (the left one turned end for end), the inner end's second window.
-- 5000-series: the truck centres are estimated from one photograph (33 ft 6 in); the roof's
-  equipment is not drawn (none shows on the photographs, taken from platforms); the destination
-  texts are fixed (HOWARD on the face, a plain lit panel on the sides).
+- 5000-series: guessed are the plain end's door (in the gap between two cars on every photograph) and the
+  trucks' inner frames; the destination is fixed (HOWARD, on the face and the sides).
 
 ## Checking
 
@@ -101,6 +98,6 @@ trucks a Jacobs bogie replaces.
 combination inside its gauge and the budget, without coplanar faces, at its length on two
 supports; the distant models; the Zephyr's three sections on four supports with the two
 Jacobs bogies, which the same test file checks with the other US cars; the 5000-series' plain
-stainless sides, its face's sign and the two sides' own windows behind the cab; the R160's door and
+stainless sides and its face's sign; the R160's door and
 window layout, its cab's side windows, the cab end's lamps, fields and route sign and the
-inner ends' barriers); `test/face-budd-rdc.test.ts` and `test/face-nyc-r160.test.ts` check those two cars' own features. The doors, cabins and rail supports are also checked by the generic suites.
+inner ends' barriers); `test/face-budd-rdc.test.ts`, `test/face-nyc-r160.test.ts` and `test/face-cta-5000.test.ts` check each car's own features. The doors, cabins and rail supports are also checked by the generic suites.
