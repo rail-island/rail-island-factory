@@ -36,6 +36,8 @@ const COVERED = new Set([
   "proc-vehicle-sncf-cc6500", "proc-vehicle-sncf-bb22200", "proc-vehicle-sncf-bb27000", "proc-vehicle-sncf-bb67400", "proc-vehicle-sncf-cc72000",
   "proc-vehicle-br-class-47", "proc-vehicle-cr-hxd1", "proc-vehicle-cr-hxd2", "proc-vehicle-ir-icf-coach", "proc-vehicle-ns-plan-v",
   "proc-vehicle-cr-ss4", "proc-vehicle-db-218",
+  // the ladders under its cab doors hang over the bogies' outer wheels (photo-120-149-frankfurt, photo-120-102-9-oldenburg)
+  "proc-vehicle-db-120",
   // the ladders under its doorways: ahead of the leading axle and over both bogies (photo-ernakulam-quilon-memu-at-kottayam, 13029)
   "proc-vehicle-ir-memu",
   // the ladders under its cab doors and the truss beside the wheels (photograph of 1099.011, Mariazell 2004)

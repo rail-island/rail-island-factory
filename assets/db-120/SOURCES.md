@@ -1,7 +1,7 @@
 # DB 120 source references
 
 **Covers** - provenance of the DB 120 model (`proc-vehicle-db-120`): photographs and published figures.
-**Code** - `generator/deBr120.ts`
+**Code** - `generator/deBr120.ts`, `deBr120Skin.ts`, `deBr120Body.ts`, `deBr120Roof.ts`, `deBr120Under.ts`
 **See also** - [the reference](../../docs/models/germany-trains.md)
 
 ## Photographs
@@ -16,10 +16,14 @@ Downloaded from Wikimedia Commons at 1280 px wide (one at a time, `pnpm refs:fet
 | `photo-lokomotiven-der-db-baureihe-120-im-ausbesserungswerk-freiman.jpg` | Lokomotiven-der-db-baureihe-120-im-ausbesserungswerk-freimann--1988-07-27--picture-by-ulrich-steuber--pd.jpg | https://commons.wikimedia.org/wiki/File:Lokomotiven-der-db-baureihe-120-im-ausbesserungswerk-freimann--1988-07-27--picture-by-ulrich-steuber--pd.jpg | Ulrich Steuber | Public domain | orient red (120 141, 120 145, 1988): the light grey bib and its dipping lower edge, the emblem, the red sides, the face head-on |
 | `photo-db-120-134.jpg` | DB 120 134.JPG | https://commons.wikimedia.org/wiki/File:DB_120_134.JPG | Chris0693 | CC BY-SA 3.0 | traffic red left side, near side-on: the grey band, the chamfer's grilles, louvre and silver panel, cab window and door |
 | `photo-120-102-9-oldenburg.jpg` | 120 102-9 Oldenburg.jpg | https://commons.wikimedia.org/wiki/File:120_102-9_Oldenburg.jpg | Jacek Rużyczka | CC BY-SA 4.0 | front: heights measured at 143 px/m (buffer centres 1.75 m apart): lamps, band, emblem, windscreen, kink, beam recess, number |
-| `photo-120-149-frankfurt.jpg` | 120-149-Frankfurt.jpg | https://commons.wikimedia.org/wiki/File:120-149-Frankfurt.jpg | Munzimus Octavius | CC BY-SA 4.0 | traffic red right side: positions along the body by a projective fit over the symmetric cab windows, doors and grille ends |
-| `photo-intercity-bartelsgrabentalbrucke.jpg` | InterCity Bartelsgrabentalbrücke.jpg | https://commons.wikimedia.org/wiki/File:InterCity_Bartelsgrabentalbr%C3%BCcke.jpg | Klaus Trencsik | CC BY-SA 3.0 | orient red side: red down to the walls' foot, no side band |
+| `photo-120-149-frankfurt.jpg` | 120-149-Frankfurt.jpg | https://commons.wikimedia.org/wiki/File:120-149-Frankfurt.jpg | Munzimus Octavius | CC BY-SA 4.0 | traffic red right side, the engine modelled: positions along the body, bogie springs, damper and ladders, lettering, roof equipment |
+| `photo-intercity-bartelsgrabentalbrucke.jpg` | InterCity Bartelsgrabentalbrücke.jpg | https://commons.wikimedia.org/wiki/File:InterCity_Bartelsgrabentalbr%C3%BCcke.jpg | Klaus Trencsik | CC BY-SA 3.0 | orient red side: red down to the walls' foot, no side band; pale filters round a dark middle panel, red roof and pantographs |
 
-Running numbers: 120 137-5 (orient red, a 1988-89 production locomotive like the photographed 120 141 and 145) and 120 160-7 (traffic red).
+Running numbers: 120 141-7 (orient red, the engine of the Freimann photograph) and 120 149-0 (traffic red, the engine of the Frankfurt photograph).
+
+The cameras of the photographs of 120 102, 120 149, 120 141, 120 154 and 120 134 were solved together on the published length, pivots, wheels and
+height (residual about 1.4 px); the face, chamfer, doors, springs, brackets and roof equipment are read through them. Estimated: the cases on the
+far sides of the underframe, the sand pipes, the fronts of the bogies hidden by the rail guards.
 
 ## Published figures
 
