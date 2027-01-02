@@ -1,13 +1,15 @@
 // The world rotorcraft and the airship (docs/models/world-aircraft.md): four
-// helicopters on the rotor kit (rotorKit.ts), their main and tail rotors turning on
-// the `time` clip "rotor", and the Zeppelin NT, each at its real size from the
-// photographs and the published figures in assets/<references>/. The ids are
-// stored in the game's saved maps: never rename one.
+// helicopters, each drawn by its own module from a record of the rotor kit
+// (rotorKit.ts), their main and tail rotors turning on the `time` clip "rotor", and
+// the Zeppelin NT, each at its real size from the photographs and the published
+// figures in assets/<references>/. The ids are stored in the game's saved maps:
+// never rename one.
 
 import type { MeshBuilder } from "./meshBuilder.ts";
 import type { ParamValues } from "./design.ts";
-import { airship, airshipLod, rotorcraft, rotorcraftLod, type AirshipSpec, type RotorSpec } from "./rotorKit.ts";
+import { airship, airshipLod, type AirshipSpec, type RotorSpec } from "./rotorKit.ts";
 import { jetRanger, jetRangerLod } from "./bell206.ts";
+import { h145, h145Lod } from "./h145.ts";
 import { mi8, mi8Lod } from "./mi8.ts";
 import { s92, s92Lod } from "./s92.ts";
 import { colourSchemes, COLOURS, schemes } from "./airlineSchemes.ts";
@@ -29,15 +31,16 @@ export const sikorskyS92Spec = (p?: ParamValues): RotorSpec => ({
 });
 
 const H145 = /* @__PURE__ */ liveries(schemes("airAmbulance", "police"));
+// drawn by its own module (h145.ts); this record gives it the rotors, the scheme and the fleet's figures
 export const airbusH145Spec = (p?: ParamValues): RotorSpec => ({
-  length: 11.64, height: 3.96, width: 1.73, depth: 1.7, keel: 0.55, noseLen: 1.25, podLen: 6.6,
-  boom: { r0: 0.45, r1: 0.25, y: 2.35 },
-  main: { d: 3.9, r: 5.5, blades: 5, chord: 0.32, dir: -1 },
-  tail: { kind: "fenestron", r: 0.5, blades: 10, side: 1 },
-  fin: { root: 1.6, tip: 0.9, top: 3.75, sweep: 20 }, stab: { span: 2.4, chord: 0.5, d: 9.0, y: 2.35 },
-  deck: { d0: 2.0, d1: 5.8, hw: 0.65, h: 0.55 },
-  gear: { kind: "skids", track: 2.3, d0: 0.8, d1: 5.6 },
-  windows: [{ from: 2.9, to: 4.6, pitch: 0.85, y: 0.62, w: 0.3, h: 0.3 }], doors: [[2.3, 3.4]],
+  length: 11.69, height: 3.7, width: 1.73, depth: 1.98, keel: 0.44, noseLen: 1.42, podLen: 6.24,
+  boom: { r0: 0.255, r1: 0.19, y: 1.83 },
+  main: { d: 3.77, r: 5.4, blades: 5, chord: 0.32, dir: 1 },
+  tail: { kind: "fenestron", r: 0.575, blades: 10, side: 1 },
+  fin: { root: 1.28, tip: 1.02, top: 3.63, sweep: 37 }, stab: { span: 2.73, chord: 0.4, d: 8.79, y: 1.8 },
+  deck: { d0: 1.44, d1: 6.36, hw: 0.74, h: 0.48, intakes: true },
+  gear: { kind: "skids", track: 2.3, d0: 1.36, d1: 4.76 },
+  windows: [{ from: 2.56, to: 4.48, pitch: 0.96, y: 0.67, w: 0.4, h: 0.28 }], doors: [[1.02, 1.97], [1.98, 3.18]],
   ...chosen(H145, p),
 });
 
@@ -80,8 +83,8 @@ export const zeppelinNtSpec = (p?: ParamValues): AirshipSpec => ({
 // the builders: named exports, so a design's JS model imports them by name (jsModel.ts)
 export function sikorskyS92(p?: ParamValues): MeshBuilder { return s92(sikorskyS92Spec(p)); }
 export function sikorskyS92Lod(p?: ParamValues): MeshBuilder { return s92Lod(sikorskyS92Spec(p)); }
-export function airbusH145(p?: ParamValues): MeshBuilder { return rotorcraft(airbusH145Spec(p)); }
-export function airbusH145Lod(p?: ParamValues): MeshBuilder { return rotorcraftLod(airbusH145Spec(p)); }
+export function airbusH145(p?: ParamValues): MeshBuilder { return h145(airbusH145Spec(p)); }
+export function airbusH145Lod(p?: ParamValues): MeshBuilder { return h145Lod(airbusH145Spec(p)); }
 export function milMi8(p?: ParamValues): MeshBuilder { return mi8(milMi8Spec(p)); }
 export function milMi8Lod(p?: ParamValues): MeshBuilder { return mi8Lod(milMi8Spec(p)); }
 export function bell206(p?: ParamValues): MeshBuilder { return jetRanger(bell206Spec(p)); }
