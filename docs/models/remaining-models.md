@@ -1,6 +1,6 @@
 # Remaining Creator models
 **Covers** - fountains, castles and other historical buildings, remaining transport models and freight variants.
-**Code** - `generator/fountains.ts`, `generator/legacyBuildings.ts`, `generator/legacyVehicles.ts`, `generator/wagonExtras.ts`, `generator/wagons.ts`, `generator/freightWagons.ts`, `generator/hopperWagons.ts`
+**Code** - `generator/fountains.ts`, `generator/legacyBuildings.ts`, `generator/legacyVehicles.ts`, `generator/wagonExtras.ts`, `generator/vteWagon.ts`, `generator/wagons.ts`, `generator/freightWagons.ts`, `generator/hopperWagons.ts`
 **See also** - [legacy-mapping.md](legacy-mapping.md), [reproductions.md](reproductions.md), [wagons.md](wagons.md), [freight-wagons.md](freight-wagons.md)
 
 ## Buildings
@@ -46,23 +46,23 @@ The Pao and Wap draw their loads as hidden load parts ([loads.md](loads.md)); th
 `cargo` parameter they once gained is gone. Nas with a tram and Pao with a bus are intentionally omitted; both legacy IDs map to their corresponding empty wagon. The covered wagon's `body=box|beer|sliding` (Z, Lp,
 Zaz) was redrawn after photographs ([wagons.md](wagons.md), "The covered wagon"). Vte is
 a short two-axle open wagon, Uaaikk a bogie low loader with a dropped deck, stakes
-and an end brake shelter; its well carries a power transformer (goods, one unit in two
+and two end booths; its well carries a power transformer (goods, one unit in two
 steps: the tank on its bearers, then the radiators and bushings) or a flat bed's steel
 tubes, logs, lumber bundles and cement pallets, each a stepped load
-([loads.md](loads.md)). These bodies are based on the original XML profiles and
-native, non-upscaled textures retained in `assets/remaining-wagons/native/`.
-
-Running gear reuses the factory's 1.435 m gauge wheelsets, bogies and 1.75 m buffer
-spacing. Small buffer/axle details follow that mechanical standard rather than the
-low-resolution reference's painted rectangles. Freight numbers on the new bodies
-are illustrative valid UIC numbers, not claims about photographed individual cars.
-See the source folder for provenance and the measured comparison.
+([loads.md](loads.md)). The three were first drawn from XML
+profiles and native textures (kept in `assets/remaining-wagons/native/`); today each is a photographed wagon.
 
 The low loader (`generator/uaaiLowLoader.ts`, `assets/legacy-heavy-wagon/`, held by
 `test/face-legacy-heavy-wagon.test.ts`) is CD Cargo's ten-axle Uaai 82 54 9950 366-2 after photographs: 26.68 m, an
 8 m well between two curved goosenecks, each on a turntable ring over a five-axle bogie. Booths, brake gear, steps and
 buffers stand on the bogies and turn with them, so on a curve they follow the track and the girder does not. 14,000
 triangles empty, 15,900 with the cement; its distant model keeps the two booths' panes (`LOD_GLASS`).
+
+The Vte (`generator/vteWagon.ts`) is drawn after one photographed wagon, 21 54 553 8 567-8 of
+the Ceska Lipa batch: 10.00 m over the buffers, 6.00 m between the axles, 8.76 m inside, one
+double door a side, tipping end walls and truss rods. Its heights, posts and door were measured
+by solving the photograph's camera (the module's head gives the figures); the running gear
+comes from a sister in colour. The sources are in `assets/legacy-open-wagon/`.
 
 ## Verification
 

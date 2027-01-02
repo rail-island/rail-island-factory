@@ -128,6 +128,12 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Airbus Beluga, ILA 2024, Schoenefeld (ILA43968).jpg", url: "https://commons.wikimedia.org/wiki/File:Airbus_Beluga,_ILA_2024,_Schoenefeld_(ILA43968).jpg" },
     { title: "Wikimedia Commons: Airbus Beluga, ILA 2024, Schoenefeld (ILA44683).jpg", url: "https://commons.wikimedia.org/wiki/File:Airbus_Beluga,_ILA_2024,_Schoenefeld_(ILA44683).jpg" },
   ],
+  "proc-vehicle-legacy-open-wagon": [
+    { title: "Wikimedia Commons: Vte1991smichov10.jpg", url: "https://commons.wikimedia.org/wiki/File:Vte1991smichov10.jpg" },
+    { title: "Wikimedia Commons: Vte1991onj1.jpg", url: "https://commons.wikimedia.org/wiki/File:Vte1991onj1.jpg" },
+    { title: "Wikimedia Commons: Vte2010trebova1.jpg", url: "https://commons.wikimedia.org/wiki/File:Vte2010trebova1.jpg" },
+    { title: "Wikimedia Commons: Es2011prerov2.jpg", url: "https://commons.wikimedia.org/wiki/File:Es2011prerov2.jpg" },
+  ],
   "proc-vehicle-light-jet": [
     { title: "Wikipedia: Learjet 45", url: "https://en.wikipedia.org/wiki/Learjet_45" },
     { title: "Wikimedia Commons: Irish Air Corps, 258, Learjet 45 (37433216741).jpg", url: "https://commons.wikimedia.org/wiki/File:Irish_Air_Corps,_258,_Learjet_45_(37433216741).jpg" },
