@@ -17,6 +17,7 @@ const REDRAWN = [
   "ncrtc-namo-bharat", "cr-crh3a", "sbb-kiss", "sbb-rae-tee", "sbb-roter-pfeil", "obb-railjet", "obb-1040", "db-ice2", "cr-cr450af", "iveco-s-way",
   "cr-crh1e", "emd-f40ph", "br-class-390", "ns-v250", "db-e10", "dr-52", "shinkansen-e5", "obb-nightjet",
   "siemens-alc42",
+  "ge-p42dc",
   "sncf-x3800",
   "sncf-bb67400",
   "sncf-bb27000",
