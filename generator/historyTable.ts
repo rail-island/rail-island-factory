@@ -345,6 +345,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cd-810": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (flat riveted face, lamp boxes, folding doors, roof ventilators)." },
   ],
+  "proc-vehicle-cd-812": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the windscreen down to the silver mask, correct lamps, an open underframe and the control trailer's own windows and doors." },
+  ],
   "proc-vehicle-cd-814": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it from both ends of 814 060 with the green hump and yellow bowl, narrow cab windows, bulged apron and set-back front panel." },
   ],
@@ -727,6 +730,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-ge-es44ac": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild BNSF 5824, UP 5304 and CSX 795 with a curved plough, open steps, a deep tank with two reservoirs and solid CSX letters." },
   ],
+  "proc-vehicle-ge-p42dc": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the faceted nose, curved stripes, readable lettering, a deep front skirt, both sides' grilles and real trucks." },
+  ],
   "proc-vehicle-ge-v8": [
     { date: "2026-12-26", kind: "created", by: "Claude Opus 5.6", prompt: "Add the GE 2-C+C-2 V8 electric locomotive of Brazil." },
     { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "Add more liveries to the GE 2-C+C-2 V8." },
@@ -754,6 +760,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-akn-vta": [
     { date: "2026-12-28", kind: "created", by: "Claude Opus 5.6", prompt: "Add the AKN VTA, the two-part diesel unit of the railway north of Hamburg." },
+  ],
+  "proc-vehicle-hankyu-9000": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the stepped roof edge over the face, square lamps in a grey panel, a tapered skirt and the real dark maroon." },
   ],
   "proc-vehicle-hha-dt1": [
     { date: "2026-12-28", kind: "created", by: "Claude Opus 5.6", prompt: "Add the two-car DT1 of the Hamburg U-Bahn." },
@@ -789,6 +798,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-ir-icf-coach": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the photographed sleeper, general and maroon coaches' own windows, doors and lettering, coil-spring bogies and real ends." },
+  ],
+  "proc-vehicle-ir-lhb-coach": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with each livery's real pattern and lettering, recessed doors with steps, FIAT bogies and the equipment under the floor." },
   ],
   "proc-vehicle-ir-memu": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with a steep V front, standing window cages, a cattle guard, recessed doorways with ladders and sprung bogies." },
@@ -915,6 +927,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-odakyu-gse": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the arched cab on the roof, the orange front panel, the real window rows and the real order of the cars." },
+  ],
+  "proc-vehicle-prague-metro-81-71m": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the rounded face, bowed mask, paired square lamps, a lit destination display, photographed doors and full bogies." },
   ],
   "proc-vehicle-prr-gg1": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the narrow hood inside a bulging body, five separate stripes to the point, cast truck frames and spoked drivers." },
@@ -1617,6 +1632,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-up-fef-3": [
     { date: "2027-01-01", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Union Pacific FEF-3, the big American express steam locomotive." },
+  ],
+  "proc-vehicle-us-caboose": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with open steps, tall ladder hoops, arched and gabled cupola roofs, railway heralds and sprung trucks." },
   ],
   "proc-vehicle-van-hool-exquicity": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked tram nose between silver lines, covered wheels, roof fairing, tapering rear window)." },
