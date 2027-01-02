@@ -15,12 +15,13 @@ import type { ParamValues } from "./design.ts";
 // model's JS file, and even a type added there changes how esbuild names the
 // minified identifiers of all of them.
 
-/** A sound role the game knows how to drive. */
 /**
+ * A sound role the game knows how to drive. `rolling` is a rail vehicle's wheels on
+ * the rail, heard beside its engine; `doors` what its doors (or a bus's) sound like at a stop.
  * `call` is an animal-drawn vehicle's animal call, played only by the player's Horn
  * (which plays `call` where a vehicle has one, `horn` otherwise).
  */
-export type SoundSlotName = "horn" | "engine" | "bell" | "call";
+export type SoundSlotName = "horn" | "engine" | "bell" | "call" | "rolling" | "doors";
 
 /**
  * One slot of a model's sounds: a rail-island-music design id, and the values of
@@ -34,7 +35,7 @@ export interface SoundSlot {
    * A horn's calls the game makes by itself (values of its design's `call`):
    * `departure`, `crossing`, `tunnel`. A call not listed is silent -- the game
    * plays nothing. The player's own Horn (`player`) always sounds and is never
-   * listed.
+   * listed. A vehicle's doors list theirs the same way: `open`, `close`, `warn`.
    */
   calls?: string[];
 }
@@ -68,6 +69,15 @@ export const SOUND_TABLE: Readonly<Record<string, DeclaredSounds>> = {
   "proc-vehicle-airbus-h145": { sounds: { engine: { id: "helicopter", params: { size: 0.07, blades: 5 } } } },
   "proc-vehicle-sikorsky-s92": { sounds: { engine: { id: "helicopter", params: { size: 0.63, blades: 4 } } } },
   "proc-vehicle-mil-mi8": { sounds: { engine: { id: "helicopter", params: { size: 1, blades: 5 } } } },
+  // The aeroplanes whose engine the derived one (soundMapping.ts aeroplaneEngine) gets wrong:
+  // the supersonic ones, a small jet slower than a turboprop, and three whose game weight is
+  // not the real type's, which would make them sound as small as a 737.
+  "proc-vehicle-concorde": { sounds: { engine: { id: "jet-engine-supersonic", params: { size: 0.5 } } } },
+  "proc-vehicle-tupolev-tu144": { sounds: { engine: { id: "jet-engine-supersonic", params: { size: 0.6 } } } },
+  "proc-vehicle-yakovlev-yak40": { sounds: { engine: { id: "jet-engine-small", params: { size: 0.8 } } } },
+  "proc-vehicle-mcdonnell-douglas-md11": { sounds: { engine: { id: "jet-engine-airliner", params: { size: 0.7 } } } },
+  "proc-vehicle-boeing-747": { sounds: { engine: { id: "jet-engine-airliner", params: { size: 0.8 } } } },
+  "proc-vehicle-airbus-beluga": { sounds: { engine: { id: "jet-engine-airliner", params: { size: 0.5 } } } },
   // The bells: the bigger the church, the deeper its bell.
   "proc-building-baroque-church": { sounds: { bell: { id: "church-bell", params: { pitch: 440, strikes: 3 } } } },
   "proc-building-church-vrchlabi": { sounds: { bell: { id: "church-bell", params: { pitch: 494, strikes: 3 } } } },
@@ -106,19 +116,33 @@ export const SOUND_TABLE: Readonly<Record<string, DeclaredSounds>> = {
   // The world ships whose horn is a steam whistle (worldShips*.ts): the steamships, the
   // deeper the bigger. The sailing ships and rowed craft keep the derived ship's horn (a
   // foghorn): rail-island-music has no ship's bell yet.
-  "proc-vehicle-ship-liberty": { sounds: { horn: { id: "steam-whistle", params: { pitch: 420 } } } },
+  "proc-vehicle-ship-liberty": { sounds: { engine: { id: "ship-engine-steam", params: { size: 0.7 } }, horn: { id: "steam-whistle", params: { pitch: 420 } } } },
   "proc-vehicle-ship-victory": { sounds: { horn: { id: "steam-whistle", params: { pitch: 420 } } } },
   "proc-vehicle-ship-ideal-x": { sounds: { horn: { id: "steam-whistle", params: { pitch: 430 } } } },
   "proc-vehicle-ship-seawise-giant": { sounds: { horn: { id: "steam-whistle", params: { pitch: 400 } } } },
   "proc-vehicle-ship-lng-moss": { sounds: { horn: { id: "steam-whistle", params: { pitch: 400 } } } },
-  "proc-vehicle-ship-olympic": { sounds: { horn: { id: "steam-whistle", params: { pitch: 400 } } } },
+  "proc-vehicle-ship-olympic": { sounds: { engine: { id: "ship-engine-steam", params: { size: 1 } }, horn: { id: "steam-whistle", params: { pitch: 400 } } } },
   "proc-vehicle-ship-ss-united-states": { sounds: { horn: { id: "steam-whistle", params: { pitch: 400 } } } },
   "proc-vehicle-ship-normandie": { sounds: { horn: { id: "steam-whistle", params: { pitch: 400 } } } },
-  "proc-vehicle-ship-ss-great-britain": { sounds: { horn: { id: "steam-whistle", params: { pitch: 500 } } } },
-  "proc-vehicle-ship-swiss-paddle": { sounds: { horn: { id: "steam-whistle", params: { pitch: 560 } } } },
-  "proc-vehicle-ship-elbe-paddle": { sounds: { horn: { id: "steam-whistle", params: { pitch: 580 } } } },
-  "proc-vehicle-ship-sternwheeler": { sounds: { horn: { id: "steam-whistle", params: { pitch: 450 } } } },
+  "proc-vehicle-ship-ss-great-britain": { sounds: { engine: { id: "ship-engine-steam", params: { size: 0.5 } }, horn: { id: "steam-whistle", params: { pitch: 500 } } } },
+  "proc-vehicle-ship-swiss-paddle": { sounds: { engine: { id: "ship-engine-paddle", params: { size: 0.4 } }, horn: { id: "steam-whistle", params: { pitch: 560 } } } },
+  "proc-vehicle-ship-elbe-paddle": { sounds: { engine: { id: "ship-engine-paddle", params: { size: 0.3 } }, horn: { id: "steam-whistle", params: { pitch: 580 } } } },
+  "proc-vehicle-ship-sternwheeler": { sounds: { engine: { id: "ship-engine-paddle", params: { size: 0.6 } }, horn: { id: "steam-whistle", params: { pitch: 450 } } } },
   "proc-vehicle-ship-laker": { sounds: { horn: { id: "steam-whistle", params: { pitch: 420 } } } },
+
+  // The ships under sail or oar: no engine, the water along the hull (the piston steamers and
+  // paddle steamers above state their engine too; every other ship derives the diesel).
+  "proc-vehicle-ship-cutty-sark": { sounds: { engine: { id: "ship-sail" } } },
+  "proc-vehicle-ship-sedov": { sounds: { engine: { id: "ship-sail" } } },
+  "proc-vehicle-ship-bluenose": { sounds: { engine: { id: "ship-sail" } } },
+  "proc-vehicle-ship-thames-barge": { sounds: { engine: { id: "ship-sail" } } },
+  "proc-vehicle-ship-dhow": { sounds: { engine: { id: "ship-sail" } } },
+  "proc-vehicle-ship-junk": { sounds: { engine: { id: "ship-sail" } } },
+  "proc-vehicle-ship-felucca": { sounds: { engine: { id: "ship-sail" } } },
+  "proc-vehicle-ship-viking-longship": { sounds: { engine: { id: "ship-sail" } } },
+  "proc-vehicle-ship-voyaging-canoe": { sounds: { engine: { id: "ship-sail" } } },
+  "proc-vehicle-ship-gondola": { sounds: { engine: { id: "ship-sail" } } },
+  "proc-vehicle-ship-sailing-yacht": { sounds: { engine: { id: "ship-sail" } } },
 
   // The world trucks with electric traction (worldTrucks.ts): the battery Tesla Semi and the
   // fuel cell Hyundai Xcient run on inverters; the rest keep the derived truck diesel.

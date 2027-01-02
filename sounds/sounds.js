@@ -128,6 +128,55 @@ function loop(def) {
   };
 }
 var LEVEL = { name: "level", title: "Level", kind: "number", min: 0, max: 1, step: 0.05, default: 1 };
+var DRIVE_GLIDE = 0.25;
+function driven(out, sources, t, initial, update, events) {
+  const base = voiceOf(out, sources, Infinity);
+  let v = initial;
+  let scheduled = -Infinity;
+  let stopped = false;
+  update(v, (param, value) => param.setValueAtTime(value, t));
+  return {
+    endsAt: Infinity,
+    stop(at) {
+      stopped = true;
+      base.stop(at);
+    },
+    set(values) {
+      v = values;
+    },
+    tick(now, horizon) {
+      if (stopped) return;
+      update(v, (param, value, tau = DRIVE_GLIDE) => param.setTargetAtTime(value, now, tau));
+      const from = Math.max(now, scheduled);
+      if (events && from < now + horizon) events(v, from, now + horizon);
+      scheduled = Math.max(scheduled, now + horizon);
+    }
+  };
+}
+function noiseBand(ctx, dest, t, sources, filters, level = 0) {
+  const src = noiseSource(ctx, true);
+  let node = src;
+  for (const f of filters) node = node.connect(f);
+  const g = gain(ctx, level);
+  node.connect(g);
+  if ("connect" in dest) g.connect(dest);
+  else g.connect(dest);
+  src.start(t);
+  sources.push(src);
+  return g;
+}
+function tone(ctx, dest, t, sources, type, freq, level = 0) {
+  const osc = ctx.createOscillator();
+  osc.type = type;
+  osc.frequency.value = freq;
+  const g = gain(ctx, level);
+  osc.connect(g);
+  if ("connect" in dest) g.connect(dest);
+  else g.connect(dest);
+  osc.start(t);
+  sources.push(osc);
+  return { osc, g };
+}
 
 // sounds/designs/aircraft.ts
 var SPIN = { name: "spin", title: "Rotor speed", kind: "number", min: 0, max: 1, step: 0.01, default: 1 };
@@ -234,11 +283,11 @@ var helicopter = /* @__PURE__ */ loop({
     const tailG = gain(ctx, 0.3);
     tail.connect(tailHp).connect(tailLp).connect(tailG).connect(tailPart).connect(out);
     const washPart = gain(ctx);
-    const wash = start(noiseSource(ctx, true));
+    const wash2 = start(noiseSource(ctx, true));
     const washHp = filter(ctx, "highpass", 90);
     const washLp = filter(ctx, "lowpass", 1800, 0.5);
     const washG = gain(ctx, 0.26);
-    wash.connect(washHp).connect(washLp).connect(washG).connect(washPart).connect(out);
+    wash2.connect(washHp).connect(washLp).connect(washG).connect(washPart).connect(out);
     const base = voiceOf(out, sources, Infinity);
     let v = initial;
     let stopped = false;
@@ -257,12 +306,12 @@ var helicopter = /* @__PURE__ */ loop({
       const spin = num(v, "spin");
       const load = num(v, "load");
       const size = num(v, "size");
-      const mix = helicopterMix(spin, load, size);
-      glide(thumpPart.gain, mix.thump, at, tau);
-      glide(slapPart.gain, mix.slap, at, tau);
-      glide(turbinePart.gain, mix.turbine, at, tau);
-      glide(tailPart.gain, mix.tail, at, tau);
-      glide(washPart.gain, mix.wash, at, tau);
+      const mix2 = helicopterMix(spin, load, size);
+      glide(thumpPart.gain, mix2.thump, at, tau);
+      glide(slapPart.gain, mix2.slap, at, tau);
+      glide(turbinePart.gain, mix2.turbine, at, tau);
+      glide(tailPart.gain, mix2.tail, at, tau);
+      glide(washPart.gain, mix2.wash, at, tau);
       const f = turbinePitch(spin, load, size);
       for (const { osc, ratio } of whine) glide(osc.frequency, f * ratio, at, tau);
       glide(tail.frequency, Math.max(1, tailPass(size) * spin), at, tau);
@@ -321,6 +370,146 @@ var helicopter = /* @__PURE__ */ loop({
   }
 });
 
+// sounds/designs/aeroplanes.ts
+var SPIN2 = { name: "spin", title: "Engine speed", kind: "number", min: 0, max: 1, step: 0.01, default: 0.8 };
+var LOAD2 = { name: "load", title: "Thrust", kind: "number", min: 0, max: 1, step: 0.05, default: 0.6 };
+var REVERSE = { name: "reverse", title: "Reverse thrust", kind: "number", min: 0, max: 1, step: 0.05, default: 0 };
+var SIZE2 = { name: "size", title: "Size", kind: "number", min: 0, max: 1, step: 0.05, default: 0.5 };
+var CYLINDERS = { name: "cylinders", title: "Cylinders", kind: "number", min: 4, max: 12, step: 1, default: 4 };
+var SPOOL_GLIDE = 0.9;
+var FANS = {
+  airliner: { rev: [86, 48], blades: 24, roarHz: [900, 480], whine: 0.1, buzz: 0.1, roar: 1, crackle: 0.1, trim: 0.2 },
+  small: { rev: [270, 200], blades: 16, roarHz: [1500, 1e3], whine: 0.09, buzz: 0.03, roar: 0.8, crackle: 0.06, trim: 0.15 },
+  supersonic: { rev: [108, 108], blades: 17, roarHz: [520, 420], whine: 0.025, buzz: 0.05, roar: 1.5, crackle: 0.35, trim: 0.2 }
+};
+var mix = (r, size) => r[0] + (r[1] - r[0]) * size;
+function fanTone(p, size, spin) {
+  return mix(p.rev, size) * p.blades * spin;
+}
+function jetMix(spin, load, reverse) {
+  const s = Math.max(0, Math.min(1, spin));
+  return {
+    whine: Math.pow(s, 0.6) * (1 - 0.45 * load),
+    // the blade tips go supersonic only near full speed
+    buzz: Math.min(1, Math.max(0, (s - 0.82) / 0.18)) * load,
+    roar: Math.pow(s, 2.2) * (0.3 + 0.9 * load) + 0.7 * reverse * s,
+    hiss: Math.pow(s, 0.8) * 0.5 + 0.5 * reverse * s
+  };
+}
+function jet(id, title, description, p) {
+  return loop({
+    id,
+    title,
+    category: "aircraft",
+    description,
+    params: [SPIN2, LOAD2, REVERSE, SIZE2, LEVEL],
+    start(ctx, dest, t, initial) {
+      const out = gain(ctx, num(initial, "level") * p.trim);
+      out.connect(dest);
+      const sources = [];
+      const ragged = gain(ctx, 1);
+      ragged.connect(out);
+      const roarLp = filter(ctx, "lowpass", 800, 0.5);
+      const roarHp = filter(ctx, "highpass", 45);
+      const roar = noiseBand(ctx, ragged, t, sources, [roarHp, roarLp]);
+      noiseBand(ctx, ragged.gain, t, sources, [filter(ctx, "lowpass", 14, 0.5)], p.crackle * 9);
+      const hissBp = filter(ctx, "bandpass", 2600, 0.5);
+      const hiss = noiseBand(ctx, out, t, sources, [hissBp]);
+      const whine = gain(ctx);
+      const soft = filter(ctx, "lowpass", 5200, 0.5);
+      whine.connect(soft).connect(out);
+      const fans = [
+        [1, 1],
+        [1.013, 0.7],
+        [2, 0.25]
+      ].map(([ratio, level]) => ({ ratio, osc: tone(ctx, whine, t, sources, "sine", 100, level).osc }));
+      const buzz = gain(ctx);
+      const buzzBp = filter(ctx, "bandpass", 700, 0.6);
+      buzz.connect(buzzBp).connect(out);
+      const shaft = tone(ctx, buzz, t, sources, "sawtooth", 50, 1).osc;
+      return driven(out, sources, t, initial, (v, turn) => {
+        const spin = num(v, "spin");
+        const size = num(v, "size");
+        const reverse = num(v, "reverse");
+        const m = jetMix(spin, num(v, "load"), reverse);
+        const f = Math.max(1, fanTone(p, size, spin));
+        for (const { osc, ratio } of fans) turn(osc.frequency, f * ratio, SPOOL_GLIDE);
+        turn(shaft.frequency, Math.max(1, mix(p.rev, size) * spin), SPOOL_GLIDE);
+        turn(whine.gain, m.whine * p.whine, SPOOL_GLIDE);
+        turn(buzz.gain, m.buzz * p.buzz, SPOOL_GLIDE);
+        turn(roar.gain, m.roar * p.roar, SPOOL_GLIDE);
+        turn(hiss.gain, m.hiss * 0.12, SPOOL_GLIDE);
+        turn(roarLp.frequency, mix(p.roarHz, size) * (0.55 + 0.45 * spin) * (1 + 0.5 * reverse), SPOOL_GLIDE);
+      });
+    }
+  });
+}
+var jetEngineAirliner = /* @__PURE__ */ jet(
+  "jet-engine-airliner",
+  "Airliner jet",
+  "An airliner's turbofans: the fan whining as it taxis, a deep roar with a buzz-saw edge at take-off, a soft rush in cruise and the reversers' roar after landing.",
+  FANS.airliner
+);
+var jetEngineSmall = /* @__PURE__ */ jet(
+  "jet-engine-small",
+  "Light jet",
+  "A business jet's small turbofans: a high whine on the ground and a light, hissing roar at take-off.",
+  FANS.small
+);
+var jetEngineSupersonic = /* @__PURE__ */ jet(
+  "jet-engine-supersonic",
+  "Supersonic jet",
+  "Concorde's four turbojets: a low, ragged roar that rasps with full thrust, with hardly any whine.",
+  FANS.supersonic
+);
+var PROP_REV = [45, 23.3];
+var PROP_BLADES = 2;
+function propPass(size, spin) {
+  return mix(PROP_REV, size) * PROP_BLADES * spin;
+}
+function propFiring(size, spin, cylinders) {
+  return mix(PROP_REV, size) * spin * Math.round(cylinders) / 2;
+}
+var propellerEngine = /* @__PURE__ */ loop({
+  id: "propeller-engine",
+  title: "Propeller aeroplane",
+  category: "aircraft",
+  description: "A piston engine and its propeller: the blades' drone, the cylinders' burble under it and the wash, deeper the bigger the engine.",
+  params: [SPIN2, LOAD2, SIZE2, CYLINDERS, LEVEL],
+  start(ctx, dest, t, initial) {
+    const out = gain(ctx, num(initial, "level") * 0.07);
+    out.connect(dest);
+    const sources = [];
+    const droneLp = filter(ctx, "lowpass", 900, 0.6);
+    const drone = gain(ctx);
+    drone.connect(droneLp).connect(out);
+    const blade = tone(ctx, drone, t, sources, "sawtooth", 90, 0.7).osc;
+    const twin = tone(ctx, drone, t, sources, "sawtooth", 90, 0.35).osc;
+    const burbleLp = filter(ctx, "lowpass", 420, 1);
+    const burble = gain(ctx);
+    burble.connect(burbleLp).connect(out);
+    const fire = tone(ctx, burble, t, sources, "square", 90, 0.5).osc;
+    const half = tone(ctx, burble, t, sources, "sawtooth", 45, 0.35).osc;
+    const washLp = filter(ctx, "lowpass", 1400, 0.5);
+    const wash2 = noiseBand(ctx, out, t, sources, [filter(ctx, "highpass", 120), washLp]);
+    return driven(out, sources, t, initial, (v, turn) => {
+      const spin = num(v, "spin");
+      const size = num(v, "size");
+      const load = num(v, "load");
+      const pass = Math.max(1, propPass(size, spin));
+      const firing = Math.max(1, propFiring(size, spin, num(v, "cylinders")));
+      turn(blade.frequency, pass, 0.5);
+      turn(twin.frequency, pass * 1.006, 0.5);
+      turn(fire.frequency, firing, 0.5);
+      turn(half.frequency, firing / 2, 0.5);
+      turn(drone.gain, Math.pow(spin, 1.6) * (0.45 + 0.55 * load), 0.5);
+      turn(burble.gain, Math.pow(spin, 0.7) * (0.35 + 0.4 * load), 0.5);
+      turn(wash2.gain, Math.pow(spin, 2) * 0.5, 0.5);
+      turn(droneLp.frequency, 450 + 700 * load * spin, 0.5);
+    });
+  }
+});
+
 // sounds/designs/animals.ts
 var FOOT_PROFILES = {
   // A shod horse on hard ground, measured: knock 540-770 Hz, click above 2.5 kHz, -20 dB in 90 ms.
@@ -372,7 +561,7 @@ var FOOT = {
   ],
   default: "hoof"
 };
-var SIZE2 = { name: "size", title: "Size", kind: "number", min: 0, max: 1, step: 0.05, default: 0.5 };
+var SIZE3 = { name: "size", title: "Size", kind: "number", min: 0, max: 1, step: 0.05, default: 0.5 };
 var STRIDE = { name: "stride", title: "Stride", kind: "number", min: 0.5, max: 3, step: 0.05, default: 1.4, unit: "m" };
 var COUNT = { name: "count", title: "Team", kind: "number", min: 1, max: MAX_COUNT, step: 1, default: 1 };
 function teamShare(count) {
@@ -383,7 +572,7 @@ var hoofBeat = /* @__PURE__ */ loop({
   title: "Hoof beat",
   category: "animals",
   description: "A draft team's footfalls: hooves, cloven hooves or padded feet at the rate its speed gives, one to six animals out of step, with the harness jingling; silent while it stands.",
-  params: [RATE, FOOT, SIZE2, STRIDE, COUNT, LEVEL],
+  params: [RATE, FOOT, SIZE3, STRIDE, COUNT, LEVEL],
   start(ctx, dest, t, initial) {
     const out = gain(ctx, num(initial, "level") * HOOF_TRIM);
     out.connect(dest);
@@ -403,11 +592,11 @@ var hoofBeat = /* @__PURE__ */ loop({
       noise2.connect(knockBp).connect(knock2).connect(out);
       const thudOsc = ctx.createOscillator();
       thudOsc.type = "sine";
-      const thud = gain(ctx);
-      thudOsc.connect(thud).connect(out);
+      const thud2 = gain(ctx);
+      thudOsc.connect(thud2).connect(out);
       thudOsc.start(at);
       sources.push(thudOsc);
-      lanes.push({ animal, clickBp, click, knockBp, knock: knock2, thudOsc, thud, next: at, grid: at, foot: 0 });
+      lanes.push({ animal, clickBp, click, knockBp, knock: knock2, thudOsc, thud: thud2, next: at, grid: at, foot: 0 });
     };
     const jingle = gain(ctx);
     for (const [hz, level] of [[3100, 1], [5300, 0.6]]) {
@@ -926,36 +1115,239 @@ var notreDameBell = /* @__PURE__ */ oneShot({
   }
 });
 
+// sounds/designs/cablecars.ts
+var SPEED = { name: "speed", title: "Speed", kind: "number", min: 0, max: 1, step: 0.01, default: 1 };
+var cableCarCabin = /* @__PURE__ */ loop({
+  id: "cable-car-cabin",
+  title: "Cable car cabin",
+  category: "cablecars",
+  description: "A cabin gliding on its rope: the rollers' soft whirr, the rope's hum, the wind round the cabin and its hanger creaking now and then.",
+  params: [SPEED, { name: "size", title: "Size", kind: "number", min: 0, max: 1, step: 0.05, default: 0.3 }, LEVEL],
+  start(ctx, dest, t, initial) {
+    const out = gain(ctx, num(initial, "level") * 0.1);
+    out.connect(dest);
+    const sources = [];
+    const rollersBp = filter(ctx, "bandpass", 900, 1.2);
+    const rollers = noiseBand(ctx, out, t, sources, [rollersBp]);
+    const rope = tone(ctx, out, t, sources, "triangle", 110);
+    const windBp = filter(ctx, "bandpass", 500, 0.8);
+    const wind = noiseBand(ctx, out, t, sources, [windBp], 0.15);
+    const creakBp = filter(ctx, "bandpass", 820, 6);
+    creakBp.connect(out);
+    const creak = tone(ctx, creakBp, t, sources, "sawtooth", 140);
+    const rnd = seeded(51889);
+    let gust = t;
+    let next = t + 2;
+    return driven(
+      out,
+      sources,
+      t,
+      initial,
+      (v, turn) => {
+        const speed = num(v, "speed");
+        const size = num(v, "size");
+        turn(rollers.gain, 0.42 * speed * (0.8 + 0.5 * size));
+        turn(rollersBp.frequency, (500 + 600 * speed) * (1.1 - 0.4 * size));
+        turn(rope.g.gain, 0.11 * speed * (0.8 + 0.4 * size));
+        turn(rope.osc.frequency, (70 + 60 * speed) * (1.1 - 0.3 * size));
+      },
+      (v, from, to) => {
+        if (gust < from) gust = from;
+        while (gust < to) {
+          windBp.frequency.setTargetAtTime(380 + 350 * rnd(), gust, 0.8);
+          wind.gain.setTargetAtTime(0.1 + 0.16 * rnd(), gust, 0.8);
+          gust += 1.1;
+        }
+        if (next < from) next = from;
+        while (next < to) {
+          if (num(v, "speed") > 0.05) {
+            const f = 110 + 70 * rnd();
+            creak.osc.frequency.setTargetAtTime(f, next, 0.01);
+            creak.osc.frequency.setTargetAtTime(f * 1.3, next + 0.05, 0.12);
+            creak.g.gain.setTargetAtTime(0.14, next, 0.03);
+            creak.g.gain.setTargetAtTime(0, next + 0.18, 0.05);
+          }
+          next += 4 + 5 * rnd();
+        }
+      }
+    );
+  }
+});
+var cableCarStation = /* @__PURE__ */ loop({
+  id: "cable-car-station",
+  title: "Cable car station",
+  category: "cablecars",
+  description: "A cable car station's machinery: the drive motor's hum, the great wheel's rumble and the rope clicking over the sheaves, as fast as the rope runs.",
+  params: [SPEED, LEVEL],
+  start(ctx, dest, t, initial) {
+    const out = gain(ctx, num(initial, "level") * 0.1);
+    out.connect(dest);
+    const sources = [];
+    const motor = tone(ctx, out, t, sources, "triangle", 100);
+    const gear = tone(ctx, out, t, sources, "sine", 430);
+    const rumble = noiseBand(ctx, out, t, sources, [filter(ctx, "lowpass", 260, 0.8)]);
+    const click = noiseBand(ctx, out, t, sources, [filter(ctx, "bandpass", 1900, 2)]);
+    const rnd = seeded(24231);
+    let next = t;
+    return driven(
+      out,
+      sources,
+      t,
+      initial,
+      (v, turn) => {
+        const speed = num(v, "speed");
+        turn(motor.osc.frequency, 40 + 75 * speed);
+        turn(motor.g.gain, 0.2 * Math.sqrt(speed));
+        turn(gear.osc.frequency, 120 + 330 * speed);
+        turn(gear.g.gain, 0.05 * speed);
+        turn(rumble.gain, 0.8 * speed);
+      },
+      (v, from, to) => {
+        if (next < from) next = from;
+        while (next < to) {
+          const speed = num(v, "speed");
+          if (speed < 0.05) {
+            next += 0.1;
+            continue;
+          }
+          click.gain.setTargetAtTime(0.35 * (0.6 + 0.6 * rnd()), next, 12e-4);
+          click.gain.setTargetAtTime(0, next + 4e-3, 0.012);
+          next += (0.16 + 0.03 * rnd()) / speed;
+        }
+      }
+    );
+  }
+});
+
+// sounds/designs/crash.ts
+var CRASH_METAL = [1, 1.57, 2.36, 3.62, 5.1, 7.13];
+var CRASH_CRUMPLES = [[0, 1], [0.17, 0.55], [0.36, 0.35], [0.62, 0.2]];
+var SIZE4 = { name: "size", title: "Size", kind: "number", min: 0, max: 1, step: 0.05, default: 0.5 };
+function metalBase(size) {
+  return 340 - 150 * size;
+}
+function crashLength(size) {
+  return 2.2 + 1.2 * size;
+}
+function play(ctx, dest, t, v) {
+  const size = num(v, "size");
+  const length = crashLength(size);
+  const out = gain(ctx, 0.9 * num(v, "level"));
+  out.connect(dest);
+  const sources = [];
+  const stopAt = t + length + 0.05;
+  const thump = ctx.createOscillator();
+  thump.type = "sine";
+  thump.frequency.setValueAtTime(80 - 20 * size, t);
+  thump.frequency.exponentialRampToValueAtTime(28, t + 0.45);
+  const thumpGain = gain(ctx);
+  thump.connect(thumpGain).connect(out);
+  strike(thumpGain.gain, t, 0.9, 0.7 + 0.3 * size);
+  sources.push(thump);
+  const burst = noiseSource(ctx, false);
+  const burstLp = filter(ctx, "lowpass", 3200 - 1200 * size);
+  const burstGain = gain(ctx);
+  burst.connect(burstLp).connect(burstGain).connect(out);
+  strike(burstGain.gain, t, 0.85, 0.35 + 0.15 * size);
+  sources.push(burst);
+  const scrape = noiseSource(ctx, true);
+  const scrapeBp = filter(ctx, "bandpass", 2600, 6);
+  scrapeBp.frequency.setValueAtTime(3100, t + 0.1);
+  scrapeBp.frequency.exponentialRampToValueAtTime(900, t + 1.3 + 0.4 * size);
+  const scrapeGain = gain(ctx);
+  scrape.connect(scrapeBp).connect(scrapeGain).connect(out);
+  scrapeGain.gain.setValueAtTime(1e-4, t);
+  scrapeGain.gain.exponentialRampToValueAtTime(0.32, t + 0.18);
+  scrapeGain.gain.exponentialRampToValueAtTime(1e-4, t + 1.4 + 0.5 * size);
+  sources.push(scrape);
+  const rumble = noiseSource(ctx, true);
+  const rumbleLp = filter(ctx, "lowpass", 220 - 80 * size);
+  const rumbleGain = gain(ctx);
+  rumble.connect(rumbleLp).connect(rumbleGain).connect(out);
+  strike(rumbleGain.gain, t, 1.1, length);
+  sources.push(rumble);
+  const base = metalBase(size);
+  const metalOut = gain(ctx, 0.22);
+  const metalHp = filter(ctx, "highpass", 160);
+  metalOut.connect(metalHp).connect(out);
+  CRASH_METAL.forEach((ratio, i) => {
+    const osc = ctx.createOscillator();
+    osc.type = i % 2 === 0 ? "triangle" : "sine";
+    osc.frequency.value = base * ratio;
+    osc.frequency.setValueAtTime(base * ratio, t);
+    osc.frequency.exponentialRampToValueAtTime(base * ratio * 0.93, t + 1.2);
+    const g = gain(ctx);
+    osc.connect(g).connect(metalOut);
+    const level = 1 / (1 + i * 0.45);
+    const decay = (1.6 - i * 0.18) * (0.8 + 0.4 * size);
+    g.gain.setValueAtTime(1e-4, t);
+    for (const [at, strength] of CRASH_CRUMPLES) {
+      const s = t + at;
+      g.gain.setTargetAtTime(Math.max(1e-4, level * strength), s, 3e-3);
+      g.gain.setTargetAtTime(1e-4, s + 0.01, decay / 5);
+    }
+    osc.start(t);
+    osc.stop(stopAt);
+    sources.push(osc);
+  });
+  const rand = seeded(50341);
+  const debrisCount = Math.round(14 + 14 * size);
+  for (let i = 0; i < debrisCount; i++) {
+    const at = t + 0.12 + Math.pow(rand(), 1.8) * (length - 0.5);
+    const knock2 = noiseSource(ctx, false);
+    const bp = filter(ctx, "bandpass", 500 + rand() * 3500, 3 + rand() * 6);
+    const kg = gain(ctx);
+    knock2.connect(bp).connect(kg).connect(out);
+    strike(kg.gain, at, 0.15 + 0.35 * rand() * (1 - (at - t) / length), 0.04 + rand() * 0.12);
+    knock2.start(at);
+    knock2.stop(at + 0.25);
+    sources.push(knock2);
+  }
+  for (const s of [thump, burst, scrape, rumble]) {
+    s.start(t);
+    s.stop(stopAt);
+  }
+  return voiceOf(out, sources, t + length + 0.1);
+}
+var trainCrash = /* @__PURE__ */ oneShot({
+  id: "train-crash",
+  title: "Train crash",
+  category: "trains",
+  description: "Two trains colliding: an impact, crumpling steel, a scrape off the rail and debris settling.",
+  params: [SIZE4, LEVEL],
+  play
+});
+
 // sounds/designs/editor.ts
 var EDIT_TRIM = 0.3;
 function knock(ctx, dest, t, v, demolish) {
   const out = gain(ctx, EDIT_TRIM * num(v, "level"));
   out.connect(dest);
-  const thud = ctx.createOscillator();
-  thud.type = "sine";
+  const thud2 = ctx.createOscillator();
+  thud2.type = "sine";
   const tg = gain(ctx);
-  thud.connect(tg).connect(out);
+  thud2.connect(tg).connect(out);
   const grit = noiseSource(ctx, false);
   const gf = filter(ctx, "lowpass", demolish ? 900 : 1800);
   const gg = gain(ctx);
   grit.connect(gf).connect(gg).connect(out);
   const length = demolish ? 0.6 : 0.25;
   if (demolish) {
-    thud.frequency.setValueAtTime(95, t);
-    thud.frequency.exponentialRampToValueAtTime(40, t + 0.3);
+    thud2.frequency.setValueAtTime(95, t);
+    thud2.frequency.exponentialRampToValueAtTime(40, t + 0.3);
     strike(tg.gain, t, 0.45, 0.35);
     strike(gg.gain, t, 0.4, 0.55);
   } else {
-    thud.frequency.setValueAtTime(170, t);
-    thud.frequency.exponentialRampToValueAtTime(65, t + 0.15);
+    thud2.frequency.setValueAtTime(170, t);
+    thud2.frequency.exponentialRampToValueAtTime(65, t + 0.15);
     strike(tg.gain, t, 0.5, 0.22);
     strike(gg.gain, t, 0.25, 0.06);
   }
-  thud.start(t);
-  thud.stop(t + length + 0.05);
+  thud2.start(t);
+  thud2.stop(t + length + 0.05);
   grit.start(t);
   grit.stop(t + length + 0.05);
-  return voiceOf(out, [thud, grit], t + length + 0.1);
+  return voiceOf(out, [thud2, grit], t + length + 0.1);
 }
 var editBuild = /* @__PURE__ */ oneShot({
   id: "edit-build",
@@ -972,6 +1364,312 @@ var editDemolish = /* @__PURE__ */ oneShot({
   description: "A committed demolition or removal in the editor: a crumble.",
   params: [LEVEL],
   play: (ctx, dest, t, v) => knock(ctx, dest, t, v, true)
+});
+
+// sounds/designs/rewards.ts
+var REWARD_TRIM = 0.45;
+var COIN_PARTIALS = [
+  [1, 1, 0.42],
+  [1.52, 0.55, 0.3],
+  [2.27, 0.42, 0.22],
+  [2.98, 0.22, 0.16],
+  [4.14, 0.12, 0.1]
+];
+var COIN_BASE = 2350;
+var COIN_GAP = 0.085;
+var JINGLE_PARTIALS = [
+  [1, 1, 0.13],
+  [1.47, 0.45, 0.09],
+  [2.09, 0.22, 0.06]
+];
+var JINGLE_BASE = 4600;
+var JINGLE_TOUCHES = 3;
+var JINGLE_SPREAD = 0.07;
+var COINS = { name: "coins", title: "Coins", kind: "number", min: 1, max: 5, step: 1, default: 1 };
+var PITCH = { name: "pitch", title: "Pitch", kind: "number", min: 0.8, max: 1.25, step: 0.01, default: 1 };
+function coinTimes(coins) {
+  const rnd = seeded(1549);
+  const out = [];
+  let at = 0;
+  for (let i = 0; i < coins; i++) {
+    out.push(at);
+    at += COIN_GAP * (0.8 + 0.45 * rnd());
+  }
+  return out;
+}
+function clink(ctx, dest, at, base, strength, sources) {
+  let end = at;
+  for (const [ratio, level, ring] of COIN_PARTIALS) {
+    const osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(base * ratio, at);
+    const g = gain(ctx);
+    osc.connect(g).connect(dest);
+    strike(g.gain, at, 0.32 * level * strength, ring);
+    osc.start(at);
+    osc.stop(at + ring + 0.02);
+    sources.push(osc);
+    end = Math.max(end, at + ring + 0.02);
+  }
+  const tick = noiseSource(ctx, false);
+  const hp = filter(ctx, "bandpass", 6500, 1.5);
+  const tg = gain(ctx);
+  tick.connect(hp).connect(tg).connect(dest);
+  strike(tg.gain, at, 0.3 * strength, 0.03);
+  tick.start(at);
+  tick.stop(at + 0.05);
+  sources.push(tick);
+  return end;
+}
+function touch(ctx, dest, at, base, strength, sources) {
+  let end = at;
+  for (const [ratio, level, ring] of JINGLE_PARTIALS) {
+    const osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(base * ratio, at);
+    const g = gain(ctx);
+    osc.connect(g).connect(dest);
+    strike(g.gain, at, 0.16 * level * strength, ring);
+    osc.start(at);
+    osc.stop(at + ring + 0.02);
+    sources.push(osc);
+    end = Math.max(end, at + ring + 0.02);
+  }
+  return end;
+}
+function coinsVoice(ctx, dest, t, v) {
+  const out = gain(ctx, REWARD_TRIM * num(v, "level"));
+  out.connect(dest);
+  const soft = filter(ctx, "lowpass", 9e3, 0.5);
+  soft.connect(out);
+  const sources = [];
+  const coins = Math.round(num(v, "coins"));
+  const pitch = num(v, "pitch");
+  const rnd = seeded(3073);
+  let end = t;
+  coinTimes(coins).forEach((dt, i) => {
+    const at = t + dt;
+    const strength = 1 - 0.1 * i;
+    const tick = noiseSource(ctx, false);
+    const hp = filter(ctx, "highpass", 7e3, 0.7);
+    const tg = gain(ctx);
+    tick.connect(hp).connect(tg).connect(soft);
+    strike(tg.gain, at, 0.05 * strength, 0.015);
+    tick.start(at);
+    tick.stop(at + 0.03);
+    sources.push(tick);
+    for (let k = 0; k < JINGLE_TOUCHES; k++) {
+      const when = at + (k === 0 ? 0 : JINGLE_SPREAD * (k / JINGLE_TOUCHES + 0.3 * rnd()));
+      const base = JINGLE_BASE * pitch * (0.75 + 0.5 * rnd());
+      end = Math.max(end, touch(ctx, soft, when, base, strength * (1 - 0.25 * k), sources));
+    }
+  });
+  return voiceOf(out, sources, end + 0.05);
+}
+function midiHz(note) {
+  return 440 * Math.pow(2, (note - 69) / 12);
+}
+var FANFARE_NOTES = [
+  [0, [67], 0.09],
+  [0.12, [67], 0.09],
+  [0.24, [67], 0.09],
+  [0.36, [72, 64], 0.32],
+  [0.74, [67, 60], 0.12],
+  [0.9, [72, 64], 0.12],
+  [1.06, [76, 72, 67, 60], 1.05]
+];
+var FANFARE_LENGTH = 2.6;
+function brass(ctx, dest, at, hz, length, peak, sources) {
+  const lp = filter(ctx, "lowpass", hz * 1.5, 1.2);
+  const g = gain(ctx);
+  lp.connect(g).connect(dest);
+  lp.frequency.setValueAtTime(hz * 1.5, at);
+  lp.frequency.linearRampToValueAtTime(hz * 7, at + 0.04);
+  lp.frequency.exponentialRampToValueAtTime(hz * 3.5, at + 0.04 + Math.min(0.25, length));
+  const release = length > 0.5 ? 0.45 : 0.08;
+  g.gain.setValueAtTime(0, at);
+  g.gain.linearRampToValueAtTime(peak, at + 0.025);
+  g.gain.linearRampToValueAtTime(peak * 0.75, at + 0.12);
+  g.gain.setValueAtTime(peak * 0.75, at + length);
+  g.gain.linearRampToValueAtTime(0, at + length + release);
+  let vib = null;
+  if (length > 0.5) {
+    g.gain.cancelScheduledValues(at + length);
+    g.gain.linearRampToValueAtTime(peak * 0.9, at + length * 0.8);
+    g.gain.linearRampToValueAtTime(0, at + length + release);
+    vib = ctx.createOscillator();
+    vib.frequency.value = 5.5;
+    const depth = gain(ctx, hz * 4e-3);
+    vib.connect(depth);
+    vib.start(at + 0.2);
+    vib.stop(at + length + release + 0.02);
+    sources.push(vib);
+    for (const detune of [-6, 6]) {
+      const o = ctx.createOscillator();
+      o.type = "sawtooth";
+      o.frequency.setValueAtTime(hz, at);
+      o.detune.setValueAtTime(detune, at);
+      depth.connect(o.frequency);
+      o.connect(lp);
+      o.start(at);
+      o.stop(at + length + release + 0.02);
+      sources.push(o);
+    }
+    return;
+  }
+  for (const detune of [-6, 6]) {
+    const o = ctx.createOscillator();
+    o.type = "sawtooth";
+    o.frequency.setValueAtTime(hz, at);
+    o.detune.setValueAtTime(detune, at);
+    o.connect(lp);
+    o.start(at);
+    o.stop(at + length + release + 0.02);
+    sources.push(o);
+  }
+}
+function shimmer(ctx, dest, at, peak, ring, sources) {
+  const n = noiseSource(ctx, true);
+  const hp = filter(ctx, "highpass", 5200, 0.7);
+  const g = gain(ctx);
+  n.connect(hp).connect(g).connect(dest);
+  strike(g.gain, at, peak, ring);
+  n.start(at);
+  n.stop(at + ring + 0.02);
+  sources.push(n);
+}
+function fanfare(ctx, dest, t, v) {
+  const out = gain(ctx, REWARD_TRIM * num(v, "level"));
+  out.connect(dest);
+  const sources = [];
+  for (const [at, notes, length] of FANFARE_NOTES) {
+    const peak = 0.29 / Math.sqrt(notes.length);
+    for (const note of notes) brass(ctx, out, t + at, midiHz(note), length, peak, sources);
+  }
+  const last = FANFARE_NOTES[FANFARE_NOTES.length - 1];
+  shimmer(ctx, out, t + last[0], 0.09, 1.4, sources);
+  const timp = ctx.createOscillator();
+  timp.type = "sine";
+  timp.frequency.setValueAtTime(midiHz(48) * 1.02, t + last[0]);
+  timp.frequency.exponentialRampToValueAtTime(midiHz(48), t + last[0] + 0.2);
+  const tg = gain(ctx);
+  timp.connect(tg).connect(out);
+  strike(tg.gain, t + last[0], 0.35, 0.9);
+  timp.start(t + last[0]);
+  timp.stop(t + last[0] + 0.95);
+  sources.push(timp);
+  return voiceOf(out, sources, t + FANFARE_LENGTH);
+}
+var GLITTER_NOTES = [84, 88, 91, 96, 100];
+var GLITTER_GAP = 0.07;
+var GLITTER_AT = 0.22;
+function chime(ctx, dest, at, hz, peak, ring, sources) {
+  for (const [ratio, level, r] of [[1, 1, ring], [2.76, 0.25, ring * 0.4], [5.4, 0.08, ring * 0.2]]) {
+    const o = ctx.createOscillator();
+    o.type = "sine";
+    o.frequency.setValueAtTime(hz * ratio, at);
+    const g = gain(ctx);
+    o.connect(g).connect(dest);
+    strike(g.gain, at, peak * level, r);
+    o.start(at);
+    o.stop(at + r + 0.02);
+    sources.push(o);
+  }
+  return at + ring + 0.02;
+}
+function take(ctx, dest, t, v) {
+  const out = gain(ctx, REWARD_TRIM * num(v, "level"));
+  out.connect(dest);
+  const sources = [];
+  const paper = noiseSource(ctx, true);
+  const bp = filter(ctx, "bandpass", 1500, 1.4);
+  bp.frequency.setValueAtTime(1500, t);
+  bp.frequency.exponentialRampToValueAtTime(5200, t + 0.22);
+  const pg = gain(ctx);
+  paper.connect(bp).connect(pg).connect(out);
+  pg.gain.setValueAtTime(0, t);
+  pg.gain.linearRampToValueAtTime(0.22, t + 0.05);
+  pg.gain.exponentialRampToValueAtTime(1e-4, t + 0.3);
+  paper.start(t);
+  paper.stop(t + 0.32);
+  sources.push(paper);
+  let end = t + 0.32;
+  GLITTER_NOTES.forEach((note, i) => {
+    const at = t + GLITTER_AT + i * GLITTER_GAP;
+    const last = i === GLITTER_NOTES.length - 1;
+    end = Math.max(end, chime(ctx, out, at, midiHz(note), last ? 0.2 : 0.15, last ? 1.6 : 0.7, sources));
+  });
+  const chordAt = t + GLITTER_AT + GLITTER_NOTES.length * GLITTER_GAP;
+  for (const note of [72, 76, 79]) end = Math.max(end, chime(ctx, out, chordAt, midiHz(note), 0.11, 1.8, sources));
+  shimmer(ctx, out, chordAt, 0.05, 1, sources);
+  return voiceOf(out, sources, end + 0.05);
+}
+var TILL_BELL_AT = 0.3;
+function buy(ctx, dest, t, v) {
+  const out = gain(ctx, REWARD_TRIM * num(v, "level"));
+  out.connect(dest);
+  const sources = [];
+  const knock2 = ctx.createOscillator();
+  knock2.type = "triangle";
+  knock2.frequency.setValueAtTime(320, t);
+  knock2.frequency.exponentialRampToValueAtTime(110, t + 0.06);
+  const kg = gain(ctx);
+  knock2.connect(kg).connect(out);
+  strike(kg.gain, t, 0.45, 0.09);
+  knock2.start(t);
+  knock2.stop(t + 0.12);
+  sources.push(knock2);
+  const clack = noiseSource(ctx, false);
+  const cf = filter(ctx, "bandpass", 2200, 2);
+  const cg = gain(ctx);
+  clack.connect(cf).connect(cg).connect(out);
+  strike(cg.gain, t, 0.5, 0.05);
+  strike(cg.gain, t + 0.07, 0.35, 0.04);
+  clack.start(t);
+  clack.stop(t + 0.14);
+  sources.push(clack);
+  let end = t + 0.14;
+  const rnd = seeded(2823);
+  coinTimes(3).forEach((dt, i) => {
+    const base = COIN_BASE * (0.9 + 0.12 * rnd());
+    end = Math.max(end, clink(ctx, out, t + 0.08 + dt * 0.8, base, 0.6 - 0.1 * i, sources));
+  });
+  end = Math.max(end, chime(ctx, out, t + TILL_BELL_AT, midiHz(93), 0.26, 1.3, sources));
+  end = Math.max(end, chime(ctx, out, t + TILL_BELL_AT, midiHz(98), 0.2, 1.1, sources));
+  shimmer(ctx, out, t + TILL_BELL_AT, 0.04, 0.6, sources);
+  return voiceOf(out, sources, end + 0.05);
+}
+var tokenCoins = /* @__PURE__ */ oneShot({
+  id: "token-coins",
+  title: "Tokens",
+  category: "rewards",
+  description: "Tokens earned: gold coins clinking, one clink per coin.",
+  params: [COINS, PITCH, LEVEL],
+  play: coinsVoice
+});
+var giftFanfare = /* @__PURE__ */ oneShot({
+  id: "gift-fanfare",
+  title: "Gift arrives",
+  category: "rewards",
+  description: "A gift has arrived: a short brass fanfare into a held chord, with a cymbal's shimmer.",
+  params: [LEVEL],
+  play: fanfare
+});
+var giftTake = /* @__PURE__ */ oneShot({
+  id: "gift-take",
+  title: "Gift taken",
+  category: "rewards",
+  description: "A gift taken into the collection: the wrapping torn open, then a glittering arpeggio rising into a chord.",
+  params: [LEVEL],
+  play: take
+});
+var shopBuy = /* @__PURE__ */ oneShot({
+  id: "shop-buy",
+  title: "Bought",
+  category: "rewards",
+  description: "An item bought with tokens: the register's clack, coins into the till and its ka-ching.",
+  params: [LEVEL],
+  play: buy
 });
 
 // sounds/designs/ships.ts
@@ -1019,6 +1717,680 @@ var shipHorn = /* @__PURE__ */ oneShot({
     lfo.stop(end);
     envelope(env.gain, t, 1, 0.2, seconds, 0.5);
     return voiceOf(out, sources, end);
+  }
+});
+
+// sounds/designs/shipEngines.ts
+var SPEED2 = { name: "speed", title: "Speed", kind: "number", min: 0, max: 1, step: 0.01, default: 0.7 };
+var LOAD3 = { name: "load", title: "Pull", kind: "number", min: 0, max: 1, step: 0.05, default: 0.5 };
+var SIZE5 = { name: "size", title: "Size", kind: "number", min: 0, max: 1, step: 0.05, default: 0.5 };
+function shipFiring(size) {
+  return 60 * Math.pow(10 / 60, size);
+}
+var PADDLE_RATE = 7;
+var PADDLE_FLOATS = 10;
+var SCREW_REV = 1.3;
+var CRANKS = 3;
+function wash(ctx, out, t, sources) {
+  const rush = noiseBand(ctx, out, t, sources, [filter(ctx, "bandpass", 420, 0.5)]);
+  const spray = noiseBand(ctx, out, t, sources, [filter(ctx, "bandpass", 2300, 0.6)]);
+  return (speed, turn, level = 1) => {
+    turn(rush.gain, (0.04 + 0.6 * speed * speed) * level, 0.8);
+    turn(spray.gain, (0.01 + 0.16 * speed * speed) * level, 0.8);
+  };
+}
+var shipEngineDiesel = /* @__PURE__ */ loop({
+  id: "ship-engine-diesel",
+  title: "Motor ship",
+  category: "ships",
+  description: "A motor ship under way: its diesel's throb, quick in a small boat and slow and deep in a big ship, the ventilation's hum and the wash along the hull.",
+  params: [SPEED2, LOAD3, SIZE5, LEVEL],
+  start(ctx, dest, t, initial) {
+    const out = gain(ctx, num(initial, "level") * 0.15);
+    out.connect(dest);
+    const sources = [];
+    const gate = gain(ctx, 0.5);
+    gate.connect(out);
+    const beat = tone(ctx, gate.gain, t, sources, "sine", 30, 0.42).osc;
+    const rumbleLp = filter(ctx, "lowpass", 190, 0.8);
+    const rumble = noiseBand(ctx, gate, t, sources, [filter(ctx, "highpass", 40), rumbleLp]);
+    const note = tone(ctx, gate, t, sources, "sawtooth", 60);
+    const vent = noiseBand(ctx, out, t, sources, [filter(ctx, "bandpass", 310, 2)]);
+    const water = wash(ctx, out, t, sources);
+    return driven(out, sources, t, initial, (v, turn) => {
+      const speed = num(v, "speed");
+      const size = num(v, "size");
+      const load = num(v, "load");
+      const rate = shipFiring(size) * (0.45 + 0.55 * speed);
+      turn(beat.frequency, rate, 0.6);
+      turn(note.osc.frequency, rate * Math.ceil(45 / rate), 0.6);
+      turn(note.g.gain, 0.05 + 0.07 * load * (1 - 0.5 * size), 0.6);
+      turn(rumble.gain, 1 + 0.9 * load + 0.7 * size, 0.6);
+      turn(rumbleLp.frequency, 240 - 110 * size, 0.6);
+      turn(vent.gain, 0.12 + 0.12 * size, 0.6);
+      water(speed, turn);
+    });
+  }
+});
+var shipEngineSteam = /* @__PURE__ */ loop({
+  id: "ship-engine-steam",
+  title: "Steamer",
+  category: "ships",
+  description: "A steamer under way: the soft beat of its big engines, a breath of steam and the wash along the hull.",
+  params: [SPEED2, LOAD3, SIZE5, LEVEL],
+  start(ctx, dest, t, initial) {
+    const out = gain(ctx, num(initial, "level") * 0.12);
+    out.connect(dest);
+    const sources = [];
+    const thudLp = filter(ctx, "lowpass", 130, 1);
+    const thud2 = noiseBand(ctx, out, t, sources, [filter(ctx, "highpass", 35), thudLp]);
+    const sigh = noiseBand(ctx, out, t, sources, [filter(ctx, "bandpass", 900, 0.6)]);
+    const hum = noiseBand(ctx, out, t, sources, [filter(ctx, "bandpass", 210, 2)], 0.22);
+    const water = wash(ctx, out, t, sources);
+    let next = t;
+    let crank = 0;
+    return driven(
+      out,
+      sources,
+      t,
+      initial,
+      (v, turn) => {
+        turn(hum.gain, 0.16 + 0.14 * num(v, "load"), 0.6);
+        turn(thudLp.frequency, 160 - 60 * num(v, "size"), 0.6);
+        water(num(v, "speed"), turn);
+      },
+      (v, from, to) => {
+        if (next < from) next = from;
+        while (next < to) {
+          const speed = num(v, "speed");
+          if (speed <= 0.02) {
+            next += 0.1;
+            continue;
+          }
+          const period = 1 / (SCREW_REV * CRANKS * (0.35 + 0.65 * speed) * (1.35 - 0.35 * num(v, "size")));
+          const k = crank++ % CRANKS === 0 ? 1 : 0.75;
+          thud2.gain.setTargetAtTime((1.6 + 1.4 * num(v, "load")) * k, next, 0.03);
+          thud2.gain.setTargetAtTime(0.5, next + 0.1, period * 0.25);
+          sigh.gain.setTargetAtTime(0.1 * k, next + 0.05, 0.05);
+          sigh.gain.setTargetAtTime(0.02, next + 0.16, period * 0.2);
+          next += period;
+        }
+      }
+    );
+  }
+});
+var shipEnginePaddle = /* @__PURE__ */ loop({
+  id: "ship-engine-paddle",
+  title: "Paddle steamer",
+  category: "ships",
+  description: "A paddle steamer under way: the floats slapping the water one after another, the wheel's churning and the engine breathing slowly.",
+  params: [SPEED2, LOAD3, SIZE5, LEVEL],
+  start(ctx, dest, t, initial) {
+    const out = gain(ctx, num(initial, "level") * 0.12);
+    out.connect(dest);
+    const sources = [];
+    const slap = noiseBand(ctx, out, t, sources, [filter(ctx, "bandpass", 620, 0.7)]);
+    const thump = noiseBand(ctx, out, t, sources, [filter(ctx, "lowpass", 170, 0.9)]);
+    const churn = noiseBand(ctx, out, t, sources, [filter(ctx, "bandpass", 1500, 0.5)]);
+    const breath = noiseBand(ctx, out, t, sources, [filter(ctx, "bandpass", 420, 0.8)]);
+    const water = wash(ctx, out, t, sources);
+    const rnd = seeded(39645);
+    let next = t;
+    let float = 0;
+    return driven(
+      out,
+      sources,
+      t,
+      initial,
+      (v, turn) => {
+        const speed = num(v, "speed");
+        turn(churn.gain, 0.12 * Math.sqrt(speed), 0.5);
+        water(speed, turn, 0.6);
+      },
+      (v, from, to) => {
+        if (next < from) next = from;
+        while (next < to) {
+          const speed = num(v, "speed");
+          if (speed <= 0.02) {
+            next += 0.1;
+            continue;
+          }
+          const period = 1 / (PADDLE_RATE * (0.35 + 0.65 * speed) * (1.2 - 0.4 * num(v, "size")));
+          const hit = 0.7 + 0.5 * rnd();
+          slap.gain.setTargetAtTime(0.85 * hit, next, 8e-3);
+          slap.gain.setTargetAtTime(0.12, next + 0.03, period * 0.3);
+          thump.gain.setTargetAtTime(1.5 * hit, next, 0.01);
+          thump.gain.setTargetAtTime(0.1, next + 0.04, period * 0.25);
+          if (float++ % (PADDLE_FLOATS / 2) === 0) {
+            breath.gain.setTargetAtTime(0.35 + 0.3 * num(v, "load"), next, 0.08);
+            breath.gain.setTargetAtTime(0.02, next + 0.25, 0.14);
+          }
+          next += period;
+        }
+      }
+    );
+  }
+});
+var shipSail = /* @__PURE__ */ loop({
+  id: "ship-sail",
+  title: "Sailing ship",
+  category: "ships",
+  description: "A ship under sail: the water rushing along her hull, the wind in the rigging and a creak of timber now and then.",
+  params: [SPEED2, LEVEL],
+  start(ctx, dest, t, initial) {
+    const out = gain(ctx, num(initial, "level") * 0.14);
+    out.connect(dest);
+    const sources = [];
+    const water = wash(ctx, out, t, sources);
+    const windBp = filter(ctx, "bandpass", 640, 2.5);
+    const wind = noiseBand(ctx, out, t, sources, [windBp], 0.12);
+    const creakBp = filter(ctx, "bandpass", 480, 5);
+    creakBp.connect(out);
+    const creak = tone(ctx, creakBp, t, sources, "sawtooth", 90);
+    const rnd = seeded(23057);
+    let gust = t;
+    let next = t + 1.5;
+    return driven(
+      out,
+      sources,
+      t,
+      initial,
+      (v, turn) => water(num(v, "speed"), turn, 1.1),
+      (_v, from, to) => {
+        if (gust < from) gust = from;
+        while (gust < to) {
+          windBp.frequency.setTargetAtTime(480 + 420 * rnd(), gust, 0.9);
+          wind.gain.setTargetAtTime(0.06 + 0.16 * rnd(), gust, 0.9);
+          gust += 1.3;
+        }
+        if (next < from) next = from;
+        while (next < to) {
+          const f = 60 + 50 * rnd();
+          creak.osc.frequency.setTargetAtTime(f, next, 0.02);
+          creak.osc.frequency.setTargetAtTime(f * 1.5, next + 0.1, 0.25);
+          creak.g.gain.setTargetAtTime(0.16, next, 0.05);
+          creak.g.gain.setTargetAtTime(0, next + 0.35, 0.08);
+          next += 3 + 4 * rnd();
+        }
+      }
+    );
+  }
+});
+
+// sounds/designs/stations.ts
+var DOOR_TITLES = { open: "Opening", close: "Closing", warn: "Warning" };
+var callParam = (calls) => ({
+  name: "call",
+  title: "Call",
+  kind: "choice",
+  values: calls.map((value) => ({ value, title: DOOR_TITLES[value] })),
+  default: "open"
+});
+var DOOR_RUN = 1.4;
+var WARN_BEEPS = 4;
+var WARN_GAP = 0.24;
+function puff(ctx, dest, sources, at, freq, q, peak, attack, hold, release) {
+  const src = noiseSource(ctx, true);
+  const g = gain(ctx);
+  src.connect(filter(ctx, "bandpass", freq, q)).connect(g).connect(dest);
+  envelope(g.gain, at, peak, attack, hold, release);
+  src.start(at);
+  src.stop(at + attack + hold + release + 0.02);
+  sources.push(src);
+}
+function thud(ctx, dest, sources, at, freq, peak) {
+  const { osc, g } = tone(ctx, dest, at, sources, "sine", freq);
+  osc.frequency.setValueAtTime(freq, at);
+  osc.frequency.exponentialRampToValueAtTime(freq * 0.6, at + 0.12);
+  strike(g.gain, at, peak, 0.16);
+  osc.stop(at + 0.18);
+  puff(ctx, dest, sources, at, 1400, 0.8, peak * 0.7, 2e-3, 4e-3, 0.04);
+}
+var doorsSliding = /* @__PURE__ */ oneShot({
+  id: "doors-sliding",
+  title: "Sliding doors",
+  category: "stations",
+  description: "A modern train's, metro's or tram's doors: a hiss and a slide, a soft thud as the leaves meet, and the beeps that warn before they close.",
+  params: [callParam(["open", "close", "warn"]), LEVEL],
+  play(ctx, dest, t, v) {
+    const out = gain(ctx, num(v, "level") * 0.3);
+    out.connect(dest);
+    const sources = [];
+    const call = choice(v, "call");
+    if (call === "warn") {
+      for (let i = 0; i < WARN_BEEPS; i++) {
+        const at = t + i * WARN_GAP;
+        for (const [f, level] of [[1760, 0.12], [3520, 0.018]]) {
+          const { osc: osc2, g: g2 } = tone(ctx, out, at, sources, "sine", f);
+          envelope(g2.gain, at, level, 6e-3, 0.09, 0.02);
+          osc2.stop(at + 0.14);
+        }
+      }
+      return voiceOf(out, sources, t + WARN_BEEPS * WARN_GAP);
+    }
+    const open = call === "open";
+    puff(ctx, out, sources, t, open ? 2600 : 2100, 0.7, 0.22, 0.03, 0.12, 0.3);
+    puff(ctx, out, sources, t + 0.08, 620, 0.9, 0.42, 0.12, DOOR_RUN - 0.45, 0.25);
+    const { osc, g } = tone(ctx, out, t + 0.08, sources, "triangle", open ? 150 : 190);
+    osc.frequency.setValueAtTime(open ? 150 : 190, t + 0.08);
+    osc.frequency.linearRampToValueAtTime(open ? 205 : 140, t + DOOR_RUN);
+    envelope(g.gain, t + 0.08, 0.1, 0.1, DOOR_RUN - 0.45, 0.25);
+    osc.stop(t + DOOR_RUN + 0.05);
+    thud(ctx, out, sources, t + DOOR_RUN - 0.05, open ? 105 : 85, open ? 0.35 : 0.65);
+    return voiceOf(out, sources, t + DOOR_RUN + 0.2);
+  }
+});
+var doorsCoach = /* @__PURE__ */ oneShot({
+  id: "doors-coach",
+  title: "Coach doors",
+  category: "stations",
+  description: "An old coach's hinged doors: latches and a creak as they open, a slam or two as they shut.",
+  params: [callParam(["open", "close"]), LEVEL],
+  play(ctx, dest, t, v) {
+    const out = gain(ctx, num(v, "level") * 0.32);
+    out.connect(dest);
+    const sources = [];
+    if (choice(v, "call") === "open") {
+      for (const [d, k] of [[0, 1], [0.34, 0.6]]) {
+        puff(ctx, out, sources, t + d, 2900, 2, 0.5 * k, 1e-3, 6e-3, 0.03);
+        puff(ctx, out, sources, t + d + 0.06, 1900, 2, 0.35 * k, 1e-3, 6e-3, 0.04);
+        thud(ctx, out, sources, t + d + 0.5, 120, 0.25 * k);
+      }
+    } else {
+      for (const [d, k] of [[0.1, 1], [0.62, 0.7]]) {
+        thud(ctx, out, sources, t + d, 92, 0.95 * k);
+        puff(ctx, out, sources, t + d + 0.045, 2400, 1.6, 0.5 * k, 1e-3, 6e-3, 0.04);
+      }
+    }
+    return voiceOf(out, sources, t + 1.1);
+  }
+});
+var doorsBus = /* @__PURE__ */ oneShot({
+  id: "doors-bus",
+  title: "Bus doors and air brake",
+  category: "stations",
+  description: "A bus at a stop: the brakes let their air go as the doors fold open with a hiss, and another hiss and a clap shut them.",
+  params: [callParam(["open", "close"]), LEVEL],
+  play(ctx, dest, t, v) {
+    const out = gain(ctx, num(v, "level") * 0.3);
+    out.connect(dest);
+    const sources = [];
+    if (choice(v, "call") === "open") {
+      puff(ctx, out, sources, t, 4200, 0.5, 0.55, 5e-3, 0.06, 0.45);
+      puff(ctx, out, sources, t + 0.55, 2600, 0.6, 0.32, 0.02, 0.25, 0.4);
+      thud(ctx, out, sources, t + 1.15, 110, 0.35);
+      return voiceOf(out, sources, t + 1.4);
+    }
+    puff(ctx, out, sources, t, 2900, 0.6, 0.34, 0.02, 0.3, 0.35);
+    thud(ctx, out, sources, t + 0.75, 95, 0.55);
+    return voiceOf(out, sources, t + 1);
+  }
+});
+var TALKERS = 6;
+var platformCrowd = /* @__PURE__ */ loop({
+  id: "platform-crowd",
+  title: "Platform crowd",
+  category: "stations",
+  description: "People waiting on a platform: a murmur of voices nobody can make out, with steps and shuffling, fuller the more there are.",
+  params: [{ name: "people", title: "People", kind: "number", min: 0, max: 1, step: 0.05, default: 0.5 }, LEVEL],
+  start(ctx, dest, t, initial) {
+    const out = gain(ctx, num(initial, "level") * 0.15);
+    out.connect(dest);
+    const sources = [];
+    const rnd = seeded(49370);
+    const far = noiseBand(ctx, out, t, sources, [filter(ctx, "bandpass", 480, 0.9)], 0.1);
+    const step = noiseBand(ctx, out, t, sources, [filter(ctx, "bandpass", 1500, 1.5)]);
+    const talkers = Array.from({ length: TALKERS }, (_, i) => {
+      const pitch = (i % 2 === 0 ? 112 : 195) * (0.9 + 0.25 * rnd());
+      const vowel = filter(ctx, "bandpass", 550, 3);
+      const bright = filter(ctx, "bandpass", 1500, 4);
+      const mouth = gain(ctx);
+      mouth.connect(out);
+      vowel.connect(mouth);
+      const half = gain(ctx, 0.35);
+      bright.connect(half).connect(mouth);
+      const { osc, g } = tone(ctx, vowel, t, sources, "sawtooth", pitch, 1);
+      g.connect(bright);
+      return { osc, pitch, vowel, bright, mouth, next: t + rnd() * 1.5, left: 0, loud: 0.5 + 0.5 * rnd() };
+    });
+    let nextStep = t;
+    return driven(
+      out,
+      sources,
+      t,
+      initial,
+      (v, turn) => turn(far.gain, 0.15 + 0.45 * num(v, "people"), 0.6),
+      (v, from, to) => {
+        const people = num(v, "people");
+        talkers.forEach((w, i) => {
+          if (w.next < from) w.next = from;
+          while (w.next < to) {
+            if (w.left <= 0) w.left = 4 + Math.floor(rnd() * 9);
+            const length = 0.1 + 0.12 * rnd();
+            const heard = i < 1 + people * (TALKERS - 1) ? w.loud : 0;
+            w.osc.frequency.setTargetAtTime(w.pitch * (0.9 + 0.25 * rnd()), w.next, 0.04);
+            w.vowel.frequency.setTargetAtTime(350 + 450 * rnd(), w.next, 0.03);
+            w.bright.frequency.setTargetAtTime(1e3 + 1200 * rnd(), w.next, 0.03);
+            w.mouth.gain.setTargetAtTime(0.34 * heard * (0.5 + 0.5 * rnd()), w.next, 0.02);
+            w.mouth.gain.setTargetAtTime(0.02 * heard, w.next + length, 0.03);
+            w.left--;
+            w.next += length + 0.05 + (w.left <= 0 ? (0.4 + 2 * rnd()) * (1.4 - people) : 0);
+          }
+        });
+        if (nextStep < from) nextStep = from;
+        while (nextStep < to) {
+          step.gain.setTargetAtTime(0.16 * people * rnd(), nextStep, 3e-3);
+          step.gain.setTargetAtTime(0, nextStep + 0.012, 0.018);
+          nextStep += (0.14 + 0.5 * rnd()) / (0.4 + people);
+        }
+      }
+    );
+  }
+});
+var CHIME_VOICES = {
+  vibraphone: [[1, 1, 1.5], [4, 0.22, 0.5], [10, 0.04, 0.12]],
+  bell: [[1, 1, 1.9], [2, 0.35, 1.3], [2.99, 0.2, 0.7], [5.4, 0.08, 0.25]],
+  marimba: [[1, 1, 0.6], [3.93, 0.2, 0.14], [9.2, 0.05, 0.05]]
+};
+var midiHz2 = (n) => 440 * Math.pow(2, (n - 69) / 12);
+function chime2(c) {
+  return oneShot({
+    id: c.id,
+    title: c.title,
+    category: "stations",
+    description: c.description,
+    params: [LEVEL],
+    play(ctx, dest, t, v) {
+      const out = gain(ctx, num(v, "level") * 0.16);
+      out.connect(dest);
+      const sources = [];
+      let end = t;
+      for (const [d, midi, strength] of c.notes) {
+        for (const [ratio, level, ring] of CHIME_VOICES[c.voice]) {
+          const at = t + d;
+          const { osc, g } = tone(ctx, out, at, sources, "sine", midiHz2(midi) * ratio);
+          strike(g.gain, at, level * strength, ring);
+          osc.stop(at + ring + 0.02);
+          end = Math.max(end, at + ring + 0.02);
+        }
+      }
+      return voiceOf(out, sources, end);
+    }
+  });
+}
+var stationChimeMorning = /* @__PURE__ */ chime2({
+  id: "station-chime-morning",
+  title: "Morning chime",
+  description: "A station chime: a light vibraphone phrase climbing in uneven steps and settling.",
+  voice: "vibraphone",
+  notes: [[0, 74, 0.8], [0.22, 78, 0.7], [0.44, 76, 0.75], [0.88, 81, 1], [1.32, 79, 0.7], [1.54, 86, 0.9]]
+});
+var stationChimeHarbour = /* @__PURE__ */ chime2({
+  id: "station-chime-harbour",
+  title: "Harbour chime",
+  description: "A station chime: slow low bells, like buoys in a harbour.",
+  voice: "bell",
+  notes: [[0, 67, 0.9], [0.55, 74, 0.8], [1.1, 69, 0.8], [1.65, 62, 1]]
+});
+var stationChimeMeadow = /* @__PURE__ */ chime2({
+  id: "station-chime-meadow",
+  title: "Meadow chime",
+  description: "A station chime: a quick, playful marimba figure.",
+  voice: "marimba",
+  notes: [[0, 72, 0.8], [0.15, 79, 0.9], [0.3, 76, 0.7], [0.6, 81, 1], [0.75, 79, 0.7], [0.9, 74, 0.8], [1.2, 84, 1]]
+});
+var stationChimeLantern = /* @__PURE__ */ chime2({
+  id: "station-chime-lantern",
+  title: "Lantern chime",
+  description: "A station chime: soft paired bells in the minor, for an evening platform.",
+  voice: "bell",
+  notes: [[0, 69, 0.7], [0, 76, 0.6], [0.6, 72, 0.8], [0.6, 79, 0.6], [1.2, 71, 0.8], [1.2, 74, 0.7]]
+});
+var stationChimeValley = /* @__PURE__ */ chime2({
+  id: "station-chime-valley",
+  title: "Valley chime",
+  description: "A station chime: a vibraphone call and its echo an octave below.",
+  voice: "vibraphone",
+  notes: [[0, 82, 0.9], [0.2, 77, 0.8], [0.4, 79, 0.9], [0.95, 70, 0.7], [1.15, 65, 0.6], [1.35, 67, 0.75]]
+});
+var stationChimeSummit = /* @__PURE__ */ chime2({
+  id: "station-chime-summit",
+  title: "Summit chime",
+  description: "A station chime: a marimba striding down and leaping to a bright last note.",
+  voice: "marimba",
+  notes: [[0, 85, 0.9], [0.18, 80, 0.8], [0.36, 78, 0.8], [0.54, 73, 0.9], [0.9, 75, 0.7], [1.08, 87, 1]]
+});
+
+// sounds/designs/rolling.ts
+var RAIL = 25;
+var AXLES = 2.5;
+var BOGIES = 17;
+function rumbleLevel(kmh) {
+  const v = Math.max(0, kmh) / 100;
+  return v <= 1 ? Math.pow(v, 1.5) : v;
+}
+function clatterLevel(kmh, smooth) {
+  const slow = Math.min(1, Math.max(0, (160 - kmh) / 60));
+  return slow * Math.min(1, kmh / 25) * (1 - smooth);
+}
+var JOINT_STEPS = [AXLES, BOGIES - AXLES, AXLES, RAIL - BOGIES - AXLES];
+var railRolling = /* @__PURE__ */ loop({
+  id: "rail-rolling",
+  title: "Train wheels",
+  category: "trains",
+  description: "A train's wheels on the rail: a rumble that grows with its speed and length, the ta-dam of the rail joints at lower speeds, hollow on a bridge and closed in in a tunnel.",
+  params: [
+    { name: "kmh", title: "Speed", kind: "number", min: 0, max: 350, step: 1, default: 70, unit: "km/h" },
+    { name: "cars", title: "Cars", kind: "number", min: 1, max: 20, step: 1, default: 5 },
+    { name: "place", title: "Where", kind: "choice", values: [{ value: "open", title: "Open line" }, { value: "bridge", title: "Bridge" }, { value: "tunnel", title: "Tunnel" }], default: "open" },
+    { name: "smooth", title: "Smoothness", kind: "number", min: 0, max: 1, step: 0.05, default: 0.2 },
+    LEVEL
+  ],
+  start(ctx, dest, t, initial) {
+    const out = gain(ctx, num(initial, "level") * 0.075);
+    out.connect(dest);
+    const sources = [];
+    const body = gain(ctx, 1);
+    const close = filter(ctx, "lowpass", 9e3, 0.5);
+    body.connect(close).connect(out);
+    const low = noiseBand(ctx, body, t, sources, [filter(ctx, "highpass", 50), filter(ctx, "lowpass", 260, 0.7)]);
+    const ringBp = filter(ctx, "bandpass", 700, 0.7);
+    const ring = noiseBand(ctx, body, t, sources, [ringBp]);
+    const hollow = noiseBand(ctx, out, t, sources, [filter(ctx, "bandpass", 170, 3.5)]);
+    const boom = noiseBand(ctx, out, t, sources, [filter(ctx, "bandpass", 95, 1.6)]);
+    const strikeG = gain(ctx, 1);
+    strikeG.connect(close);
+    const knock2 = tone(ctx, strikeG, t, sources, "triangle", 115);
+    const clink2 = noiseBand(ctx, strikeG, t, sources, [filter(ctx, "bandpass", 1300, 1.2)]);
+    const rnd = seeded(31249);
+    let next = t;
+    let axle = 0;
+    return driven(
+      out,
+      sources,
+      t,
+      initial,
+      (v, turn) => {
+        const kmh = num(v, "kmh");
+        const place = choice(v, "place");
+        const level = rumbleLevel(kmh) * (0.6 + 0.4 * Math.sqrt(num(v, "cars") / 5)) * (1 - 0.45 * num(v, "smooth"));
+        turn(low.gain, level * 1.5);
+        turn(ring.gain, level * 0.5);
+        turn(ringBp.frequency, 450 + 5 * Math.min(kmh, 250));
+        turn(hollow.gain, place === "bridge" ? level * 7 : 0);
+        turn(boom.gain, place === "tunnel" ? level * 6 : 0);
+        turn(close.frequency, place === "tunnel" ? 1100 : 9e3);
+      },
+      (v, from, to) => {
+        if (next < from) next = from;
+        while (next < to) {
+          const kmh = num(v, "kmh");
+          const heard = clatterLevel(kmh, num(v, "smooth"));
+          if (heard <= 0 || kmh < 4) {
+            next += 0.1;
+            continue;
+          }
+          const ms = kmh / 3.6;
+          const loud = heard * Math.min(1.3, 0.55 + kmh / 130) * (choice(v, "place") === "bridge" ? 1.3 : 1);
+          const hit = loud * (0.8 + 0.4 * rnd());
+          knock2.g.gain.setTargetAtTime(0.9 * hit, next, 2e-3);
+          knock2.g.gain.setTargetAtTime(0, next + 8e-3, 0.022);
+          clink2.gain.setTargetAtTime(1.1 * hit, next, 12e-4);
+          clink2.gain.setTargetAtTime(0, next + 4e-3, 0.011);
+          next += JOINT_STEPS[axle++ % JOINT_STEPS.length] / ms;
+        }
+      }
+    );
+  }
+});
+var electricEngineTram = /* @__PURE__ */ loop({
+  id: "electric-engine-tram",
+  title: "Electric tram",
+  category: "trains",
+  description: "A tram under way: gears whining up with its speed, over a low hum, or a modern tram's singing inverter.",
+  params: [
+    { name: "speed", title: "Speed", kind: "number", min: 0, max: 1, step: 0.01, default: 0.5 },
+    { name: "load", title: "Pull", kind: "number", min: 0, max: 1, step: 0.05, default: 0.5 },
+    { name: "drive", title: "Drive", kind: "choice", values: [{ value: "classic", title: "Classic" }, { value: "modern", title: "Modern" }], default: "classic" },
+    LEVEL
+  ],
+  start(ctx, dest, t, initial) {
+    const out = gain(ctx, num(initial, "level") * 0.1);
+    out.connect(dest);
+    const sources = [];
+    const hum = tone(ctx, out, t, sources, "triangle", 100);
+    const fan = noiseBand(ctx, out, t, sources, [filter(ctx, "bandpass", 520, 0.6)]);
+    const gears = gain(ctx);
+    gears.connect(filter(ctx, "lowpass", 2600, 0.5)).connect(out);
+    const g1 = tone(ctx, gears, t, sources, "sine", 100, 0.5).osc;
+    const g2 = tone(ctx, gears, t, sources, "sine", 200, 0.28).osc;
+    const g3 = tone(ctx, gears, t, sources, "triangle", 50, 0.3).osc;
+    const inverter = gain(ctx);
+    inverter.connect(out);
+    const i1 = tone(ctx, inverter, t, sources, "triangle", 400, 0.5).osc;
+    const i2 = tone(ctx, inverter, t, sources, "sine", 800, 0.3).osc;
+    return driven(out, sources, t, initial, (v, turn) => {
+      const speed = num(v, "speed");
+      const load = num(v, "load");
+      const modern = choice(v, "drive") === "modern";
+      const mesh = Math.max(1, tramMesh(speed));
+      turn(g1.frequency, mesh);
+      turn(g2.frequency, mesh * 2);
+      turn(g3.frequency, mesh / 2);
+      turn(gears.gain, Math.min(1, speed * 6) * (0.3 + 0.7 * load) * (modern ? 0.2 : 0.42));
+      const f = inverterTone(speed);
+      turn(i1.frequency, f, 0.06);
+      turn(i2.frequency, f * 2, 0.06);
+      turn(inverter.gain, modern && speed > 0 ? Math.max(0.1, load) * Math.max(0.15, 1 - 1.3 * speed) * 0.75 : 0);
+      turn(hum.g.gain, modern ? 0.06 : 0.16);
+      turn(fan.gain, (modern ? 0.14 : 0.3) * (0.6 + 0.4 * speed));
+    });
+  }
+});
+function tramMesh(speed) {
+  return speed * 18 / (Math.PI * 0.7) * 7.36 * 10;
+}
+function inverterTone(speed) {
+  const s = Math.min(0.45, Math.max(0, speed));
+  const gear = Math.min(2, Math.floor(s / 0.15));
+  return 330 + 110 * gear + (s - gear * 0.15) / 0.15 * 190;
+}
+
+// sounds/designs/night.ts
+var CRICKETS = [
+  { hz: 4800, rate: 2.6, pulses: 4, level: 1 },
+  { hz: 4530, rate: 2.1, pulses: 3, level: 0.6 },
+  { hz: 5080, rate: 3.1, pulses: 3, level: 0.4 }
+];
+var CRICKET_PULSE = 0.036;
+var OWL_HZ = 850;
+var OWL_CALL = [
+  { length: 0.7, level: 1, waver: false, gap: 3 },
+  { length: 0.15, level: 0.6, waver: false, gap: 0.5 },
+  { length: 1.1, level: 1, waver: true }
+];
+var owlGap = (r) => 18 + 24 * r;
+var woodsNight = /* @__PURE__ */ loop({
+  id: "woods-night",
+  title: "Night in the woods",
+  category: "nature",
+  description: "The woods after dark: crickets chirping near and far, and an owl hooting once in a while.",
+  params: [
+    { name: "density", title: "Density", kind: "number", min: 0, max: 1, step: 0.05, default: 0.6 },
+    { name: "owl", title: "Owl", kind: "number", min: 0, max: 1, step: 0.05, default: 0.6 },
+    LEVEL
+  ],
+  start(ctx, dest, t, initial) {
+    const out = gain(ctx, num(initial, "level") * 0.06);
+    out.connect(dest);
+    const sources = [];
+    const rnd = seeded(241);
+    const chirpers = CRICKETS.map((c) => ({ c, ...tone(ctx, out, t, sources, "sine", c.hz), next: t + rnd() / c.rate }));
+    const owl = tone(ctx, out, t, sources, "sine", OWL_HZ);
+    const breath = tone(ctx, out, t, sources, "triangle", OWL_HZ);
+    let nextOwl = t + 5;
+    let hoots = 0;
+    const hoot = (at, length, peak, waver) => {
+      for (const [v, k] of [[owl, 1], [breath, 0.25]]) {
+        v.osc.frequency.setTargetAtTime(OWL_HZ * 1.04, at, 0.02);
+        v.osc.frequency.setTargetAtTime(OWL_HZ * 0.94, at + length * 0.5, length * 0.4);
+        if (waver) {
+          for (let i = 0; i * 0.07 < length; i++) v.g.gain.setTargetAtTime(peak * k * (i % 2 === 0 ? 1 : 0.45), at + i * 0.07, 0.02);
+        } else v.g.gain.setTargetAtTime(peak * k, at, 0.04);
+        v.g.gain.setTargetAtTime(0, at + length, 0.06);
+      }
+    };
+    return driven(out, sources, t, initial, () => {
+    }, (v, from, to) => {
+      const density = num(v, "density");
+      for (const w of chirpers) {
+        if (w.next < from) w.next = from;
+        while (w.next < to) {
+          const peak = 0.16 * w.c.level * (0.4 + 0.6 * density) * (0.8 + 0.4 * rnd());
+          for (let i = 0; i < w.c.pulses; i++) {
+            const at = w.next + i * CRICKET_PULSE;
+            w.g.gain.setTargetAtTime(peak * (0.6 + 0.4 * (i + 1) / w.c.pulses), at, 3e-3);
+            w.g.gain.setTargetAtTime(0, at + 0.018, 3e-3);
+          }
+          w.next += (0.9 + 0.2 * rnd()) / w.c.rate + (rnd() < 0.05 ? 1 + 2 * rnd() : 0);
+        }
+      }
+      if (nextOwl < from) nextOwl = from;
+      while (nextOwl < to) {
+        const h = OWL_CALL[hoots++ % OWL_CALL.length];
+        const peak = num(v, "owl") * 0.34 * h.level;
+        if (peak > 0) hoot(nextOwl, h.length, peak, h.waver);
+        nextOwl += h.gap ?? owlGap(rnd());
+      }
+    });
+  }
+});
+var cityMurmur = /* @__PURE__ */ loop({
+  id: "city-murmur",
+  title: "City murmur",
+  category: "nature",
+  description: "A town heard from above: a low, steady hum of far streets that swells and settles, fuller the denser the town.",
+  params: [{ name: "density", title: "Density", kind: "number", min: 0, max: 1, step: 0.05, default: 0.6 }, LEVEL],
+  start(ctx, dest, t, initial) {
+    const out = gain(ctx, num(initial, "level") * 0.05);
+    out.connect(dest);
+    const sources = [];
+    const humLp = filter(ctx, "lowpass", 260, 0.6);
+    const hum = noiseBand(ctx, out, t, sources, [filter(ctx, "highpass", 60), humLp], 0.6);
+    const streets = noiseBand(ctx, out, t, sources, [filter(ctx, "bandpass", 620, 0.7)], 0.15);
+    const rnd = seeded(49431);
+    let next = t;
+    return driven(out, sources, t, initial, () => {
+    }, (v, from, to) => {
+      const density = num(v, "density");
+      if (next < from) next = from;
+      while (next < to) {
+        hum.gain.setTargetAtTime((0.5 + 1.1 * density) * (0.8 + 0.4 * rnd()), next, 1.2);
+        streets.gain.setTargetAtTime((0.08 + 0.3 * density) * (0.6 + 0.8 * rnd()), next, 1);
+        humLp.frequency.setTargetAtTime(200 + 120 * rnd(), next, 1.4);
+        next += 1.6;
+      }
+    });
   }
 });
 
@@ -1348,8 +2720,8 @@ var tramBell = /* @__PURE__ */ oneShot({
 });
 
 // sounds/designs/electric.ts
-var SPEED = { name: "speed", title: "Speed", kind: "number", min: 0, max: 1, step: 0.01, default: 0.5 };
-var LOAD2 = { name: "load", title: "Pull", kind: "number", min: 0, max: 1, step: 0.05, default: 0.5 };
+var SPEED3 = { name: "speed", title: "Speed", kind: "number", min: 0, max: 1, step: 0.01, default: 0.5 };
+var LOAD4 = { name: "load", title: "Pull", kind: "number", min: 0, max: 1, step: 0.05, default: 0.5 };
 var WHEEL = 1.25;
 var GEAR_TEETH = 79;
 function gearMesh(v) {
@@ -1411,7 +2783,7 @@ var electricEngineResistor = /* @__PURE__ */ loop({
   title: "Electric locomotive, resistor control",
   category: "trains",
   description: "An old DC electric locomotive: blowers, a compressor while it stands, gears whining with its speed and the controller clacking notch by notch as it pulls away.",
-  params: [SPEED, LOAD2, LEVEL],
+  params: [SPEED3, LOAD4, LEVEL],
   start(ctx, dest, t, initial) {
     const out = gain(ctx, num(initial, "level") * 0.028);
     out.connect(dest);
@@ -1504,7 +2876,7 @@ var electricEngineConverter = /* @__PURE__ */ loop({
   title: "Electric train, three-phase",
   category: "trains",
   description: "A modern electric train or locomotive: the converters' cluster of high tones while it pulls, rising a little with its speed, over a steady hum.",
-  params: [SPEED, LOAD2, LEVEL],
+  params: [SPEED3, LOAD4, LEVEL],
   start(ctx, dest, t, initial) {
     const out = gain(ctx, num(initial, "level") * 0.079);
     out.connect(dest);
@@ -1560,7 +2932,7 @@ var electricEngineShinkansen = /* @__PURE__ */ loop({
   title: "Shinkansen",
   category: "trains",
   description: "A Japanese high-speed train: a soft inverter whine pulling out, the roar of the wind and the pantograph's hiss at speed.",
-  params: [SPEED, LOAD2, LEVEL],
+  params: [SPEED3, LOAD4, LEVEL],
   start(ctx, dest, t, initial) {
     const out = gain(ctx, num(initial, "level") * 0.112);
     out.connect(dest);
@@ -1710,7 +3082,7 @@ var DIESEL_PROFILES = {
 function dieselProfile(engine) {
   return DIESEL_PROFILES[engine] ?? DIESEL_PROFILES.mainline;
 }
-var SIZE3 = { name: "size", title: "Size", kind: "number", min: 0, max: 1, step: 0.05, default: 0.5 };
+var SIZE6 = { name: "size", title: "Size", kind: "number", min: 0, max: 1, step: 0.05, default: 0.5 };
 function sizeScale(size) {
   return 1.2 - 0.4 * size;
 }
@@ -1782,10 +3154,10 @@ function wavesOf(ctx, p) {
       const imag = s.imag.map((v) => v * scale);
       return { wave: ctx.createPeriodicWave(real, imag, { disableNormalization: true }), mean: s.mean * scale };
     };
-    const tone = make(p.pulse, 1);
+    const tone2 = make(p.pulse, 1);
     const knock2 = make(0.1, 1);
     const breath = make(0.8, 1);
-    w = { tone: tone.wave, knock: knock2.wave, breath: breath.wave, knockMean: knock2.mean, breathMean: breath.mean };
+    w = { tone: tone2.wave, knock: knock2.wave, breath: breath.wave, knockMean: knock2.mean, breathMean: breath.mean };
     byProfile.set(p, w);
   }
   return w;
@@ -1797,15 +3169,15 @@ function buildEngine(ctx, into, t, p) {
   const master = gain(ctx);
   master.connect(into);
   const dest = master;
-  const tone = ctx.createOscillator();
-  tone.setPeriodicWave(w.tone);
+  const tone2 = ctx.createOscillator();
+  tone2.setPeriodicWave(w.tone);
   const toneGain = gain(ctx);
   const lp = filter(ctx, "lowpass", p.bright[0], 0.8);
   const body = filter(ctx, "peaking", p.body[0], p.body[1]);
   body.gain.value = p.body[2];
   const shelf = filter(ctx, "lowshelf", 160);
   shelf.gain.value = -12;
-  tone.connect(toneGain).connect(shelf).connect(body).connect(lp).connect(dest);
+  tone2.connect(toneGain).connect(shelf).connect(body).connect(lp).connect(dest);
   const knockSrc = noiseSource(ctx, true);
   const knockBand = filter(ctx, "bandpass", p.knock[0], 0.9);
   const knockGate = gain(ctx);
@@ -1832,16 +3204,16 @@ function buildEngine(ctx, into, t, p) {
   const fanBand = filter(ctx, "bandpass", 900, 0.6);
   const fanGain = gain(ctx);
   fanSrc.connect(fanBand).connect(fanGain).connect(dest);
-  const cyclers = [tone, knockOsc, breathOsc];
+  const cyclers = [tone2, knockOsc, breathOsc];
   for (const o of cyclers) o.frequency.value = 0;
-  tone.start(t);
+  tone2.start(t);
   knockOsc.start(t);
   breathOsc.start(t);
   turbo.start(t);
   knockSrc.start(t, 0);
   breathSrc.start(t, 0.61);
   fanSrc.start(t, 1.27);
-  const driven = [
+  const driven2 = [
     ...cyclers.map((o) => o.frequency),
     toneGain.gain,
     lp.frequency,
@@ -1857,9 +3229,9 @@ function buildEngine(ctx, into, t, p) {
     fanGain.gain
   ];
   return {
-    sources: [tone, knockOsc, breathOsc, turbo, knockSrc, breathSrc, fanSrc],
+    sources: [tone2, knockOsc, breathOsc, turbo, knockSrc, breathSrc, fanSrc],
     cancel(at) {
-      for (const param of driven) param.cancelScheduledValues(at);
+      for (const param of driven2) param.cancelScheduledValues(at);
     },
     drive(at, s, tau) {
       const idle = p.idleRpm;
@@ -1940,16 +3312,16 @@ function playStop(ctx, out, engine, kind, p, idle, t) {
   engine.drive(t + cut, { revs: idle * 0.55, load: 0, fire: 0, turbo: turboSpeed(0, 0.1) }, p.rundown * 0.25);
   engine.drive(t + cut + p.rundown * 0.45, { revs: 0, load: 0, fire: 0, turbo: 0 }, p.rundown * 0.22);
   engine.drive(t + still, { revs: 0, load: 0, fire: 0, turbo: 0 }, (ends - still) / 3);
-  const thud = noiseSource(ctx, false);
+  const thud2 = noiseSource(ctx, false);
   const lp = filter(ctx, "lowpass", 180, 1.5);
   const tg = gain(ctx);
-  thud.connect(lp).connect(tg).connect(out);
+  thud2.connect(lp).connect(tg).connect(out);
   tg.gain.setValueAtTime(0, t + still - 0.1);
   tg.gain.linearRampToValueAtTime(0.9, t + still - 0.09);
   tg.gain.setTargetAtTime(0, t + still - 0.08, 0.06);
-  thud.start(t + still - 0.1, 0.9);
-  thud.stop(t + still + 0.4);
-  return thud;
+  thud2.start(t + still - 0.1, 0.9);
+  thud2.stop(t + still + 0.4);
+  return thud2;
 }
 var ENGINE_WORDS = {
   railcar: "A diesel railcar's or DMU's underfloor inline six",
@@ -1969,7 +3341,7 @@ function dieselEngineOf(kind) {
     params: [
       { name: "rpm", title: "Revs", kind: "number", min: 0, max: 1, step: 0.05, default: 0.4 },
       { name: "load", title: "Effort", kind: "number", min: 0, max: 1, step: 0.05, default: 0.5 },
-      SIZE3,
+      SIZE6,
       STATE,
       LEVEL
     ],
@@ -2307,11 +3679,11 @@ var springFountain = /* @__PURE__ */ loop({
     const out = gain(ctx, num(initial, "level") * WATER_TRIM["spring-fountain"]);
     out.connect(dest);
     const hiss = noiseSource(ctx, true);
-    const jet = filter(ctx, "highpass", 2500, 0.6);
+    const jet2 = filter(ctx, "highpass", 2500, 0.6);
     const jetGain = gain(ctx, 0.08);
     const basin = filter(ctx, "bandpass", 1100, 0.9);
     const basinGain = gain(ctx, 0.25);
-    hiss.connect(jet).connect(jetGain).connect(out);
+    hiss.connect(jet2).connect(jetGain).connect(out);
     hiss.connect(basin).connect(basinGain).connect(out);
     hiss.start(t);
     const drops = noiseSource(ctx, true);
@@ -2397,10 +3769,33 @@ var SOUNDS = [
   electricEngineResistor,
   electricEngineConverter,
   electricEngineShinkansen,
+  electricEngineTram,
+  railRolling,
   crossingBell,
   tramBell,
+  trainCrash,
   shipHorn,
+  shipEngineDiesel,
+  shipEngineSteam,
+  shipEnginePaddle,
+  shipSail,
   helicopter,
+  jetEngineAirliner,
+  jetEngineSmall,
+  jetEngineSupersonic,
+  propellerEngine,
+  cableCarCabin,
+  cableCarStation,
+  doorsSliding,
+  doorsCoach,
+  doorsBus,
+  platformCrowd,
+  stationChimeMorning,
+  stationChimeHarbour,
+  stationChimeMeadow,
+  stationChimeLantern,
+  stationChimeValley,
+  stationChimeSummit,
   hoofBeat,
   animalCall,
   riverRapids,
@@ -2408,20 +3803,29 @@ var SOUNDS = [
   springFountain,
   seaSurf,
   woods,
+  woodsNight,
+  cityMurmur,
   churchBell,
   bigBen,
   notreDameBell,
+  tokenCoins,
+  giftFanfare,
+  giftTake,
+  shopBuy,
   editBuild,
   editDemolish
 ];
 var CATEGORIES = [
-  { id: "trains", title: "Trains", description: "Locomotives and the railway: horns, whistles, the exhaust beat, diesel engines (railcars, shunters, mainline locomotives, buses and trucks) running, starting and stopping, electric locomotives and trains old and new, the Shinkansen, the level crossing's bell and the tram bell." },
-  { id: "ships", title: "Ships", description: "Vessels in port and at sea." },
-  { id: "aircraft", title: "Aircraft", description: "Aircraft in the air and on the pad: the helicopter's rotor and turbine." },
+  { id: "trains", title: "Trains", description: "Locomotives and the railway: horns, whistles, the exhaust beat, diesel engines (railcars, shunters, mainline locomotives, buses and trucks) running, starting and stopping, electric locomotives and trains old and new, the Shinkansen, trams, the wheels on the rail, the level crossing's bell, the tram bell and a crash." },
+  { id: "ships", title: "Ships", description: "Vessels in port and at sea: the horn, and motor ships, steamers, paddle steamers and a sailing ship under way." },
+  { id: "aircraft", title: "Aircraft", description: "Aircraft in the air and on the pad: the helicopter's rotor and turbine, jets and propellers." },
+  { id: "cablecars", title: "Cable cars", description: "A cabin gliding on its rope and the machinery of its stations." },
+  { id: "stations", title: "Stations", description: "What is heard at a stop: doors opening and closing, the people waiting, and the station chimes." },
   { id: "animals", title: "Animals", description: "Draft animals: their hooves and their calls." },
   { id: "water", title: "Water", description: "Ambient water, played while it is in view: rivers, waterfalls, springs and the sea." },
-  { id: "nature", title: "Nature", description: "Ambient life of the land: woods and their birds." },
+  { id: "nature", title: "Nature", description: "Ambient life of the land: woods and their birds, the woods at night and the murmur of a town." },
   { id: "bells", title: "Bells", description: "Tower bells tolling: a village church, Westminster's Great Bell and Notre-Dame's bourdon." },
+  { id: "rewards", title: "Rewards", description: "What the player hears when something is given to them: tokens earned, a gift arriving and taken, an item bought." },
   { id: "editor", title: "Editor", description: "Feedback of the map editor: building and demolishing." }
 ];
 function categoryById(id) {
