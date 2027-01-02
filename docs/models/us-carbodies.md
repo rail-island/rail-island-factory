@@ -1,7 +1,7 @@
 # North American carbody locomotives and the Acela
 
 **Covers** - the streamlined North American designs (`proc-vehicle-emd-f7`, `proc-vehicle-emd-f40ph`, `proc-vehicle-ge-p42dc`, `proc-vehicle-siemens-alc42`, `proc-vehicle-prr-gg1`, `proc-vehicle-amtrak-superliner`, `proc-vehicle-amtrak-acela`): measures, liveries, the carbody kit they are lofted with, the Acela's cars and train, deviations and tests.
-**Code** - `generator/usCarbodies.ts` (`US_CARBODIES`), `generator/emdF7.ts`, `generator/emdF7Nose.ts`, `generator/usF40ph.ts`, `generator/usF40phNose.ts`, `generator/usF40phUnder.ts`, `generator/usAlc42.ts`, `generator/usAlc42Nose.ts`, `generator/usAlc42Under.ts`, `generator/usGg1.ts`, `generator/usGg1Body.ts`, `generator/usGg1Under.ts`, `generator/carbodyKit.ts`, `generator/sliceBody.ts`, `generator/amtrakAcela.ts`, `generator/amtrakAcelaNose.ts`, `test/usCarbodies.test.ts`, `test/face-emd-f7.test.ts`, `test/face-emd-f40ph.test.ts`, `test/face-siemens-alc42.test.ts`, `test/face-prr-gg1.test.ts`, `test/face-amtrak-acela.test.ts`, `assets/emd-f7/`, `assets/emd-f40ph/`, `assets/ge-p42dc/`, `assets/siemens-alc42/`, `assets/prr-gg1/`, `assets/amtrak-superliner/`, `assets/amtrak-acela/`
+**Code** - `generator/usCarbodies.ts` (`US_CARBODIES`), `generator/emdF7.ts`, `generator/emdF7Nose.ts`, `generator/usF40ph.ts`, `generator/usF40phNose.ts`, `generator/usF40phUnder.ts`, `generator/usP42dc.ts`, `generator/usP42dcShell.ts`, `generator/usP42dcPaint.ts`, `generator/usP42dcNose.ts`, `generator/usP42dcUnder.ts`, `generator/usAlc42.ts`, `generator/usAlc42Nose.ts`, `generator/usAlc42Under.ts`, `generator/usGg1.ts`, `generator/usGg1Body.ts`, `generator/usGg1Under.ts`, `generator/carbodyKit.ts`, `generator/sliceBody.ts`, `generator/amtrakAcela.ts`, `generator/amtrakAcelaNose.ts`, `test/usCarbodies.test.ts`, `test/face-emd-f7.test.ts`, `test/face-emd-f40ph.test.ts`, `test/face-ge-p42dc.test.ts`, `test/face-siemens-alc42.test.ts`, `test/face-prr-gg1.test.ts`, `test/face-amtrak-acela.test.ts`, `assets/emd-f7/`, `assets/emd-f40ph/`, `assets/ge-p42dc/`, `assets/siemens-alc42/`, `assets/prr-gg1/`, `assets/amtrak-superliner/`, `assets/amtrak-acela/`
 **See also** - [us-diesels.md](us-diesels.md), [loading-gauge.md](loading-gauge.md), [shinkansen-0.md](shinkansen-0.md), [vehicles.md](vehicles.md), [openttd-figures.md](openttd-figures.md)
 
 ## The designs
@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | `proc-vehicle-emd-f7` | EMD F7 | `livery`: `santaFe` (red warbonnet), `unionPacific`, `southernPacific` (Daylight); `unit`: `aUnit` (cab), `bUnit` (booster), `train` (`cars` 2 A-B, 3 A-B-A, 4 A-B-B-A) | 15.44 m A, 15.24 m B | about 15,000 the A unit, 8,300 - 8,500 the B unit |
 | `proc-vehicle-emd-f40ph` | EMD F40PH (draft) | `livery`: `phaseIII`, `phaseII` | 17.12 m | about 15,100 |
-| `proc-vehicle-ge-p42dc` | GE P42DC Genesis | `livery`: `phaseV`, `phaseIII`, `via` | 21.03 m | 12,400 - 13,600 |
+| `proc-vehicle-ge-p42dc` | GE P42DC Genesis | `livery`: `phaseV`, `phaseIII`, `via` | 21.03 m | 14,300 - 16,000 |
 | `proc-vehicle-siemens-alc42` | Siemens ALC-42 Charger | `livery`: `phaseVII`, `midwest` (an SC-44 in the Amtrak Midwest scheme) | 21.79 m | 14,800 - 16,000 |
 | `proc-vehicle-prr-gg1` | PRR GG1 | `livery`: `brunswick`, `tuscan`, `pennCentral` | 24.23 m | 14,400 - 15,900 |
 | `proc-vehicle-amtrak-superliner` | Amtrak Superliner | `unit`: `coach`, `sleeper` | 25.91 m | 11,500 - 11,600 |
@@ -69,33 +69,12 @@ from the surface toward the front (`crownLamp`).
   trucks stand 0.52 m behind the middle. Phase III is unit 406 as in 2011 (silver roof, ditch lights, air
   conditioner; the anniversary lettering left out), Phase II unit 257 as in 1980 (black roof, white boards, horns,
   striped plough). A draft in the workshop.
-- **GE P42DC** - measured from photographs (assets/ge-p42dc/SOURCES.md: 167's near-orthographic
-  side at 51 px/m, 27 head-on at 136 px/m). Its own slice body (`p42Body`) on the slice kit with
-  the section's top drawn by `arcProfile`: the side vertical from the frame to the crease at
-  3.30 m, the upper band leaning in to 4.02 m (it holds the cab windows and the louvres), the
-  roof's rounded edge to the 4.37 m crown. The face: vertical up to the knee at 2.15 m, then
-  raked at 58.6 degrees (1.64 m up per metre back) to the roof 1.4 m behind the apex; in plan a
-  shallow V (the corners 0.27 m behind the apex at 1.27 m half width) with 45-degree corner
-  chamfers to the full width. On the face's planes: two windscreen panes (3.53 - 3.97 m, 1.13 m
-  wide) with wipers, the number board standing out of the V, the twin headlights in their
-  pocket, red markers; on the knee's V the ditch lights and the lamp boxes; the plow following
-  the V. The sides (the left and right differ in the louvres behind the cab: two framed filters
-  on the left, one fine grille on the right): the two-pane cab window with its mirror plate,
-  the narrow cab door up through the band with its window, step well, handrails and ladder, the
-  cabinet with its grille and the hatch by the nose, the engine room's louvres along the band
-  (4.15 - 8.79 m), its hatch, the band louvre at 14.15 m, the four radiator intakes over the
-  rear truck, the rear side door; the fairing between the trucks down to 0.72 m with the
-  reservoirs and battery box under its tail. The rear end: the door left of centre, twin
-  headlights above it, markers, the painted number. The roof: horn and antennas on the cab, the
-  exhaust, the radiator hatch with two fans. The GE (Krupp-design) trucks: fish-belly side
-  frames, coil springs either side of each axle box, dampers, traction rods. Liveries: **Phase V**
-  (unit 78) silver over a thin red stripe and grey skirt, the blue face above a V under the
-  headlights, the blue running down the cab side to the door and over the roof, the swoosh
-  coming down the rear band, the side's AMTRAK and travel mark; **Phase III** (the 2011 heritage
-  unit 145) the blue, white and red stripes round the face, the black cab, roof and underbody;
-  **VIA** (915) teal over the cab and roof and along the top, the yellow wedge from the nose
-  tapering back over the grey. Fields that cross the lofted facets are panes and decals laid on
-  the shell (`p42Strip`, `shapedCrownPane`, the face planes' panels).
+- **GE P42DC** - on its own modules, no kit: the flat plates of the monocoque (`usP42dcShell.ts`), solved from six
+  photographs at once. Openings and paint boundaries are cut into the plates and neighbours share their corners;
+  lamps and sockets stand in real recesses, the skirt joins the plough to the body ahead of the front truck. The
+  left side has two filters in bolted posts behind the cab, the right one fine grille. Phase V is unit 78 (the sail
+  emblem under AMTRAK), Phase III unit 145 of 2011 (the stripes dropping over the nose, 1971 and 2011), VIA unit
+  915 (the yellow wedge, the sign with the leaf, Canada on the tank).
 - **Siemens ALC-42** - on its own modules, no kit: one surface through rails measured with seven solved cameras
   (`usAlc42Nose.ts`), its paint cut on the same triangles, lamps, panes and letters draped over it. `phaseVII` is
   Amtrak 363, an ALC-42: the white vee, the bowed lower skin, slanted lamp housings, the swoosh to a lighter blue rear.
@@ -151,8 +130,8 @@ Running numbers are illustrative, but for the F40PH's 406 and 257 and the GG1's 
 
 - The trucks are the diesel toolkit's generic cast truck (the Superliner's is not modelled in detail); the Acela's tilt is not drawn. The cafe car's window layout
   and the first class car's left side are not confirmed by a photograph.
-- The P42DC's front and rear offsets keep the model centred (the photo puts the trucks 0.17 m
-  further back); its VIA logo, flags and the heritage unit's dates are not drawn.
+- The P42DC's VIA nose lettering follows sister unit 910; the rear end follows Amtrak 95 and 161 in every livery;
+  the radiator fan's opening is assumed; the small print is drawn as blocks.
 - The Superliner's left sides were not photographed side-on: their layout follows the right sides
   and the sleeper's corridor windows are assumed. Places along the car are good to about 0.3 m.
 - No free photograph shows the Charger's rear wall: its door, lamps and rails are assumed.
