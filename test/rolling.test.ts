@@ -96,7 +96,7 @@ const ROLLING: Array<{ id: string; d: number; nodes: string[] }> = [
   { id: "proc-vehicle-ford-transit-mk1", d: 0.63, nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right"] },
   ...[
     ["proc-vehicle-tatra-815-tipper", 1.14, 2],
-    ["proc-vehicle-praga-rv", 1.02, 2],
+    ["proc-vehicle-praga-rv", 0.82, 2],
     ["proc-vehicle-mercedes-atego-1224", 0.94, 1],
   ].map(([id, d, rear]) => ({
     id: id as string,

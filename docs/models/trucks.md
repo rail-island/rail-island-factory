@@ -3,7 +3,7 @@
 **Covers** - the procedural European trucks that replace the webapp's hand-authored truck GLBs: the
 MAN cistern semi-truck, the 8x4 concrete mixer and the white reefer semi-truck - their references,
 dimensions, datums, articulation, budget and deviations.
-**Code** - `generator/trucks.ts`, `generator/manTgsMixer.ts`, `generator/manTgsCab.ts` (the mixer), `generator/manTgsTanker.ts`, `generator/manTgs2020Cab.ts` (the cistern), `generator/manTgaReefer.ts`, `generator/manTgaCab.ts` (the reefer), `generator/photoTrucks.ts`, `generator/vehicleParts.ts` (`steeredWheels`), `generator/rig.ts`, `generator/meshCore.ts` (`loft`, `sweep`, `slab`, `facets`, `part`), `test/referenceModels.test.ts`, `test/face-mixer-truck.test.ts`, `test/face-cistern-semi-truck.test.ts`, `test/face-reefer-semi-truck.test.ts`, `test/models.test.ts`, `.agents/skills/road-vehicle/SKILL.md`
+**Code** - `generator/trucks.ts`, `generator/manTgsMixer.ts`, `generator/manTgsCab.ts` (the mixer), `generator/manTgsTanker.ts`, `generator/manTgs2020Cab.ts` (the cistern), `generator/manTgaReefer.ts`, `generator/manTgaCab.ts` (the reefer), `generator/photoTrucks.ts`, `generator/pragaRv.ts`, `generator/vehicleParts.ts` (`steeredWheels`), `generator/rig.ts`, `generator/meshCore.ts` (`loft`, `sweep`, `slab`, `facets`, `part`), `test/referenceModels.test.ts`, `test/face-mixer-truck.test.ts`, `test/face-cistern-semi-truck.test.ts`, `test/face-reefer-semi-truck.test.ts`, `test/models.test.ts`, `.agents/skills/road-vehicle/SKILL.md`
 **See also** - [world-trucks.md](world-trucks.md) (the 100 world trucks on the truck kit), [vehicles.md](vehicles.md) (the American truck, articulation, `sweep`), [vehicle-rig.md](vehicle-rig.md) (steered wheels and the trailer hinge), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [export.md](export.md), [source-tree.md](source-tree.md)
 
 ## The designs
@@ -115,23 +115,32 @@ models to the factory catalog; these are not replacements for shipped IDs.
 | id | appearance | triangles | axles |
 |---|---|---|---|
 | `proc-vehicle-tatra-815-tipper` | faded red Tatra 815, open ribbed tipper bed, tall headboard, spare wheel, round lights and TATRA lettering | 3,658 | 3 |
-| `proc-vehicle-praga-rv` | olive Praga RV, long bonnet, split windscreen, radiator bars, separate headlights and canvas canopy | 4,328 | 3 |
+| `proc-vehicle-praga-rv` | olive three-axle army truck of 1935 with a bonnet and a canvas tilt ("The Praga RV" below) | about 10,000 | 3 |
 | `proc-vehicle-mercedes-atego-1224` | blue Atego 1224, light grey curtain body, buckles, rear door hardware, silver cab stripe and front badge | 3,540 | 2 |
 
 All use metres, +X forward, +Y up, +Z right, with 16-sided tyres standing on
 y = 0. Each has a rigid `body` and two child front wheel nodes, a 40-degree
 inner steering lock, and a wheelbase measured to the centre of the rear axle(s).
-The Praga frame is narrowed to clear the steered tyres. The existing truck LOD
+The existing truck LOD
 recipe is registered for all three. The tipper bed is fixed, not animated.
 The wheel nuts roll: every wheel's rim, hub and eight nuts are a `spin` part
 (`wheel-rear-<n>-<left|right>` in the body, `wheel-front-<left|right>-spin`
 inside each steered wheel), turned by the `rolling` clip by distance travelled;
 the plain tyre stays put ([animation.md](animation.md#rolling-wheels)).
 
-The user supplied one three-quarter photograph per model. Reference provenance,
+The user supplied one three-quarter photograph per model (the Praga RV has its own photographs, below). Reference provenance,
 missing photo files and limitations are recorded in each `assets/<name>/SOURCES.md`.
 The saved PNGs are explicitly named `model-preview-*`, including a back-face
 culled steering-lock render; they are not presented as source photographs.
 Additional reference downloads were blocked by the environment proxy. Dimensions
 are visual estimates, especially unseen rear details. Materials are solid colour;
 fine rust, cloth wrinkles, tyre tread and interiors are simplified or omitted.
+
+## The Praga RV
+
+`generator/pragaRv.ts` draws the truck 4.171 of the museum at Lesany to the maker's dimensioned drawing
+(5.68 x 2.00 x 2.50 m, wheelbase 3.10 + 0.92 m; `assets/praga-rv/SOURCES.md`): six round radiator elements in a
+painted surround, a bonnet widening to the cab with its louvres, lamps standing free beside it, the tubular bumper
+with feelers, a split screen, right-hand steering behind open door windows, a boarded bed with lockers and cans, and
+a canvas that sags between its four bows. Twin rear tyres, six holes and six nuts a wheel. Guessed, for want of a
+free rear photograph: the rolled-up rear opening, the tail lamps and the rear plate. `test/face-praga-rv.test.ts`.
