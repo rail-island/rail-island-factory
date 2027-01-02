@@ -123,8 +123,9 @@ describe("the wide bodies' shapes", () => {
 
   it("gives the 747 its upper-deck hump over the forward fuselage only", () => {
     const t = tris("proc-vehicle-boeing-747");
-    expect(slice(t, 14, 16, 3).top).toBeGreaterThan(10.3);
-    expect(slice(t, -9, -7, 3).top).toBeLessThan(9.1);
+    // the real crown, as drawn and photographed: 9.97 m over the upper deck, 8.91 m behind it
+    expect(slice(t, 14, 26, 3).top).toBeGreaterThan(9.9);
+    expect(slice(t, -15, -10.5, 3).top).toBeCloseTo(8.91, 1);
   });
 
   it("gives the Beluga its cargo bulge, low cockpit and AIRBUS BELUGA titles", () => {

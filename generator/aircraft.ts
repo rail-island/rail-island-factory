@@ -37,6 +37,7 @@ import { A380_PARAMS, a380, a380Lod } from "./a380.ts";
 import { B737_PARAMS, b737, b737Lod } from "./boeing737.ts";
 import { a10, a10Lod } from "./aeroA10.ts";
 import { beluga, belugaLod } from "./airbusBeluga.ts";
+import { B747_PARAMS, b747, b747Lod } from "./boeing747.ts";
 import { learjet, learjetLod } from "./lightJet.ts";
 import { BLUR_MATERIAL, BLUR_SPEC, blurDisc, lodBlurDisc, turnPropellers } from "./propellers.ts";
 
@@ -641,11 +642,6 @@ function liveryFin(m: MeshBuilder, l: Livery, chordAxis: SweepAxis, rings: FinRi
   if (art.length > 0) m.scope("fin art", () => art.forEach((a, i) => finDecal(m, a.mat, chordAxis, rings, dir, a.polys, 0.03 + 0.012 * i)));
 }
 
-/** A circle's outline in (chord fraction, height): `n` points about (f, y), `rf` across the chord, `ry` up. */
-function finDisc(f: number, y: number, rf: number, ry: number, n = 16): P2[] {
-  return ovalOutline(f, y, rf, ry, n);
-}
-
 // --- the Aero A.10 ---------------------------------------------------------------------
 //
 // Drawn by its own module (aeroA10.ts).
@@ -660,53 +656,9 @@ export function aeroA10Lod(): MeshBuilder { return a10Lod(); }
 export function airbusA380(params?: ParamValues): MeshBuilder { return a380(params); }
 export function airbusA380Lod(params?: ParamValues): MeshBuilder { return a380Lod(params); }
 
-/** A Union flag on a fin, filling (f0..f1, y0..y1): the base is the fin's own blue. */
-function unionFlag(f0: number, f1: number, y0: number, y1: number, white: string, red: string): Array<{ mat: string; polys: P2[][] }> {
-  const map = (poly: P2[]): P2[] => poly.map(([u, v]) => [lerp(f0, f1, u), lerp(y0, y1, v)]);
-  const diagonals = (w: number): P2[][] => [
-    [[0, 0], [w, 0], [1, 1 - w], [1, 1], [1 - w, 1], [0, w]],
-    [[0, 1 - w], [1 - w, 0], [1, 0], [1, w], [w, 1], [0, 1]],
-  ];
-  const cross = (hu: number, hv: number): P2[][] => [
-    [[0, 0.5 - hv], [1, 0.5 - hv], [1, 0.5 + hv], [0, 0.5 + hv]],
-    [[0.5 - hu, 0], [0.5 + hu, 0], [0.5 + hu, 1], [0.5 - hu, 1]],
-  ];
-  return [
-    { mat: white, polys: diagonals(0.16).map(map) },
-    { mat: red, polys: diagonals(0.06).map(map) },
-    { mat: white, polys: cross(0.1, 0.12).map(map) },
-    { mat: red, polys: cross(0.05, 0.06).map(map) },
-  ];
-}
-
-/** The liveries the MD-11 and the 747 take over: the neutral scheme and the bases of two 747 airlines. */
+/** The livery the MD-11 takes over: the neutral scheme. */
 const AIRLINER_LIVERIES: Record<string, Livery> = {
   neutral: { title: "Neutral", colors: {}, fin: [[0, "navy"]], cowl: "white", winglet: "alloy" },
-  lufthansa: {
-    // the 2018 scheme: the dark blue fin running down onto the rear fuselage, the crane's ring
-    title: "Lufthansa",
-    colors: { lhBlue: { color: "#0a1d4d", roughness: 0.4 } },
-    skin: (s, a) => (s > -0.6 && a < -21 - (1 - s) * 4 ? "lhBlue" : "white"),
-    fin: [[0, "lhBlue"]],
-    finArt: [
-      { mat: "white", polys: [finDisc(0.5, 17.4, 0.3, 2.3)] },
-      { mat: "lhBlue", polys: [finDisc(0.5, 17.4, 0.26, 2.0)] },
-      { mat: "white", polys: [[[0.36, 17.6], [0.6, 16.4], [0.66, 16.8], [0.42, 18.1]], [[0.46, 17.5], [0.52, 17.2], [0.44, 19.0], [0.4, 18.9]]] },
-    ],
-    cowl: "white",
-    winglet: "alloy",
-  },
-  britishAirways: {
-    // white over a midnight blue belly, the red speedmarque, the Union flag on the fin
-    title: "British Airways",
-    colors: { baBlue: { color: "#1b2a59", roughness: 0.4 }, baRed: { color: "#d2121b", roughness: 0.4 } },
-    skin: (s) => (s < -0.5 ? "baBlue" : "white"),
-    stripes: [{ mat: "baRed", a0: 12, a1: 29, y0: 4.45, y1: 4.7 }],
-    fin: [[0, "baBlue"]],
-    finArt: unionFlag(0.12, 0.98, 12.2, 22.6, "white", "baRed"),
-    cowl: "white",
-    winglet: "alloy",
-  },
 };
 
 // --- the Boeing 737-800 ------------------------------------------------------------------
@@ -729,13 +681,18 @@ export function lightJetLod(): MeshBuilder { return learjetLod(); }
 export function airbusBeluga(): MeshBuilder { return beluga(); }
 export function airbusBelugaLod(): MeshBuilder { return belugaLod(); }
 
-// --- the wide bodies: MD-11 and 747-400 -----------------------------------------------
+// --- the Boeing 747-400 -----------------------------------------------------------------
 //
-// Two factory designs (not replacements of game assets), real size, nose at +X,
+// Drawn by its own module (boeing747.ts).
+
+export function boeing747(params?: ParamValues): MeshBuilder { return b747(params); }
+export function boeing747Lod(params?: ParamValues): MeshBuilder { return b747Lod(params); }
+
+// --- the wide body: MD-11 --------------------------------------------------------------
+//
+// A factory design (not a replacement of a game asset), real size, nose at +X,
 // wings along Z, wheels on y = 0. A fuselage section here is the convex hull of
-// two egg-shaped LOBES: the lower one is the ordinary round fuselage, the upper
-// one the 747's upper deck (absent on the MD-11), so the 747 grows its hump out of
-// the same loft. Each lobe's crown, keel, width and widest height
+// egg-shaped LOBES, one for the MD-11's round fuselage. The lobe's crown, keel, width and widest height
 // are functions of the distance `d` behind the nose tip: superellipse closures
 // towards the tip (the 737's nose technique) and smooth keyframed curves along
 // the tail cone, sampled densest where the profile bends.
@@ -818,9 +775,9 @@ const smooth = (d: number, a: number, b: number): number => {
   return t * t * (3 - 2 * t);
 };
 
-type WideType = "md11" | "b747";
+type WideType = "md11";
 
-/** Everything that differs between the two wide bodies. */
+/** What describes the wide body. */
 interface WideSpec {
   length: number;
   span: number;
@@ -835,8 +792,6 @@ interface WideSpec {
   /** Points per section. */
   n: number;
   wing: WingStation[];
-  /** The winglet: a blended, canted fin, or an upper and a lower one. */
-  winglet: "canted" | "upper-lower";
   engines: Array<{ s: number; r: number; ahead: number; len: number; drop: number }>;
   tailplane: WingStation[];
   fin: FinRing[];
@@ -873,7 +828,6 @@ function md11Spec(): WideSpec {
       { s: 9.4, lead: 1.3, chord: 6.3, thick: 0.85, mid: 3.68 },
       { s: 25.5, lead: -11.4, chord: 2.3, thick: 0.25, mid: 5.06 },
     ],
-    winglet: "upper-lower",
     engines: [{ s: 8.6, r: 1.36, ahead: 3.9, len: 4.6, drop: 1.25 }],
     tailplane: [
       { s: 0, lead: -18.2, chord: 7.4, thick: 0.72, mid: 6.15 },
@@ -889,58 +843,6 @@ function md11Spec(): WideSpec {
       nose: [24.9, 0], r: 0.66, noseR: 0.5,
       mains: [{ x: 0.2, z: 5.29, axles: 2 }, { x: -0.9, z: 0, axles: 1 }],
       top: (_x, z) => (z === 0 ? 2.3 : 3.0),
-    },
-  };
-}
-
-/** The Boeing 747-400: 70.66 m, the main deck's round section with the upper deck's hump on its forward third. */
-function b747Spec(): WideSpec {
-  const tipY = 4.55;
-  const [keelB, crownB, cy, r] = [2.15, 8.95, 5.55, 3.25];
-  const keelT = curve([[44, keelB], [50, 2.6], [56, 3.75], [62, 5.15], [67.5, 6.45], [70.66, 7.05]]);
-  const crownT = curve([[53, crownB], [59, 8.7], [65, 8.15], [70.66, 7.65]]);
-  const hwT = curve([[47, r], [53, 3.0], [59, 2.45], [64, 1.65], [68, 0.9], [70.66, 0.3]]);
-  const humpCrown = curve([[22.5, 10.42], [26, 10.15], [29, 9.45], [32, 8.75]]);
-  const humpHw = curve([[22.5, 2.55], [32, 2.2]]);
-  const [d0, yF] = [0.55, 5.45];
-  return {
-    length: 70.66, span: 64.44, height: 19.41, tipY, tailY: 7.35, n: 40,
-    lobes: (d) => {
-      const keel = d < 20 ? tipY - (tipY - keelB) * closeTo(d, 0, 7.2, 2.0) : keelT(d);
-      const crown = d < 20 ? tipY + (crownB - tipY) * closeTo(d, 0, 10.5, 1.6) : crownT(d);
-      const hw = d < 20 ? r * closeTo(d, 0, 9.2, 1.9) : hwT(d);
-      const mid = d < 20 ? lerp(cy, tipY, Math.pow(Math.max(0, 1 - d / 10), 1.5)) : lerp(cy, (keel + crown) / 2, smooth(d, 44, 58));
-      const lower = lobe(keel, crown, hw, mid);
-      if (d > 33 || d <= d0) return [lower];
-      // the upper deck: a blunt dome from its front point (d0, yF) above the nose
-      // bullet, past the steep windscreen to the hump's level crown
-      const uCrown = d < 22.5 ? yF + (10.42 - yF) * closeTo(d, d0, 12, 1.75) : humpCrown(d);
-      const uKeel = d < 22.5 ? yF - (yF - 5.3) * closeTo(d, d0, 6, 2.0) : 5.3;
-      const uHw = d < 22.5 ? 2.55 * closeTo(d, d0, 9.5, 2.0) : humpHw(d);
-      return [lower, lobe(uKeel, uCrown, uHw, uKeel + (uCrown - uKeel) * 0.48)];
-    },
-    stations: [0.03, 0.1, 0.22, 0.4, 0.55, 0.62, 0.75, 0.95, 1.2, 1.5, 1.85, 2.2, 2.75, 3.4, 4.15, 5.0, 5.9, 7.0, 8.3, 9.8, 11.5, 13, 20, 22.5, 24.5, 26.5, 28.3, 30, 31.6, 33, 44, 47.5, 51, 54, 57, 60, 62.8, 65.3, 67.4, 69, 70.1, 70.62],
-    wing: [
-      { s: 0, lead: 10.2, chord: 16.6, thick: 1.95, mid: 3.15 },
-      { s: 12.0, lead: 0.1, chord: 7.7, thick: 0.95, mid: 4.6 },
-      { s: 31.15, lead: -16.0, chord: 3.7, thick: 0.34, mid: 6.9 },
-    ],
-    winglet: "canted",
-    engines: [{ s: 11.9, r: 1.32, ahead: 3.5, len: 4.9, drop: 1.25 }, { s: 21.0, r: 1.32, ahead: 3.4, len: 4.9, drop: 1.05 }],
-    tailplane: [
-      { s: 0, lead: -20.2, chord: 9.6, thick: 0.85, mid: 6.55 },
-      { s: 11.08, lead: -29.1, chord: 2.7, thick: 0.2, mid: 7.85 },
-    ],
-    fin: [[7.55, -16.2, 13.6, 1.05, 0], [19.41, -27.7, 4.5, 0.3, 0]],
-    belly: { x0: -8.0, x1: 12.4, hw: 2.75, y: 2.2, dy: 0.62 },
-    windows: [{ y: 6.05, x0: -24.0, x1: 26.4 }, { y: 9.35, x0: 13.4, x1: 25.4 }],
-    doors: [{ x: 26.6, y0: 4.6, y1: 6.95 }, { x: 16.4, y0: 4.6, y1: 6.95 }, { x: 4.6, y0: 4.6, y1: 6.95 }, { x: -9.9, y0: 4.6, y1: 6.95 }, { x: -22.4, y0: 4.6, y1: 6.95 }],
-    screen: { y0: 8.72, y1: 9.18, u1: 1.08, aIn: 26 },
-    sidePanes: [[[29.6, 8.62], [30.35, 8.62], [30.25, 9.02], [29.65, 9.05]]],
-    gear: {
-      nose: [25.8, 0], r: 0.62, noseR: 0.6,
-      mains: [{ x: 1.6, z: 5.5, axles: 2 }, { x: -1.4, z: 1.9, axles: 2 }],
-      top: (_x, z) => (z < 3 ? 2.4 : 3.3),
     },
   };
 }
@@ -967,30 +869,12 @@ const MD11_LIVERIES: Record<string, Livery> = {
     finArt: [{ mat: "fedexOrange", polys: [[[0.28, 13.6], [0.72, 13.6], [0.72, 14.4], [0.28, 14.4]]] }],
   },
 };
-const B747_LIVERIES: Record<string, Livery> = {
-  neutral: AIRLINER_LIVERIES.neutral!,
-  britishAirways: { ...AIRLINER_LIVERIES.britishAirways!, stripes: [], finArt: unionFlag(0.12, 0.95, 10, 18.8, "white", "baRed") },
-  lufthansa: { ...AIRLINER_LIVERIES.lufthansa!, skin: () => "white", finArt: [
-    { mat: "white", polys: Array.from({ length: 16 }, (_, i): P2[] => {
-      const a = (i * Math.PI) / 8;
-      const b = ((i + 1) * Math.PI) / 8;
-      return [[0.5 + 0.29 * Math.cos(a), 15.3 + 2 * Math.sin(a)], [0.5 + 0.29 * Math.cos(b), 15.3 + 2 * Math.sin(b)], [0.5 + 0.24 * Math.cos(b), 15.3 + 1.7 * Math.sin(b)], [0.5 + 0.24 * Math.cos(a), 15.3 + 1.7 * Math.sin(a)]];
-    }) },
-    { mat: "white", polys: [[[0.3, 15.7], [0.65, 14.7], [0.7, 15], [0.38, 16.1]]] },
-  ] },
-  klm: MD11_LIVERIES.klm!,
-};
 const MD11_PARAMS = [liveryParam(MD11_LIVERIES)];
-const B747_PARAMS = [liveryParam(B747_LIVERIES)];
-/** The winglets of side `side`: the 747's canted one, the MD-11's upper and lower ones; `top`: its tip closed. */
+/** The winglets of side `side`, the MD-11's upper and lower ones; `top`: its tip closed. */
 function wideWinglets(spec: WideSpec, side: number): Array<{ rings: FinRing[]; top: boolean }> {
   const tipW = spec.wing[spec.wing.length - 1]!;
   const edge = spec.span / 2;
   const [tl, tc, ty] = [tipW.lead, tipW.chord, tipW.mid];
-  if (spec.winglet === "canted") {
-    // the 747-400's winglet, canted 29 degrees outward and swept back
-    return [{ rings: [[ty - 0.05, tl - 0.05, tc * 0.95, 0.2, side * (tipW.s - 0.05)], [ty + 0.6, tl - 0.75, tc * 0.7, 0.15, side * (tipW.s + 0.3)], [ty + 1.95, tl - 2.4, 1.05, 0.08, side * (edge - 0.04)]], top: true }];
-  }
   // the MD-11's upper winglet and the small lower one
   return [
     { rings: [[ty - 0.05, tl - 0.15, tc * 0.85, 0.18, side * (edge - 0.09)], [ty + 2.4, tl - 2.0, 0.85, 0.08, side * (edge - 0.04)]], top: true },
@@ -1009,7 +893,7 @@ function wideFuselage(spec: WideSpec): Station[] {
 }
 
 function wideBody(kind: WideType, l: Livery, cargo = false): MeshBuilder {
-  const spec = kind === "md11" ? md11Spec() : b747Spec();
+  const spec = md11Spec();
   const half = spec.length / 2;
   const fus = wideFuselage(spec);
   const m = new MeshBuilder(liveryPalette(l));
@@ -1137,9 +1021,6 @@ function wideBody(kind: WideType, l: Livery, cargo = false): MeshBuilder {
 export function mcdonnellDouglasMd11(params?: ParamValues): MeshBuilder {
   const key = resolveParams(MD11_PARAMS, params).livery!;
   return wideBody("md11", MD11_LIVERIES[key]!, key === "fedex");
-}
-export function boeing747(params?: ParamValues): MeshBuilder {
-  return wideBody("b747", B747_LIVERIES[resolveParams(B747_PARAMS, params).livery!]!);
 }
 
 // --- the small airplane ----------------------------------------------------------------
@@ -1438,11 +1319,10 @@ const liveryFinLod = (chordAxis: "x" | "z", rings: FinRing[], l: Livery): AirFin
 /** The wide bodies' windscreens: the faces between a0 and a1 at section height s or more. */
 const WIDE_SCREEN: Record<WideType, { a0: number; a1: number; s: number }> = {
   md11: { a0: 27.3, a1: 29.0, s: 0.45 },
-  b747: { a0: 30.3, a1: 31.9, s: 0.6 },
 };
 
 function wideLod(kind: WideType, l: Livery): MeshBuilder {
-  const spec = kind === "md11" ? md11Spec() : b747Spec();
+  const spec = md11Spec();
   const half = spec.length / 2;
   const engines: AirEngine[] = spec.engines.flatMap((e) => {
     const w = wingAt(spec.wing, e.s);
@@ -1466,9 +1346,6 @@ function wideLod(kind: WideType, l: Livery): MeshBuilder {
 
 export function mcdonnellDouglasMd11Lod(params?: ParamValues): MeshBuilder {
   return wideLod("md11", MD11_LIVERIES[resolveParams(MD11_PARAMS, params).livery!]!);
-}
-export function boeing747Lod(params?: ParamValues): MeshBuilder {
-  return wideLod("b747", B747_LIVERIES[resolveParams(B747_PARAMS, params).livery!]!);
 }
 
 export function smallAirplaneLod(params?: ParamValues): MeshBuilder {
@@ -1541,7 +1418,7 @@ export const AIRCRAFT_CATALOG: CatalogFields = {
 /** Every design of the family, by catalog id; `references` is the folder of its source photos under assets/. */
 export const AIRCRAFT: ProceduralDesign[] = [
   { id: "proc-vehicle-mcdonnell-douglas-md11", game: { weight: 60, power: 2000, maxspeed: 800, accel: 4, seatFrac: 0.28 }, title: "McDonnell Douglas MD-11", build: mcdonnellDouglasMd11, buildLod: mcdonnellDouglasMd11Lod, params: MD11_PARAMS, finishParams: ["livery"], catalog: { ...AIRCRAFT_CATALOG, yaw: 180 } },
-  { id: "proc-vehicle-boeing-747", game: { weight: 60, power: 2000, maxspeed: 800, accel: 4, seatFrac: 0.28 }, title: "Boeing 747-400", build: boeing747, buildLod: boeing747Lod, params: B747_PARAMS, finishParams: ["livery"], catalog: { ...AIRCRAFT_CATALOG, yaw: 180 } },
+  { id: "proc-vehicle-boeing-747", game: { weight: 60, power: 2000, maxspeed: 800, accel: 4, seatFrac: 0.28 }, title: "Boeing 747-400", references: "boeing-747", build: boeing747, buildLod: boeing747Lod, params: B747_PARAMS, finishParams: ["livery"], catalog: { ...AIRCRAFT_CATALOG, yaw: 180 } },
   { id: "proc-vehicle-airbus-beluga", game: { weight: 60, power: 2000, maxspeed: 800, accel: 4, seatFrac: 0.3 }, title: "Airbus Beluga A300-600ST", build: airbusBeluga, buildLod: airbusBelugaLod, references: "airbus-beluga", catalog: { ...AIRCRAFT_CATALOG, yaw: 180 } },
   { id: "proc-vehicle-aero-a10", game: { weight: 2, power: 240, maxspeed: 150, accel: 3, sizeClass: "small", seatFrac: 0.47 }, title: "Aero A.10", build: aeroA10, buildLod: aeroA10Lod, references: "aero-a10", catalog: { ...AIRCRAFT_CATALOG, yaw:270 } },
   { id: "proc-vehicle-airbus-a380", game: { weight: 560, power: 12000, maxspeed: 1020, accel: 3.5, sizeClass: "big", seatFrac: 0.27 }, title: "Airbus A380", build: airbusA380, buildLod: airbusA380Lod, params: A380_PARAMS, finishParams: ["livery"], references: "airbus-a380", catalog: { ...AIRCRAFT_CATALOG, yaw:270 } },
