@@ -36,6 +36,8 @@ const COVERED = new Set([
   "proc-vehicle-ir-lhb-coach",
   // the folding steps under both its doors hang over the bogies' outer wheels (photo-icr-deuren-brussel-z-1, photo-icr-a-brussel-z)
   "proc-vehicle-ns-icr-coach",
+  // the footboards under its end doors hang over the bogies (photo-br-mk-i-tso-no-s4224-51161170453, photo-br-mk-i-bsk-no-m34527-in-br-maroon-livery)
+  "proc-vehicle-br-mk1-coach",
   // the cab doors' ladders and steps over the outer wheels
   "proc-vehicle-sncf-cc6500", "proc-vehicle-sncf-bb22200", "proc-vehicle-sncf-bb27000", "proc-vehicle-sncf-bb67400", "proc-vehicle-sncf-cc72000",
   "proc-vehicle-br-class-47", "proc-vehicle-cr-hxd1", "proc-vehicle-cr-hxd2", "proc-vehicle-ir-icf-coach", "proc-vehicle-ns-plan-v",
@@ -112,7 +114,7 @@ const LENGTHS: Record<string, number> = {
   "proc-vehicle-sbb-ae814": 34.01, "proc-vehicle-rhb-ge443": 16.0, "proc-vehicle-rhb-ge66": 13.3, "proc-vehicle-mgb-hge442": 14.776, "proc-vehicle-sbb-roter-pfeil": 22.4,
   "proc-vehicle-renfe-354": 19.92, "proc-vehicle-renfe-252": 20.38, "proc-vehicle-renfe-269": 17.27, "proc-vehicle-renfe-277": 20.567, "proc-vehicle-renfe-319": 19.5, "proc-vehicle-renfe-333": 22.33,
   "proc-vehicle-br-class-55": 21.18, "proc-vehicle-br-class-37": 18.75, "proc-vehicle-br-class-47": 19.38, "proc-vehicle-br-class-66": 21.35, "proc-vehicle-br-class-86": 17.83,
-  "proc-vehicle-br-mk1-coach": 19.66, "proc-vehicle-br-class-378": 20.4,
+  "proc-vehicle-br-mk1-coach": 20.27, "proc-vehicle-br-class-378": 20.4,
   "proc-vehicle-ir-wam4": 18.79, "proc-vehicle-ir-wap4": 18.79, "proc-vehicle-ir-wap7": 20.56, "proc-vehicle-ir-wap5": 18.16, "proc-vehicle-ir-wag12b": 38.4,
   "proc-vehicle-ir-lhb-coach": 24.0, "proc-vehicle-ir-icf-coach": 22.3, "proc-vehicle-ir-boxn-wagon": 10.71, "proc-vehicle-cr-c70-wagon": 13.98,
   "proc-vehicle-cr-hxd1": 35.2, "proc-vehicle-cr-hxd2": 38.05, "proc-vehicle-cr-hxd3d": 22.99, "proc-vehicle-cr-hxd3c": 20.85, "proc-vehicle-cr-ss1": 20.4, "proc-vehicle-cr-ss8": 17.5, "proc-vehicle-cr-ss4": 32.83, "proc-vehicle-cr-df4": 21.1, "proc-vehicle-cr-df11": 21.25,
