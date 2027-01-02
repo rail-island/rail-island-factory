@@ -242,7 +242,7 @@ export function plateText(u: number, v: number, h: number, len: number, flip: bo
 }
 
 /** Bars t wide along the lines, as (u, v) triangles; the lines are in a unit cell w x h from (u0, v0), running toward -u. */
-function bars(lines: ReadonlyArray<ReadonlyArray<Pt>>, u0: number, v0: number, w: number, h: number, t: number): Pt[] {
+export function bars(lines: ReadonlyArray<ReadonlyArray<Pt>>, u0: number, v0: number, w: number, h: number, t: number): Pt[] {
   const out: Pt[] = [];
   for (const line of lines)
     for (let i = 1; i < line.length; i++) {
@@ -257,7 +257,7 @@ function bars(lines: ReadonlyArray<ReadonlyArray<Pt>>, u0: number, v0: number, w
 
 // The red notice for electrified lines: two columns of four characters with a lightning bolt between
 // them, each character simplified to a few strokes in a unit cell.
-const NOTICE: ReadonlyArray<ReadonlyArray<ReadonlyArray<Pt>>> = [
+export const NOTICE: ReadonlyArray<ReadonlyArray<ReadonlyArray<Pt>>> = [
   [[[0.1, 0.8], [0.9, 0.8]], [[0.1, 0.35], [0.9, 0.35]], [[0.5, 1], [0.5, 0.05], [1, 0.05]]],
   [[[0.3, 1], [0.15, 0]], [[0.6, 1], [0.6, 0.05], [1, 0.05]], [[0.95, 0.7], [0.55, 0.45]]],
   [[[1, 0.95], [0.05, 0.95], [0.05, 0.05], [1, 0.05]], [[0.3, 0.75], [0.85, 0.2]]],

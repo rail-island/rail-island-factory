@@ -25,7 +25,7 @@ function built(key: string) {
 const MECHANICS: Record<string, { length: number; axles: number[] }> = {
   nas: { length: 20.9, axles: [-8.8, -6.8, 6.9, 8.9] },
   ua: { length: 13.5, axles: [-5.4, -3.6, 3.6, 5.4] },
-  eas: { length: 13.9, axles: [-5.6, -3.6, 3.5, 5.5] },
+  eas: { length: 14.04, axles: [-5.4, -3.6, 3.6, 5.4] }, // the figures painted on the photographed wagon (easWagon.ts)
   raj: { length: 14.4, axles: [-4.65, -2.75, 3.45, 5.35] },
 };
 const family = (key: string) => key.split(/[-_]/)[1]!;

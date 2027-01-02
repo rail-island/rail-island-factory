@@ -1,7 +1,7 @@
 # Freight wagons
 
-**Covers** - the freight wagons transferred from vlakosimdb (Nas, Ua, Eas, Raj), the Rah tank wagon redrawn after photographs, the loads of the first three as hidden load parts, the Eas's `type` Eanos (CD Cargo's Eanos, measured on photographs), the shared wagon parts, the native-raster comparison and the tests.
-**Code** - `generator/wagons.ts`, `generator/cdCargoEanos.ts`, `generator/rahTankWagon.ts`, `generator/wagonParts.ts`, `generator/wagonTransfers.ts`, `generator/coachTransfers.ts` (`ALL_TRANSFERS`), `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`, `generator/strokeFont.ts`, `test/wagons.test.ts`, `test/cdCargoEanos.test.ts`, `test/face-rah-tank-wagon.test.ts`, `assets/cd-cargo-eanos/`, `assets/wagon-rah/`
+**Covers** - the freight wagons transferred from vlakosimdb (Nas, Ua, Raj), the Eas, its `type` Eanos and the Rah tank wagon redrawn after photographs, the loads of the Nas, Ua and Eas as hidden load parts, the shared wagon parts, the native-raster comparison and the tests.
+**Code** - `generator/wagons.ts`, `generator/easWagon.ts`, `generator/cdCargoEanos.ts`, `generator/openWagonKit.ts`, `generator/rahTankWagon.ts`, `generator/wagonParts.ts`, `generator/wagonTransfers.ts`, `generator/coachTransfers.ts` (`ALL_TRANSFERS`), `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`, `generator/strokeFont.ts`, `test/wagons.test.ts`, `test/cdCargoEanos.test.ts`, `test/face-eas-open-wagon.test.ts`, `test/face-rah-tank-wagon.test.ts`, `assets/wagon-eas/`, `assets/cd-cargo-eanos/`, `assets/wagon-rah/`
 **See also** - [loads.md](loads.md), [freight-wagons.md](freight-wagons.md) (the container, flat, sliding-wall and hopper wagons that build on these parts), [vehicles.md](vehicles.md), [parameters.md](parameters.md), [csd-coaches.md](csd-coaches.md) (the comparison method), the sources under `assets/wagon-<name>/` (`SOURCES.md`, `COMPARISON*.md`)
 
 ## The designs
@@ -16,7 +16,7 @@ saved map's old value is ignored. The Eas's only parameter is `type` (below, "Th
 |---|---|---|---|---|
 | `veh-nas-flat-wagon` | `n_nas`, `n_nas-full#1..#3` | `wood` (logs), `steel` (tubes), `goods` (cable reels) | 20.9 m | 4,300 / 6,400 |
 | `veh-ua-open-wagon` | `n_ua-empty`, `n_ua#1` (coal), `n_ua#2` (wood), `n_ua#3` (sand) | `coal`, `iron-ore`, `grain` (the coal heap for coal, the sand heap for ore and grain), `wood` | 13.5 m | 4,000 / 5,300 |
-| `veh-eas-open-wagon` | `n_eas`, `n_eas-drevo` (wood), `n_eas-uhlo` (coal) | `coal`, `iron-ore`, `grain` (one heap), `wood` | 13.9 m (Eanos 15.74 m) | 4,000 / 10,300 (Eanos 9,700 / 14,700) |
+| `veh-eas-open-wagon` | `n_eas`, `n_eas-drevo` (wood), `n_eas-uhlo` (coal) | `coal`, `iron-ore`, `grain` (one heap), `wood` | 14.04 m (Eanos 15.74 m) | 14,300 / 15,900 (Eanos 13,800 / 15,400) |
 | `veh-raj-hopper-wagon` | `n_raj` | - | 14.4 m | 4,200 |
 | `veh-rah-tank-wagon` | first from `n_rah#1`, now from photographs | - | 12.79 m | 15,800 |
 
@@ -51,7 +51,7 @@ palette and helpers in source coordinates: `box`/`sideBox`, a Y25-style
 brake blocks), `drawGear` (buffer beam, the coaches' 1.75 m buffers and screw
 coupling), `logX`/`logZ` (logs with light cut ends), `tube` (a hollow tube),
 `heap` (a bulk load's height field) and `letters` (stroke-font lettering).
-`wagons.ts` builds four designs, `rahTankWagon.ts` the Rah (below):
+`wagons.ts` builds three designs, `easWagon.ts`, `cdCargoEanos.ts` and `rahTankWagon.ts` the Eas, the Eanos and the Rah (below):
 
 - **Nas**: deck with plank gaps every 0.4 m (native `y_dec`), 0.5 m drop sides,
   solebar and fishbelly, eight stakes per side and end walls with corner posts.
@@ -67,10 +67,8 @@ coupling), `logX`/`logZ` (logs with light cut ends), `tube` (a hollow tube),
   underframe equipment. Its loads on the floor at 1.1 m: the coal heap and the
   sand heap are height fields of the XML `load` hull above the rim (coal; iron ore,
   grain, stone and sand), the logs two layers under four steel straps (wood).
-- **Eas**: the 13 XML side stanchions, grey two-leaf door frames, end posts and
-  rails, a black data panel, label and running number at diagonally opposite
-  ends. Its loads on the floor at 1.1 m: fifteen bundles of five logs laid across
-  (wood), a height field with four mounds (coal, iron ore, grain, stone, sand).
+- **Eas**: see "The Eas". Its loads on the floor at 1.24 m: fifteen bundles of five
+  logs laid across (wood), a height field with four mounds (coal, iron ore, grain, stone, sand).
 - **Raj**: the red sloped frame (a frustum between the XML alongx and alongz
   trapezoids), four 10-sided hoppers on the XML rotation profile with grey lids,
   two platforms with gratings, ladders and handrails, and the brake platform.
@@ -113,7 +111,7 @@ coal, [loads.md](loads.md)).
 |---|---:|---:|---:|
 | Nas / + Wood / + Tubes / + Reels | 19 / 20 / 20 / 20 | 0.045 / 0.158 / 0.079 / 0.045 | 0.045 / 0.158 / 0.079 / 0.045 |
 | Ua Empty / Coal / Wood / + Sand | 41 / 42 / 46 / 42 | 0.386 / 0.382 / 0.383 / 0.382 | 0.386 / 0.382 / 0.383 / 0.382 |
-| Eas / Eas-drevo / Eas-uhli | 40 / 42 / 40 | 0.312 / 0.368 / 0.312 | 0.300 / 0.328 / 0.300 |
+| Eas / Eas-drevo / Eas-uhli (after photographs, its boxes loosened with the reason) | 38 / 40 / 38 | 0.328 / 0.386 / 0.328 | 2.350 / 2.945 / 2.350 |
 | Raj | 18 | 0.484 | 0.484 |
 
 ## The Rah
@@ -150,101 +148,53 @@ frame ends (residuals up to 6 px at 70 to 95 px/m, about 0.07 m).
 Guessed: the hand brake wheel's form and place on the platform, the brake cylinder and reservoir, the hoses.
 Simplified: the maker's board and small print are bars.
 
-## The Eanos (`type: eanos`)
+## The Eas
 
-The Eas has one parameter, `type` ("Type"): `eas` (default, the vlakosimdb wagon above, its
-bytes unchanged) and `eanos`, CD Cargo's Eanos high-sided open wagon (type 5377, Tatravagonka
-Poprad 1999), measured on photographs (`generator/cdCargoEanos.ts`, `cdCargoEanos` and
-`cdCargoEanosLod`; references in `assets/cd-cargo-eanos/` with its SOURCES.md, the design's
-second reference folder). Both types show the same loads: a heap each of coal, iron ore, grain,
-stone and sand, and logs (sixteen bundles, a bundle a step, on the Eanos).
-
-The Eanos is CD Cargo's other everyday open wagon: built by Tatravagonka Poprad from the 1990s
-and, since 2019, 500 more from Greenbrier's Wagony Swidnica for coal and timber (the CD Cargo
-news of July 2019; Zdopravy.cz on the 2018 order of 500 used Eas and 200 new Eanos). It differs
-from the Eas in every measure that shows: 15.74 m instead of 13.9 m over the buffers, fixed end
-walls (`o`), a load limit over 60 t (`n`), wider door bays and Y25 bogies 10.70 m apart; it is
-drawn in its own builder, not on the Eas's vlakosimdb geometry.
-
-### Figures
+The default `type` (`generator/easWagon.ts`, measures in `EAS`) is Vagonka Poprad's Eas as CD Cargo runs it,
+drawn after photographs of `31 54 5954 664-6` and four sisters (`assets/wagon-eas/SOURCES.md`); where they
+contradict the vlakosimdb drawing, the photographs win.
 
 | measure | value | source |
 |---|---|---|
-| length over buffers | 15.74 m | RCG fact sheet Eanos 5376/5377/5380 |
-| bogie pivots | 10.70 m | RCG; painted "10.70m" on the wagon (photo-eanos-plzen3.jpg) |
-| inside length, width, height | 14.49 m, 2.72 m, 2.10 m | RCG; DB Cargo Eanos-x 059 |
-| floor, top over the rail | 1.24 m, 3.34 m | RCG |
-| doors | two a side, 1.80 m by 1.80 m clear | RCG |
-| wheels, bogie | 920 mm, Y25 with 1.80 m wheelbase | photographs |
-| tare, load limit | 24 t (RCG 22.6-25.3 t), 66 t (load table D at 22.5 t axle load) | RCG |
-| speed | 100 km/h loaded (`s`) | UIC lettering |
+| over buffers, pivots, wheelbase | 14.04 m, 9.00 m, 1.80 m | painted on the wagon and its bogie |
+| inside; floor area; volume | 12.8 m by 2.77 m by 2.03 m; 35.5 m2; 72.0 m3 | painted |
+| stanchions, doors' posts from the middle | 0, 1.1, 5.3 m; 2.16 and 4.21 m | camera solved from the wheels, buffers and rim |
+| side's foot, door's sill, top | 1.02, 1.27, 3.285 m | the same |
+
+- **Sides**: thin stanchions with doubling plates round their feet, two double doors with a round lock bar and two
+  grip plates in the paint of the body, an ochre sill, the tray under it; a heavy box-section rim standing out
+  over the stanchions; gussets at the corners; the handbrake's red wheel 1.73 m from the middle.
+- **Ends**: the folding wall hangs from a slanted bar under the rim, with two ribs, a rail, rope rails and the lock tube.
+- **Lettering**: yellow: load table, area, volume, lengths, tare, brake weight, number, the CD Cargo logo, a small table, "UIC".
+- **Kit** (`openWagonKit.ts`, both wagons): the Y25 bogie (bowed I-beam frame, dark springs, round covers, Lenoir
+  link, 1,500 triangles), stanchion, rim, signs, rectangular buffers, screw coupling, hoses, handwheel, log bundles.
+- **Distant model**: at most 100 triangles with a load: the open box, its rim, ochre sills and stanchions.
+
+Guessed: the underside's brake gear (only its outline shows), the inside's door frames, the far corner's step.
+
+## The Eanos (`type: eanos`)
+
+CD Cargo's other everyday open wagon, drawn as the photographed `31 54 5380 496-7` in today's wine red
+(`generator/cdCargoEanos.ts`, measures in `EANOS`; `assets/cd-cargo-eanos/`, the design's second reference
+folder). It was first a 5377 of 1999 with two doors a side and the 5380's logo, a mix no photograph shows.
+Its loads are the Eas's, the logs in sixteen bundles.
+
+| measure | value | source |
+|---|---|---|
+| length over buffers, bogie pivots | 15.74 m, 10.70 m | Rail Cargo Group's sheet for the 5376, 5377, 5380; painted |
+| inside length, width, height; floor; top | 14.49, 2.72, 2.10 m; 1.24 m; 3.34 m | the same; DB Cargo Eanos-x 059 |
+| stanchions from the middle; weld | 0.66, 2.0, 3.35, 4.2, 5.4 m; 1.56 m | camera solved from the photograph, 1 px a point |
+| tare, load limit, speed | 24 t (22.6-25.3 t), 66 t, 100 km/h | the sheet; `s` |
 | buffers | UIC 526-1 category A, 450 by 340 mm heads | DB Cargo catalogue |
 
-### Measured on the photographs
+- **Sides**: one narrow door a side between the two stanchions left of the bogie, its lock bar and orange handle; ten
+  wide flat stanchions; the thicker foot plate with its weld; tie bolts between two small plates; the heavy rim.
+- **Ends**: fixed, two stanchions and a wedge-shaped rib (after 5377 850-8); orange grab rails round the right-hand corner.
+- **Lettering**: white: number block, load and bogie tables, hump sign, capacity signs, revision boxes, "10.70m", the logo.
 
-- **Side layout** (photo-eanos-plzen1.jpg, oblique; a 1-D projective fit through the body ends
-  at +-7.42 m and the bogie centres at +-5.35 m, residuals up to 0.15 m): door jambs at -5.81 and
-  -4.03 m, stanchions at -2.74, -1.44, -0.08, 1.31 and 2.72 m (pitch about 1.37 m), the second
-  door between 2.9 and 4.9 m, the hand brake wheel at -3.5 m, the reservoir near 0.2 m. The
-  CD Cargo 5380 photograph gives the same pitch independently (stanchions at -2.53, -1.26,
-  0.02, 1.45, 2.86 m, its door at -5.77 to -3.86 m). Modelled: jambs -5.85/-3.9 and 2.7/4.75,
-  stanchions -2.7, -1.35, 0, 1.35 (the 2.7 m one is the second door's jamb). The left end bay is
-  1.57 m wide, the right one 2.67 m: the doors are not symmetric about the middle; the other side is
-  the same turned end for end (rotational symmetry), so each end has one door near it on each side.
-- **Y25 bogie** (photo-eanos-plzen3.jpg, 326 px/m over the 920 mm wheel): the frame's top chord
-  0.82-0.94 m, the fish-belly to 0.46 m, the springs 0.34-0.58 m and about 0.22 m across, the
-  axle box 0.34-0.70 m, its wings at 0.28-0.34 m about 1 m long, the frame about 3.1 m long.
-- **End** (the RCG end view): two vertical stanchions at +-0.6 m, ribs at about 1.65 and 2.1 m,
-  the top chord flared beyond the side.
-
-The RCG drawing is schematic: it shows the doors symmetric at +-4.35 m, while both CD Cargo
-photographs show the off-centre layout above; the photographs were followed.
-
-### The model
-
-- **Body**: side sheets 0.98-3.21 m, the box-section top chord flared out to 2.99 m, the sill,
-  the floor line and a pressed rib at 1.62 m, hat-section stanchions to 2.93 m over their faces,
-  the two-leaf doors with pressed panels, hinges, two locking bars and their handles, lashing
-  rings, the yellow grab handle at each side's right-hand corner, the yellow hand brake wheel
-  under the sill beside the first door, yellow lifting brackets near the bogies.
-- **Ends**: plated walls with two stanchions, two ribs, corner posts with their flanges, the top
-  chord across; the body-coloured headstock with rectangular category A buffers, the screw
-  coupling and two brake hoses.
-- **Underframe**: centre sill, body bolsters, four cross bearers, brake cylinder and distributor,
-  the reservoir hanging near the side, the brake pipe and rods, and the hanging bow of the brake
-  rigging under the second door.
-- **Y25 bogies** at +-5.35 m (`m.bogie`): the side frame with its turned-down ends, the
-  fish-bellied middle with two dark lightening holes, the spring caps, each axle box with its
-  bearing cover on long wings carrying two coil springs, the slanted Lenoir link, brake blocks
-  and beams, the transom with the pivot and side bearers.
-- **Paint and markings**: CD Cargo red-brown (`#6b2b28`, the stanchions and chords a shade
-  lighter), the number block "31 RIV / 54 CZ-CDC / 5377 100-0 / Eanos" in the left end bay with
-  the load grid above it, the square mark left of the middle, the CD Cargo logo right of it (as
-  repainted wagons carry it, from the 2023 photograph; the 1999 unit photographed in Plzen has
-  none), the lighter "UIC St" patch, the bogie pitch "10.70m" and the revision box.
-- **Loads** (hidden load parts on the floor at 1.24 m): a heap each of coal, iron ore, grain,
-  stone and sand, level at the chord's foot along the walls and ridged up to about 0.4 m over the
-  top; sixteen bundles of logs across the wagon, a bundle a step from the -x end (the pile's body
-  hidden under the walls' top, two layers of logs showing over it).
-- **Triangles**: about 9,700 at rest, 10,100 with a heap, 14,700 with the logs. The distant model
-  (`cdCargoEanosLod`, the lod units kit): 94 triangles, the open box closed in the dark of its
-  inside, bogies and underframe, a heap or the logs as hidden load parts.
-
-### Game and table facts
-
-`game.variants` for `type: eanos`: 24 t, 100 km/h (the Eas 23.5 t, 90 km/h). Capacity variant 66 t (the Eas 58 t) of coal, iron ore, grain, stone, sand or wood;
-OpenTTD: a variant of 66 t and a preset `{ type: eanos }`. Fact table: `yearVariants` 1999 (the Eas 1970), its blurb names the Eanos.
-The Eas is a confirmed model; its `type` value `eanos` is exported with it.
-
-### What still differs on the Eanos
-
-- The side layout is measured on oblique photographs (residuals 0.15 m); no works drawing with
-  stanchion positions was found.
-- Later Eanos batches (the Greenbrier 5380 of 2019 on, some 5377) have one door a side and more
-  stanchions; this is the two-door Tatravagonka 5377.
-- The CD Cargo logo is drawn as a frame with the stroke-font letters, not the exact logotype;
-  the load grid and data panels are outlines, not readable lettering.
-- The bogie's frame is built from convex pieces; the real frame's curves are polygons here.
+`game.variants` for `type: eanos`: 24 t, 100 km/h (the Eas 23.5 t, 90 km/h); capacity variant 66 t (the Eas 58 t);
+OpenTTD: a variant of 66 t and a preset `{ type: eanos }`. Fact table: `yearVariants` 1999 (the Eas 1970).
+Simplified on both: the smallest tables' figures are bars. Guessed: the Eanos's second side is the first turned end for end.
 
 ## Tests
 
@@ -254,7 +204,8 @@ gauge and wheels on the rail, that each compared vehicle shows exactly its own
 load up to its XML height, that the model at rest is the empty wagon (an old
 `cargo` value builds the same), the running numbers'
 check digits, the lettering on both sides and the Raj hoppers' rotation
-profile. `test/face-rah-tank-wagon.test.ts` checks the Rah's figures and features. `test/cdCargoEanos.test.ts` checks the `type` parameter (the Eas default unchanged), and
+profile. `test/face-rah-tank-wagon.test.ts` checks the Rah's figures and features, `test/face-eas-open-wagon.test.ts` the
+features of the Eas and the Eanos, `test/cdCargoEanos.test.ts` the `type` parameter and
 the Eanos: 15.74 m over the buffers, top 3.34 m, gauge, no coplanar faces, the supports at
 +-5.35 m, the running number's check digit, its loads and the budget with the largest, and its
 distant model. The catalog sweep (`test/catalogSweep.ts`) covers the

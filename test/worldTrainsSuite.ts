@@ -34,6 +34,8 @@ const COVERED = new Set([
   "proc-vehicle-obb-2016",
   // the steps under its doors before the outer wheels and the yaw dampers' brackets over them (photo-howrah-barmer, photo-mumbai-tejas)
   "proc-vehicle-ir-lhb-coach",
+  // the folding steps under both its doors hang over the bogies' outer wheels (photo-icr-deuren-brussel-z-1, photo-icr-a-brussel-z)
+  "proc-vehicle-ns-icr-coach",
   // the cab doors' ladders and steps over the outer wheels
   "proc-vehicle-sncf-cc6500", "proc-vehicle-sncf-bb22200", "proc-vehicle-sncf-bb27000", "proc-vehicle-sncf-bb67400", "proc-vehicle-sncf-cc72000",
   "proc-vehicle-br-class-47", "proc-vehicle-cr-hxd1", "proc-vehicle-cr-hxd2", "proc-vehicle-ir-icf-coach", "proc-vehicle-ns-plan-v",
@@ -57,6 +59,8 @@ const COVERED = new Set([
   "proc-vehicle-cr-hxn5",
   // the step under its cab door and the open step box on the frame beside the leading axle (photo-cdt-cc-7107, photo-cc-7121-miramas)
   "proc-vehicle-sncf-cc7100",
+  // the step frames under its cab doors hang over the outer wheels (photo-db-cargo-1616-with-the-nedmag-train, photo-ns-1770-teuge)
+  "proc-vehicle-ns-1700",
   // the footstep under its cab door and the step boxes under its inner doors hang over the bogies (HUA-151721, HUA-151723)
   "proc-vehicle-ns-mat54",
   // its apron runs down to a slope over each outer wheel, the door's steps beside it (photo-a3rtu-cite-du-train, photo-gc-a8tu)

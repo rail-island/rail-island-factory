@@ -34,7 +34,7 @@ const REDRAWN = [
   "renfe-s106", "reefer-semi-truck", "cd-180", "br-class-158", "amtrak-acela", "sncf-regio2n", "sncf-z20500", "mack-granite-dump",
   "up-big-boy", "cd-140", "cd-169", "american-truck", "cd-110", "mtr-m-train", "db-474", "db-472", "csd-m296", "kenworth-c500-log",
   "mtr-airport-express", "cd-842", "cr-cr400af", "cr-blue-arrow", "ns-flirt", "br-class-142", "shinkansen-700",
-  "cr-crh2a", "cr-crh2e", "kenworth-w900", "citroen-h-van", "ge-es44ac", "cr-hxd2", "dr-243", "ir-wdm2", "cd-781", "jnr-c62", "jnr-c57", "ford-transit-mk1", "emd-sd40-2", "emd-sd70ace",
+  "cr-crh2a", "cr-crh2e", "cr-crh2g", "kenworth-w900", "citroen-h-van", "ge-es44ac", "cr-hxd2", "dr-243", "ir-wdm2", "cd-781", "jnr-c62", "jnr-c57", "ford-transit-mk1", "emd-sd40-2", "emd-sd70ace",
   "cr-china-star",
   "cr-ss8",
   "cr-ss4",
@@ -54,6 +54,7 @@ const REDRAWN = [
   "cr-js",
   "cr-sy",
   "cr-df4",
+  "cr-df11",
   "cr-df8b",
   "cr-hxn5",
   "kpev-p8",
@@ -113,7 +114,7 @@ const REDRAWN = [
   "ns-slt",
   "prague-metro-m1",
   "ratp-mi09",
-  "emd-gp9", "sncf-bb22200", "renfe-252", "sncf-cc6500", "sncf-cc40100",
+  "emd-gp9", "sncf-bb22200", "ns-1700", "renfe-252", "sncf-cc6500", "sncf-cc40100",
   "sncf-cc72000",
   "sbb-fv-dosto",
   "cr-cr300bf",
@@ -135,7 +136,7 @@ describe("lamp roles of redrawn vehicles", () => {
   });
 
   // hauled coaches have tail lamps only
-  it.each(["cd-green-white-coach", "csd-bdmtee", "sbb-ew4-coach", "blue-train-24", "ir-lhb-coach"])("%s has tail lamps the game can light", (name) => {
+  it.each(["cd-green-white-coach", "csd-bdmtee", "sbb-ew4-coach", "sbb-ic2000", "blue-train-24", "ir-lhb-coach", "ns-icr-coach"])("%s has tail lamps the game can light", (name) => {
     const roles = Object.values(DESIGNS.get(`proc-vehicle-${name}`)!.build(undefined).lamps()?.materials ?? {}).map((l) => l.role);
     expect(roles).toEqual(["tail"]);
   });

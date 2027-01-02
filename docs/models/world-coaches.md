@@ -1,7 +1,7 @@
 # Coaches in a few measures
 
 **Covers** - the coach generator on the passenger car builder: the measures a coach design states, its types of car and liveries, and the designs drawn with it.
-**Code** - `generator/worldCoaches.ts` (`WorldCoach`, `buildCoach`, `buildCoachLod`, `coachDesign`, `WORLD_COACHES`), `generator/deIcCoach.ts`, `generator/deIcCoachBody.ts` (the DB Intercity coaches, drawn by their own module), `generator/sbbEw4Coach.ts`, `generator/sbbEw4CoachBody.ts` (the SBB EW IV, likewise), `generator/glacierCoach.ts` (the Glacier Express coach, likewise), `generator/nlIcrCoach.ts` (the NS ICR, laid out through `layout`), `generator/usTransit.ts` (`drawCar`, `carLod`, the `buffers` coupler)
+**Code** - `generator/worldCoaches.ts` (`WorldCoach`, `buildCoach`, `buildCoachLod`, `coachDesign`, `WORLD_COACHES`), `generator/deIcCoach.ts`, `generator/deIcCoachBody.ts` (the DB Intercity coaches, drawn by their own module), `generator/sbbEw4Coach.ts`, `generator/sbbEw4CoachBody.ts` (the SBB EW IV, likewise), `generator/sbbIc2000.ts` (the SBB IC 2000, likewise), `generator/glacierCoach.ts` (the Glacier Express coach, likewise), `generator/nlIcrCoach.ts`, `generator/nlIcrCoachBody.ts` (the NS ICR, likewise), `generator/usTransit.ts` (`drawCar`, `carLod`, the `buffers` coupler)
 **See also** - [us-transit.md](us-transit.md) (the car builder), [germany-trains.md](germany-trains.md)
 
 A `WorldCoach` states a locomotive-hauled coach: its length over the buffers (or
@@ -26,12 +26,8 @@ hook, extra shell stations through `CarbodySpec.stations`, extras) and its dista
 Express's panorama car draws itself (`glacierCoach.ts`; [switzerland-trains.md](switzerland-trains.md)).
 A coach whose body the measures cannot state supplies its own `layout` (the car as the
 kit laid it out, the type of car and the body's length in, the car out) and `lod` (the
-distant body, the bogies' top and extra parts). The IC 2000 uses them
-(`ic2000Layout`, [switzerland-trains.md](switzerland-trains.md)): skirt `cuts` over its
-end sections step the bottom up, the car builder's `strips` paint its door and class
-strips (their edges become stations, `CarbodySpec.stations`), a short plan rounding gives
-its end walls round corners, and its LOD draws the dark lower body and the door strips
-as boxes beside a shell from the white up.
+distant body, the bogies' top and extra parts). The IC 2000, which once used them, draws itself
+(`sbbIc2000.ts`, [switzerland-trains.md](switzerland-trains.md)).
 
 ## The designs
 

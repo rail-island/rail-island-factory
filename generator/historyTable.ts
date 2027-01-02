@@ -473,6 +473,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cr-crh2e": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with a raised cab over hollowed flanks, a wide coupler cap, a flared skirt, the CRH mark and lettering, and each car's own windows and doors." },
   ],
+  "proc-vehicle-cr-crh2g": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the long nose, grey mask, lamp units, paint strokes, framed doors, roof units and skirts measured from photographs.", budget: 16_000 },
+  ],
   "proc-vehicle-cr-crh380a": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with the round bullet nose, oval windscreen, silver field and deep skirts." },
   ],
@@ -506,6 +509,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cr-crh6f": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with a long sloping nose with an upright egg-shaped cover, a flared skirt, a tall cab door, the blue and orange swoosh, louvred skirts and a long roof fairing." },
     { date: "2026-12-25", kind: "changed", by: "Claude Opus 5.6", prompt: "Make the small speed and length inscription read in the right order on both sides." },
+  ],
+  "proc-vehicle-cr-df11": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the raked face, lamps, paint bands, side grilles, roof fans and exhausts, and six-wheel bogies measured from photographs.", budget: 16_000 },
   ],
   "proc-vehicle-cr-df12": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with open V stripes and Dongfeng script, the cab close behind the front, tall radiator shutters and full bogies." },
@@ -724,6 +730,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-drg-svt877": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with a rounded nose with three panes, the violet band dipping behind them, oval lamps, bumper horns, and fewer, wider windows between cream panels." },
   ],
+  "proc-vehicle-eas-open-wagon": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the ribbed sides, doors, end walls, sole bars, bogies, brake gear and lettering measured from photographs.", budget: 16_000 },
+  ],
   "proc-vehicle-eir-fairy-queen": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with its slim copper-topped chimney, copper dome, big round cylinder drums, starred canopy and lettered splasher." },
   ],
@@ -929,11 +938,17 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-ns-1300": [
     { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the shallow V face, wide cut-cornered buffers, curved skirt, full bogies and each livery's own lamps and pantographs.", budget: 16_000 },
   ],
+  "proc-vehicle-ns-1700": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the folded nose, lipped screens, roof housings, heavy headstock and sprung bogies measured from photographs.", budget: 16_000 },
+  ],
   "proc-vehicle-ns-3700": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild 3737 with the flared copper-capped chimney, swept smokebox sides, pumps and reversing rod, fluted rods and its own tender." },
   ],
   "proc-vehicle-ns-ddz": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the domed angular front, open coupler bay, stepped blue field, curved upper windows and a DD-AR front in yellow and grey." },
+  ],
+  "proc-vehicle-ns-icr-coach": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the doors and roof grille at their true ends, ribbed roof, folding steps, bogies and coach ends measured from photographs.", budget: 16_000 },
   ],
   "proc-vehicle-ns-mat54": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the blunt dog-head nose, wrapped windscreens, framed windows, two pantographs a cab car and each car's own layout." },
@@ -989,6 +1004,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-sbb-fv-dosto": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it from solved photographs with its raked nose, slanted lamps, rounded upper windows, doors by car side and new bogies." },
+  ],
+  "proc-vehicle-sbb-ic2000": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the curved upper deck, rounded windows, service panels and grilles, gangway ends and bogies measured from photographs.", budget: 16_000 },
   ],
   "proc-vehicle-sbb-rae-tee": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the round top lamp, three windscreens, lamp pods, drum coupler cover and the machine car with four pantographs." },

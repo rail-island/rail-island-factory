@@ -91,7 +91,7 @@ function slatPaint(u0: number, u1: number, y: number): ReadonlyArray<readonly [n
 }
 
 /** The China Railway emblem as 5620 carries it: a ring open at its foot with a knob on top, a rail's section in it. */
-function emblem(cu: number, y0: number, h: number): Ring[] {
+export function emblem(cu: number, y0: number, h: number): Ring[] {
   const out: Ring[] = [];
   const cy = y0 + h * 0.52, k = 14, rx = h * 0.42, ry = h * 0.43, t = 0.76;
   for (let i = 0; i < k; i++) {
@@ -106,7 +106,7 @@ function emblem(cu: number, y0: number, h: number): Ring[] {
 }
 
 // "Jing ju Feng duan" (Beijing bureau, Fengtai depot) under the emblem: strokes in a unit cell.
-const DEPOT: ReadonlyArray<ReadonlyArray<readonly [number, number, number, number]>> = [
+export const DEPOT: ReadonlyArray<ReadonlyArray<readonly [number, number, number, number]>> = [
   [[0.5, 1, 0.5, 0.82], [0, 0.8, 1, 0.8], [0.2, 0.62, 0.8, 0.62], [0.2, 0.4, 0.8, 0.4], [0.2, 0.62, 0.2, 0.4], [0.8, 0.62, 0.8, 0.4], [0.5, 0.4, 0.5, 0], [0.25, 0.28, 0.1, 0.06], [0.75, 0.28, 0.9, 0.06]],
   [[0.15, 0.95, 0.9, 0.95], [0.9, 0.95, 0.9, 0.72], [0.15, 0.72, 0.9, 0.72], [0.15, 0.95, 0.05, 0], [0.2, 0.52, 0.95, 0.52], [0.95, 0.52, 0.9, 0], [0.35, 0.34, 0.7, 0.34], [0.35, 0.12, 0.7, 0.12]],
   [[0.1, 0.85, 0.9, 0.85], [0.15, 0.6, 0.85, 0.6], [0, 0.35, 1, 0.35], [0.5, 1, 0.5, 0]],
