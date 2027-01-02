@@ -1,7 +1,7 @@
 # China's locomotives, coach and wagons: bodies
 
 **Covers** - how each of China's locomotives, its coach and its wagons is drawn, measured from photographs and drawings: the HXN5, HXD1, HXD2, HXD3D, HXD3C, SS1, SS8, SS4, DF4, DF11, DF8B and DF12, the QJ, SY and JS steam engines, the 25-series coach and the C70 / P70 wagons.
-**Code** - `generator/cnHxn5.ts`, `generator/cnHxn5Gear.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3dGear.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8*.ts`, `generator/cnSs4*.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b*.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs*.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/cnCoach25Body.ts`, `generator/worldCoaches.ts`, `generator/cnC70*.ts`, `generator/cnP70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-25t-coach.test.ts`, `test/face-cr-c70-wagon.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-df8b.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-hxd3d.test.ts`, `test/face-cr-hxn5.test.ts`, `test/face-cr-js.test.ts`, `test/face-cr-qj.test.ts`, `test/face-cr-ss4.test.ts`, `test/face-cr-ss8.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnHxn5.ts`, `generator/cnHxn5Gear.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3dGear.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1*.ts`, `generator/cnSs8*.ts`, `generator/cnSs4*.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b*.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs*.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/cnCoach25Body.ts`, `generator/worldCoaches.ts`, `generator/cnC70*.ts`, `generator/cnP70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-25t-coach.test.ts`, `test/face-cr-c70-wagon.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-df8b.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-hxd3d.test.ts`, `test/face-cr-hxn5.test.ts`, `test/face-cr-js.test.ts`, `test/face-cr-qj.test.ts`, `test/face-cr-ss1.test.ts`, `test/face-cr-ss4.test.ts`, `test/face-cr-ss8.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md), [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md) (the multiple units), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md)
 
 ## The CR HXN5's body
@@ -81,43 +81,12 @@ Distant model: the kit's (`hxd3cSpec`) with the white trapezoids.
 
 ## The SS1's body
 
-`generator/cnSs1.ts`, its own profile tables on the box locomotive kit, matched to the photographs
-in `assets/cr-ss1/` (SOURCES.md): SS1 008 at the China Railway Museum in the green and yellow livery,
-measured on a near side-on photograph of SS1 0681 (heights about 103 px/m, positions along the side
-by a projective fit over its six equally spaced portholes).
-
-- **Size.** 20.368 m over the couplers, 19.4 m over the frame, the roof 4.14 m above the rail; the
-  body is drawn 3.0 m wide with a 3.08 m rim (published 3.106 m), so its handrails stay in the UIC
-  gauge. Two three-axle bogies 10.9 m apart (not published; read from the photograph), 2.3 m between
-  the axles, 1.25 m wheels. 90 km/h, as the Chinese article states (the English one says 95).
-- **Cab front.** Upright to the waist and leaning back 0.16 m to the windscreens' head, the lower
-  body tucking in under the lower stripe, the face slightly bowed with its corners rounded 0.42 m
-  back into the sides; the roof's rim stands 4 cm out over the face and the sides, the cab roof
-  rounds down from 4.14 m. Two windscreens 2.84 - 3.6 m, a red handrail under each, the roof
-  headlight's drum on the roof's front edge, two lamp housings standing 0.13 m out of the face at
-  1.78 - 2.1 m (headlight outboard, tail lamp inboard), the number plate on the lower stripe, an
-  automatic coupler (no side buffers) over a red pilot (`SS1_PILOT`): three bent tubes (0.38, 0.55, 0.72 m) under the body (their plan
-  4 cm inside the face's at its foot, the coupler standing ahead of them) hung from the body's foot on posts that run from a deep bottom plate (0.1 - 0.3 m) up into the frame, as on SS1 008
-  (`test/cnSs1.test.ts`).
-- **Livery.** Light green upper body (sampled `#8fc48e`), dark green lower body (`#1f4a36`), yellow
-  (`#f0a828`) stripes at 1.36 - 1.46 m and 2.45 - 2.57 m round the body. On the face the waist stripe
-  becomes a vee from the corners to a point at 1.72 m, light green inside it, holding the red CR
-  emblem (0.28 m radius, white ring) at 2.32 m.
-- **Sides.** At each end the narrow corner window, the cab window (2.74 - 3.5 m, divided) and the
-  plain cab door (7.0 - 7.6 m from the middle, 1.62 - 3.46 m high) with its handrails, the step
-  recess and the steps below. The machine room between the doors has twelve louvre columns in the
-  body's colour: two tiers of louvres in three columns at each end, a louvre over a window in the
-  first, the last and the four middle columns, as on the louvre side of SS1 008 and 202 (later units
-  had one long louvre panel under a row of portholes, not drawn). Two pressed ribs along the lower
-  body, the side number plate ahead of each door. Both sides alike.
-- **Roof.** The braking-resistor housing behind each cab (6.0 - 8.0 m from the middle, up to 4.5 m),
-  sloping down toward the middle with louvres on the slope and the sides; the walkway's railings
-  between them; the single-arm pantographs over the bogies at 4.75 m from the middle, the rear one
-  raised; the main circuit breaker and the roof line in the middle.
-- **Running gear.** The module's own lighter three-axle bogies (the skirt hides all but the wheels'
-  bottoms, the axle boxes and the springs) and the main reservoirs between the bogies.
-- **Distant model.** The same profiles without the rim, the waist stripe kept and the lower one
-  left out, the resistor housings, the bogie blocks and the raised pantograph (100 triangles).
+`generator/cnSs1.ts` with `cnSs1Body.ts`, `cnSs1Roof.ts` and `cnSs1Gear.ts`: SS1 008 of the China Railway Museum in
+green and yellow, measured through cameras solved together for six photographs in `assets/cr-ss1/` (1 - 3 px). Each
+file's head lists its measures; `test/face-cr-ss1.test.ts` and `test/cnSs1.test.ts` (the pilot) hold the main ones.
+The face is one plane leaning out from 9.55 m under the rim to 9.79 m at the skirt's foot (0.57 m). Each end is drawn
+once and turned. The left side is 008's own, the right one SS1 202's: the same louvre columns, other ones glazed.
+Read, not published: the bogie centres (10.7 m apart). The depot's five signs are SS1 202's (008's are illegible).
 
 ## The SS8's body
 
