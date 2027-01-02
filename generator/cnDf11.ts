@@ -1,606 +1,413 @@
-// China Railways' DF11 (Dongfeng 11), the 170 km/h Co-Co passenger diesel-electric that CRRC
-// Qishuyan built from 1992 to 2005 (0001 - 0458 and 1898): a double-ended carbody with a cab at
-// each end. Measured from the photographs in assets/cr-df11/ (SOURCES.md; heights from the
-// head-on view of DF11 0441, lengths along the side from DF11 0177 by a projective fit over its
-// louvre panels) and the published figures: 21.25 m over the couplers, 20.15 m over the body,
-// 3.304 m wide (drawn 3.0 m, inside the UIC gauge's 3.1 m with the handrails), 4.736 m high,
-// bogie wheelbase 2 x 2.0 m, 1.05 m wheels, bogie centres 11.8 m (the side photograph's
-// traction brackets).
+// China Railways' DF11 (Dongfeng 11), the 170 km/h Co-Co passenger diesel-electric that
+// Qishuyan built from 1992 to 2005 (0001 - 0458 and 1898), drawn as DF11 0010 of the Beijing bureau's Beijing
+// depot. Published: 21.25 m over the couplers, 20.15 m over the body, 3.304 m wide, 4.736 m high,
+// bogie wheelbase 2 x 2.0 m, 1.05 m wheels, 138 t; the bogie centres are 11.8 m apart in every photograph measured.
 //
-// The shell is lofted from the cab's own tables, the same at both ends: the lower face upright
-// from the body's foot to the waist, the two-pane windscreen raked back 25 degrees above it to
-// the eave, the roof cap rounding back from there over the round headlight in its pod; the
-// face flat across with rounded corners; the sides upright to the eave at 3.74 m and the roof's
-// sloped shoulders above, carrying the radiator louvres near the +X end and two small vents.
-// The livery most photographs show (Beijing, Shanghai, Jinan, Nanchang units): cream above
-// a thin dark blue line and a cream line at the waist, royal blue below with a cream stripe
-// low on the body; the waist lines sweep down over the last metre to the face's lower level;
-// grey roof, grey pilot with the red and white plough plate. The side carries, from the +X
-// cab: cab window, door, window, louvre, large window, louvre, two small grilles, the CR
-// emblem, two windows, three louvres, window, door, cab window (both sides alike).
-// Metres, +X toward cab 1, wheel contact at y = 0. See docs/models/china-locos.md "The DF11's body".
+// A cab at each end (cnDf11Cab.ts, where the cameras behind all measurements are described) and the running
+// gear (cnDf11Gear.ts). Here: the machine room between the cabs, its windows, louvres and grilles, and
+// the roof. No. 1 cab at +x, the radiator and its two louvres toward it. The two sides differ: the
+// -z side (DF11 0377) has the pair of windows and the pair of grilles the other way round, no window in the
+// No. 1 cab's door, and its roof vent at the other end. Lengths are 0.992 of the measured ones,
+// like the cab's, widths 1.6 / 1.652.
+//
+// Metres, wheel contact at y = 0. See docs/models/china-locos.md "The DF11's body".
 
-import { MeshBuilder, ngon, type Ring } from "./meshBuilder.ts";
+import type { MaterialSpec, Ring } from "./meshBuilder.ts";
+import { MeshBuilder, ngon } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { block, side } from "./vehicleParts.ts";
-import { strokeText } from "./strokeFont.ts";
-import { knuckleCoupler } from "./usHoodKit.ts";
-import { bogieGeometry, type BogieSpec } from "./dieselParts.ts";
-import { KIT_PALETTE, c, kinks, lerpTable, rect, roundRect, surfaceDecal, surfacePanel, type Place } from "./czElectricKit.ts";
-import { LOD_GLASS, lodBogie, type LodBand, type LodPart, type LodRect } from "./lodKit.ts";
-import { fitUnit, roofPart, underPart, type UnitBody } from "./lodUnits.ts";
+import { KIT_PALETTE, c, rect, roundRect, surfaceDecal, sweepZ, type Place } from "./czElectricKit.ts";
+import { boxLocoLod, type LocoSpec, type SideItem } from "./boxLocoKit.ts";
+import { louvre, sideWall } from "./cnDf12Parts.ts";
+import { DEPOT, emblem } from "./cnDf8b.ts";
+import {
+  DF11_CAB_EAVE, DF11_EAVE, DF11_FOOT, DF11_JOINT, DF11_LINES, DF11_NUMBER, DF11_PLAN, DF11_ROOF, DF11_STRIPE, DF11_W, DF11_Y0,
+  df11DomeAt, df11CabFittings, df11CabShell, df11CabSide, df11RoofEnd, type Pt,
+} from "./cnDf11Cab.ts";
+import { DF11_COUPLER_Y, DF11_GEAR_PALETTE, DF11_HALF, DF11_PIVOT, df11Front, df11Underframe } from "./cnDf11Gear.ts";
 
-type Table = ReadonlyArray<readonly [number, number]>;
+export { DF11_NUMBER } from "./cnDf11Cab.ts";
+/** Length over the coupler faces (21.25 m). */
+export const DF11_LENGTH = 2 * DF11_HALF;
 type Span = readonly [number, number];
-type Pt = readonly [number, number];
+const spanRect = ([a, b]: Span, y0: number, y1: number): Ring => rect(a, y0, b, y1);
 
-/** The running number the model carries (DF11 0010, the article's photograph). */
-export const DF11_NUMBER = "0010";
-/** Half the length over the couplers (21.25 m). */
-export const DF11_HALF = 21.25 / 2;
-/** The face's centre line at the waist: half the body's 20.15 m. */
-const XT = 20.15 / 2;
-const COUPLER_Y = 0.88;
+const BLUE = "#0d2d86", CREAM = "#f0ead0", ROOF = "#8f9796";
 
-// heights (m over the rail), from the head-on photograph (145 px/m)
-const Y0 = 1.08; // the body's foot (the pilot below it)
-const STRIPE: Span = [1.66, 1.73]; // the cream stripe low on the body
-const WAIST = 2.56; // the face's blue line's top, where the windscreen's rake starts
-const SCREEN: Span = [2.86, 3.66];
-const EAVE = 3.74;
-const CROWN = 4.47;
-
-/** The face's centre line [y, x]: upright below the waist, raked 25 degrees to the eave, the roof cap rounding back. */
-const TIP: Table = [[Y0, XT - 0.05], [1.7, XT - 0.015], [2.48, XT], [WAIST, XT], [EAVE, XT - 0.56], [3.9, XT - 0.82], [4.1, XT - 1.18], [4.3, XT - 1.62], [4.42, XT - 2.0], [CROWN, XT - 2.3]];
-/** Half width: upright sides to the eave, the roof's shoulders sloping in to the flat crown. */
-const HW: Table = [[Y0, 1.5], [EAVE, 1.5], [3.8, 1.48], [4.15, 1.36], [4.38, 1.16], [CROWN, 0.92]];
-/** The face's flat half width; the rounded corners beside it. */
-const FACE: Table = [[Y0, 1.25], [EAVE, 1.25], [4.1, 1.0], [CROWN, 0.62]];
-/** How far the corners reach back behind the face at the side wall. */
-const CORNER: Table = [[Y0, 0.28], [EAVE, 0.3], [4.1, 0.5], [CROWN, 0.55]];
-
-const tip = (y: number) => lerpTable(TIP, y);
-const hw = (y: number) => lerpTable(HW, y);
-/** The cab end's plan at height y: [z, setback], from the middle to the side wall. */
-function plan(y: number): Pt[] {
-  const w = hw(y), f = Math.min(lerpTable(FACE, y), w - 0.05), cb = lerpTable(CORNER, y), r = w - f;
-  return [[0, 0], [f * 0.5, 0], [f, 0], [f + r * 0.55, cb * 0.18], [f + r * 0.88, cb * 0.55], [w, cb]];
-}
-/** The plan's first index painted as the corner. */
-const CORNER_FROM = 2;
-const KINKS = kinks(TIP, HW, FACE, CORNER);
-
-// --- paint -------------------------------------------------------------------------------------
-
-type Band = readonly [number, number, string];
-/** The side: the waist lines (cream under blue) at 2.63 - 2.77 m. */
-const SIDE: readonly Band[] = [[Y0, STRIPE[0], "dfBlue"], [STRIPE[0], STRIPE[1], "dfCream"], [STRIPE[1], 2.63, "dfBlue"], [2.63, 2.7, "dfCream"], [2.7, 2.77, "dfBlue"], [2.77, EAVE, "dfCream"], [EAVE, CROWN, "roof"]];
-/** The face and its corners: the waist lines 0.22 m lower, at 2.41 - 2.56 m. */
-const FACE_BANDS: readonly Band[] = [[Y0, STRIPE[0], "dfBlue"], [STRIPE[0], STRIPE[1], "dfCream"], [STRIPE[1], 2.41, "dfBlue"], [2.41, 2.48, "dfCream"], [2.48, WAIST, "dfBlue"], [WAIST, EAVE, "dfCream"], [EAVE, CROWN, "roof"]];
-const SWEEP_DROP = 0.22;
-/** The sweep runs from this far behind the face to the corner. */
-const SWEEP_FROM = 1.1;
-const bandAt = (bands: readonly Band[], y: number): string => (bands.find(([a, b]) => y >= a && y <= b) ?? bands[bands.length - 1]!)[2];
-
-const PALETTE = {
+const palette: Record<string, MaterialSpec> = {
   ...KIT_PALETTE,
-  dfBlue: c("#123a8e", 0.45),
-  dfCream: c("#e6dac0", 0.5),
-  roof: { color: "#66696b", roughness: 0.75 },
-  pilot: c("#7a8590", 0.6),
-  bogie: c("#5f6a73", 0.7),
-  underframe: c("#3a3e42", 0.8),
-  tank: c("#7b8288", 0.65),
-  plate: c("#c4262a", 0.5),
-  white: c("#f2f2ee", 0.5),
-  plough: c("#f2f0ea", 0.5),
-  ploughRed: c("#c42a2c", 0.5),
-  knuckle: c("#2f3134", 0.7),
-  handrail: c("#c9ccce", 0.4),
-  hose: c("#1d1d1f", 0.8),
-  horn: c("#9aa0a6", 0.4),
-  black: c("#1e1f21", 0.7),
-  grilleBrown: c("#6e5a44", 0.8),
+  ...DF11_GEAR_PALETTE,
+  blue: c(BLUE, 0.45),
+  // the thin line at the waist is darker than the panels
+  line: c("#0a2266", 0.5),
+  blueDark: c("#0b1c4c", 0.7),
+  slatBlue: c("#1a3c8e", 0.55),
+  slatLine: c("#0a2266", 0.55),
+  slatCream: c("#e2dab9", 0.55),
+  cream: c(CREAM, 0.5),
+  creamDark: c("#9d9472", 0.7),
+  barCream: c("#d8cfae", 0.5),
+  roof: { color: ROOF, roughness: 0.7 },
+  roofLight: { color: "#a3aaa8", roughness: 0.65 },
+  lid: c("#5c5f5f", 0.75),
+  roofDark: c("#35383a", 0.8),
+  gutter: c("#4a4c49", 0.7),
+  mesh: c("#6b5a45", 0.8),
+  plate: c("#c9262b", 0.5),
+  letter: c("#f1efe6", 0.5),
+  rubber: c("#232524", 0.7),
+  bezel: c("#4d5254", 0.6),
+  ring: c("#2c3033", 0.55),
+  lampHead: { color: "#dfe4e2", roughness: 0.2, lamp: { role: "head" } },
+  lampBig: { color: "#98a29f", roughness: 0.15, lamp: { role: "head" } },
+  lampRed: { color: "#6e1a20", roughness: 0.25, lamp: { role: "tail" } },
+  rail: { color: "#8d8878", metallic: 0.3, roughness: 0.45 },
+  wiperArm: c("#1d1f20", 0.7),
+  exhaust: c("#2a2826", 0.9),
+  horn: c("#3b3d3c", 0.6),
 };
 
-// --- the shell ---------------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// The machine room's sides
 
-type Region = "face" | "corner" | "side";
-interface RingPt { x: number; z: number; region: Region; end: number; sign: number }
+const WINDOW_Y: Span = [2.798, 3.418];
+/** The windows [x0, x1] of the +z and the -z side: one each behind the cab doors and between the radiator's louvres; the wide and the narrow one. */
+const COMMON: readonly Span[] = [[-7.63, -7.18], [4.3, 4.9], [7.22, 7.67]];
+export const DF11_WINDOWS: Readonly<Record<"right" | "left", readonly Span[]>> = {
+  right: [...COMMON, [-2.21, -1.61], [-0.88, -0.42]],
+  left: [...COMMON, [1.56, 2.16], [0.37, 0.83]],
+};
+/** The two brown mesh grilles beside them. */
+export const DF11_GRILLES: Readonly<Record<"right" | "left", readonly Span[]>> = { right: [[0.05, 0.51], [1.42, 1.88]], left: [[-0.51, -0.05], [-1.88, -1.42]] };
+const GRILLE_Y: Span = [2.977, 3.408];
+/** The radiator room's two louvres and the three of the No. 2 end: pressed slats through both paint lines. */
+export const DF11_LOUVRES: readonly Span[] = [[2.96, 4.08], [5.87, 6.99], [-6.94, -5.83], [-5.6, -4.5], [-4.27, -3.15]];
+export const DF11_LOUVRE_Y: Span = [1.79, 3.42];
+/** The three of the No. 2 end stand open above this height. */
+const OPEN_FROM = 2.85;
 
-/** The ring at height y, clockwise from above: +X face centre to -z, the -z side, the -X face, the +z side. */
-function ringAt(y: number): RingPt[] {
-  const t = tip(y), p = plan(y), n = p.length - 1;
-  const out: RingPt[] = [];
-  const region = (i: number): Region => (i >= n ? "side" : i >= CORNER_FROM ? "corner" : "face");
-  for (let i = 0; i <= n; i++) out.push({ x: t - p[i]![1], z: -p[i]![0], region: region(i), end: 1, sign: -1 });
-  for (let i = n; i >= 1; i--) out.push({ x: -(t - p[i]![1]), z: -p[i]![0], region: i === n ? "corner" : region(i - 1), end: -1, sign: -1 });
-  for (let i = 0; i <= n; i++) out.push({ x: -(t - p[i]![1]), z: p[i]![0], region: region(i), end: -1, sign: 1 });
-  for (let i = n; i >= 1; i--) out.push({ x: t - p[i]![1], z: p[i]![0], region: i === n ? "corner" : region(i - 1), end: 1, sign: 1 });
-  return out;
-}
+const slatPaint = (u0: number, u1: number, y: number): ReadonlyArray<readonly [number, number, string]> =>
+  [[u0, u1, y > DF11_LINES[2] ? "slatCream" : y > DF11_LINES[1] ? "slatLine" : y > DF11_LINES[0] ? "slatCream" : "slatBlue"]];
 
-function orient(m: MeshBuilder, mat: string, t: [Vec3, Vec3, Vec3], n: Vec3): void {
-  const [a, b, cc] = t;
-  const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [cc[0] - a[0], cc[1] - a[1], cc[2] - a[2]];
-  const nn = [u[1]! * v[2]! - u[2]! * v[1]!, u[2]! * v[0]! - u[0]! * v[2]!, u[0]! * v[1]! - u[1]! * v[0]!];
-  if (nn[0]! * n[0] + nn[1]! * n[1] + nn[2]! * n[2] >= 0) m.tri(mat, a, b, cc);
-  else m.tri(mat, a, cc, b);
-}
-
-/** Lofts the body between its rings; the crown capped, the bottom open over the frame. */
-function shell(m: MeshBuilder): void {
-  const hs = new Set<number>(KINKS.filter((y) => y >= Y0 && y <= CROWN));
-  for (const bands of [SIDE, FACE_BANDS]) for (const [a, b] of bands) for (const h of [a, b]) if (h > Y0 && h < CROWN) hs.add(h);
-  const heights = [...hs].sort((a, b) => a - b);
-  const groups = new Map<string, Array<{ mat: string; t: [Vec3, Vec3, Vec3]; n: Vec3 }>>();
-  for (let i = 1; i < heights.length; i++) {
-    const [ya, yb] = [heights[i - 1]!, heights[i]!];
-    const [lo, hi] = [ringAt(ya), ringAt(yb)];
-    const ym = (ya + yb) / 2;
-    for (let j = 0; j < lo.length; j++) {
-      const k = (j + 1) % lo.length;
-      const { region, sign, end } = lo[j]!;
-      const a: Vec3 = [lo[j]!.x, ya, lo[j]!.z], b: Vec3 = [lo[k]!.x, ya, lo[k]!.z];
-      const cc: Vec3 = [hi[k]!.x, yb, hi[k]!.z], d: Vec3 = [hi[j]!.x, yb, hi[j]!.z];
-      if (Math.hypot(b[0] - a[0], b[2] - a[2]) < 1e-6 && Math.hypot(cc[0] - d[0], cc[2] - d[2]) < 1e-6) continue;
-      const mat = bandAt(region === "side" ? SIDE : FACE_BANDS, ym);
-      const cab = end > 0 ? "cab 1" : "cab 2";
-      const where = region === "side" ? `side ${sign > 0 ? "right" : "left"}` : region === "face" ? `${cab} face` : `${cab} corner ${sign > 0 ? "right" : "left"}`;
-      const en: Vec3 = [-(b[2] - a[2]), 0, b[0] - a[0]];
-      const n: Vec3 = Math.hypot(en[0], en[2]) > 1e-9 ? en : [-(cc[2] - d[2]), 0, cc[0] - d[0]];
-      if (!groups.has(where)) groups.set(where, []);
-      groups.get(where)!.push({ mat, t: [a, b, cc], n }, { mat, t: [a, cc, d], n });
-    }
-  }
-  for (const where of [...groups.keys()].sort()) m.scope(where, () => { for (const g of groups.get(where)!) orient(m, g.mat, g.t, g.n); });
-  m.scope("roof", () => m.cap("roof", ringAt(CROWN).map((p) => [p.x, p.z] as [number, number]), CROWN));
-}
-
-// --- laying things on the skin -------------------------------------------------------------------
-
-/** The point d off side s's wall (+1 right) at x, height y. */
-const onSide = (s: number): Place => (x, y, d) => [x, y, s * (hw(y) + d)];
-function setbackAt(y: number, z: number): number {
-  const p = plan(y), az = Math.abs(z);
-  for (let i = 1; i < p.length; i++) {
-    const [z0, b0] = p[i - 1]!, [z1, b1] = p[i]!;
-    if (az <= z1 + 1e-9) return z1 === z0 ? b1 : b0 + ((b1 - b0) * (az - z0)) / (z1 - z0);
-  }
-  return p[p.length - 1]![1];
-}
-/** The point d ahead of the +X face at z (u), height y (the -X end is drawn turned). */
-const onFace: Place = (z, y, d) => [tip(y) - setbackAt(y, z) + d, y, z];
-const FACE_N: Vec3 = [1, 0, 0];
-const faceCols = (y: Span): number[] =>
-  [...new Set([y[0], (y[0] + y[1]) / 2, y[1], ...KINKS.filter((h) => h > y[0] && h < y[1])].flatMap((h) => plan(h).map(([z]) => z)).flatMap((z) => [z, -z]))].sort((a, b) => a - b);
-
-/** A framed window: a rubber frame, the glass and an optional wiper parked along its foot. */
-function window(m: MeshBuilder, at: Place, n: Vec3, poly: Ring, inner: Ring, uB: readonly number[], wiper?: Span): void {
-  m.scope("frame", () => surfacePanel(m, "rubber", at, n, poly, -0.01, 0.014, uB, KINKS));
-  m.scope("glass", () => surfacePanel(m, "glass", at, n, inner, -0.005, 0.022, uB, KINKS));
-  if (wiper) m.scope("wiper", () => surfacePanel(m, "rubber", at, n, rect(Math.min(...wiper), SCREEN[0] + 0.08, Math.max(...wiper), SCREEN[0] + 0.105), 0.02, 0.035, uB, KINKS));
-}
-
-// --- the sides ---------------------------------------------------------------------------------
-
-/** Distances behind the +X face (m), from DF11 0177's side by the projective fit; the same at the -X end mirrored where noted. */
-const X = (d: number) => XT - d;
-const WINDOW_Y: Span = [2.86, 3.52];
-const CAB_WINDOW = { front: [0.42, 0.2] as const, rear: 0.92, y: [2.88, 3.56] as const };
-const CAB_DOOR: Span = [1.03, 1.58];
-const DOOR_Y: Span = [1.12, 3.62];
-/** Windows [d0, d1] behind the +X face. */
-const WINDOWS: readonly Span[] = [[2.07, 2.48], [4.3, 4.95], [10.05, 10.51], [11.27, 11.92], [17.21, 17.72]];
-/** The two small grilles (brown, square). */
-const GRILLES: readonly Span[] = [[7.7, 8.13], [9.09, 9.54]];
-const GRILLE_Y: Span = [2.95, 3.45];
-/** The louvre panels: their upper part in the cream, their lower part in the blue. */
-const LOUVRES: readonly Span[] = [[2.69, 3.84], [5.51, 6.71], [12.84, 14.14], [14.31, 15.58], [15.75, 17.0]];
-const LOUVRE_UP: Span = [2.84, 3.56];
-const LOUVRE_LO: Span = [1.8, 2.58];
-const EMBLEM_D = 9.75;
-
-/** The sweep's drop at x (0 behind SWEEP_FROM, SWEEP_DROP at the corner), for the +X end. */
-function drop(d: number, cb: number): number {
-  const t = Math.min(1, Math.max(0, (SWEEP_FROM - d) / (SWEEP_FROM - cb)));
-  return SWEEP_DROP * (1 - Math.cos(Math.PI * t)) / 2;
-}
-
-function louvre(m: MeshBuilder, at: Place, n: Vec3, x0: number, x1: number, y: Span, slatMat: string): void {
-  surfacePanel(m, "louvre", at, n, rect(x0, y[0], x1, y[1]), -0.008, 0.004, [], KINKS);
-  const k = Math.round((y[1] - y[0]) / 0.085);
-  for (let i = 0; i < k; i++) {
-    const v = y[0] + ((i + 0.5) / k) * (y[1] - y[0]);
-    surfacePanel(m, slatMat, at, n, rect(x0 + 0.03, v - 0.022, x1 - 0.03, v + 0.012), -0.004, 0.012, [], KINKS);
-  }
-}
-
-/** The China Railway emblem: a ring round a rail's section under a person's two strokes, white. */
-function emblemTris(cu: number, cv: number, r: number): Array<[number, number]> {
-  const tris: Array<[number, number]> = [];
-  const k = 12, ri = r * 0.78;
-  for (let i = 0; i < k; i++) {
-    // the ring open at its foot, where the rail stands
-    const a0 = -Math.PI / 2 + 0.45 + (i / k) * (2 * Math.PI - 0.9), a1 = -Math.PI / 2 + 0.45 + ((i + 1) / k) * (2 * Math.PI - 0.9);
-    const q: Array<[number, number]> = [[cu + r * Math.cos(a0), cv + r * Math.sin(a0)], [cu + r * Math.cos(a1), cv + r * Math.sin(a1)], [cu + ri * Math.cos(a1), cv + ri * Math.sin(a1)], [cu + ri * Math.cos(a0), cv + ri * Math.sin(a0)]];
-    for (const j of [0, 1, 2, 0, 2, 3]) tris.push(q[j]!);
-  }
-  const box = (u0: number, v0: number, u1: number, v1: number) => { const q: Array<[number, number]> = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]]; for (const j of [0, 1, 2, 0, 2, 3]) tris.push(q[j]!); };
-  // the rail: head, web and foot, standing out of the ring's gap
-  box(cu - r * 0.32, cv + r * 0.05, cu + r * 0.32, cv + r * 0.3);
-  box(cu - r * 0.1, cv - r * 0.95, cu + r * 0.1, cv + r * 0.05);
-  box(cu - r * 0.45, cv - r * 1.15, cu + r * 0.45, cv - r * 0.95);
-  return tris;
-}
-
-/** "DF11 0010" with the class's 11 small and low, as the plates show it, centred at (u, v), reading toward +u (or -u when flipped). */
-function plateText(u: number, v: number, h: number, flip: boolean): Array<[number, number]> {
-  const w = h * 0.55, gap = h * 0.16, hs = h * 0.6, ws = hs * 0.55, gs = hs * 0.15;
-  const wDF = 2 * w + gap, w11 = 2 * ws + gs, wNum = DF11_NUMBER.length * w + (DF11_NUMBER.length - 1) * gap;
-  const total = wDF + gap + w11 + gap * 1.5 + wNum;
-  const sg = flip ? -1 : 1;
-  const u0 = u - (sg * total) / 2;
-  const v0 = v - h / 2;
-  return [
-    ...strokeText("DF", u0, v0, h, w, gap, flip, h * 0.16),
-    ...strokeText("11", u0 + sg * (wDF + gap * 0.6), v0, hs, ws, gs, flip, hs * 0.16),
-    ...strokeText(DF11_NUMBER, u0 + sg * (wDF + gap * 0.6 + w11 + gap * 1.5), v0, h, w, gap, flip, h * 0.16),
-  ];
-}
-
-function sideItems(m: MeshBuilder, sd: number): void {
-  const at = onSide(sd);
-  const n: Vec3 = [0, 0, sd];
-  // the waist lines sweeping down to the face's level at both ends
-  m.scope("sweeps", () => {
-    for (const e of [1, -1]) {
-      const cb = lerpTable(CORNER, 2.6);
-      const steps = 6;
-      const fill: Ring[] = [], blue: Ring[] = [], cream: Ring[] = [];
-      for (let i = 0; i < steps; i++) {
-        const d0 = SWEEP_FROM - ((SWEEP_FROM - cb) * i) / steps, d1 = SWEEP_FROM - ((SWEEP_FROM - cb) * (i + 1)) / steps;
-        const [s0, s1] = [drop(d0, cb), drop(d1, cb)];
-        const [xa, xb] = [e * X(d0), e * X(d1)];
-        const quad = (lo0: number, hi0: number, lo1: number, hi1: number): Ring => (xa < xb ? [[xa, lo0], [xb, lo1], [xb, hi1], [xa, hi0]] : [[xb, lo1], [xa, lo0], [xa, hi0], [xb, hi1]]);
-        if (s0 > 1e-4 || s1 > 1e-4) fill.push(quad(2.77 - s0, 2.775, 2.77 - s1, 2.775));
-        blue.push(quad(2.7 - s0, 2.77 - s0, 2.7 - s1, 2.77 - s1));
-        cream.push(quad(2.63 - s0, 2.7 - s0, 2.63 - s1, 2.7 - s1));
-      }
-      surfaceDecal(m, "dfCream", at, n, fill, 0.003);
-      surfaceDecal(m, "dfBlue", at, n, blue, 0.003);
-      surfaceDecal(m, "dfCream", at, n, cream, 0.003);
-    }
-  });
+function roomSide(m: MeshBuilder, s: number): void {
+  const pl: Place = (x, y, d) => [x, y, s * (DF11_W + d)];
+  const n: Vec3 = [0, 0, s];
+  const w = sideWall(s, DF11_W);
+  const key = s > 0 ? "right" : "left";
+  const put = (mat: string, polys: readonly Ring[], d: number): void => surfaceDecal(m, mat, pl, n, polys, d);
+  const ring = (pts: ReadonlyArray<Pt>, e = 1): Ring => pts.map(([x, y]): [number, number] => [e * x, y]);
   m.scope("windows", () => {
-    // the same layout on both sides, read from the +X end
-    for (const [d0, d1] of WINDOWS) {
-        const [x0, x1] = [X(d1), X(d0)];
-        window(m, at, n, roundRect(x0, x1, WINDOW_Y[0], WINDOW_Y[1], 0.09), roundRect(x0 + 0.04, x1 - 0.04, WINDOW_Y[0] + 0.04, WINDOW_Y[1] - 0.04, 0.06), []);
-      }
+    for (const [a, b] of DF11_WINDOWS[key]) {
+      put("rubber", [roundRect(a, b, ...WINDOW_Y, 0.1, 2)], 0.006);
+      put("glass", [roundRect(a + 0.035, b - 0.035, WINDOW_Y[0] + 0.035, WINDOW_Y[1] - 0.035, 0.075, 2)], 0.012);
+    }
   });
   m.scope("grilles", () => {
-    for (const [d0, d1] of GRILLES) {
-      const [x0, x1] = [X(d1), X(d0)];
-      surfacePanel(m, "rubber", at, n, rect(x0, GRILLE_Y[0], x1, GRILLE_Y[1]), -0.006, 0.008, [], KINKS);
-      surfacePanel(m, "grilleBrown", at, n, rect(x0 + 0.03, GRILLE_Y[0] + 0.03, x1 - 0.03, GRILLE_Y[1] - 0.03), -0.004, 0.012, [], KINKS);
+    for (const [a, b] of DF11_GRILLES[key]) {
+      put("creamDark", [rect(a, GRILLE_Y[0], b, GRILLE_Y[1])], 0.006);
+      const mid = (a + b) / 2;
+      for (const [p, q] of [[a + 0.03, mid - 0.018], [mid + 0.018, b - 0.03]] as const) {
+        put("mesh", [rect(p, GRILLE_Y[0] + 0.03, q, GRILLE_Y[1] - 0.03)], 0.01);
+        put("creamDark", [0.11, 0.18, 0.25, 0.32].map((h) => rect(p, GRILLE_Y[0] + h, q, GRILLE_Y[0] + h + 0.012)), 0.014);
+      }
     }
   });
   m.scope("louvres", () => {
-    for (const [i, [d0, d1]] of LOUVRES.entries())
+    const [y0, y1] = DF11_LOUVRE_Y, [l0, l1, l2] = DF11_LINES;
+    for (const [i, [a, b]] of DF11_LOUVRES.entries())
       m.scope(`louvre ${i + 1}`, () => {
-        louvre(m, at, n, X(d1), X(d0), LOUVRE_UP, "dfCream");
-        louvre(m, at, n, X(d1), X(d0), LOUVRE_LO, "dfBlue");
+        louvre(m, w, a, b, y0, l0, 9, "blueDark", "blueDark", slatPaint, 0.2, 0.016, 0.006);
+        louvre(m, w, a, b, l0, l1, 1, "creamDark", "creamDark", slatPaint, 0.2, 0.016, 0.006);
+        louvre(m, w, a, b, l1, l2, 1, "blueDark", "blueDark", slatPaint, 0.2, 0.016, 0.006);
+        if (i < 2) louvre(m, w, a, b, l2, y1, 9, "creamDark", "creamDark", slatPaint, 0.16, 0.016, 0.006);
+        else {
+          louvre(m, w, a, b, l2, OPEN_FROM, 2, "creamDark", "creamDark", slatPaint, 0.2, 0.016, 0.006);
+          louvre(m, w, a, b, OPEN_FROM, y1, 7, "black", "black", slatPaint, 0.55, 0.03, 0.006);
+        }
+        // the door's own joint a hand's breadth outside, with its studs
+        const [p, q] = [a - 0.07, b + 0.07];
+        put("creamDark", [rect(p, l2, p + 0.01, 3.5), rect(q - 0.01, l2, q, 3.5), rect(p + 0.01, 3.49, q - 0.01, 3.5)], 0.005);
+        put("blueDark", [rect(p, 1.73, p + 0.01, l0), rect(q - 0.01, 1.73, q, l0), rect(p + 0.01, 1.73, q - 0.01, 1.74)], 0.005);
+        put("creamDark", [2.84, 3.37].flatMap((y) => [a - 0.035, b + 0.035].map((x): Ring => ngon(4, 0.018, 0, x, y))), 0.008);
       });
   });
-  m.scope("emblem", () => {
-    const flip = sd < 0;
-    const tris = emblemTris(X(EMBLEM_D), 2.28, 0.17).map(([u, v]) => at(flip ? 2 * X(EMBLEM_D) - u : u, v, 0.004));
-    m.facets("white", tris, n);
+  m.scope("markings", () => {
+    const x0 = 0.015;
+    put("letter", emblem(x0, 2.03, 0.42), 0.006);
+    // "Jing ju Jing duan" (Beijing bureau, Beijing depot), read from the left as seen from outside
+    const strokes: Ring[] = [];
+    for (const [i, g] of [0, 1, 0, 3].entries())
+      for (const [a, b, p, q] of DEPOT[g]!) {
+        const X = (u: number): number => x0 + s * (-0.33 + i * 0.17 + u * 0.14), Y = (v: number): number => 1.745 + v * 0.165;
+        const [xa, ya, xb, yb] = [X(a), Y(b), X(p), Y(q)], l = Math.hypot(xb - xa, yb - ya), h = 0.008;
+        const [nx, ny] = [(-(yb - ya) / l) * h, ((xb - xa) / l) * h];
+        strokes.push([[xa - nx, ya - ny], [xb - nx, yb - ny], [xb + nx, yb + ny], [xa + nx, ya + ny]]);
+      }
+    put("letter", strokes, 0.006);
+    // the maker's plate under the cab at the viewer's left, the speed and the jacking marks beside it
+    const e = -s;
+    put("plate", [spanRect(side(e, 7.22, 7.72), 1.34, 1.535)], 0.006);
+    put("letter", [1.45, 1.38].map((y): Ring => spanRect(side(e, 7.3, 7.64), y, y + 0.03)), 0.01);
+    put("letter", [0, 1, 2, 3, 4, 5].map((i): Ring => spanRect(side(e, 6.8 + i * 0.068, 6.845 + i * 0.068), 1.212, 1.262)), 0.006);
+    put("letter", [-6.35, -5.84, 5.84, 6.35].map((x): Ring => rect(x - 0.012, 1.215, x + 0.012, 1.3)), 0.006);
+    for (const g of [-1, 1]) put("letter", [spanRect(side(g, 8.78, 8.9), 1.235, 1.262)], 0.006);
   });
-  for (const e of [1, -1])
-    m.scope(e > 0 ? "cab 1" : "cab 2", () => {
-      const xe = (d: number) => e * X(d);
-      const span = (d0: number, d1: number): [number, number] => { const [a, b] = [xe(d0), xe(d1)]; return [Math.min(a, b), Math.max(a, b)]; };
-      m.scope("cab window", () => {
-        const { front: [ft, fb], rear, y } = CAB_WINDOW;
-        const pts: Ring = [[xe(rear), y[0]], [xe(fb), y[0]], [xe(ft), y[1]], [xe(rear), y[1]]];
-        const poly: Ring = e > 0 ? pts : [pts[1]!, pts[0]!, pts[3]!, pts[2]!];
-        const inset = (q: Ring): Ring => {
-          const cx = q.reduce((s, p) => s + p[0], 0) / 4, cy = q.reduce((s, p) => s + p[1], 0) / 4;
-          return q.map(([u, v]) => [u + Math.sign(cx - u) * 0.045, v + Math.sign(cy - v) * 0.045] as [number, number]);
-        };
-        window(m, at, n, poly, inset(poly), []);
-      });
-      m.scope("cab door", () => {
-        const [d0, d1] = span(CAB_DOOR[0], CAB_DOOR[1]);
-        const [y0, y1] = DOOR_Y;
-        m.scope("seams", () => {
-          for (const q of [rect(d0, y0, d1, y0 + 0.02), rect(d0, y1 - 0.02, d1, y1), rect(d0, y0 + 0.02, d0 + 0.02, y1 - 0.02), rect(d1 - 0.02, y0 + 0.02, d1, y1 - 0.02)])
-            surfacePanel(m, "rubber", at, n, q, -0.002, 0.004, [], KINKS);
-        });
-        const wy: Span = [2.92, 3.54];
-        window(m, at, n, roundRect(d0 + 0.07, d1 - 0.07, wy[0], wy[1], 0.08), roundRect(d0 + 0.11, d1 - 0.11, wy[0] + 0.04, wy[1] - 0.04, 0.05), []);
-        m.scope("handrails", () => {
-          for (const hx of [d0 - 0.06, d1 + 0.06]) {
-            const z = sd * (hw(2.0) + 0.035);
-            m.prism("handrail", ngon(6, 0.016, 0, hx, z), 1.25, 3.05);
-            for (const hy of [1.3, 3.0]) block(m, "handrail", hx - 0.014, hx + 0.014, hy, hy + 0.02, ...side(sd, hw(hy) - 0.01, hw(hy) + 0.05));
-          }
-        });
-        m.scope("steps", () => {
-          const w = hw(Y0);
-          for (const y of [0.45, 0.78]) block(m, "steel", d0 + 0.04, d1 - 0.04, y, y + 0.04, ...side(sd, w - 0.22, w - 0.04));
-          for (const hx of [d0 + 0.04, d1 - 0.08]) block(m, "steel", hx, hx + 0.04, 0.45, Y0 - 0.02, ...side(sd, w - 0.08, w - 0.04));
-        });
-      });
-      m.scope("number plate", () => {
-        const [u0, u1] = span(0.28, 0.76);
-        surfacePanel(m, "plate", at, n, rect(u0, 2.18, u1, 2.33), 0, 0.008, [], KINKS);
-        // the plate reads toward the cab on the right side, away from it on the left (seen from outside)
-        const flip = sd < 0;
-        m.facets("white", plateText((u0 + u1) / 2, 2.255, 0.09, flip).map(([u, v]) => at(u, v, 0.01)), n);
+  for (const e of [-1, 1])
+    m.scope(e > 0 ? "No. 1 cab door" : "No. 2 cab door", () => {
+      const [a, b] = [8.27, 8.72], t = 0.012;
+      const blind = s < 0 && e > 0;
+      // the leaf's joint: cream above the lines, blue below them
+      put("creamDark", [ring([[a - t, 2.72], [a, 2.72], [a, 3.45], [a - t, 3.45]], e), ring([[b, 2.72], [b + t, 2.72], [b + t, 3.45], [b, 3.45]], e), ring([[a - t, 3.45], [a, 3.45], [a + 0.08, 3.52], [a + 0.08, 3.532]], e), ring([[b, 3.45], [b + t, 3.45], [b - 0.08, 3.532], [b - 0.08, 3.52]], e), spanRect(side(e, a + 0.08, b - 0.08), 3.52, 3.532)], 0.005);
+      put("blueDark", [ring([[a - t, 1.9], [a, 1.9], [a, 2.53], [a - t, 2.53]], e), ring([[b, 1.9], [b + t, 1.9], [b + t, 2.53], [b, 2.53]], e), ring([[a - t, 1.9], [a + 0.05, 1.84], [a + 0.05, 1.852], [a, 1.9]], e), ring([[b + t, 1.9], [b, 1.9], [b - 0.05, 1.852], [b - 0.05, 1.84]], e), spanRect(side(e, a + 0.05, b - 0.05), 1.84, 1.852)], 0.005);
+      if (!blind) {
+        put("rubber", [roundRect(...side(e, 8.3, 8.69), 2.735, 3.405, 0.09, 2)], 0.008);
+        put("glass", [roundRect(...side(e, 8.33, 8.66), 2.765, 3.375, 0.07, 2)], 0.014);
+      }
+      put("rail", [spanRect(side(e, 8.64, 8.68), 2.44, 2.62)], 0.012);
+      // the step cut into the skirt
+      put("blueDark", [roundRect(...side(e, 8.26, 8.68), 1.375, 1.555, 0.06, 3)], 0.005);
+      put("black", [roundRect(...side(e, 8.29, 8.65), 1.4, 1.53, 0.045, 3)], 0.01);
+      m.scope("handrails", () => {
+        for (const x of [8.185, 8.765]) {
+          const p = (y: number, d: number): Vec3 => pl(e * x, y, d);
+          m.rod("rail", p(1.42, 0.033), p(3.12, 0.033), 0.0155, 4);
+          for (const y of [1.42, 3.08]) m.rod("rail", p(y, -0.005), p(y, 0.045), 0.022, 4);
+        }
       });
     });
 }
 
-// --- the cab ends --------------------------------------------------------------------------------
-
-/** One cab's face, pilot and roof fittings, drawn at +X (the -X end turned). */
-function cabEnd(m: MeshBuilder): void {
-  const n = FACE_N;
-  m.scope("windscreens", () => {
-    for (const [name, u] of [["left", [0.05, 1.245]], ["right", [-1.245, -0.05]]] as const) {
-      const [a, b] = u;
-      const outer = a > 0 ? b : a;
-      m.scope(`windscreen ${name}`, () => {
-        const wiper: Span = outer > 0 ? [b - 0.15, b - 0.15 - 0.7] : [a + 0.15, a + 0.15 + 0.7];
-        window(m, onFace, n, roundRect(a, b, SCREEN[0], SCREEN[1], 0.06), roundRect(a + 0.06, b - 0.06, SCREEN[0] + 0.06, SCREEN[1] - 0.06, 0.04), faceCols(SCREEN), wiper);
-      });
-    }
+function room(m: MeshBuilder): void {
+  const X = DF11_JOINT;
+  const bands: ReadonlyArray<readonly [number, number, string]> = [[DF11_Y0, DF11_STRIPE[0], "blue"], [...DF11_STRIPE, "cream"], [DF11_STRIPE[1], DF11_LINES[0], "blue"], [DF11_LINES[0], DF11_LINES[1], "cream"], [DF11_LINES[1], DF11_LINES[2], "line"], [DF11_LINES[2], DF11_EAVE, "cream"]];
+  for (const s of [-1, 1])
+    m.scope(s > 0 ? "right wall" : "left wall", () => {
+      const z = s * DF11_W;
+      for (const [a, b, mat] of bands) m.facets(mat, [[-X, a, z], [X, a, z], [X, b, z], [-X, a, z], [X, b, z], [-X, b, z]], [0, 0, s]);
+    });
+  m.scope("roof", () => {
+    const up = DF11_ROOF.map(([y, z]): [number, number] => [z, y]);
+    const sec: Ring = [[-DF11_W, DF11_EAVE], [DF11_W, DF11_EAVE], ...up, ...up.slice(0, -1).reverse().map(([z, y]): [number, number] => [-z, y])];
+    m.sweep("roof", "x", sec, -X, sec, X);
   });
-  m.scope("handrail", () => {
-    const y = 2.66, x = tip(y) + 0.07;
-    m.rod("handrail", [x, y, -1.02], [x, y, 1.02], 0.016, 6);
-    for (const z of [-1.0, -0.5, 0, 0.5, 1.0]) block(m, "handrail", tip(y) - 0.02, x, y - 0.012, y + 0.012, z - 0.015, z + 0.015);
-  });
-  m.scope("lamps", () => {
-    for (const s of [-1, 1])
-      m.scope(s > 0 ? "lamps left" : "lamps right", () => {
-        const u: Span = s > 0 ? [0.68, 1.2] : [-1.2, -0.68];
-        const y: Span = [2.12, 2.4];
-        const cy = (y[0] + y[1]) / 2;
-        surfacePanel(m, "black", onFace, n, roundRect(u[0], u[1], y[0], y[1], 0.03), -0.01, 0.006, faceCols(y), KINKS);
-        surfacePanel(m, "rim", onFace, n, ngon(10, 0.1, 0, s * 1.05, cy), -0.004, 0.02, faceCols(y), KINKS);
-        surfacePanel(m, "lampHead", onFace, n, ngon(10, 0.08, 0, s * 1.05, cy), 0, 0.028, faceCols(y), KINKS);
-        surfacePanel(m, "rim", onFace, n, ngon(10, 0.1, 0, s * 0.8, cy), -0.004, 0.02, faceCols(y), KINKS);
-        surfacePanel(m, "lampRed", onFace, n, ngon(10, 0.08, 0, s * 0.8, cy), 0, 0.028, faceCols(y), KINKS);
-      });
-  });
-  m.scope("number plate", () => {
-    const y: Span = [2.15, 2.35];
-    surfacePanel(m, "plate", onFace, n, rect(-0.43, y[0], 0.43, y[1]), 0, 0.01, faceCols(y), KINKS);
-    // seen from ahead the face reads from +z to -z
-    m.facets("white", plateText(0, 2.25, 0.13, true).map(([u, v]) => onFace(u, v, 0.013)), n);
-  });
-  m.scope("grab bar", () => {
-    const y = 1.56, x = tip(y) + 0.06;
-    m.rod("handrail", [x, y, -0.95], [x, y, 0.95], 0.016, 6);
-    for (const z of [-0.95, 0.95]) block(m, "handrail", tip(y) - 0.03, x, y - 0.012, y + 0.012, z - 0.015, z + 0.015);
-  });
-  pilot(m);
-  m.scope("headlight", () => {
-    // the pod on the roof cap's middle: a rounded housing reaching back into the roof, the lamp in its face
-    // its face just behind the eave's lip (DF11 0385), the lamp 0.37 m across, centred 4.2 m up
-    const xf = tip(3.98) + 0.05, xb = tip(4.4) - 0.3, yc = 4.2, r = 0.28;
-    const pod: Ring = [[-r, yc - 0.24], [r, yc - 0.24], [r, yc + 0.12], [r * 0.6, yc + 0.25], [-r * 0.6, yc + 0.25], [-r, yc + 0.12]];
-    m.sweep("roof", "x", pod, xb, pod, xf);
-    m.sweep("black", "x", ngon(14, 0.215, 0, 0, yc), xf - 0.02, ngon(14, 0.215, 0, 0, yc), xf + 0.03);
-    m.sweep("lampHead", "x", ngon(14, 0.18, 0, 0, yc), xf + 0.03, ngon(14, 0.18, 0, 0, yc), xf + 0.045);
-  });
-  m.scope("horns", () => {
-    for (const [z, l] of [[0.42, 0.34], [-0.42, 0.26]] as const) {
-      const x = tip(CROWN) - 0.25;
-      m.prism("horn", ngon(6, 0.03, 0, x, z), CROWN - 0.01, 4.56);
-      const bell = ngon(8, 0.055, 0, z, 4.6);
-      m.sweep("horn", "x", ngon(8, 0.03, 0, z, 4.6), x - l, bell, x + 0.08);
-    }
-  });
+  m.scope("floor", () => m.facets("gearDark", [[-X, DF11_Y0, -DF11_W], [X, DF11_Y0, -DF11_W], [X, DF11_Y0, DF11_W], [-X, DF11_Y0, -DF11_W], [X, DF11_Y0, DF11_W], [-X, DF11_Y0, DF11_W]], [0, -1, 0]));
+  // the gutter, a step lower than the cab's drip edge
+  m.scope("gutters", () => { for (const s of [-1, 1]) sweepZ(m, "gutter", rect(-X + 0.03, 3.535, X - 0.03, 3.572), side(s, DF11_W - 0.02, DF11_W + 0.035)); });
 }
 
-/** The signed area of a (u, v) outline. */
-const area = (q: Ring): number => q.reduce((a, p, i) => { const r = q[(i + 1) % q.length]!; return a + (p[0] * r[1] - r[0] * p[1]) / 2; }, 0);
-/** `subject` clipped to the convex, counter-clockwise `clip` (Sutherland-Hodgman). */
-function clipConvex(subject: Ring, clip: Ring): Ring {
-  let out: Ring = subject;
-  for (let i = 0; i < clip.length && out.length; i++) {
-    const [a, b] = [clip[i]!, clip[(i + 1) % clip.length]!];
-    const inside = (p: readonly [number, number]) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) >= -1e-9;
-    const cut = (p: readonly [number, number], q: readonly [number, number]): [number, number] => {
-      const d1 = (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]), d2 = (b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0]);
-      const t = d1 / (d1 - d2);
-      return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
-    };
-    const next: Array<[number, number]> = [];
-    for (let j = 0; j < out.length; j++) {
-      const [p, q] = [out[j]!, out[(j + 1) % out.length]!];
-      if (inside(p)) { next.push([p[0], p[1]]); if (!inside(q)) next.push(cut(p, q)); }
-      else if (inside(q)) next.push(cut(p, q));
-    }
-    out = next;
+// ---------------------------------------------------------------------------
+// The roof
+
+/** The roof's skin on side s as its section unrolled: t metres up from the eave, d off it. */
+const ARC: ReadonlyArray<readonly [number, number, number]> = (() => {
+  const out: Array<readonly [number, number, number]> = [];
+  let t = 0;
+  for (let i = 0; i < DF11_ROOF.length; i++) {
+    const [y, z] = DF11_ROOF[i]!;
+    if (i > 0) t += Math.hypot(y - DF11_ROOF[i - 1]![0], z - DF11_ROOF[i - 1]![1]);
+    out.push([t, y, z]);
   }
   return out;
+})();
+/** How far up the arc the height y lies. */
+const arcAt = (y: number): number => { let i = 1; while (i < ARC.length - 1 && ARC[i]![1] < y) i++; const [t0, y0] = ARC[i - 1]!, [t1, y1] = ARC[i]!; return t0 + ((t1 - t0) * (y - y0)) / (y1 - y0); };
+function onRoof(s: number, x: number, t: number, d: number): Vec3 {
+  let i = 1;
+  while (i < ARC.length - 1 && ARC[i]![0] < t) i++;
+  const [t0, y0, z0] = ARC[i - 1]!, [t1, y1, z1] = ARC[i]!, k = (t - t0) / (t1 - t0), l = t1 - t0;
+  return [x, y0 + (y1 - y0) * k + ((z0 - z1) / l) * d, s * (z0 + (z1 - z0) * k + ((y1 - y0) / l) * d)];
 }
 
-/** The pilot under the face: the grey box with its slots, the red and white plough plate, the coupler and the hoses. */
-function pilot(m: MeshBuilder): void {
-  const xf = XT - 0.02;
-  m.scope("pilot", () => {
-    // the box under the cab, its side's rear edge sloping back to the bogie
-    const w = 1.38;
-    const sec: Ring = [[xf - 1.35, Y0 - 0.005], [xf, Y0 - 0.005], [xf + 0.1, 0.55], [xf - 0.75, 0.55]];
-    m.sweep("pilot", "z", sec, -w, sec, w);
-    // the plough plate, leaning forward at its foot, striped red and white in a chevron
-    const top = 0.55, foot = 0.14, xt = xf + 0.1, xb = xf + 0.36;
-    const wt = 1.36;
-    const at: Place = (z, y, d) => {
-      const t = (top - y) / (top - foot);
-      return [xt + (xb - xt) * t + d * 0.85, y + d * 0.5, z];
-    };
-    const pn: Vec3 = [0.85, 0.5, 0];
-    // the plate: a gable, its apex under the coupler, its eaves low at the outer corners (DF11 0441)
-    const apex = 0.53, eave = 0.2, half = 1.22;
-    const plate: Ring = [[-half, foot], [half, foot], [half, eave], [0, apex], [-half, eave]];
-    m.scope("plough", () => {
-      const prof: Ring = [[xt, top], [xb, foot], [xb - 0.06, foot - 0.02], [xt - 0.1, top - 0.04]];
-      m.sweep("pilot", "z", prof, -wt, prof, wt);
-      surfacePanel(m, "plough", at, pn, plate, 0, 0.006);
-      // red chevrons parallel to the gable, each side a band clipped to the plate
-      const slope = (apex - eave) / half;
-      const stripes: Ring[] = [];
-      for (let k = 0; k < 4; k++) {
-        const o0 = 0.05 + k * 0.13, o1 = o0 + 0.065;
-        for (const s of [-1, 1]) {
-          // the band between the lines y = apex - slope|z| - o, on side s
-          const band: Ring = [[0, apex - o1], [s * half, apex - slope * half - o1], [s * half, apex - slope * half - o0], [0, apex - o0]];
-          let poly = clipConvex(band, plate);
-          if (poly.length < 3) continue;
-          if (s < 0) poly = [...poly].reverse();
-          if (Math.abs(area(poly)) > 1e-3) stripes.push(poly);
-        }
-      }
-      surfaceDecal(m, "ploughRed", at, pn, stripes, 0.009);
-      // the slots in its grey shoulders above the plate
-      for (const z of [-1.1, -0.86, 0.86, 1.1]) surfacePanel(m, "black", at, pn, rect(z - 0.035, 0.36, z + 0.035, 0.52), -0.004, 0.006);
-    });
-  });
-  m.scope("coupler", () => knuckleCoupler(m, 1, xf - 0.2, DF11_HALF, COUPLER_Y));
-  m.scope("hoses", () => {
-    for (const z of [-0.62, -0.38, 0.38, 0.62]) {
-      const x = xf + 0.12;
-      m.rod("hose", [x, 0.98, z], [x + 0.1, 0.62, z * 0.9], 0.03, 4);
-      block(m, "ploughRed", x - 0.03, x + 0.05, 0.98, 1.03, z - 0.03, z + 0.03);
-    }
-  });
+/** A louvre wrapped over the roof's shoulder: a dark ground and `k` slats leaning out downward. */
+function roofLouvre(m: MeshBuilder, s: number, x0: number, x1: number, ta: number, tb: number, k: number, open: number, reach: number, ends = true): void {
+  const n = (t: number): Vec3 => { const p = onRoof(s, 0, t, 0), q = onRoof(s, 0, t, 1); return [0, q[1] - p[1], q[2] - p[2]]; };
+  const quad = (mat: string, t0: number, d0: number, t1: number, d1: number, dir: Vec3): void => {
+    const q = [onRoof(s, x0, t0, d0), onRoof(s, x1, t0, d0), onRoof(s, x1, t1, d1), onRoof(s, x0, t1, d1)];
+    m.facets(mat, [q[0]!, q[1]!, q[2]!, q[0]!, q[2]!, q[3]!], dir);
+  };
+  const cuts = [ta, ...ARC.map(([t]) => t).filter((t) => t > ta + 0.01 && t < tb - 0.01), tb];
+  for (let i = 1; i < cuts.length; i++) quad("black", cuts[i - 1]!, 0.006, cuts[i]!, 0.006, n((cuts[i - 1]! + cuts[i]!) / 2));
+  const h = (tb - ta) / k;
+  for (let i = 0; i < k; i++) {
+    const lo = ta + (i + open) * h, hi = ta + (i + 1) * h;
+    quad("roofLight", lo, reach, hi, 0.012, n((lo + hi) / 2));
+    quad("black", lo, 0.012, lo, reach, [0, -1, 0]);
+    if (ends) for (const [x, g] of [[x0, -1], [x1, 1]] as const) m.facets("roofLight", [onRoof(s, x, lo, 0.012), onRoof(s, x, lo, reach), onRoof(s, x, hi, 0.012)], [g, 0, 0]);
+  }
 }
 
-// --- the roof ----------------------------------------------------------------------------------
+/** The -z side's vent near the No. 1 end lies on the dome over the cab door, ahead of the joint (0377, 0013). */
+function cabVent(m: MeshBuilder): void {
+  const xs = [8.28, 8.39, 8.5, 8.6], ys = [3.82, 3.87, 3.94, 4.01, 4.08, 4.15];
+  const p = (x: number, y: number, d: number): Vec3 => { const q = df11DomeAt(x, y, -1); return [q[0] + d * 0.3, q[1] + d * 0.45, q[2] - d]; };
+  const quad = (mat: string, y0: number, d0: number, y1: number, d1: number, n: Vec3): void => {
+    m.facets(mat, xs.slice(1).flatMap((x1, i): Vec3[] => { const x0 = xs[i]!; return [p(x0, y0, d0), p(x1, y0, d0), p(x1, y1, d1), p(x0, y0, d0), p(x1, y1, d1), p(x0, y1, d1)]; }), n);
+  };
+  for (let i = 1; i < ys.length; i++) {
+    const [a, b] = [ys[i - 1]!, ys[i]!], mid = a + (b - a) * 0.55;
+    quad("black", a, 0.016, b, 0.016, [0, 0.5, -1]);
+    quad("roofLight", mid, 0.028, b, 0.02, [0, 0.5, -1]);
+    quad("black", mid, 0.016, mid, 0.028, [0, -1, 0]);
+    for (const [x, g] of [[xs[0]!, -1], [xs[xs.length - 1]!, 1]] as const) m.facets("roofLight", [p(x, mid, 0.016), p(x, mid, 0.028), p(x, b, 0.02), p(x, a, -0.02), p(x, a, 0.016), p(x, b, 0.016), p(x, a, -0.02), p(x, b, 0.016), p(x, b, -0.02)], [g, 0, 0]);
+  }
+}
 
-/** The radiator louvres on both shoulders near the +X end: foot and head spans behind the face. */
-const RADIATOR = { foot: [4.2, 6.3] as Span, head: [4.6, 6.6] as Span, y: [3.8, 4.36] as Span };
-/** Small louvred vents on the shoulders. */
-const VENTS: readonly Span[] = [[12.3, 12.75], [17.8, 18.3]];
-/** The roof's boxes: the exhaust's silencer and the second hatch box, [d0, d1, half width, height over the crown]. */
-const ROOF_BOXES: ReadonlyArray<readonly [number, number, number, number]> = [[8.5, 10.0, 0.5, 0.2], [12.8, 13.8, 0.38, 0.17]];
-/** Roof hatch plates along the crown. */
-const HATCHES: readonly Span[] = [[2.6, 8.2], [10.3, 12.5], [14.1, 17.6]];
+/** The radiator's louvre on both shoulders. */
+export const DF11_RADIATOR: Span = [3.38, 5.38];
+/** The small vents [x0, x1] of the two shoulders: one near the middle, one over a cab door. */
+const VENTS: Readonly<Record<"right" | "left", readonly Span[]>> = { right: [[-7.97, -7.64], [-2.9, -2.58]], left: [[-3.22, -2.9]] };
+/** The exhaust stacks, x from and to, and the height of their mouths. */
+export const DF11_EXHAUSTS: readonly Span[] = [[-1.94, -1.5], [1.26, 1.74]];
+export const DF11_EXHAUST_Y = 4.77;
+/** The raised lids along the crown, and the hood over the radiator: [z, y]. */
+const LID: Ring = [[-1.17, 4.22], [1.17, 4.22], [1.13, 4.31], [0.82, 4.45], [0.34, 4.535], [-0.34, 4.535], [-0.82, 4.45], [-1.13, 4.31]];
+const HOOD: Ring = [[-1.16, 4.22], [1.16, 4.22], [1.12, 4.41], [0.8, 4.6], [0.34, 4.69], [-0.34, 4.69], [-0.8, 4.6], [-1.12, 4.41]];
 
-function roofItems(m: MeshBuilder): void {
+function roofEquipment(m: MeshBuilder): void {
   m.scope("radiator louvres", () => {
-    for (const sd of [-1, 1]) {
-      const at = onSide(sd), n: Vec3 = [0, 0, sd];
-      const [y0, y1] = RADIATOR.y;
-      const lean = (y: number, i: 0 | 1) => X(RADIATOR.foot[i] + ((RADIATOR.head[i] - RADIATOR.foot[i]) * (y - y0)) / (y1 - y0));
-      const poly: Ring = [[lean(y0, 1), y0], [lean(y0, 0), y0], [lean(y1, 0), y1], [lean(y1, 1), y1]];
-      surfacePanel(m, "louvre", at, n, poly, -0.01, 0.004, [], KINKS);
-      const k = 8;
-      for (let i = 0; i < k; i++) {
-        const v = y0 + ((i + 0.5) / k) * (y1 - y0);
-        const [va, vb] = [v - 0.022, v + 0.012];
-        surfacePanel(m, "roof", at, n, [[lean(va, 1) + 0.03, va], [lean(va, 0) - 0.03, va], [lean(vb, 0) - 0.03, vb], [lean(vb, 1) + 0.03, vb]], -0.004, 0.014, [], KINKS);
+    const [a, b] = DF11_RADIATOR;
+    for (const s of [-1, 1])
+      m.scope(s > 0 ? "right" : "left", () => {
+        const [t0, t1] = [arcAt(3.66), arcAt(4.29)];
+        roofLouvre(m, s, a, b, t0, t1, 11, 0.5, 0.045, false);
+        for (const x of [a - 0.02, b + 0.02]) {
+          const at = [t0, ...ARC.map(([t]) => t).filter((t) => t > t0 + 0.01 && t < t1 - 0.01), t1];
+          for (let i = 1; i < at.length; i++) {
+            const q = [onRoof(s, x - 0.02, at[i - 1]!, 0.05), onRoof(s, x + 0.02, at[i - 1]!, 0.05), onRoof(s, x + 0.02, at[i]!, 0.05), onRoof(s, x - 0.02, at[i]!, 0.05)];
+            const p = onRoof(s, x, at[i - 1]!, 0), o = onRoof(s, x, at[i - 1]! + 0.001, -0.07);
+            m.slab("roof", q, [0, o[1] - p[1], o[2] - p[2]]);
+          }
+        }
+      });
+  });
+  m.scope("vents", () => { for (const s of [-1, 1]) for (const [a, b] of VENTS[s > 0 ? "right" : "left"]) roofLouvre(m, s, a, b, arcAt(3.72), arcAt(4.1), 5, 0.45, 0.025); cabVent(m); });
+  m.scope("crown lids", () => {
+    m.sweep("lid", "x", LID, -8.0, LID, 2.4);
+    m.sweep("lid", "x", LID, 6.45, LID, 7.85);
+    // both ends draw in over the domes, a dark edge round them
+    const end = LID.map(([z, y]): [number, number] => [z * 0.78, y > 4.25 ? y - 0.01 : 4.2]);
+    for (const [e, x] of [[1, 7.85], [-1, -8.0]] as const) m.sweep("lid", "x", LID, x, end, e * 8.32);
+    const up = (dz: number, dy: number): Ring => LID.map(([z, y]): [number, number] => [z * dz, y > 4.25 ? y + dy : y - dy]);
+    // the lids' joints and lifting loops
+    for (const x of [-7.3, -3.4, -2.45, -1.2, 0.3, 1.05, 7.1]) m.sweep("roofDark", "x", up(1.006, 0.012), x - 0.014, up(1.006, 0.012), x + 0.014);
+    for (const x of [-7.75, -2.95, 0.65, 7.35])
+      for (const s of [-1, 1]) {
+        const y = 4.4, z = s * 0.9;
+        m.rod("roofDark", [x, y, z], [x + 0.03, y + 0.1, z], 0.013, 3, false);
+        m.rod("roofDark", [x + 0.2, y, z], [x + 0.17, y + 0.1, z], 0.013, 3, false);
+        m.rod("roofDark", [x + 0.02, y + 0.1, z], [x + 0.18, y + 0.1, z], 0.013, 3, false);
       }
+    // the dark joint along both edges
+    for (const s of [-1, 1]) block(m, "roofDark", -8.0, 7.85, 4.2, 4.245, ...side(s, 1.172, 1.2));
+  });
+  m.scope("brake resistor", () => {
+    // the grid over the No. 2 end's machine room: a dark frame with cross bars
+    block(m, "roofDark", -7.0, -3.65, 4.44, 4.56, -0.72, 0.72);
+    for (let i = 0; i < 7; i++) block(m, "lid", -6.94 + i * 0.53, -6.86 + i * 0.53, 4.55, 4.59, -0.72, 0.72);
+    for (const s of [-1, 1]) block(m, "lid", -7.02, -3.63, 4.47, 4.585, ...side(s, 0.7, 0.76));
+  });
+  m.scope("radiator hood", () => {
+    const [a, b] = [3.6, 5.45];
+    m.sweep("lid", "x", HOOD, a, HOOD, b);
+    const foot = LID.map(([z, y]): [number, number] => [z * 0.998, y - 0.004]);
+    m.sweep("lid", "x", foot, 2.4, HOOD, a, false);
+    m.sweep("lid", "x", HOOD, b, foot, 6.45, false);
+    const rim = HOOD.map(([z, y]): [number, number] => [z * 1.008, y > 4.25 ? y + 0.014 : y + 0.004]);
+    for (const x of [a, (a + b) / 2, b]) m.sweep("roofDark", "x", rim, x - 0.016, rim, x + 0.016);
+    // the fans' openings under mesh on top
+    for (const x of [4.06, 5.0]) {
+      m.prism("roofDark", ngon(16, 0.36, 0, x, 0), 4.6, 4.702);
+      m.prism("lid", ngon(8, 0.09, 0, x, 0), 4.69, 4.712);
+      for (const z of [-0.18, 0.18]) block(m, "lid", x - 0.31, x + 0.31, 4.7, 4.71, z - 0.012, z + 0.012);
     }
   });
-  m.scope("vents", () => {
-    for (const sd of [-1, 1])
-      for (const [d0, d1] of VENTS) {
-        const at = onSide(sd), n: Vec3 = [0, 0, sd];
-        surfacePanel(m, "louvre", at, n, rect(X(d1), 3.86, X(d0), 4.22), -0.008, 0.004, [], KINKS);
-        for (const v of [3.94, 4.04, 4.14]) surfacePanel(m, "roof", at, n, rect(X(d1) + 0.04, v - 0.02, X(d0) - 0.04, v + 0.012), -0.004, 0.012, [], KINKS);
-      }
-  });
-  m.scope("hatches", () => {
-    for (const [d0, d1] of HATCHES) block(m, "roof", X(d1), X(d0), CROWN - 0.01, CROWN + 0.025, -0.8, 0.8);
-  });
-  m.scope("roof boxes", () => {
-    for (const [i, [d0, d1, w, h]] of ROOF_BOXES.entries()) {
-      const ring = (ww: number): Ring => [[X(d0), ww], [X(d0), -ww], [X(d1), -ww], [X(d1), ww]];
-      m.loft("underframe", ring(w), CROWN + 0.02, ring(w - 0.06), CROWN + h);
-      if (i === 0) m.prism("black", [[X(d0) - 0.3, 0.22], [X(d0) - 0.3, -0.22], [X(d1) + 0.3, -0.22], [X(d1) + 0.3, 0.22]], CROWN + h - 0.001, CROWN + h + 0.005);
+  m.scope("exhausts", () => {
+    for (const [a, b] of DF11_EXHAUSTS) {
+      const x = (a + b) / 2, Y = DF11_EXHAUST_Y, hx = (b - a) / 2, hz = 0.36;
+      m.emit("smoke", [x, Y, 0], 0.18);
+      m.scope("exhaust", () => {
+        const r = (k: number): Ring => [[x + hx * k, hz * k], [x + hx * k, -hz * k], [x - hx * k, -hz * k], [x - hx * k, hz * k]];
+        m.loft("exhaust", r(0.94), 4.5, r(1), Y, false);
+        m.loft("black", r(0.82), 4.64, r(0.82), 4.641);
+        // the rim round the open mouth
+        const q = (k: number, i: number): Vec3 => { const p = r(k)[i]!; return [p[0], Y, p[1]]; };
+        for (let i = 0; i < 4; i++) {
+          const j = (i + 1) % 4;
+          m.facets("exhaust", [q(1, i), q(1, j), q(0.84, j), q(1, i), q(0.84, j), q(0.84, i)], [0, 1, 0]);
+          const d = (k: number): Vec3 => { const p = r(0.84)[k]!; return [p[0], 4.64, p[1]]; };
+          const nx = x - (q(0.84, i)[0] + q(0.84, j)[0]) / 2, nz = -(q(0.84, i)[2] + q(0.84, j)[2]) / 2;
+          m.facets("black", [q(0.84, i), q(0.84, j), d(j), q(0.84, i), d(j), d(i)], [nx, 0, nz]);
+        }
+      });
     }
+  });
+  m.scope("silencers", () => {
+    // the round one lying across before the No. 1 stack, the flat box behind the No. 2 one
+    const r = ngon(10, 0.13, Math.PI / 10, 2.06, 4.58);
+    m.sweep("lid", "z", r, -0.62, r, 0.62);
+    block(m, "exhaust", -2.36, -1.98, 4.5, 4.62, -0.45, 0.45);
   });
 }
 
-// --- the underframe ----------------------------------------------------------------------------
-
-const BOGIE_CENTRE = 11.8 / 2;
-const BOGIE: BogieSpec = {
-  axles: [-2.0, 0, 2.0], wheelR: 0.525, frameHalf: 2.65, frameTop: 0.94, frameBottom: 0.64,
-  frameZ: [0.92, 1.08], primary: "coil", secondary: [-0.75, 0.75], secondaryZ: 1.12, bolster: Y0 - 0.06,
-};
-
-function underframe(m: MeshBuilder): void {
-  m.scope("frame", () => {
-    const [a, w] = [XT - 1.3, 1.44];
-    const r: Ring = [[a, -w], [-a, -w], [-a, w], [a, w]];
-    m.prism("underframe", r, Y0 - 0.1, Y0 + 0.02, false);
-    m.cap("underframe", r, Y0 - 0.1, false);
-  });
-  m.scope("fuel tank", () => {
-    block(m, "tank", -2.2, 2.2, 0.44, Y0 - 0.1, -1.3, 1.3);
-    // its ribs
-    for (const x of [-1.5, -0.5, 0.5, 1.5]) for (const sd of [-1, 1]) block(m, "tank", x - 0.04, x + 0.04, 0.48, Y0 - 0.14, ...side(sd, 1.3, 1.34));
-  });
-  m.scope("air reservoirs", () => {
-    for (const e of [-1, 1]) for (const sd of [-1, 1]) {
-      const r = ngon(10, 0.2, 0, sd * 1.12, 0.66);
-      m.sweep("tank", "x", r, e > 0 ? 2.3 : -3.0, r, e > 0 ? 3.0 : -2.3);
-    }
-  });
-  m.scope("bogies", () => {
-    for (const e of [1, -1]) m.scope(e > 0 ? "front bogie" : "rear bogie", () => m.bogie(() => bogieGeometry(m, e * BOGIE_CENTRE, BOGIE)));
-  });
-  m.scope("traction brackets", () => {
-    for (const e of [1, -1]) for (const sd of [-1, 1]) {
-      const x = e * (BOGIE_CENTRE + 0.3);
-      m.sweep("pilot", "z", [[x - 0.32, Y0 - 0.02], [x + 0.32, Y0 - 0.02], [x + 0.1, 0.62], [x - 0.1, 0.62]], sd > 0 ? 1.2 : -1.3, [[x - 0.32, Y0 - 0.02], [x + 0.32, Y0 - 0.02], [x + 0.1, 0.62], [x - 0.1, 0.62]], sd > 0 ? 1.3 : -1.2);
-    }
-  });
-}
+// ---------------------------------------------------------------------------
 
 /** The DF11 0010 as photographed in the 2010s: blue and cream, both cabs alike. */
 export function buildDf11(): MeshBuilder {
-  const m = new MeshBuilder(PALETTE);
-  m.scope("body", () => m.scope("shell", () => shell(m)));
-  m.scope("sides", () => { for (const sd of [-1, 1]) m.scope(sd > 0 ? "right side" : "left side", () => sideItems(m, sd)); });
-  m.scope("cab 1", () => cabEnd(m));
-  m.scope("cab 2", () => m.turned(0, () => cabEnd(m)));
-  m.scope("roof equipment", () => roofItems(m));
-  m.scope("underframe", () => underframe(m));
+  const m = new MeshBuilder(palette);
+  m.scope("body", () => room(m));
+  for (const s of [-1, 1]) m.scope(s > 0 ? "right side" : "left side", () => roomSide(m, s));
+  const cab = (): void => {
+    m.scope("shell", () => df11CabShell(m));
+    df11CabFittings(m);
+    for (const g of [-1, 1]) m.scope(g > 0 ? "right side" : "left side", () => df11CabSide(m, g));
+    m.scope("lower end", () => df11Front(m));
+    df11RoofEnd(m);
+  };
+  m.scope("front cab", cab);
+  m.scope("rear cab", () => m.turned(0, cab));
+  m.scope("roof equipment", () => roofEquipment(m));
+  m.scope("underframe", () => df11Underframe(m));
   return m;
 }
 
-// --- the distant model ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// The distant model: the box locomotive kit's, from this body's own tables
 
-const lodBands = (bands: readonly Band[]): LodBand[] => bands.map(([a, b, mat]) => [a, b, mat] as const);
-
-export function buildDf11Lod(): MeshBuilder {
-  const ys = KINKS.filter((y) => y >= Y0 && y <= CROWN);
-  const tipT: Table = ys.map((y) => [y, tip(y)] as const);
-  const setback: Table = ys.map((y) => [y, lerpTable(CORNER, y)] as const);
-  const screens: LodRect[] = [{ u: [-1.245, 1.245], y: [SCREEN[0] + 0.04, SCREEN[1] - 0.04], mat: LOD_GLASS }];
-  const sideGlass: LodRect[] = [{ u: [X(0.92), X(0.3)], y: [2.92, 3.5], mat: LOD_GLASS, mirror: true }];
-  const body: UnitBody = {
-    y0: Y0, hw: HW, side: lodBands(SIDE), roof: "roof",
-    front: { tip: tipT, setback, paint: lodBands(FACE_BANDS), windows: screens },
-    rear: { tip: tipT.map(([y, x]) => [y, -x] as const), setback, paint: lodBands(FACE_BANDS), windows: screens },
-    windows: sideGlass,
+export function df11Spec(): LocoSpec {
+  const [l0] = DF11_LINES, d = 0.21;
+  return {
+    palette: { ...palette, frame: c("#2b2a28", 0.85), underframe: c("#626a6d", 0.7), bogie: c("#45474a", 0.8) },
+    y0: DF11_FOOT,
+    tip: [[DF11_FOOT, 9.72], [2.0, 10.075], [2.28, 10.075], [DF11_CAB_EAVE, 9.545], [4.05, 9.19], [4.45, 8.5]],
+    hw: [[DF11_FOOT, DF11_W], [DF11_CAB_EAVE, DF11_W], [4.05, 1.437], [4.45, 0.75]],
+    endPlan: (_y, w) => DF11_PLAN.filter((_, i) => i !== 2 && i !== 4).map(([z, b]): readonly [number, number] => [(z * w) / DF11_W, b]),
+    corner: "end",
+    side: [[DF11_FOOT, l0, "blue"], [l0, DF11_CAB_EAVE, "cream"], [DF11_CAB_EAVE, 5, "roof"]],
+    end: [[DF11_FOOT, l0 - d, "blue"], [l0 - d, DF11_CAB_EAVE, "cream"], [DF11_CAB_EAVE, 5, "roof"]],
+    roof: "roof",
+    buffers: DF11_HALF,
+    beam: 9.8,
+    centreCoupler: DF11_COUPLER_Y,
+    frame: { y0: 0.95, y1: DF11_FOOT, half: 9.7, hw: DF11_W - 0.15, mat: "frame" },
+    bogies: [-DF11_PIVOT, DF11_PIVOT].map((xc) => ({ xc, axles: [-2, 0, 2], wheelR: 0.525, frameTop: 0.95 })),
+    sideItems: [
+      { kind: "window", name: "cab window", x: [8.9, 9.6], y: [2.78, 3.36], mirror: true },
+      ...DF11_LOUVRES.slice(2).map(([a, b], i): SideItem => ({ kind: "window", name: `open louvre ${i + 1}`, x: [a, b], y: [OPEN_FROM, DF11_LOUVRE_Y[1]] })),
+    ],
+    endItems: [
+      { kind: "window", name: "windscreen left", z: [0.06, 1.2], y: [2.78, 3.53] },
+      { kind: "window", name: "windscreen right", z: [-1.2, -0.06], y: [2.78, 3.53] },
+    ],
+    roofItems: [
+      { name: "radiator hood", x: [2.9, 6.0], w: [1.05, 0.6], y: [4.4, 4.68], mat: "lid" },
+      { name: "crown lid", x: [-8.0, 2.4], w: [1.0, 0.6], y: [4.4, 4.53], mat: "lid" },
+    ],
+    underItems: [[-2.2, 2.2, 0.25, 0.95, 1.4]],
+    number: DF11_NUMBER,
   };
-  const parts: LodPart[] = [
-    ...[1, -1].map((e): LodPart => ({ draw: (m) => m.scope("running gear", () => lodBogie(m, e * BOGIE_CENTRE, 2.0 + 0.525 + 0.15, 0.94)) })),
-    // dropped first when the budget is short: the tank between the bogies, the exhaust box
-    underPart(-2.2, 2.2, 0.44, Y0, 1.3, 20, undefined, "tank"),
-    roofPart("underframe", X(ROOF_BOXES[0]![1]), X(ROOF_BOXES[0]![0]), 0.5, 0.44, CROWN, CROWN + 0.2),
-  ];
-  return fitUnit({ palette: PALETTE, bodies: [body], parts }, 100);
+}
+
+/** The same locomotive for distant views (docs/models/lod.md). */
+export function buildDf11Lod(): MeshBuilder {
+  return boxLocoLod(df11Spec());
 }
