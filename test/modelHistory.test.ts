@@ -17,7 +17,7 @@ describe("a model's history", () => {
 
   it("reports a bad table", () => {
     const bad = {
-      "proc-x": [entry({ date: "2027-02-30" }), entry({ date: "2027-01-01", kind: "changed", by: "Claude Opus", prompt: " " }), entry({ prompt: "a".repeat(241) })],
+      "proc-x": [entry({ date: "2027-02-30", budget: 10_000 }), entry({ date: "2027-01-01", kind: "changed", by: "Claude Opus", prompt: " " }), entry({ prompt: "a".repeat(241) })],
       "proc-y": [],
     };
     expect(historyTableProblems(["proc-y"], bad)).toEqual([
@@ -30,6 +30,16 @@ describe("a model's history", () => {
       "proc-x 2027-01-02: a prompt over 240 characters",
       "proc-y: an empty history",
     ]);
+  });
+
+  it("wants the triangle budget of every model made from 2027-01-03 on", () => {
+    const made = (over: Partial<HistoryEntry>) => historyTableProblems(["proc-x"], { "proc-x": [entry(over)] });
+    expect(made({ date: "2027-01-02" })).toEqual([]);
+    expect(made({ date: "2027-01-03" })).toEqual(["proc-x 2027-01-03: no triangle budget"]);
+    expect(made({ date: "2027-02-01", kind: "rebuilt" })).toEqual(["proc-x 2027-02-01: no triangle budget"]);
+    expect(made({ date: "2027-02-01", kind: "changed" })).toEqual([]);
+    expect(made({ date: "2027-01-03", budget: 12_000 })).toEqual([]);
+    for (const budget of [0, -1, 1.5, NaN]) expect(made({ kind: "changed", budget })).toEqual(["proc-x 2027-01-02: the triangle budget is not a positive whole number"]);
   });
 
   it("reaches the catalog record and no game meta entry", () => {

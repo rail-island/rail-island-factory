@@ -3,8 +3,9 @@
 import { describe, expect, it } from "vitest";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
-import { checkSpec, tramLength, tramTriangleBudget } from "../generator/worldTramKit";
+import { checkSpec, tramLength } from "../generator/worldTramKit";
 import { lisbonArticulado, lisbonArticuladoSpec } from "../generator/worldTramsEurope";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 describe("the Lisbon Articulado", () => {
   const spec = lisbonArticuladoSpec();
@@ -19,7 +20,7 @@ describe("the Lisbon Articulado", () => {
   it("is a sound spec at the published length, in budget, without overlaps", () => {
     expect(checkSpec(spec)).toEqual([]);
     expect(tramLength(spec)).toBeCloseTo(24.02, 6);
-    expect(model.exteriorTriangleCount()).toBeLessThanOrEqual(tramTriangleBudget(spec.sections.length));
+    expect(model.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(model));
     expect(findCoplanarOverlaps(glb)).toEqual([]);
   });
 

@@ -8,6 +8,7 @@ import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { exquiCitySpec } from "../generator/worldBuses";
 import { biarticuladoSpec } from "../generator/worldBuses4";
+import { streetBudgetOf } from "../generator/triangleBudget";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 const load = (id: string) => {
@@ -16,7 +17,7 @@ const load = (id: string) => {
   const g = parseGlb(glb);
   const tris = collectTriangles(g.json, g.bin);
   const at = (mat: string) => tris.filter((t) => t.material === mat).flatMap((t) => t.p as V3[]);
-  return { exterior: built.exteriorTriangleCount(), glb, tris, at };
+  return { exterior: built.exteriorTriangleCount(), budget: streetBudgetOf(built), glb, tris, at };
 };
 const max = (p: V3[], k: number) => Math.max(...p.map((v) => v[k]!));
 const min = (p: V3[], k: number) => Math.min(...p.map((v) => v[k]!));
@@ -57,8 +58,8 @@ describe("BRT bus faces", () => {
     for (const s of ["left", "right"]) expect(leaves.some((l) => l.includes(`wheel-front-${s}/cover`) && l.endsWith(":body")), s).toBe(true);
   });
 
-  it.each([["Exqui.City", exqui, 15000], ["biarticulado", biart, 20000]] as Array<[string, typeof exqui, number]>)("keeps the %s closed, in budget and free of overlaps", (_, b, budget) => {
-    expect(b.exterior).toBeLessThanOrEqual(budget);
+  it.each([["Exqui.City", exqui], ["biarticulado", biart]] as Array<[string, typeof exqui]>)("keeps the %s closed, in budget and free of overlaps", (_, b) => {
+    expect(b.exterior).toBeLessThanOrEqual(b.budget);
     expect(findCoplanarOverlaps(b.glb)).toEqual([]);
     const tris = b.tris.map((t): Tri => t.p as Tri);
     for (const d of [[0.6, 0.4, 1], [-0.6, 0.4, -1]] as V3[]) expect(insideSeen(tris, d, 0.05), d.join()).toEqual([]);

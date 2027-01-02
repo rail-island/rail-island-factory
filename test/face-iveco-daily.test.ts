@@ -6,6 +6,7 @@ import { findCoplanarOverlaps } from "../generator/coplanar";
 import { collectTriangles, loadCommodities, parseGlb } from "../generator/glbTriangles";
 import type { MeshBuilder } from "../generator/meshBuilder";
 import { ivecoDaily, ivecoDailyLod } from "../generator/worldTrucks";
+import { streetBudgetOf } from "../generator/triangleBudget";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 const tris = (m: MeshBuilder) => { const { json, bin } = parseGlb(m.toGlb("t")); return collectTriangles(json, bin, {}); };
@@ -109,7 +110,7 @@ describe("the Iveco Daily", () => {
       expect(findCoplanarOverlaps(glb)).toEqual([]);
       for (const c of loadCommodities(glb)) expect(findCoplanarOverlaps(glb, undefined, { loads: c }), c).toEqual([]);
     }
-    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(lod.budgetTriangleCount()).toBeLessThanOrEqual(100);
     const near = all[body].map((t) => t.p as Tri);
     for (const d of [[0, 0.4, 1], [0.6, 0.6, -1], [-0.6, 0.4, -1], [1, 0.1, 0.05], [-1, 0.1, 0.05]] as V3[]) {

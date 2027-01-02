@@ -6,6 +6,7 @@ import { findCoplanarOverlaps } from "../generator/coplanar";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import type { MeshBuilder } from "../generator/meshBuilder";
 import { volvoFmxTipper, volvoFmxTipperLod } from "../generator/worldTrucks";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 const tris = (m: MeshBuilder) => { const { json, bin } = parseGlb(m.toGlb("t")); return collectTriangles(json, bin, {}); };
 const all = tris(volvoFmxTipper());
@@ -67,7 +68,7 @@ describe("the Volvo FMX tipper", () => {
   it("stays in budget without flicker, near and far", () => {
     const [m, lod] = [volvoFmxTipper(), volvoFmxTipperLod()];
     for (const b of [m, lod]) expect(findCoplanarOverlaps(b.toGlb("t"))).toEqual([]);
-    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(lod.budgetTriangleCount()).toBeLessThanOrEqual(100);
   });
 });

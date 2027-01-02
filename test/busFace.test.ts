@@ -13,6 +13,7 @@ import { findCoplanarOverlaps } from "../generator/coplanar";
 import { insideSeen, type Tri, type V3 } from "./collision";
 import { LODEKKA } from "../generator/bristolLodekka";
 import { lodekkaSpec } from "../generator/worldBuses2";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 const face = (joinBack?: Array<[number, number]>): BusFace => ({
   bands: [[0.35, 1.3, "body"]], roof: "cream",
@@ -163,7 +164,7 @@ describe("the Neoplan Skyliner", () => {
 
   it("stays within the budget, closed and free of flicker", () => {
     const m = worldBus(s);
-    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     for (const d of DIRS) expect(insideSeen(ts.map((t) => t.p as Tri), d, 0.05), d.join()).toEqual([]);
     expect(findCoplanarOverlaps(m.toGlb("test", "vehicle"))).toEqual([]);
   });

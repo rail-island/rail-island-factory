@@ -25,7 +25,17 @@ export interface HistoryEntry {
   by: string;
   /** What was asked for, reworded briefly by the agent. Public on the site: no names, addresses or secrets. */
   prompt: string;
+  /**
+   * The full-detail triangle budget the model was made to: the cap its default build had
+   * to keep (a bus's by its length, 16,000 for a rail car), not the count it came out at.
+   * Required where the whole model was made (created, rebuilt) from HISTORY_BUDGET_FROM on;
+   * a `changed` entry states it when the change was made to another budget.
+   */
+  budget?: number;
 }
+
+/** The first day a created or rebuilt entry must state its budget; older entries are not backfilled. */
+export const HISTORY_BUDGET_FROM = "2027-01-03";
 
 /** The longest `prompt`, characters. */
 export const HISTORY_PROMPT_MAX = 240;
@@ -1716,6 +1726,9 @@ export function historyTableProblems(ids: Iterable<string>, table: HistoryTable 
       if (e.by !== "manual" && !makerVersion(e.by)) out.push(`${at}: "${e.by}" is not a model name with its version, nor "manual"`);
       if (!e.prompt.trim()) out.push(`${at}: no prompt`);
       if (e.prompt.length > HISTORY_PROMPT_MAX) out.push(`${at}: a prompt over ${HISTORY_PROMPT_MAX} characters`);
+      if (e.budget === undefined) {
+        if (e.kind !== "changed" && e.date >= HISTORY_BUDGET_FROM) out.push(`${at}: no triangle budget`);
+      } else if (!Number.isInteger(e.budget) || e.budget <= 0) out.push(`${at}: the triangle budget is not a positive whole number`);
     });
   }
   return out;

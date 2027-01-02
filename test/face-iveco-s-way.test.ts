@@ -6,6 +6,7 @@ import { findCoplanarOverlaps } from "../generator/coplanar";
 import { collectTriangles, loadCommodities, parseGlb } from "../generator/glbTriangles";
 import type { MeshBuilder } from "../generator/meshBuilder";
 import { ivecoSWay, ivecoSWayLod } from "../generator/worldTrucks";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 const tris = (m: MeshBuilder) => { const { json, bin } = parseGlb(m.toGlb("t")); return collectTriangles(json, bin, {}); };
 const BODIES = ["curtain", "tank"] as const;
@@ -64,7 +65,7 @@ describe("the Iveco S-Way", () => {
 
   it.each(BODIES)("stays in budget with no overlapping faces, near and far: %s", (body) => {
     const m = ivecoSWay({ body });
-    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     const glb = m.toGlb("t");
     const loads = loadCommodities(glb);
     for (const c of loads.length ? loads : [undefined]) expect(findCoplanarOverlaps(glb, undefined, c === undefined ? {} : { loads: c })).toEqual([]);

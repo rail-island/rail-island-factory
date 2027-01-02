@@ -154,7 +154,7 @@ on every design, z-fighting guard included) covers the rest. Among the suites:
   included; `findCoplanarOverlaps` finds and ignores the right faces; every
   skyscraper stands on y = 0, is taller than twice its width and stays at or
   below 10,000 triangles, every vehicle stands on its wheels, faces +x, fits a
-  US road and its 10,000-triangle budget and stores flat normals, the
+  US road and its triangle budget by length and stores flat normals, the
   articulated truck splits at the king pin and its trailer swings clear; the
   generator refuses a z-fighting design, writes, skips and prunes.
 - `test/village.test.ts` - the village houses: ids and catalog fields, every

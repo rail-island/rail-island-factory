@@ -355,7 +355,7 @@ The trucks modelled from photographs beyond the kit - the FH16, FMX, S-Way, W900
 
 - `test/worldTrucks.test.ts`: all 100 in the catalog with their OpenTTD entries; cargo by
   body; the electric motors; real sizes (BelAZ, kei truck, road train); colours change only
-  colours; for every design's sampled parameters the budget (10,000), standing on y = 0, its
+  colours; for every design's sampled parameters the budget (by length, [vehicles.md](vehicles.md#budget)), standing on y = 0, its
   length, the rig's steered axles and chain, the LOD within its budget, as long, glazed and on
   the road, the head lamps; and for **every** truck (not only the sample) the steered tyres
   at full lock and each hinge at its largest bend and half of it, triangle against triangle.

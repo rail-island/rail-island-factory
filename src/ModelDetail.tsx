@@ -407,6 +407,9 @@ export function ModelDetail(props: {
                         <time dateTime={h.date}>{h.date}</time>
                         <span class="factory-history__kind">{HISTORY_KINDS[h.kind]}</span>
                         <span class="factory-muted">{h.by === "manual" ? "by hand" : h.by}</span>
+                        <Show when={h.budget}>
+                          {(budget) => <span class="factory-muted">budget {budget().toLocaleString("en-US")} triangles</span>}
+                        </Show>
                       </p>
                       <p class="factory-history__prompt">{h.prompt}</p>
                     </li>

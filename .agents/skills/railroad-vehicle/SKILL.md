@@ -18,12 +18,12 @@ documentation in English.
 - Aim at about **15,000 triangles per rail vehicle**. A small overflow is fine
   when it keeps a detail that matters (the tests cap it at 16,000); do not
   thin out a fine, visible pattern such as shutter slats just to get under 15k.
-- **Trams are the exception: 10,000 triangles** for a single-body tram, as a road
-  vehicle (they share the street with them). An **articulated tram** gets **5,000
-  more for each joint**: 15,000 with one joint, 20,000 with two, 30,000 for a
-  five-section car (`tramTriangleBudget` in `generator/worldTramKit.ts`). Spend
-  the extra on the nose - its shape against photographs, lamps, screen pillars,
-  wipers, mirrors - before anything else. The hard caps are tested
+- **Trams are the exception**: a street vehicle's budget by length, **6,000 + 500 a
+  metre + 1,500 a joint**, at least 10,000 (`streetBudgetOf`, `generator/triangleBudget.ts`):
+  13,500 for a 15 m single car, 24,500 for 31 m with two joints, 37,000 for 44 m with six.
+  Draw the nose first - its shape against photographs, lamps, screen pillars, wipers,
+  mirrors - but leave the saloon between the ends its share: window frames, door leaves,
+  roof equipment, bogies and skirts. The hard caps are tested
   (`test/trams.test.ts`, `test/worldTrams.test.ts`; docs/models/world-trams.md
   "Triangle budget"); the interior behind the doors has its own 2,000. There is no file-size budget. Spend detail on the silhouette,
   cab, running gear and recognizable roof equipment; keep round parts as coarse

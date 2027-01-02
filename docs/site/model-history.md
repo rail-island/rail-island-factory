@@ -14,10 +14,17 @@
 | `kind` | `created` a new model; `rebuilt` its shape made again as a whole; `changed` a part fixed or added |
 | `by` | the AI model with its version, `Claude Opus 5.6`; `manual` for a person's own edit |
 | `prompt` | what the user asked for, reworded by the agent in a sentence or two (at most 240 characters) |
+| `budget` | the full-detail triangle budget the model was made to: the cap its default build had to keep, not the count it came out at (`12_000`) |
 
 The history starts on 2026-12-22 and is **not backfilled**: a model without an entry was
 made before that. The build fails on an unknown model, a bad or out-of-order date, a name
-without a version, or a missing or overlong prompt.
+without a version, a missing or overlong prompt, or a missing or invalid budget.
+
+`budget` is required on a `created` or `rebuilt` entry dated 2027-01-03 or later
+(`HISTORY_BUDGET_FROM`); older entries do not have it. A `changed` entry states it only when the
+change was made to another budget than the model had. For a bus, truck or tram it is what
+`streetBudgetOf` gives ([../models/vehicles.md](../models/vehicles.md#budget)); for a train of
+several cars, the default build's.
 
 It is a table of its own, not a field of the design, so adding an entry re-keys and
 rebuilds no model. No game meta file carries it.
@@ -32,7 +39,7 @@ change that only moves another model's bytes needs no entry. Old entries are nev
 ## The History tab
 
 The model page shows a **History** tab for a model that has entries, newest first: date,
-kind, AI model, and the prompt under them (`#tab=history`).
+kind, AI model, the triangle budget where the entry states one, and the prompt under them (`#tab=history`).
 
 ## Finding older models
 

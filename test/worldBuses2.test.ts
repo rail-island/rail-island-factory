@@ -4,7 +4,6 @@
 // its OpenTTD entry; a bonnet ahead of a shorter shell, its fenders clear of the
 // steered tyres at full lock; a raised deck; a finish parameter changing only colours.
 
-import { roadTriangleBudget } from "../generator/rig";
 import { describe, expect, it } from "vitest";
 import { WORLD_BUS_SPECS_2 } from "../generator/worldBuses2";
 import { WORLD_BUS_SPECS_3 } from "../generator/worldBuses3";
@@ -17,6 +16,7 @@ import { collectTriangles, parseGlb, type Tri } from "../generator/glbTriangles"
 import { coverageCombinations, resolveParams } from "../generator/design";
 import { sample } from "./catalogCache";
 import { poseGlb, sampleCount } from "../generator/glbPose";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 const LATER = [...WORLD_BUS_SPECS_2, ...WORLD_BUS_SPECS_3, ...WORLD_BUS_SPECS_4];
 
@@ -48,7 +48,7 @@ describe("the later world buses", () => {
         const m = b.build(params);
         const glb = parseGlb(m.toGlb(b.id));
         const ts = collectTriangles(glb.json, glb.bin);
-        expect(m.triangleCount() - m.interiorTriangleCount()).toBeLessThanOrEqual(roadTriangleBudget(m.rig));
+        expect(m.triangleCount() - m.interiorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
         expect(m.interiorTriangleCount()).toBeLessThanOrEqual(1_500);
         // the body: as long as the bus, bumpers aside (a refined bus's bumpers, plates, displays
         // and badges stand proud of its ends; a bonnet's bumper is its nose); as wide; on the road

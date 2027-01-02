@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { KRONOS_PARAMS, tedomKronos, tedomKronosLod } from "../generator/worldBuses2";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
-import { roadTriangleBudget } from "../generator/rig";
+import { streetBudgetOf } from "../generator/triangleBudget";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 const LENGTH = 11.99;
@@ -75,7 +75,7 @@ describe("the TEDOM Kronos 123", () => {
     for (const { value: livery } of KRONOS_PARAMS[0]!.values) for (const fuel of ["cng", "diesel"]) {
       const { m, glb, ts } = load({ livery, fuel });
       const name = `${livery} ${fuel}`;
-      expect(m.exteriorTriangleCount(), name).toBeLessThanOrEqual(roadTriangleBudget(m.rig));
+      expect(m.exteriorTriangleCount(), name).toBeLessThanOrEqual(streetBudgetOf(m));
       expect(tedomKronosLod({ livery, fuel }).triangleCount(), name).toBeLessThanOrEqual(200);
       expect(findCoplanarOverlaps(glb), name).toEqual([]);
       for (const d of [[1, 0.1, 0.05], [-1, 0.1, 0.05], [0.6, 0.4, 1], [-0.6, 0.6, -1]] as V3[]) expect(insideSeen(ts.map((t) => t.p as Tri), d, 0.05), `${name} ${d}`).toEqual([]);

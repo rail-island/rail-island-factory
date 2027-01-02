@@ -49,8 +49,8 @@ Proud of the shell: housings 8 mm, lamps and slats 1.6-2 cm, round lenses 3 cm, 
 
 ## The designs
 
-Exterior triangles at the defaults (budget: 10,000 rigid, 15,000 with one joint, 20,000
-with two; [buses.md](buses.md)).
+Exterior triangles at the defaults (made to the budget of the time: 10,000 rigid,
+15,000 with one joint, 20,000 with two; today's goes by length, [vehicles.md](vehicles.md#budget)).
 
 | id | was | now | its own fittings |
 |---|---|---|---|

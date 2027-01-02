@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { DESIGNS, toGlb } from "../generator/generate";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
+import { streetBudgetOf } from "../generator/triangleBudget";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 const load = (id: string, params?: Record<string, string>) => {
@@ -40,7 +41,7 @@ describe.each([["O 305", o305], ["Enviro400", red], ["Enviro400 (Stagecoach)", s
   it("closes, does not flicker and keeps the budget", () => {
     for (const d of [[1, 0.1, 0.05], [-1, 0.1, 0.05], [0.6, 0.6, -1], [-0.6, 0.6, 1]] as V3[]) expect(insideSeen(b.tris.map((t) => t.p as Tri), d, 0.06), d.join()).toEqual([]);
     expect(findCoplanarOverlaps(b.glb)).toEqual([]);
-    expect(b.m.exteriorTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(b.m.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(b.m));
   });
 });
 

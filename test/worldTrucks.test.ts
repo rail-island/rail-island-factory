@@ -21,6 +21,7 @@ import type { MeshBuilder } from "../generator/meshBuilder";
 import { intersectingPairs, worldTriangles, type Tri } from "./collision";
 import { sample } from "./catalogCache";
 import { MeshBuilder as ThreeBuilder } from "../generator/threeBuilder";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 const DEG = Math.PI / 180;
 
@@ -106,7 +107,7 @@ describe("the world trucks", () => {
       const spec = t.spec(params);
       const m = t.build(params);
       // the model at rest and its largest load shown at once (docs/models/loads.md)
-      expect(m.budgetTriangleCount()).toBeLessThanOrEqual(10_000);
+      expect(m.budgetTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
       const b = bounds(m);
       expect(b.lo[1]).toBeCloseTo(0, 5);
       // as long as its chain; a chute, a plough, a ladder or a boom may reach past it

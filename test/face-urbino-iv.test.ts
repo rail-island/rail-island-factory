@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { solarisUrbinoIv, solarisUrbinoIvLod } from "../generator/worldBuses2";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
-import { roadTriangleBudget } from "../generator/rig";
+import { streetBudgetOf } from "../generator/triangleBudget";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 function load(params: Record<string, string>) {
@@ -88,7 +88,7 @@ describe("the Solaris Urbino IV", () => {
     for (const length of ["12", "18"]) for (const drive of ["diesel", "cng", "electric"]) {
       const { m, glb, ts } = load({ length, drive });
       const name = `${length} ${drive}`;
-      expect(m.exteriorTriangleCount(), name).toBeLessThanOrEqual(roadTriangleBudget(m.rig));
+      expect(m.exteriorTriangleCount(), name).toBeLessThanOrEqual(streetBudgetOf(m));
       expect(solarisUrbinoIvLod({ length, drive }).triangleCount(), name).toBeLessThanOrEqual(200);
       expect(findCoplanarOverlaps(glb), name).toEqual([]);
       for (const d of [[1, 0.1, 0.05], [-1, 0.1, 0.05]] as V3[]) expect(insideSeen(ts.map((t) => t.p as Tri), d, 0.05), `${name} ${d}`).toEqual([]);

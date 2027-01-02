@@ -6,6 +6,7 @@ import { findCoplanarOverlaps } from "../generator/coplanar";
 import { collectTriangles, loadCommodities, parseGlb } from "../generator/glbTriangles";
 import type { MeshBuilder } from "../generator/meshBuilder";
 import { mackGraniteDump, mackGraniteDumpLod } from "../generator/worldTrucks";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 const tris = (m: MeshBuilder) => { const { json, bin } = parseGlb(m.toGlb("t")); return collectTriangles(json, bin, {}); };
 const all = tris(mackGraniteDump());
@@ -73,7 +74,7 @@ describe("the Mack Granite dump truck", () => {
       expect(findCoplanarOverlaps(glb)).toEqual([]);
       for (const loads of loadCommodities(glb)) expect(findCoplanarOverlaps(glb, undefined, { loads })).toEqual([]);
     }
-    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(lod.budgetTriangleCount()).toBeLessThanOrEqual(100);
   });
 });

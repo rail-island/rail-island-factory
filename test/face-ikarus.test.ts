@@ -6,7 +6,7 @@ import { worldBus } from "../generator/worldBusKit";
 import { ikarus260Spec, ikarus280Spec } from "../generator/worldBuses";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
-import { roadTriangleBudget } from "../generator/rig";
+import { streetBudgetOf } from "../generator/triangleBudget";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 describe.each([["260", ikarus260Spec, 11, 3], ["280", ikarus280Spec, 16.5, 4]] as const)("the Ikarus %s", (_n, spec, length, doors) => {
@@ -51,7 +51,7 @@ describe.each([["260", ikarus260Spec, 11, 3], ["280", ikarus280Spec, 16.5, 4]] a
     expect(s.door.leaves).toBe(4);
     const xs = ts.filter((t) => t.material === "body").flatMap((t) => t.p.map((p) => p[0]!));
     expect(Math.max(...xs) - Math.min(...xs)).toBeCloseTo(length, 2);
-    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(roadTriangleBudget(m.rig));
+    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(findCoplanarOverlaps(glb)).toEqual([]);
     for (const d of [[1, 0.1, 0.05], [-1, 0.1, 0.05], [0.6, 0.4, 1], [-0.6, 0.6, -1]] as V3[]) expect(insideSeen(ts.map((t) => t.p as Tri), d, 0.05), d.join()).toEqual([]);
   });

@@ -7,6 +7,7 @@ import { collectTriangles, loadCommodities, parseGlb } from "../generator/glbTri
 import type { MeshBuilder } from "../generator/meshBuilder";
 import { westernStar4900, westernStar4900Lod } from "../generator/worldTrucks";
 import { WS4900 } from "../generator/westernStar4900";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 const tris = (m: MeshBuilder) => { const { json, bin } = parseGlb(m.toGlb("t")); return collectTriangles(json, bin, {}); };
 const all = tris(westernStar4900());
@@ -80,7 +81,7 @@ describe("the Western Star 4900", () => {
       expect(findCoplanarOverlaps(glb)).toEqual([]);
       for (const c of loadCommodities(glb)) expect(findCoplanarOverlaps(glb, undefined, { loads: c }), c).toEqual([]);
     }
-    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(10_000);
+    expect(m.budgetTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(lod.budgetTriangleCount()).toBeLessThanOrEqual(200);
   });
 });

@@ -6,7 +6,7 @@ import { SKODA24TR_PARAMS, skoda24tr, skoda24trLod } from "../generator/worldBus
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { TRAM_COLLECTOR_TOP } from "../generator/collector";
-import { roadTriangleBudget } from "../generator/rig";
+import { streetBudgetOf } from "../generator/triangleBudget";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 const LENGTH = 11.99;
@@ -75,7 +75,7 @@ describe("the Skoda 24Tr", () => {
   it("closes within its budget, near and far, in every livery", () => {
     for (const { value: livery } of SKODA24TR_PARAMS[0]!.values) {
       const { m, glb, ts } = load({ livery: livery as string });
-      expect(m.exteriorTriangleCount(), livery as string).toBeLessThanOrEqual(roadTriangleBudget(m.rig));
+      expect(m.exteriorTriangleCount(), livery as string).toBeLessThanOrEqual(streetBudgetOf(m));
       expect(skoda24trLod({ livery: livery as string }).triangleCount(), livery as string).toBeLessThanOrEqual(200);
       expect(findCoplanarOverlaps(glb), livery as string).toEqual([]);
       for (const d of [[1, 0.1, 0.05], [-1, 0.1, 0.05], [0.6, 0.4, 1], [-0.6, 0.6, -1]] as V3[]) expect(insideSeen(ts.map((t) => t.p as Tri), d, 0.05), `${livery} ${d}`).toEqual([]);

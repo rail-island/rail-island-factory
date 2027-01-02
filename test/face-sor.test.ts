@@ -6,6 +6,7 @@ import { DESIGNS, toGlb } from "../generator/generate";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { cn12Spec, cn85Spec, WORLD_BUS_SPECS_2 } from "../generator/worldBuses2";
+import { streetBudgetOf } from "../generator/triangleBudget";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 const load = (id: string, params: Record<string, string>) => {
@@ -15,7 +16,7 @@ const load = (id: string, params: Record<string, string>) => {
   const tris = collectTriangles(g.json, g.bin);
   const at = (mat: string) => tris.filter((t) => t.material === mat).flatMap((t) => t.p as V3[]);
   const all = tris.flatMap((t) => t.p as V3[]);
-  return { exterior: built.exteriorTriangleCount(), glb, tris, at, nose: Math.max(...at("plate").map((p) => p[0])), all };
+  return { exterior: built.exteriorTriangleCount(), budget: streetBudgetOf(built), glb, tris, at, nose: Math.max(...at("plate").map((p) => p[0])), all };
 };
 const top = (p: V3[]) => Math.max(...p.map((v) => v[1]));
 const low = (p: V3[]) => Math.min(...p.map((v) => v[1]));
@@ -89,8 +90,8 @@ describe("SOR faces", () => {
     expect(cn.at("hood").length).toBeGreaterThan(0);
   });
 
-  it.each([["CN 12", cn, 10000], ["BNC 12", bn, 10000], ["CN 8.5", midi, 10000], ["NS 12", ns, 10000], ["NSG 18", long, 15000]] as Array<[string, typeof cn, number]>)("keeps the %s closed, in budget and free of overlaps", (_, b, budget) => {
-    expect(b.exterior).toBeLessThanOrEqual(budget);
+  it.each([["CN 12", cn], ["BNC 12", bn], ["CN 8.5", midi], ["NS 12", ns], ["NSG 18", long]] as Array<[string, typeof cn]>)("keeps the %s closed, in budget and free of overlaps", (_, b) => {
+    expect(b.exterior).toBeLessThanOrEqual(b.budget);
     expect(findCoplanarOverlaps(b.glb)).toEqual([]);
     const tris = b.tris.map((t): Tri => t.p as Tri);
     for (const d of [[0.6, 0.4, 1], [-0.6, 0.4, -1]] as V3[]) expect(insideSeen(tris, d, 0.05), d.join()).toEqual([]);

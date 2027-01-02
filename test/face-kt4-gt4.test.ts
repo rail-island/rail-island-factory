@@ -8,6 +8,7 @@ import { toGlb } from "../generator/generate";
 import { readTriangles } from "../generator/renderGlbThumb";
 import { triBounds } from "../generator/glbTriangles";
 import { isLeaf, type LeafNode, type TreeNode } from "../generator/sourceTree";
+import { streetBudgetOf } from "../generator/triangleBudget";
 
 const built = (name: string, m: ReturnType<typeof gt4Tram>) => {
   const glb = toGlb(name, m);
@@ -45,7 +46,7 @@ describe("the Tatra KT4", () => {
   });
 
   it("stays within the budget, without overlaps", () => {
-    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(15_000);
+    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(findCoplanarOverlaps(glb)).toEqual([]);
     expect(tatraKt4Lod().triangleCount()).toBeLessThanOrEqual(200);
   });
@@ -74,7 +75,7 @@ describe("the GT4", () => {
   });
 
   it("stays within the budget, without overlaps", () => {
-    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(15_000);
+    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(streetBudgetOf(m));
     expect(findCoplanarOverlaps(glb)).toEqual([]);
     expect(gt4TramLod().triangleCount()).toBeLessThanOrEqual(200);
   });
