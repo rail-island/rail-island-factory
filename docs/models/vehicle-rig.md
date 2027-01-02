@@ -111,7 +111,7 @@ Tested in `test/worldShips.test.ts`.
 A rail vehicle tells the game where it rides on the track. `rig.supports` lists, by
 model x, every point it stands on:
 
-- a **bogie** - two or three axles close together, the four- and six-axle vehicles
+- a **bogie** - two or three axles close together (five on the Uaai low loader), the four- and six-axle vehicles
   and the Bo'Bo'Bo' DNT 184.5, or a steam locomotive's turning unit (a carrying
   truck, or an engine with its coupled wheels, its wheelsets and rods moving parts
   inside it; [steam-locomotives.md](steam-locomotives.md), "On curves") -
