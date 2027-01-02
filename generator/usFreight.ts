@@ -7,10 +7,10 @@
 import { MeshBuilder, ngon, type MaterialSpec } from "./meshBuilder.ts";
 import { CONTAINER_COMMODITIES } from "./loadKit.ts";
 import type { Vec3 } from "./meshCore.ts";
-import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
+import type { GameProperties, ProceduralDesign } from "./design.ts";
 import { paint } from "./dieselParts.ts";
 import { block, side } from "./vehicleParts.ts";
-import { decalX, decalZ, knuckleCoupler, paintedSweep, sideText, US_PALETTE } from "./usHoodKit.ts";
+import { decalX, decalZ, knuckleCoupler, sideText, US_PALETTE } from "./usHoodKit.ts";
 import { WAGON_CATALOG } from "./wagons.ts";
 import { coil, extrude } from "./dieselParts.ts";
 import { strokeText, strokeWidth } from "./strokeFont.ts";
