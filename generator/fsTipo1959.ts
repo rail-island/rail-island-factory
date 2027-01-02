@@ -26,7 +26,7 @@ export function windowsOf(t: Tipo1959): ReadonlyArray<readonly [number, number]>
   const mid = COACH_LENGTH / 2, row = Array.from({ length: 9 }, (_, i) => mid + (i - 4) * 1.864);
   return [[2.23, 3.09], ...row.map((c) => [c - t.wide / 2, c + t.wide / 2] as const), [far(3.09), far(2.23)]];
 }
-const DOOR: Box = { x0: 0.83, x1: 1.53, y0: 0.98, y1: 3.15 };
+const DOOR: Box = { x0: 0.83, x1: 1.53, y0: 0.98, y1: 3.08 };
 const DOORS: readonly Box[] = [DOOR, { ...DOOR, x0: far(1.53), x1: far(0.83) }];
 /** The roof's section [z, y]; over the entrances its edges hang lower. */
 const ROOF: Pt[] = [[HALF, EAVES], [1.42, 3.36], [1.3, 3.55], [1.08, 3.74], [0.75, 3.89], [0.38, 3.97], [0, CROWN]];
@@ -108,7 +108,7 @@ function sides(c: Coach, t: Tipo1959, main: Volume, ends: Volume[]): void {
       const d = DOORS[i]!, out = i ? d.x1 : d.x0;
       c.door(v, s, d, "blue", {
         opens: { kind: "swing", leaves: 1, from: i ? "low" : "high" },
-        leafWork: (clip) => { const w = clip({ x0: d.x0 + 0.13, x1: d.x1 - 0.13, y0: 2.05, y1: 2.98 }); if (w) m.scope("window", () => c.window(v, s, w, { fw: 0.035 })); },
+        leafWork: (clip) => { const w = clip({ x0: d.x0 + 0.13, x1: d.x1 - 0.13, y0: 2.05, y1: 2.93 }); if (w) m.scope("window", () => c.window(v, s, w, { fw: 0.035 })); },
       });
       c.handrail(v, s, out + (i ? 0.07 : -0.07), 1.3, 2.35);
       // the folding steps hung under the door
