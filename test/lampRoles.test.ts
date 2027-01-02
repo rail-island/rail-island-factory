@@ -93,6 +93,7 @@ const REDRAWN = [
   "jnr-ef66",
   "jnr-103",
   "jr-e235",
+  "dmrc-rs1",
   "kintetsu-hinotori",
   "ns-slt",
   "prague-metro-m1",
