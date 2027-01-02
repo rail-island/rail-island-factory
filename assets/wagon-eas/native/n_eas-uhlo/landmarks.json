@@ -19,8 +19,8 @@
     "body/right-side/top-rail",
     "body/right-side/solebar"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.9,
+   "uncertainty": "The photographed wagons (SOURCES.md) win: 12.8 m inside and 14.04 m over the buffers where the native body is 13.5 m long, the sole running down to 0.9 m at the corners."
   },
   {
    "id": "R02",
@@ -37,8 +37,8 @@
     "body/right-side/door-1/frame",
     "body/right-side/door-1/posts"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Grey frame; native posts are 2 px wide where the XML stanchions are 0.1 m."
+   "tolerancePixels": 1.9,
+   "uncertainty": "The photographs win: the door's posts stand 2.05 m apart, 0.1 m nearer the wagon's middle than the native ones, the sill at 1.27 m and the posts' feet at 0.96 m."
   },
   {
    "id": "R03",
@@ -55,8 +55,8 @@
     "body/right-side/door-2/frame",
     "body/right-side/door-2/posts"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Grey frame; native posts are 2 px wide where the XML stanchions are 0.1 m."
+   "tolerancePixels": 1.5,
+   "uncertainty": "The photographs win: the door's posts stand 2.05 m apart, 0.1 m nearer the wagon's middle than the native ones, the sill at 1.27 m and the posts' feet at 0.96 m."
   },
   {
    "id": "R04",
@@ -72,8 +72,8 @@
    "nodes": [
     "body/right-side/door-1/posts/post-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Painted 2 px wide; the XML stanchion is 0.1 m."
+   "tolerancePixels": 1.5,
+   "uncertainty": "The photographs win: between the leaves stands a round 48 mm lock bar with its guides, 3.18 m from the middle of the wagon, its shoe at 1.17 m."
   },
   {
    "id": "R05",
@@ -89,8 +89,8 @@
    "nodes": [
     "body/right-side/door-2/posts/post-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Painted 2 px wide; the XML stanchion is 0.1 m."
+   "tolerancePixels": 1.5,
+   "uncertainty": "The photographs win: between the leaves stands a round 48 mm lock bar with its guides, 3.18 m from the middle of the wagon, its shoe at 1.17 m."
   },
   {
    "id": "R06",
@@ -106,8 +106,8 @@
    "nodes": [
     "body/right-side/stanchions/stanchion-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.9,
+   "uncertainty": "The photographs win: the stanchions stand 1.1 and 5.3 m from the middle and reach down to 0.95 m."
   },
   {
    "id": "R07",
@@ -174,8 +174,8 @@
    "nodes": [
     "body/right-side/stanchions/stanchion-12"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.3,
+   "uncertainty": "The photographs win: the stanchions stand 1.1 and 5.3 m from the middle and reach down to 0.95 m."
   },
   {
    "id": "R11",
@@ -191,25 +191,8 @@
    "nodes": [
     "body/right-side/data-panel"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
-  },
-  {
-   "id": "R12",
-   "view": "z_dec",
-   "side": "right",
-   "element": "white label",
-   "box": [
-    16,
-    14,
-    24,
-    17
-   ],
-   "nodes": [
-    "body/right-side/label"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 4.7,
+   "uncertainty": "The photographs win: no black panel but the load table, the signs of floor area, volume, length, tare and brake weight, and the card holder, 1.3 to 2.26 m over the rail."
   },
   {
    "id": "R13",
@@ -225,8 +208,8 @@
    "nodes": [
     "body/right-side/running-number"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "One-pixel glyphs: the block of the first three lines."
+   "tolerancePixels": 13.1,
+   "uncertainty": "The photographs win: the number stands in the second bay, four lines from 1.35 to 1.96 m, twice the size of the native one-pixel glyphs."
   },
   {
    "id": "L01",
@@ -244,8 +227,8 @@
     "body/left-side/top-rail",
     "body/left-side/solebar"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.9,
+   "uncertainty": "The photographed wagons (SOURCES.md) win: 12.8 m inside and 14.04 m over the buffers where the native body is 13.5 m long, the sole running down to 0.9 m at the corners."
   },
   {
    "id": "L02",
@@ -262,8 +245,8 @@
     "body/left-side/door-1/frame",
     "body/left-side/door-1/posts"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Grey frame; native posts are 2 px wide where the XML stanchions are 0.1 m."
+   "tolerancePixels": 1.9,
+   "uncertainty": "The photographs win: the door's posts stand 2.05 m apart, 0.1 m nearer the wagon's middle than the native ones, the sill at 1.27 m and the posts' feet at 0.96 m."
   },
   {
    "id": "L03",
@@ -280,8 +263,8 @@
     "body/left-side/door-2/frame",
     "body/left-side/door-2/posts"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Grey frame; native posts are 2 px wide where the XML stanchions are 0.1 m."
+   "tolerancePixels": 1.5,
+   "uncertainty": "The photographs win: the door's posts stand 2.05 m apart, 0.1 m nearer the wagon's middle than the native ones, the sill at 1.27 m and the posts' feet at 0.96 m."
   },
   {
    "id": "L04",
@@ -297,8 +280,8 @@
    "nodes": [
     "body/left-side/door-1/posts/post-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Painted 2 px wide; the XML stanchion is 0.1 m."
+   "tolerancePixels": 1.5,
+   "uncertainty": "The photographs win: between the leaves stands a round 48 mm lock bar with its guides, 3.18 m from the middle of the wagon, its shoe at 1.17 m."
   },
   {
    "id": "L05",
@@ -314,8 +297,8 @@
    "nodes": [
     "body/left-side/door-2/posts/post-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Painted 2 px wide; the XML stanchion is 0.1 m."
+   "tolerancePixels": 1.5,
+   "uncertainty": "The photographs win: between the leaves stands a round 48 mm lock bar with its guides, 3.18 m from the middle of the wagon, its shoe at 1.17 m."
   },
   {
    "id": "L06",
@@ -331,8 +314,8 @@
    "nodes": [
     "body/left-side/stanchions/stanchion-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.9,
+   "uncertainty": "The photographs win: the stanchions stand 1.1 and 5.3 m from the middle and reach down to 0.95 m."
   },
   {
    "id": "L07",
@@ -399,8 +382,8 @@
    "nodes": [
     "body/left-side/stanchions/stanchion-12"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.3,
+   "uncertainty": "The photographs win: the stanchions stand 1.1 and 5.3 m from the middle and reach down to 0.95 m."
   },
   {
    "id": "L11",
@@ -416,25 +399,8 @@
    "nodes": [
     "body/left-side/data-panel"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
-  },
-  {
-   "id": "L12",
-   "view": "z_inc",
-   "side": "left",
-   "element": "white label",
-   "box": [
-    115,
-    14,
-    123,
-    17
-   ],
-   "nodes": [
-    "body/left-side/label"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 4.7,
+   "uncertainty": "The photographs win: no black panel but the load table, the signs of floor area, volume, length, tare and brake weight, and the card holder, 1.3 to 2.26 m over the rail."
   },
   {
    "id": "L13",
@@ -450,8 +416,8 @@
    "nodes": [
     "body/left-side/running-number"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "One-pixel glyphs: the block of the first three lines."
+   "tolerancePixels": 11.8,
+   "uncertainty": "The photographs win: the number stands in the second bay, four lines from 1.35 to 1.96 m, twice the size of the native one-pixel glyphs."
   },
   {
    "id": "B01",
@@ -486,8 +452,8 @@
    "nodes": [
     "body/rear-end-wall/post-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.2,
+   "uncertainty": "The photographs win: a folding end wall with two ribs, a middle rail at 2.03 m and the slanted bar it hangs from, under a 0.14 m rim."
   },
   {
    "id": "B03",
@@ -503,8 +469,8 @@
    "nodes": [
     "body/rear-end-wall/post-3"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.2,
+   "uncertainty": "The photographs win: a folding end wall with two ribs, a middle rail at 2.03 m and the slanted bar it hangs from, under a 0.14 m rim."
   },
   {
    "id": "B04",
@@ -537,8 +503,8 @@
    "nodes": [
     "body/rear-end-wall/rail-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "The rail runs into the dark corner posts; its ends are the XML `side` section (z -1.3..1.3)."
+   "tolerancePixels": 3.9,
+   "uncertainty": "The photographs win: a folding end wall with two ribs, a middle rail at 2.03 m and the slanted bar it hangs from, under a 0.14 m rim."
   },
   {
    "id": "B06",
@@ -607,8 +573,8 @@
    "nodes": [
     "body/front-end-wall/post-3"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.2,
+   "uncertainty": "The photographs win: a folding end wall with two ribs, a middle rail at 2.03 m and the slanted bar it hangs from, under a 0.14 m rim."
   },
   {
    "id": "F03",
@@ -624,8 +590,8 @@
    "nodes": [
     "body/front-end-wall/post-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.2,
+   "uncertainty": "The photographs win: a folding end wall with two ribs, a middle rail at 2.03 m and the slanted bar it hangs from, under a 0.14 m rim."
   },
   {
    "id": "F04",
@@ -658,8 +624,8 @@
    "nodes": [
     "body/front-end-wall/rail-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "The rail runs into the dark corner posts; its ends are the XML `side` section (z -1.3..1.3)."
+   "tolerancePixels": 3.9,
+   "uncertainty": "The photographs win: a folding end wall with two ribs, a middle rail at 2.03 m and the slanted bar it hangs from, under a 0.14 m rim."
   },
   {
    "id": "F06",

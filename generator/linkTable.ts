@@ -106,6 +106,8 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: DR Class VT 18.16", url: "https://commons.wikimedia.org/wiki/Category:DR_Class_VT_18.16" },
   ],
   "proc-vehicle-eas-open-wagon": [
+    { title: "Wikimedia Commons: 2018-02-22 (135) 31 54 5954 664-6 at Bahnhof Herzogenburg, Austria.jpg", url: "https://commons.wikimedia.org/wiki/File:2018-02-22_(135)_31_54_5954_664-6_at_Bahnhof_Herzogenburg,_Austria.jpg" },
+    { title: "Wikimedia Commons: Szatymaz CZ-\u010cDC Eanos 31 54 5380 496-7 teherkocsi 2023-12-22.JPG", url: "https://commons.wikimedia.org/wiki/File:Szatymaz_CZ-%C4%8CDC_Eanos_31_54_5380_496-7_teherkocsi_2023-12-22.JPG" },
     { title: "Rail Cargo Group: Eanos 5376, 5377, 5380 fact sheet", url: "https://www.railcargo.com/sl/dam/jcr:747382af-3b8d-4176-8b9e-7e337c8d3ac2/eanos-fs.pdf" },
     { title: "Wikimedia Commons: Open railway wagons Eanos", url: "https://commons.wikimedia.org/wiki/Category:Open_railway_wagons_Eanos" },
     { title: "Zdopravy.cz: CD Cargo buys 700 wagons for coal and timber", url: "https://zdopravy.cz/cd-cargo-koupi-700-vagonu-na-uhli-a-drevo-pujde-o-kombinaci-ojetych-a-novych-vozu-7736/" },

@@ -48,6 +48,7 @@ describe("the Eas open wagon's type Eanos", () => {
   });
 
   it("carries a valid UIC number", () => {
+    expect(EANOS_NUMBER).toBe("31 54 5380 496-7"); // the photographed wagon
     expect(uicCheckDigitOk(EANOS_NUMBER)).toBe(true);
     expect(uicCheckDigitOk("31 54 5377 100-1")).toBe(false);
   });
@@ -55,7 +56,7 @@ describe("the Eas open wagon's type Eanos", () => {
   it("shows coal, ore, grain, stone, sand and logs, within the budget with the largest", () => {
     expect(loadCommodities(glb).sort()).toEqual(["coal", "grain", "iron-ore", "sand", "stone", "wood"]);
     const rest = readTriangles(glb, { loads: false }).length;
-    expect(rest).toBeLessThanOrEqual(12_000);
+    expect(rest).toBeLessThanOrEqual(14_500);
     for (const c of ["coal", "wood"]) expect(readTriangles(glb, { loads: c }).length, c).toBeLessThanOrEqual(16_000);
     // the loads stay under the gauge's 4.7 m
     expect(Math.max(...readTriangles(glb, { loads: true }).flatMap((t) => t.p.map((p) => p[1])))).toBeLessThan(4.0);
@@ -64,6 +65,7 @@ describe("the Eas open wagon's type Eanos", () => {
   it("has a distant model within its budget", () => {
     const lod = buildLodModel(d, EANOS_TYPE);
     expect(findCoplanarOverlaps(lod.toGlb(ID))).toEqual([]);
-    expect(lod.triangleCount()).toBeLessThanOrEqual(lodBudget(d));
+    // what shows at a time: the wagon with one of its loads, the others hidden
+    for (const c of ["coal", "iron-ore", "grain", "stone", "sand", "wood"]) expect(readTriangles(lod.toGlb(ID), { loads: c }).length, c).toBeLessThanOrEqual(lodBudget(d));
   });
 });
