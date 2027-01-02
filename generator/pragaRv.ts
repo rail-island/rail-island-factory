@@ -439,8 +439,8 @@ function front(m: MeshBuilder): void {
       mudguard(m, s, GUARD, (i) => inner[i]!, 0.84, FRONT, AXLE_Y, 0.19);
       // the splash plate from the bonnet's sill in to the frame, over the turning wheel
       const xa = 2.56;
-      face(m, "trim", [[xa, 0.872, s * 0.3], [xa, 0.872, s * (bonnetHalf(xa) - 0.004)], [COWL, 0.872, s * 0.648], [COWL, 0.872, s * 0.3]], [0, -1, 0]);
-      face(m, "trim", [[xa, 0.874, s * 0.3], [xa, 0.874, s * (bonnetHalf(xa) - 0.004)], [COWL, 0.874, s * 0.648], [COWL, 0.874, s * 0.3]], [0, 1, 0]);
+      face(m, "trim", [[xa, 0.872, s * 0.3], [xa, 0.872, s * (bonnetHalf(xa) - 0.004)], [CAB_X, 0.872, s * 0.68], [CAB_X, 0.872, s * 0.3]], [0, -1, 0]);
+      face(m, "trim", [[xa, 0.874, s * 0.3], [xa, 0.874, s * (bonnetHalf(xa) - 0.004)], [CAB_X, 0.874, s * 0.68], [CAB_X, 0.874, s * 0.3]], [0, 1, 0]);
     }
   });
   m.scope("head lamps", () => {
@@ -747,8 +747,8 @@ function stations(): Station[] {
   const out: Station[] = [{ x: 0.455, sag: 0, top: 2.2, fold: 0 }, { x: 0.33, sag: 0.12, top: 2.395, fold: 0 }];
   BOWS.forEach((x, i) => {
     out.push({ x, sag: 0, top: 2.5 - i * 0.012, fold: 0 });
-    const next = BOWS[i + 1];
-    if (next === undefined) return;
+    if (i === BOWS.length - 1) return;
+    const next = BOWS[i + 1]!;
     for (let k = 1; k < 4; k++) {
       const f = k / 4;
       const sag = Math.pow(4 * f * (1 - f), 0.8);
@@ -863,7 +863,7 @@ export function pragaRvLod(): MeshBuilder {
     ],
     parts: [
       blockPart("mudguards and bumper", "paint", [1.58, 2.82], [0.62, 0.97], [-0.84, 0.84], { optional: 17 }),
-      blockPart("chassis", "trim", [-2.585, 1.55], [0.45, 0.99], [-0.56, 0.56], { top: false }),
+      blockPart("chassis", "trim", [-2.82, 1.55], [0.45, 0.985], [-0.56, 0.56]),
     ],
     wheels: { mat: "trim", r: WHEEL_R, axles: [FRONT, ...REAR].map((x) => ({ x, z: x === FRONT ? 0.86 : 0.99 })) },
   }, 100);
