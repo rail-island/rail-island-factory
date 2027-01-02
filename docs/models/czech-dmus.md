@@ -1,7 +1,7 @@
 # Czech diesel railcars
 
 **Covers** - the six Czech diesel railcar designs transferred from vlakosimdb: `veh-cd-810` (CD 810), `veh-cd-812` (CD 812 / 912 Esmeralda), `veh-cd-843` (CD 843 / 943 / 043), `veh-csd-m131` (CSD M 131.1 Hurvinek and its trailer), `veh-csd-m240` (CSD M 240.0) and `veh-csd-m296` (CSD M 296.1 / CD 853 / 854): what each parameter value builds, the railcar kit, the photographed cab faces (`cabNose.ts`), the scales to the published dimensions, CD's current blue (the Najbrt scheme) read from photographs, the measured comparison and the tests.
-**Code** - `generator/czDmus.ts` (the family), `generator/dmuKit.ts`, `generator/cabNose.ts`, `generator/dmu810.ts`, `generator/cd810Cab.ts`, `generator/dmu812.ts`, `generator/dmu843.ts`, `generator/cd843Cab.ts`, `generator/cd843Under.ts`, `generator/dmuM131.ts`, `generator/m131Shape.ts`, `generator/m131End.ts`, `generator/m131Under.ts`, `generator/dmuM240.ts`, `generator/m240Cab.ts`, `generator/m240Under.ts`, `generator/dmuM296.ts`, `generator/m296Shape.ts`, `generator/m296End.ts`, `generator/m296Roof.ts`, `generator/m296Under.ts`, `generator/dmuComparison.ts`, `generator/dmuReport.ts`, `generator/csdCoachParts.ts` (the coach builder), `test/czechDmus.test.ts`, `test/face-csd-m131.test.ts`, `test/face-csd-m240.test.ts`, `test/face-csd-m296.test.ts`, `test/face-cd-843.test.ts`, `assets/cd-810/`, `assets/cd-812/`, `assets/cd-843/`, `assets/csd-m131/`, `assets/csd-m240/`, `assets/csd-m296/`
+**Code** - `generator/czDmus.ts` (the family), `generator/dmuKit.ts`, `generator/cabNose.ts`, `generator/dmu810.ts`, `generator/cd810Cab.ts`, `generator/dmu812.ts`, `generator/cd812Cab.ts`, `generator/cd812Under.ts`, `generator/dmu843.ts`, `generator/cd843Cab.ts`, `generator/cd843Under.ts`, `generator/dmuM131.ts`, `generator/m131Shape.ts`, `generator/m131End.ts`, `generator/m131Under.ts`, `generator/dmuM240.ts`, `generator/m240Cab.ts`, `generator/m240Under.ts`, `generator/dmuM296.ts`, `generator/m296Shape.ts`, `generator/m296End.ts`, `generator/m296Roof.ts`, `generator/m296Under.ts`, `generator/dmuComparison.ts`, `generator/dmuReport.ts`, `generator/csdCoachParts.ts` (the coach builder), `test/czechDmus.test.ts`, `test/face-csd-m131.test.ts`, `test/face-csd-m240.test.ts`, `test/face-csd-m296.test.ts`, `test/face-cd-843.test.ts`, `test/face-cd-812.test.ts`, `assets/cd-810/`, `assets/cd-812/`, `assets/cd-843/`, `assets/csd-m131/`, `assets/csd-m240/`, `assets/csd-m296/`
 **See also** - [vehicles.md](vehicles.md), [parameters.md](parameters.md), [czech-emus.md](czech-emus.md) (the electric units and the same body builder), [csd-coaches.md](csd-coaches.md) (the coach builder and the comparison method), the source notes of [CD 810](../../assets/cd-810/SOURCES.md), [CD 812](../../assets/cd-812/SOURCES.md), [CD 843](../../assets/cd-843/SOURCES.md), [M 131.1](../../assets/csd-m131/SOURCES.md), [M 240.0](../../assets/csd-m240/SOURCES.md), [M 296.1](../../assets/csd-m296/SOURCES.md)
 
 ## The designs
@@ -56,7 +56,7 @@ Choices:
 | design, car | over the buffers | triangles |
 |---|---|---|
 | CD 810 (each livery) | 13.97 m | about 14,000 to 14,800; 15,100 in CD's blue (the wordmarks) |
-| CD 812, 912 | 14.47 m | about 14,700 and 14,400 |
+| CD 812, 912 | 14.47 m | about 16,000 and 14,300 |
 | CD 843, 943, 043 | 25.20 m | about 15,900, 13,200 and 10,600 |
 | CSD M 131.1, M 031 | 12.10 m | about 15,200 and 13,900 |
 | CSD M 240.0 | 18.50 m | about 15,900 |
@@ -155,27 +155,12 @@ that number, the CSD crest and a black apron.
 
 ## CD 812 / 912 Esmeralda
 
-The body between the noses follows the XML and the BMP: the section with the
-skirt tucked in below 1.2 m and the roof rounding to the 3.7 m crown, the skirt
-to 0.5 m cut up over the wheels, grey to 1.12 m, a dark grey line, white to
-1.9 m and green above; lengths scaled to the published 14.47 m over the buffers;
-axles at the XML's 3.35 and 11.6 m. The 812 carries its exhaust, cooler and
-engine; the 912 has the low windows and the double centre door its BMP draws,
-and no engine or roof equipment.
-
-Each nose, after 812 613-8 and 912 001-5, runs 1.2 m from its tip to the body:
-the apron upright to the buffer beam, the face raked 0.15 m up to the lamp
-mask's top, the windscreen at about 21 degrees, the roof rounding back to the
-crown; 0.36 m plan corners and a 40 mm bulge. The windscreen is nearly the
-face's width with its top falling toward the corners, in a black frame, with
-the silver roof cap and top lamp over it; the silver lamp mask under it wraps
-into the corners with the larger upper and smaller lower lamps at each side, the
-CD emblem and a small plate; the running number on the green below; the white
-sweeps down from 1.9 m at the cab door to 1.32 m round the corner, over the
-grey line and the grey skirt; the cab side window sits behind the corner, the
-mirrors folded against the sides. Under the face the grey apron reaches 0.24 m
-with the yellow edge between the buffers and the coupling slot; small red tail
-lamps sit low on the corners.
+`generator/dmu812.ts`, `cd812Cab.ts` (the cab) and `cd812Under.ts` (the running gear), held by `test/face-cd-812.test.ts`; measured on
+812 613-8 and 912 001-5 through solved cameras, the numbers at the head of each module. Where the photographs contradict the 0.1 m
+drawing they win: the roof at 3.42 m (drawn 3.7), the white's edge at 1.84 m, axles 8.00 m apart as lettered on the side, doors 0.79 m wide,
+skirts only beside the doors. The screen reaches down to the silver lamp mask, whose upper lamps hold the red tail light; the red
+caps in the viewer's left corner are the 812's remote-control socket (a grey lid on the 912), the step slot under them. The 912 has one
+cab, at +X: its coupled end, which no photograph shows whole, is drawn as the 810's (`cab810`), and it keeps the 812's 14.47 m.
 
 ## CD 843 / 943 / 043
 
@@ -241,9 +226,9 @@ undone. `pnpm exec tsx generator/dmuReport.ts` writes `COMPARISON.md` in each
 folder (the first run recorded `baseline.json`); `--views <id> <dir> [k=v ...]`
 writes orthographic and three-quarter review views and prints the triangle count
 and any coplanar overlap. At the current revision: 810 0.95 -> 1.9 pp, 812
-1.16 -> 0.20 pp, 843 0.21 -> 2.9, M 131 0.59 -> 2.4, M 240 0.66 -> 2.1, M 296
+1.16 -> 1.4 pp, 843 0.21 -> 2.9, M 131 0.59 -> 2.4, M 240 0.66 -> 2.1, M 296
 0.35 -> 2.0 pp. The 810 moved away from its drawing on purpose: it follows photographs (roof
-height, door feet, windscreens), and its test limit is 2 pp; the M 131.1, the M 240, the 843 and the M 296 did the same (limits 2.5, 2.2, 3 and 2.2). The 810's and 812's baselines are the models before their cab faces were
+height, door feet, windscreens), and its test limit is 2 pp; the M 131.1, the M 240, the 843, the M 296 and the 812 did the same (limits 2.5, 2.2, 3, 2.2 and 1.5). The 810's and 812's baselines are the models before their cab faces were
 redrawn, measured on the same annotations. The 812 is compared on its side only
 (11 boxes): its face follows photographs, not the BMP. The 810's windscreen rows
 (F01, F02) stand 0.2 m taller than the BMP's, as photographed; its F07 was
@@ -253,7 +238,7 @@ tolerance are deliberate and named in each table.
 
 ## Tests
 
-`test/face-cd810.test.ts`: what makes the 810 recognisable, in every livery; `test/face-cd-843.test.ts` the same for the 843 family, `test/face-csd-m131.test.ts` for the M 131.1, `test/face-csd-m296.test.ts` for the M 296.1 family.
+`test/face-cd810.test.ts`: what makes the 810 recognisable, in every livery; `test/face-cd-812.test.ts` the same for the 812 / 912, `test/face-cd-843.test.ts` for the 843 family, `test/face-csd-m131.test.ts` for the M 131.1, `test/face-csd-m296.test.ts` for the M 296.1 family.
 `test/czechDmus.test.ts`: the six designs and their parameters; every
 combination within 16,000 triangles, on the rail, centred, within 3.1 m and
 4.7 m, its length over the buffers and its axles' positions, gauge and wheel
@@ -261,7 +246,7 @@ radii; the 843's three cars sharing the 24.1 m body and which carry cabs; the
 trailers without engines and roof equipment; the 810 liveries sharing the body
 and the 812 / 912 their longer one; the cab faces' parts (the 810's apron, its
 foot 0.26 m over the rail and behind the face, and its two windscreen panes;
-the 812 / 912's apron to 0.24 m, the windscreen 2.4 m wide over the lamp mask);
+the 812 / 912's front panel to 0.19 m, the windscreen 2.3 m wide over the lamp mask);
 the M 296 family's gangway at +X and three windscreens at -X, the 854's lamp box there; the 843's and
 943's headlamp slot on every cab end in both liveries and none on a gangway end;
 the running numbers' check digits; CD's blue on the cars' own layouts, the logo with or

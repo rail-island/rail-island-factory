@@ -21,6 +21,7 @@ const REDRAWN = [
   "sncf-x3800",
   "sncf-bb67400",
   "sncf-bb27000",
+  "cd-812",
   "cd-814",
   "cr-crh1a",
   "prr-gg1",
