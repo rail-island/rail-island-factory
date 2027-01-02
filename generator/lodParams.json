@@ -2319,6 +2319,10 @@
     "cars",
     "livery"
   ],
+  "proc-vehicle-sntf-flirt": [
+    "unit",
+    "livery"
+  ],
   "proc-vehicle-solaris-tramino": [
     "livery"
   ],

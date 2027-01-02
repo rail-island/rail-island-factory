@@ -1491,6 +1491,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-skoda-706-rto": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (rounded nose, split windscreen, chrome grille)." },
   ],
+  "proc-vehicle-sntf-flirt": [
+    { date: "2027-01-02", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Stadler FLIRT of the Algerian railway SNTF." },
+  ],
   "proc-vehicle-sncf-141r": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild 141 R 1199 with short folded deflectors, a domed bolted door, pierced disc drivers, large cylinders and full pipework." },
   ],

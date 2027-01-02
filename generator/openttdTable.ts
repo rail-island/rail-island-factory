@@ -1162,6 +1162,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-sbb-giruno": series(40, 50, ELRL, { cars: 8 }),
   "proc-vehicle-sbb-fv-dosto": series(90, 110, ELRL, { cars: 8 }),
   "proc-vehicle-sbb-flirt": series(50, 60, ELRL, { cars: 4 }),
+  "proc-vehicle-sntf-flirt": series(34, 34, ELRL, { cars: 4, liveries: ["redGreen"] }),
   "proc-vehicle-sbb-kiss": series(90, 110, ELRL, { cars: 6 }),
   "proc-vehicle-rhb-allegra": series(40, 50, ELRL, { cars: 3 }),
   "proc-vehicle-sbb-re460": loco(ELRL, { presets: presets() }),
