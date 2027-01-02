@@ -1506,8 +1506,20 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-skoda-24tr": [
     { date: "2026-12-23", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the Skoda 24Tr trolleybus with the Citybus body." },
   ],
+  "proc-vehicle-skoda-24tr-citelis": [
+    { date: "2027-01-02", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the Skoda 24Tr trolleybus with the Citelis body, versions 1A and 1B, in the livery of Zlin and another city." },
+  ],
+  "proc-vehicle-skoda-25tr": [
+    { date: "2027-01-01", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the Skoda 25Tr trolleybus in the liveries of Zlin, Brno and Plzen." },
+  ],
+  "proc-vehicle-skoda-30tr": [
+    { date: "2027-01-02", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the Skoda 30Tr trolleybus in the livery of Zlin and another city." },
+  ],
   "proc-vehicle-skoda-706-rto": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (rounded nose, split windscreen, chrome grille)." },
+  ],
+  "proc-vehicle-sntf-flirt": [
+    { date: "2027-01-02", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Stadler FLIRT of the Algerian railway SNTF." },
   ],
   "proc-vehicle-sncf-141r": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild 141 R 1199 with short folded deflectors, a domed bolted door, pierced disc drivers, large cylinders and full pipework." },

@@ -26,7 +26,7 @@ const FACE: SeriesCabFace = {
 };
 
 const pane = (color: string): MaterialSpec => ({ color, metallic: 0.3, roughness: 0.1, glass: true });
-const PAINT: Record<string, MaterialSpec> = {
+export const PAINT: Record<string, MaterialSpec> = {
   white: c("#ecece8", 0.4), red: c("#d81e1e", 0.35), grey: c("#4c555c", 0.55), yellow: c("#efc01c"), panelBlue: c("#1f3d8f", 0.45), signWhite: c("#f4f4f0"), lettering: c("#1b1c1f", 0.6), discGreen: c("#3fae2a", 0.45),
   glass: pane("#2a323a"), cabGlass: pane("#2b343c"), screenGlass: pane("#34495a"),
   maskBlack: c("#14171c", 0.25), frameBlack: c("#17191c", 0.4), display: c("#1b1e1a", 0.3), displayLit: c("#a6b942", 0.4),

@@ -99,6 +99,7 @@ import { SHINKANSEN0_DESIGNS } from "./shinkansen0.ts";
 import { MTR_M_TRAIN_DESIGNS } from "./mtrMTrain.ts";
 import { MTR_AIRPORT_EXPRESS_DESIGNS } from "./mtrAirportExpress.ts";
 import { DT1_DESIGNS } from "./hhaDt1.ts";
+import { SNTF_UNITS } from "./sntfFlirt.ts";
 import { DT2_DESIGNS } from "./hhaDt2.ts";
 import { VTA_DESIGNS } from "./aknVta.ts";
 import { DT3_DESIGNS } from "./hhaDt3.ts";
@@ -419,6 +420,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: MTR_M_TRAIN_DESIGNS, source: "mtrMTrain.ts", meta: "vehicles" },
   { designs: MTR_AIRPORT_EXPRESS_DESIGNS, source: "mtrAirportExpress.ts", meta: "vehicles" },
   { designs: DT1_DESIGNS, source: "hhaDt1.ts", meta: "vehicles" },
+  { designs: SNTF_UNITS, source: "sntfFlirt.ts", meta: "vehicles" },
   { designs: DT2_DESIGNS, source: "hhaDt2.ts", meta: "vehicles" },
   { designs: VTA_DESIGNS, source: "aknVta.ts", meta: "vehicles" },
   { designs: DT3_DESIGNS, source: "hhaDt3.ts", meta: "vehicles" },

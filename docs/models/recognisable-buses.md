@@ -370,6 +370,59 @@ layout by a projective fit over the axles of Marianske Lazne No. 52.
 - **Differs**: no free photograph of the tail was found, so it is the Citybus's, and No. 52's white is carried across it;
   the advertisements on the side boards and the small lettering are left out.
 
+## skoda-24tr-citelis
+
+`generator/skoda24trCitelis.ts` on the Citelis 12M's body (`irisbusCitelis.ts`, through its `CitelisDress`): the 24Tr built from the
+end of 2005, as Zlin No. 220, Plzen No. 511 and Teplice No. 171 (1B), 214, 509 and 167 (1A). 11.99 m, axles at 2.71 and 8.83 m
+(published); the hoods' ends by a projective fit over the axles of Plzen No. 511.
+
+- **Front**: the Citelis's, with the Skoda badge on a bumper without a registration plate; the mark and the number under the
+  windscreen, Plzen's on a yellow plate.
+- **1B's roof**: a hood from a dome over the windscreen to 3.46 m, rounded along both sides, the poles in a well between its side
+  boards; a gap right across (0.5 m; 1.5 m on Plzen's early ones, the brake resistor showing in it); a second hood to the tail.
+- **1A's roof**: the air conditioner's white dome, then the Citybus 24Tr's traction container with its lid, side boards and
+  resistors (`skoda24tr.ts` `roof`).
+- **Side and tail**: two groups of louvres in the door side's corner with a rising crease between, two grilles in the flap; Teplice's
+  tail and its corners yellow; Plzen's number on a yellow plate by the front wheel.
+- **Differs**: no free photograph of a 1A in these three liveries was found, so they wear the 1B's colours; Teplice's tail is
+  yellow by its corner alone; the blind slats of the driver's side corner are drawn as open louvres, the gear on the tail's roof,
+  crests, operators' lettering and advertisements are left out.
+
+## skoda-25tr
+
+`generator/skoda25tr.ts` on the Citelis 18M's body (`irisbusCitelis.ts`, through its `CitelisDress`): the version of 2007 on
+as Brno No. 3615, Plzen No. 523 and Zlin No. 400. 17.9 m, axles at 2.71, 8.065 and 14.74 m (published).
+
+- **Front**: the Citelis's, with the Skoda badge on a bumper without a registration plate (its bare recess stays); the city's
+  name or mark and the number under the windscreen, Plzen's on a yellow plate; green route display.
+- **Roof**: a hood over the whole front section, its dome rising from over the windscreen to 3.47 m in 1.8 m, rounded along
+  both sides, with seams across; the poles in a well between its side boards just ahead of the joint; a second hood over the rear
+  section, sloping down to the tail, the brake resistor sunk in it.
+- **Side and tail**: Plzen's green rail under the hood; on the door side nine louvres in the corner under the roof over a
+  rising crease, two grilles in the flap; the Citelis's slanted louvres on the driver's side.
+- **Differs**: no free photograph of this version's tail was found, so it is the older one's (Usti); the operator's lettering
+  on the skirt and the advertisements are left out. The prototype on the Citybus body and the 2005-2007 version with a flat
+  container (Zlin 401-406) are not modelled.
+
+## skoda-30tr
+
+`generator/skoda30tr.ts`, the whole body of the SOR NB 12 as a trolleybus: Zlin No. 223 and 227, Hradec Kralove No. 22, Teplice
+No. 179. 12.18 x 2.55 m, axles at 2.47 and 8.65 m (published). The side was measured on a near-orthographic photograph of
+Banska Bystrica's No. 3006 (163 px/m), the front on Teplice's (439 px/m), the tail on Marianske Lazne's No. 58 (470 px/m).
+
+- **Front**: one tall windscreen in a black surround nearly as wide as the bus, under a brow in the body's colour with two marker
+  lamps; a line across the lid; the bowl between the lamps with a slot each side of a V, the SOR badge in it and the Skoda badge
+  over it (on the black in Teplice); wide lamps with the amber at the outer end, a day light and a round fog lamp under each;
+  a bare field where a bus has its plate.
+- **Side**: black from 0.98 to 2.42 m, four double doors (0.43, 3.49, 6.17 and 9.6 m, the last behind the axle), a stripe at
+  0.77-0.98 m that arches over the wheels; the pane behind the last door ends higher, at 1.28 m.
+- **Roof**: an air conditioner off the middle behind the brow; the traction container between two curved side boards (3.7-7.35 m),
+  its front box ahead of them; the poles between the boards' rear ends; a vent, the resistors' rack and the rail for the poles.
+- **Tail**: a wide black window, three rows of slots each side of the box with the ropes' two reels, a flap with a stepped top
+  edge, lamps in columns of four squares, a tall bumper in the skirt's colour, round lamps at the roof's corners.
+- **Differs**: the tail of these three cities' cars was not photographed, so it wears their sides' bands; the ropes, notices,
+  crests and advertisements are left out; the upper lamp of each tail column is amber where the real lens is clear.
+
 ## solaris-urbino-15
 
 `generator/solarisUrbino15.ts`; the third generation (2005 on) as PMDP Plzen No. 501. Front fitted at about

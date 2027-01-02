@@ -444,6 +444,13 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "3" }, seats: 285 },
     ],
   },
+  "proc-vehicle-sntf-flirt": {
+    seats: 184,
+    source: "Railway Gazette 2006: 136 seats and room for up to 1000 standing in four cars; estimated at 136 seats and 600 of the standing places, shared evenly",
+    variants: [
+      { params: { unit: "train" }, seats: 736 },
+    ],
+  },
   "proc-vehicle-sbb-fv-dosto": {
     seats: 60,
     source: "SBB RABe 502 FV-Dosto: about 570 seats in 8 cars, 270 in 4 (intercity, seats only)",
