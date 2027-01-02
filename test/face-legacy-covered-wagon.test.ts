@@ -55,6 +55,11 @@ describe("every covered wagon", () => {
       expect(far).toBeGreaterThanOrEqual(50);
       expect(far).toBeLessThanOrEqual(100);
     });
+    it(`${body}: keeps within the 3.1 m loading gauge, door gear and all`, () => {
+      const z = corners(m).map((c) => c[2]!);
+      expect(Math.max(...z)).toBeLessThanOrEqual(1.55);
+      expect(Math.min(...z)).toBeGreaterThanOrEqual(-1.55);
+    });
     it(`${body}: has the real length over the buffers and stands on the rail`, () => {
       const p = corners(m), x = p.map((c) => c[0]!);
       const head = body === "sliding" ? 8.26 : 7.01;
@@ -90,10 +95,10 @@ describe("the Z: a Gbgkks with grain flaps", () => {
       expect(side(m, s, u, 1.1).d).toBeGreaterThan(1.45);
     }
   });
-  it("has the door with its flap, roller bar and yellow levers, and the hood over its rail reaching out 0.2 m", () => {
+  it("has the door with its flap, roller bar and yellow levers, and the hood over its rail reaching out to the loading gauge", () => {
     for (const s of [1, -1]) {
-      expect(side(m, s, 0.07, 2.6).d).toBeCloseTo(D.hw + 0.085, 3);
-      expect(side(m, s, 3, 3.45).d).toBeCloseTo(D.hw + 0.2, 3);
+      expect(side(m, s, 0.07, 2.6).d).toBeCloseTo(D.hw + 0.065, 3);
+      expect(side(m, s, 3, 3.45).d).toBeCloseTo(D.hw + 0.148, 3);
       expect(side(m, s, 5.5, 3.45).d).toBeLessThan(D.hw + 0.06);
     }
     expect(corners(m, "yellow").filter((c) => c[1]! > 1.4 && c[1]! < 1.7).length).toBeGreaterThan(0);

@@ -33,7 +33,7 @@ export const Z_PALETTE: Record<string, MaterialSpec> = {
 export const Z_DIMS = {
   /** Buffer heads, the body's ends, the axles. */
   head: 7.01, body: 6.39, axle: 4.0,
-  /** The sheet's half width, its foot and the eaves, the crown of the roof. */
+  /** The sheet's half width (the door gear standing off it keeps within the 3.1 m gauge), its foot and the eaves, the crown of the roof. */
   hw: 1.4, sill: 1.19, eave: 3.48, top: 3.92,
   /** The posts stand every 1.278 m, ten bays. */
   bay: 1.278,
@@ -96,7 +96,7 @@ function zSide(m: MeshBuilder, s: number): void {
 /** The door: a leaf of three panels hung from a rail under its hood, its handles and bolt, and the grain flap along its foot with the roller bar and levers. */
 function zDoor(m: MeshBuilder, s: number): void {
   const [a, b] = D.door;
-  const f = Z + 0.085, p = [-0.42, 0.56] as const; // the leaf's face; its two posts
+  const f = Z + 0.065, p = [-0.42, 0.56] as const; // the leaf's face; its two posts
   const B = (mat: string, u0: number, u1: number, y0: number, y1: number, z0: number, z1: number) => sideBlock(m, mat, s, u0, u1, y0, y1, z0, z1);
   m.scope("door", () => {
     B("body", a, b, 1.22, 3.39, Z + 0.02, f);
@@ -133,21 +133,21 @@ function zDoor(m: MeshBuilder, s: number): void {
       const [c, d] = [q(1.47, f + 0.03), q(1.2, f + 0.055)];
       m.slab("body", [c[0]!, c[1]!, d[1]!, d[0]!], [0, 0, -s * 0.022]);
     }
-    for (const u of [a + 0.03, p[0], p[1], b - 0.02]) B("rib", u - 0.035, u + 0.035, 1.33, 1.43, f + 0.004, f + 0.135);
-    sideRod(m, "rib", s, [[a - 0.02, 1.385, f + 0.11], [b + 0.05, 1.385, f + 0.11]], 0.017, 6);
-    for (const u of [-1.06, -0.66, -0.16, 0.3, 0.8, 1.2]) sideRod(m, "rivet", s, [[u - 0.03, 1.38, f + 0.105], [u + 0.03, 1.38, f + 0.105]], 0.045, 6);
+    for (const u of [a + 0.03, p[0], p[1], b - 0.02]) B("rib", u - 0.035, u + 0.035, 1.33, 1.43, f + 0.004, f + 0.085);
+    sideRod(m, "rib", s, [[a - 0.02, 1.385, f + 0.066], [b + 0.05, 1.385, f + 0.066]], 0.017, 6);
+    for (const u of [-1.06, -0.66, -0.16, 0.3, 0.8, 1.2]) sideRod(m, "rivet", s, [[u - 0.03, 1.383, f + 0.052], [u + 0.03, 1.383, f + 0.052]], 0.032, 6);
     for (const u of [-0.82, 0.16, 1.18]) {
-      sideRod(m, "yellow", s, [[u + 0.03, 1.42, f + 0.09], [u + 0.03, 1.53, f + 0.1], [u - 0.02, 1.68, f + 0.09]], 0.014, 4);
-      B("yellow", u, u + 0.1, 1.56, 1.58, f + 0.09, f + 0.11);
-      B("rivet", u - 0.02, u + 0.04, 1.27, 1.33, f + 0.04, f + 0.09);
-      B("signal", u + 0.05, u + 0.2, 1.255, 1.285, f + 0.07, f + 0.1);
+      sideRod(m, "yellow", s, [[u + 0.03, 1.42, f + 0.066], [u + 0.03, 1.53, f + 0.07], [u - 0.02, 1.68, f + 0.066]], 0.014, 4);
+      B("yellow", u, u + 0.1, 1.56, 1.58, f + 0.062, f + 0.083);
+      B("rivet", u - 0.02, u + 0.04, 1.27, 1.33, f + 0.04, f + 0.08);
+      B("signal", u + 0.05, u + 0.2, 1.255, 1.285, f + 0.058, f + 0.082);
     }
   });
   m.scope("door rail", () => {
     const u0 = a - 0.08, u1 = 4.14;
     // the hood: a sheet leaning out from the eaves with its lip, over the rail the door hangs on
     const at = (q: Ring): Ring => q.map(([z, y]): [number, number] => [s * z, y]);
-    const top = at([[Z - 0.01, 3.55], [Z + 0.2, 3.485], [Z + 0.2, 3.47], [Z - 0.01, 3.53]]), lip = at([[Z + 0.186, 3.478], [Z + 0.2, 3.478], [Z + 0.2, 3.415], [Z + 0.186, 3.415]]);
+    const top = at([[Z - 0.01, 3.55], [Z + 0.148, 3.485], [Z + 0.148, 3.47], [Z - 0.01, 3.53]]), lip = at([[Z + 0.134, 3.478], [Z + 0.148, 3.478], [Z + 0.148, 3.415], [Z + 0.134, 3.415]]);
     for (const q of [top, lip]) m.sweep("hood", "x", q, Math.min(s * u0, s * u1), q, Math.max(s * u0, s * u1));
     B("rivet", u0 + 0.03, u1 - 0.03, 3.4, 3.46, Z + 0.035, Z + 0.075);
     for (const u of [1.9, 2.6, 3.3, 4.0]) B("rib", u - 0.03, u + 0.03, 3.405, 3.5, Z - 0.005, Z + 0.036);
@@ -176,7 +176,7 @@ function zSigns(m: MeshBuilder, s: number): void {
     sideText(m, "ink", s, z, 5.98, 1.38, "UIC", 0.1, 0.05);
     cargoLogo(m, "ink", s, z, 2.1 * B, 2.2, 0.2);
     // the lettering on the door about its open flaps
-    const f = Z + 0.0855;
+    const f = Z + 0.0655;
     for (const [i, t] of ["OTEV\u0158EN\u00c9 V\u00ddSYPN\u00c9 KLAPKY", "ZASAHUJ\u00cd DO PR\u016eJEZDN\u00c9HO", "PROFILU"].entries()) {
       const w = 0.0262, n = [...t].length;
       czechText(m, "ink", s, f, 0.07 - (n * w * 1.24) / 2, 1.985 - i * 0.085, t, 0.048, w);
