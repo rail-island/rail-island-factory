@@ -206,6 +206,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (low hood with a silver grille, lamp caps, crossover mirrors, stop arm, emergency door)." },
     { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length to the photographed bus with twelve windows (11.3 m)." },
   ],
+  "proc-vehicle-blue-train-24": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with recessed folding doors, air conditioners on the roof's curve, the kitchen's flush door, real end walls and a clearer blue." },
+  ],
   "proc-vehicle-bmo-double-deck-coach": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with a smoothly curved roof, heavy sprung bogies, light blue paint and photographed ends." },
   ],
@@ -617,6 +620,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-db-642": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with an arched cab side window, a deep grey dome over a wide windscreen, slim red pillars, new lamps and an open coupler." },
   ],
+  "proc-vehicle-db-650": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with clear slanted window posts, wide shrouded buffers, an open coupler bay, double lamps and both paints from photographed cars." },
+  ],
   "proc-vehicle-db-dosto": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild the double-deck coach and its driving trailer with the real section, window rows, doors and cab." },
   ],
@@ -646,6 +652,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-db-v200": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the V 200 with two windscreens, grilled ovals over the lamps, a blue-grey skirt and the lettering of V 200 007." },
     { date: "2026-12-25", kind: "changed", by: "Claude Opus 5.6", prompt: "Paint the orient red engine's upper sides and roof silver white, as on its photograph." },
+  ],
+  "proc-vehicle-db-vt98": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with flattened buffers, the drum roof lamp, an overhanging domed roof, folding doors, class figures and its running gear." },
   ],
   "proc-vehicle-dhr-b-class": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild now No. 788, with inclined cylinders and full valve gear, a bulging saddle tank, the open cab and a rounded rear with railings." },
@@ -869,6 +878,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-kintetsu-hinotori": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with a near-vertical chamfered nose, a wide coupler recess, the raised premium car, wine red paint and separate underfloor cases." },
   ],
+  "proc-vehicle-lisbon-metro-ml95": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the wide windscreen, three-ledge bumpers, ribbed sides, bent door leaves, the tall cab door window and new bogies." },
+  ],
   "proc-vehicle-metrans-sggmrss": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with curved sills, sprung bogies, a real middle joint, crash buffers and a 45 ft container." },
     { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "Retitle the wagon from Metrans to CD Cargo, whose photographed wagon and number it carries." },
@@ -887,6 +899,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-obb-1099": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the riveted truss frame, rounded light-framed windscreens, drum headlamps, the lamp on the roof edge and a braced pantograph." },
+  ],
+  "proc-vehicle-obb-2016": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the creased face, a deep plough under the buffers, large lettering, different grilles on each side and full bogies." },
   ],
   "proc-vehicle-obb-4010": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with a rounded face, slim lamp rims, deep plough, open roof frames and its own sides for each car in both liveries." },
@@ -933,6 +948,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-ship-cutty-sark": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild her with the round overhanging stern, full-height rudder, gilded carving, white figurehead and billowing sails." },
+  ],
+  "proc-vehicle-ship-lng-moss": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it after Gulf Energy with a slim white tower, a midship manifold and crane, ribbed tank covers, the pipe rack and her real size." },
   ],
   "proc-vehicle-siemens-alc42": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with a smooth cab, slanted lamp housings, its sprung trucks and the separate long-distance and Midwest fronts." },

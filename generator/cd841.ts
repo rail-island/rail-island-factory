@@ -4,7 +4,7 @@
 // rs1Car.ts (the sides' fittings, the roof, the bogies) on the series kit; here are the Czech paints, numbers and
 // signs and the distant model. Registered in czModern.ts. See docs/models/cd-841.md and assets/cd-841/SOURCES.md.
 
-import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
+import type { MeshBuilder } from "./meshBuilder.ts";
 import type { ParamValues } from "./design.ts";
 import type { Pt } from "./sliceLoft.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
@@ -15,7 +15,7 @@ import { CD_EMBLEM, triangulate } from "./cdLogo.ts";
 import { bars } from "./cd844Nose.ts";
 import { word } from "./cd844Car.ts";
 import { BODY, drawRs1Nose, fan, JOIN, REACH, type Lay, type Rs1Front } from "./rs1Nose.ts";
-import { DOOR, DOOR_C, DOOR_Y, END_BAND, END_Y, LEN, LENGTH, MID_BAND, MID_Y, onSide, PIVOTS, rect, ROOF_POINTS, rs1Bogie, rs1Fittings, UNDERSIDE, type OnSide } from "./rs1Car.ts";
+import { DOOR, DOOR_C, DOOR_Y, END_BAND, END_Y, LEN, LENGTH, MID_BAND, MID_Y, onSide, PIVOTS, rect, ROOF_POINTS, RS1_PAINT, rs1Bogie, rs1Fittings, UNDERSIDE, type OnSide } from "./rs1Car.ts";
 
 type At = (d: number) => number;
 
@@ -138,18 +138,6 @@ const DARK_BLUE = "#1c3576";
 /** The dark blue band's edges and the cant line, the white and light blue bands' too (five photographs: 1.185, 1.371 and 3.107 m). */
 const LINE = [1.19, 1.371] as const;
 
-const pane = (color: string): MaterialSpec => ({ color, metallic: 0.3, roughness: 0.1, glass: true });
-/** Paints alike on every unit. */
-const SHARED: Record<string, MaterialSpec> = {
-  glass: pane("#27323a"), screen: pane("#5d707c"), cabGlass: pane("#2c363d"), display: pane("#5a6469"),
-  frameBlack: c("#15181b", 0.4), pillarLine: c("#33383c", 0.6), seam: c("#22262b", 0.6), slot: c("#171a1d", 0.7), handle: c("#a9aeb1", 0.35),
-  lampHead: { color: "#e6e5da", roughness: 0.2, lamp: { role: "head" } }, lampSmall: { color: "#dcdfde", roughness: 0.2, lamp: { role: "head" } }, lampTail: { color: "#d9b8ad", roughness: 0.25, lamp: { role: "tail" } }, lampStrip: c("#8d9498", 0.4),
-  displayBox: c("#2b3035", 0.5), displayLit: c("#e0582c", 0.4), signWhite: c("#f4f4f2", 0.4), signGreen: c("#2f9a55", 0.5), plateRed: c("#c4202b", 0.4), label: c("#dedfdc", 0.5), stepYellow: c("#c79d1c", 0.6),
-  rubber: c("#17181a", 0.85), recess: c("#1f2225", 0.8), bufferDark: c("#26292c", 0.7), bufferPlate: c("#36383a", 0.6), coupler: c("#2a2d30", 0.7), couplerSteel: c("#6d7276", 0.45), hose: c("#1c1e20", 0.8), cockRed: c("#c0232b", 0.5), cockYellow: c("#d99a1c", 0.5),
-  exhaustPipe: c("#3a3c3e", 0.6), under: c("#25272a", 0.85), caseDark: c("#2f3235", 0.75), caseGrey: c("#46494b", 0.7),
-  bogieFrame: c("#3a3936", 0.8), bogieLight: c("#4d4a45", 0.75), axleCover: c("#5b5751", 0.65), rubberSpring: c("#1b1c1e", 0.9), tread: c("#6a5c4d", 0.55), wheelPlate: c("#4c4540", 0.7),
-};
-
 interface Unit { livery: ShinkansenLivery; front: Rs1Front; signs: Signs; /** The doors' paint. */ bay: string; over?: Pt; /** No filler caps to be seen over the bogies. */ noCaps?: boolean; extra?: (lay: OnSide) => void }
 
 /** CD's paint by Najbrt: white, a dark blue band, light blue to the cant line; the doors dark blue up over the roof. */
@@ -158,7 +146,7 @@ function najbrt(title: string, number: string, depot: number, own: Pick<Signs, "
     livery: {
       title, number,
       palette: {
-        ...SHARED, blue: c("#2283d6", 0.35), dkBlue: c(DARK_BLUE, 0.35), white: c("#e9ebeb", 0.4), roofW: c("#eceeee", 0.45), fairing: c("#eceeee", 0.45), louvre: c("#1f6fb8", 0.5), flap: c("#d9dcdd", 0.5), line: c("#1b5f9f", 0.5),
+        ...RS1_PAINT, blue: c("#2283d6", 0.35), dkBlue: c(DARK_BLUE, 0.35), white: c("#e9ebeb", 0.4), roofW: c("#eceeee", 0.45), fairing: c("#eceeee", 0.45), louvre: c("#1f6fb8", 0.5), flap: c("#d9dcdd", 0.5), line: c("#1b5f9f", 0.5),
         panelGrey: c("#474d52", 0.6), beamGrey: c("#555b60", 0.6), yellow: c("#e3a90c", 0.45), dirt: c("#bdbbb5", 0.7), lettering: c("#22356b", 0.4), nameBlue: c("#4fa3c4", 0.4),
       },
       bands: [[0, LINE[0], "white"], [LINE[0], LINE[1], "dkBlue"], [LINE[1], BODY.S, "blue"], [BODY.S, 9, "roofW"]],
@@ -184,7 +172,7 @@ function hzl(title: string, number: string): Unit {
     livery: {
       title, number,
       palette: {
-        ...SHARED, red: c("#b8202f", 0.4), cream: c("#e9dfb9", 0.4), roofC: c("#e4dab4", 0.45), fairing: c("#e4dab4", 0.45), louvre: c("#cfc5a2", 0.5), flap: c("#a81c2a", 0.5), line: c("#a59d80", 0.5),
+        ...RS1_PAINT, red: c("#b8202f", 0.4), cream: c("#e9dfb9", 0.4), roofC: c("#e4dab4", 0.45), fairing: c("#e4dab4", 0.45), louvre: c("#cfc5a2", 0.5), flap: c("#a81c2a", 0.5), line: c("#a59d80", 0.5),
         housingBlack: c("#2a2b2c", 0.7), mesh: c("#33302e", 0.8), lettering: c("#2b2e3a", 0.4), logoBlue: c("#23356e", 0.4), nameBlue: c("#23356e", 0.4),
       },
       bands: [[0, SKIRT, "red"], [SKIRT, 9, "cream"]],

@@ -1,7 +1,7 @@
 # Germany's trains
 
 **Covers** - the twenty German designs of the eight-country plan: the ICE 3, ICE 4, ICE T and ICE 2, the S-Bahn BR 423, the Desiro 642, the RegioShuttle 650, the Uerdingen railbus VT 98 and the Fliegender Hamburger; the BR 103, 101, 120, E 18, E 94, V 200 and 218 locomotives; the 01, 52 and Prussian P 8 steam engines; the Intercity coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts` (with `deIceTNose.ts`, `deIceTCar.ts`), `deBr423.ts` (with `deBr423Nose.ts`, `deBr423Car.ts`), `deBr642.ts` (with `deBr642Nose.ts`, `deBr642Car.ts`), `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr103Body.ts`, `deBr103Under.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE18Body.ts`, `deE18Gear.ts`, `deE94.ts`, `deE94Gear.ts`, `deV200.ts`, `deV200Skin.ts`, `deV200Body.ts`, `deV200Under.ts`, `deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deSteamP8Parts.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `deIcCoachBody.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/face-drg-e18.test.ts`, `test/iceTrains.test.ts`, `test/face-db-ice3.test.ts`, `test/face-db-423.test.ts`, `test/face-db-ic-coach.test.ts`, `test/face-drg-svt877.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
+**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts` (with `deIceTNose.ts`, `deIceTCar.ts`), `deBr423.ts` (with `deBr423Nose.ts`, `deBr423Car.ts`), `deBr642.ts` (with `deBr642Nose.ts`, `deBr642Car.ts`), `deBr650.ts`, `deVt98.ts` (with `deVt98End.ts`, `deVt98Car.ts`), `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr103Body.ts`, `deBr103Under.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE18Body.ts`, `deE18Gear.ts`, `deE94.ts`, `deE94Gear.ts`, `deV200.ts`, `deV200Skin.ts`, `deV200Body.ts`, `deV200Under.ts`, `deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deSteamP8Parts.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `deIcCoachBody.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/face-drg-e18.test.ts`, `test/iceTrains.test.ts`, `test/face-db-ice3.test.ts`, `test/face-db-423.test.ts`, `test/face-db-650.test.ts`, `test/face-db-ic-coach.test.ts`, `test/face-drg-svt877.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [steam-locomotives.md](steam-locomotives.md), [world-coaches.md](world-coaches.md), [foreign-units.md](foreign-units.md) (the ICE 1), [mainline-electrics.md](mainline-electrics.md)
 
 The catalog already had the DB 111, 212 and 628, the Dosto, the ICE 1, the DR 243,
@@ -86,18 +86,19 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
   the white stripe, the humped roof fairings, the hatch. DB Regio 642 620 has the first class (yellow line) behind the
   leading cab, the Erzgebirgsbahn's 642 055-8 behind the far one, its large name on each car's left side only. The lamps
   and the display lie on the panel's glass, not 0.25 m behind it. Test: `test/face-db642.test.ts`.
-- **RegioShuttle RS1** (`deBr650.ts`). The same cab face at both ends: upright to the lamps,
-  leaning back past the windscreen in its black surround and rounding into the roof 1.2 m
-  back; round headlights, buffers and screw coupling. Two 1.6 m double doors a side, the
-  window bands with the slanting pillars measured on a side-on photograph, bogies 17.1 m
-  apart. DB Regio 650 322 and ODEG VT 650.62 (yellow face and ends, silver body, green
-  stripes, yellow door bays).
-- **VT 98** (`deVt98.ts`). Each end a cab face measured head-on: upright, corners rounded
-  0.42 m, the roof dome rounding back 0.55 m to the crown with the roof lamp; two big front
-  windows and corner windows wrapping onto the cab sides; headlamps in chrome rings; buffers
-  standing out of the bodywork with no beam (`bufferBeam: false`). A folding door behind each
-  corner window, seven side windows; the aluminium strip at 1.80 - 1.90 m (not a cream
-  band); the side walls hide the wheel tops; two single axles 6.0 m apart on leaf springs.
+- **RegioShuttle RS1** (`deBr650.ts` on the RS1 kit `rs1Nose.ts` and `rs1Car.ts`, shared with the
+  [CD 841](cd-841.md)). Cameras solved for four photographs put the class on that shape within about 2 px. The
+  German units' own (`Rs1Kind`, the optional fields of `Rs1Front`): posts 0.26 m broad in the window bands, louvres by one door a
+  side only, doors 2.87 m high at the head, fairings running down to the cabs, horn-shaped exhausts, the blue desk behind
+  the windscreen. DB Regio 650 322 is red over the roof too; ODEG VT 650.62 has the yellow lines at their photographed
+  lengths and the Schlaubetal arms. The far sides are the seen ones turned about. Test: `test/face-db-650.test.ts`.
+- **VT 98** (`deVt98.ts`). `deVt98End.ts` holds the two ends, a cab face measured head-on: upright, corners
+  rounded 0.42 m, big front windows and corner windows wrapping onto the cab sides, the gutter standing 45 mm
+  out over them all round the car, the dome with the third headlamp's drum, wide buffer heads cut flat over and
+  under with no beam (`ownCabCoupler`), hoses, control cable and screw coupling. `deVt98Car.ts` draws the
+  four-leaf folding doors, the waist strip at 1.80 - 1.91 m, lettering, radiator louvre (left side), roof
+  stacks, two single axles 6.0 m apart on leaf springs and the two engines. The liveries are two units: dbRed
+  798 752-2 (flat grey strip, white buffer rims, mirrors), orientRed a Heidelberg car (ribbed strip, tail lamps).
 - **SVT 877** (`deSvt877.ts`). `deSvt877Nose.ts` holds the nose, a surface solved with the cameras of the
   photographs: a long half ellipse in plan, three panes, the violet brow that dips behind the corner panes and
   climbs to the roof's edge, the bumper horns, an open arch over the leading wheel (`openBottom` of the cab face).
@@ -195,7 +196,7 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
 ## Deviations
 
 - **Units.** The series kit has one wheel size and one wheelbase per series: the
-  bogies of the SVT 877's joint and of the RS1 use the end bogies' (the RS1's 2.2 m instead of 1.8 m).
+  bogies of the SVT 877's joint use the end bogies'.
   Lettering uses the stroke font (capitals, thin). A lone ICE 4 middle car is always
   the pantograph car; the slogan of 9034 is set in capitals.
 - **ICE 2.** Every coach is the second-class type; the restaurant car (807) and first class are not drawn. The roof of

@@ -4,8 +4,10 @@ import { DESIGNS } from "../generator/generate.ts";
 // A redrawn vehicle with a new palette once lost its lamp roles, so the game showed no red light at the tail
 // (docs/models/lamps.md). Every driving vehicle here must offer both.
 const REDRAWN = [
+  "obb-2016",
   "renfe-269",
   "drg-e18",
+  "db-650",
   "renfe-319",
   "jnr-dd51",
   "csd-t499",
@@ -89,7 +91,7 @@ const REDRAWN = [
   "hha-dt1", "sntf-flirt",
   "hha-dt2",
   "hha-dt3", "ir-mumbai-emu", "ir-memu",
-  "hha-dt4",
+  "hha-dt4", "lisbon-metro-ml95",
   "jnr-485",
   "jnr-ef66",
   "jnr-103",
@@ -108,6 +110,7 @@ const REDRAWN = [
   "db-423",
   "talgo-iii",
   "ns-3700",
+  "db-vt98",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {
@@ -118,7 +121,7 @@ describe("lamp roles of redrawn vehicles", () => {
   });
 
   // hauled coaches have tail lamps only
-  it.each(["cd-green-white-coach", "csd-bdmtee", "sbb-ew4-coach"])("%s has tail lamps the game can light", (name) => {
+  it.each(["cd-green-white-coach", "csd-bdmtee", "sbb-ew4-coach", "blue-train-24"])("%s has tail lamps the game can light", (name) => {
     const roles = Object.values(DESIGNS.get(`proc-vehicle-${name}`)!.build(undefined).lamps()?.materials ?? {}).map((l) => l.role);
     expect(roles).toEqual(["tail"]);
   });
