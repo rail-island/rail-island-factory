@@ -162,6 +162,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-amtrak-acela": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild a steeper windscreen, the bulging nose cover over a hidden coupler, the teal leaf shapes, and detailed cars." },
   ],
+  "proc-vehicle-amtrak-superliner": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with a detailed car end, real trucks, steps, fluting and grilles, and each side's own doors, for the coach and the sleeper.", budget: 16_000 },
+  ],
   "proc-vehicle-animal-bus-knifeboard-omnibus": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild its body with curved front quarters and rockers, street names on its boards, the rear door with iron rungs, the driver's apron." },
     { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the windows should be drawn in the plain dark glass every distant model uses." },
@@ -284,6 +287,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-cd-130": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with a raised lamp moulding, hooded headlamp, light framed windscreens, square buffers and separate 123 and 130 bodies." },
+  ],
+  "proc-vehicle-cd-140": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it as the photographed E 499.004 with its curved silver whiskers, wrapped windscreens, slotted plough, red pantographs and full bogies.", budget: 16_000 },
   ],
   "proc-vehicle-cd-150": [
     { date: "2026-12-24", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the 150 and 151 with the real nose, bogies and roof, each livery painted and numbered after its own photograph." },
@@ -531,6 +537,12 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-cr-qj": [
     { date: "2026-12-24", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the QJ with the open deflectors, the set-back smokebox, the slotted pilot and full running gear, as QJ 7161." },
+  ],
+  "proc-vehicle-cr-ss1": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the leaning face, arched emblem, full number plates, louvred roof hoods, raised bands, red pilot and sprung bogies.", budget: 16_000 },
+  ],
+  "proc-vehicle-cr-ss4": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the creased leaning face, railway emblem, open red pilot, raised skirt, full roof equipment and bogies.", budget: 16_000 },
   ],
   "proc-vehicle-cr-ss8": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the creased, undercut face, a sloping skirt joined to the plough, dark roof panels and the real roof equipment." },
@@ -908,6 +920,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with curved sills, sprung bogies, a real middle joint, crash buffers and a 45 ft container." },
     { date: "2027-01-01", kind: "changed", by: "Claude Opus 5.6", prompt: "Retitle the wagon from Metrans to CD Cargo, whose photographed wagon and number it carries." },
   ],
+  "proc-vehicle-ns-1300": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the shallow V face, wide cut-cornered buffers, curved skirt, full bogies and each livery's own lamps and pantographs.", budget: 16_000 },
+  ],
   "proc-vehicle-ns-3700": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild 3737 with the flared copper-capped chimney, swept smokebox sides, pumps and reversing rod, fluted rods and its own tender." },
   ],
@@ -925,6 +940,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-obb-2016": [
     { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the creased face, a deep plough under the buffers, large lettering, different grilles on each side and full bogies." },
+  ],
+  "proc-vehicle-obb-2043": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the nose, lamps, grilles, lettering, roof equipment and bogies measured from photographs.", budget: 16_000 },
   ],
   "proc-vehicle-obb-4010": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with a rounded face, slim lamp rims, deep plough, open roof frames and its own sides for each car in both liveries." },
