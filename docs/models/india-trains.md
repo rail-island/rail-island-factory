@@ -1,7 +1,7 @@
 # India's trains
 
 **Covers** - the twenty Indian designs of the eight-country plan: the Vande Bharat, the Namo Bharat (RRTS), the Mumbai suburban EMU and the MEMU, the Delhi Metro RS1; the WDM-2, WDP-4D and WDG-4G diesels; the WAM-4, WAP-4, WAP-7 / WAG-9, WAP-5 and WAG-12B electrics; the WP, WG, Fairy Queen and Darjeeling B class steam engines; the LHB and ICF coaches; the BOXN / BCNA wagons. Their kits, figures, deviations and tests.
-**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMumbaiEmuFace`, `inMumbaiEmuCar`, `inMemu`, `inMemuFace`, `inMemuCar`, `inMemuText`, `inDelhiMetro`, `inWdm2`, `inWdm2Text`, `inWdp4d`, `inWdp4dGear`, `inWdp4dText`, `inWdg4g`, `inWdg4gText`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWpParts`, `inWpNose`, `inWpBody`, `inWpMotion`, `inWpTender`, `inWpLod`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-ir-icf-coach.test.ts`, `test/face-ir-memu.test.ts`, `test/face-ir-mumbai-emu.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `test/face-ir-wdg4g.test.ts`, `test/face-ir-wdp4d.test.ts`, `test/face-ir-wdm2.test.ts`, `test/face-ir-wp.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
+**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMumbaiEmuFace`, `inMumbaiEmuCar`, `inMemu`, `inMemuFace`, `inMemuCar`, `inMemuText`, `inDelhiMetro`, `inDelhiMetroNose`, `inDelhiMetroCar`, `inWdm2`, `inWdm2Text`, `inWdp4d`, `inWdp4dGear`, `inWdp4dText`, `inWdg4g`, `inWdg4gText`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWpParts`, `inWpNose`, `inWpBody`, `inWpMotion`, `inWpTender`, `inWpLod`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-dmrc-rs1.test.ts`, `test/face-ir-icf-coach.test.ts`, `test/face-ir-memu.test.ts`, `test/face-ir-mumbai-emu.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `test/face-ir-wdg4g.test.ts`, `test/face-ir-wdp4d.test.ts`, `test/face-ir-wdm2.test.ts`, `test/face-ir-wp.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
 **See also** - [us-diesels.md](us-diesels.md) (the hood kit whose parts the diesels borrow), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md), [loading-gauge.md](loading-gauge.md)
 
 The catalog had no Indian train before. Every design is filed under India.
@@ -14,7 +14,7 @@ The catalog had no Indian train before. Every design is filed under India.
 | `proc-vehicle-ncrtc-namo-bharat` | Namo Bharat | series, own nose (`inNamoBharat.ts`) | `unit`, `cars` 2 - 6 | 22.2 m end and 22.0 m cars, 3.2 m wide, three doors a side; 180 km/h |
 | `proc-vehicle-ir-mumbai-emu` | Mumbai suburban EMU | series, cab face (`generator/inMumbaiEmu.ts`) | `unit`, `cars` 2 - 6, `livery` (`std`, `alt`) | 20.75 m cars, four wide doorways a side; 100 km/h |
 | `proc-vehicle-ir-memu` | IR MEMU | series, cab face (`generator/inMemu.ts`) | `unit`, `cars` 2 - 8, `livery` (`std`, `alt`) | 21.3 m cars, buffers; pantograph on the motor coaches; 110 km/h |
-| `proc-vehicle-dmrc-rs1` | Delhi Metro RS1 | series, cab face | `unit`, `cars` 2 - 8 | broad gauge; 21.84 / 21.34 m cars, 3.2 m wide, four double doors a side; 80 km/h |
+| `proc-vehicle-dmrc-rs1` | Delhi Metro RS1 | series, cab face (`inDelhiMetroNose.ts`) | `unit`, `cars` 2 - 8 | broad gauge; 21.84 / 21.34 m cars, 3.2 m wide, four double doors a side; 80 km/h |
 | `proc-vehicle-ir-wdm2` | IR WDM-2 | own module (`inWdm2.ts`) | `livery` (`maroon`, `blue`) | Co-Co, 17.12 m, 1,940 kW, 120 km/h |
 | `proc-vehicle-ir-wdp4d` | IR WDP-4D | own module (`inWdp4d.ts`), twin cab | - | Co-Co, 21.24 m over buffers, 3,300 kW, 135 km/h |
 | `proc-vehicle-ir-wdg4g` | IR WDG-4G | own module (`inWdg4g.ts`), twin cab | - | Co-Co, 22.57 m, 3,400 kW, 100 km/h |
@@ -49,16 +49,12 @@ The catalog had no Indian train before. Every design is filed under India.
   `test/face-ncrtc-namo-bharat.test.ts`). Not seen on a free photograph, so estimated: the bogies and their centres,
   the underfloor, the pantograph's car and the roof units' exact places; every car has three doors a side (the
   premium car's two are not drawn) and the distant model has a red band for the chevron.
-- **Delhi Metro RS1** (`generator/inDelhiMetro.ts`, re-exported by `inUnits.ts`). Measured on three
-  photographs (`assets/dmrc-rs1/SOURCES.md`): the grey face nearly upright, its corners and top
-  rounded, the emergency door in the middle with the DMRC emblem and the line number, a tall black
-  field either side holding the windscreen, the destination display and the red lamp housing; the
-  bumper band under the door, the coupler below. The sides follow the Red Line photograph: four
-  1.8 m double doors with a window in each leaf, a wide window between them, a narrow one at each
-  car end, the red stripe at 1.6 - 1.74 m, two air conditioners on every roof. The front photographs
-  show Blue and Yellow Line units (the same face); which cars carry the pantograph is not
-  photographed (the motor cars next to the driving trailers are assumed). The real stock is broad
-  gauge (1,676 mm), drawn like the IR stock below.
+- **Delhi Metro RS1** (`generator/inDelhiMetro.ts`, face `inDelhiMetroNose.ts`, cars `inDelhiMetroCar.ts`), the Red Line's
+  six-coach sets, measured with cameras fitted to three fronts and two sides (`assets/dmrc-rs1/SOURCES.md`; `test/face-dmrc-rs1.test.ts`):
+  the door runs down between the black fields to a lip over the coupler, with the emblem and the number of coaches ("6") on it; a smooth
+  skirt lower still beside the coupler; doors hung outside the wall under a gutter box; louvred roof units with sloping sides and a long
+  ramp; the red pantographs at the inner ends of the cars next to the driving trailers. Estimated: the lids of the roof units, the
+  left side's underfloor cases, the coupler's shank. Drawn on broad gauge like the IR stock below.
 - **Mumbai suburban EMU.** Two builds, measured by one camera fit over five photographs (`assets/ir-mumbai-emu/SOURCES.md`):
   `std` the Siemens / ICF phase I rake 1168C, `alt` Western Railway's ICF / Medha rake, each with its own cab front
   (`generator/inMumbaiEmuFace.ts`): broad rounded white corners round the yellow panel, oval headlamps near the edges, the slatted
