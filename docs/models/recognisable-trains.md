@@ -337,9 +337,13 @@ each of two three-quarter photographs from the published wheelbases gave the len
 - **Tender**: the North Eastern six-wheeler with a plated coal guard, its front slanting.
 
 `lner` is 2402 City of York as new in 1924 (number on the tender, brass plate on the cab, trailing axle in outside boxes); `lner1930` is 2400 City
-of Newcastle with the number on the cab and the inside trailing bearings of the first two engines.
+of Newcastle with the number on the cab and the inside trailing bearings of the first two engines. `ner` is 2400 in the North Eastern's Saxony green as it ran in 1923, still without a name: NORTH, the arms and
+EASTERN on the tender, the number on an oval brass plate on the cab. `worksGrey` is the same engine in the flat grey it was delivered in, its
+smokebox black. Both take the lettering, the plate and the grey from the works photograph of the railway's class Z No. 717. The class was scrapped by
+1937, so it never wore the LNER's wartime black or a British Railways livery, and has neither.
 
-Known differences: no colour is sampled (the photographs are black and white; the green is the A3's, the lining follows a scale model); the middle
+Known differences: no colour is sampled (the photographs are black and white; the green is the A3's, the lining follows a scale model; the
+North Eastern green is set by descriptions, paler and yellower than the A3's; whether 2400 was lettered while grey is not known); the middle
 cylinder and the inside valve gear are not drawn; 2400's later state has no photograph of its own.
 
 ## lner-a3

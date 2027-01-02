@@ -6,7 +6,10 @@
 // - `lner`: 2402 City of York as new in 1924: LNER over the number on the tender, a brass plate on the cab, the trailing
 //   axle in outside boxes;
 // - `lner1930`: 2400 City of Newcastle after the number moved to the cab; its trailing axle keeps the inside bearings the
-//   first two engines were built with.
+//   first two engines were built with;
+// - `ner`: 2400 as it ran in the North Eastern Railway's own paint in 1923, before it had a name: NORTH, the arms and EASTERN on
+//   the tender, the number on an oval brass plate on the cab;
+// - `worksGrey`: the same engine in the grey it left Darlington in, lettered like the railway's engines in their works photographs.
 //
 // Scale: a camera was fitted to each of two three-quarter photographs from the published wheel sizes and wheelbases (coupled
 // axles 15 ft, engine 37 ft 2 in, tender 12 ft 8 in, both 62 ft 2 3/4 in; residual about 3 px of 1500) and the parts were read
@@ -22,7 +25,18 @@ import type { LocoSpec } from "./steamLoco.ts";
 import { mirrored, type Pt, type Steam } from "./steamParts.ts";
 import { strokeText, strokeWidth } from "./strokeFont.ts";
 
-const PALETTE: Record<string, MaterialSpec> = { ...APPLE, redLine: { color: "#a8382b", roughness: 0.5 } };
+const PALETTE: Record<string, MaterialSpec> = { ...APPLE, redLine: { color: "#a8382b", roughness: 0.5 }, arms: { color: "#a3291f", roughness: 0.55 } };
+const paint = (color: string, roughness = 0.5): MaterialSpec => ({ color, roughness });
+/** The North Eastern's Saxony green, paler and yellower than Doncaster's. */
+const NER_GREEN: Record<string, MaterialSpec> = { ...PALETTE, paint: paint("#6f9a4a", 0.42), tender: paint("#6f9a4a", 0.42), wheel: paint("#648d43") };
+/** Flat grey all over but for the smokebox, the lines white, the bands and letters dark. */
+const WORKS_GREY: Record<string, MaterialSpec> = {
+  ...PALETTE,
+  paint: paint("#8e918d", 0.6), tender: paint("#8e918d", 0.6), wheel: paint("#858884", 0.6), frame: paint("#747773", 0.65), black: paint("#7c7f7b", 0.65),
+  casing: paint("#858884", 0.6), roof: paint("#9a9c97", 0.65), tenderTop: paint("#7c7f7b", 0.65), rim: paint("#6d706d", 0.6), beam: paint("#8e918d", 0.6),
+  buffer: paint("#858884", 0.6), cover: paint("#a3a6a2"), strap: paint("#b4b6b1"), tyre: paint("#a3a6a2"), rod: paint("#a9aca8"),
+  line: paint("#e6e6de"), beamLine: paint("#e6e6de"), redLine: paint("#e6e6de"), band: paint("#4a4c4b"), letter: paint("#3c3e3e"), shadow: paint("#b9bbb5"), arms: paint("#5d605e"),
+};
 
 /** What differs between the two engines. */
 interface A2Look extends A3Look {
@@ -31,6 +45,8 @@ interface A2Look extends A3Look {
   numberOnTender: boolean;
   /** The trailing axle in outside boxes (2402 to 2404) or in inside bearings (2400 and 2401). */
   outsideTrail: boolean;
+  /** The North Eastern's lettering: the railway's name round its arms on the tender, the number on the cab's oval plate. */
+  ner?: boolean;
 }
 
 const BASE = {
@@ -41,7 +57,14 @@ const BASE = {
 const NEW_LOOK: A2Look = { ...BASE, number: "2402", plateName: "CITY OF YORK", numberOnTender: true, outsideTrail: true };
 const LATER_LOOK: A2Look = { ...BASE, number: "2400", plateName: "CITY OF NEWCASTLE", numberOnTender: false, outsideTrail: false };
 
-export const ravenA2Look = (livery: string): A2Look => (livery === "lner1930" ? LATER_LOOK : NEW_LOOK);
+const NER_LOOK: A2Look = { ...LATER_LOOK, palette: NER_GREEN, plateName: "", ner: true };
+const GREY_LOOK: A2Look = { ...NER_LOOK, palette: WORKS_GREY };
+
+export function ravenA2Look(livery: string): A2Look {
+  if (livery === "lner1930") return LATER_LOOK;
+  if (livery === "ner") return NER_LOOK;
+  return livery === "worksGrey" ? GREY_LOOK : NEW_LOOK;
+}
 
 // --- the measures of the engine ---
 
@@ -240,7 +263,7 @@ function splashers(t: Steam, look: A2Look): void {
       stripe(t, "line", s, arc(SPLASH.r - 0.08, HIGH + 0.072), SPLASH.z + 0.004, 0.013, true);
       if (k !== 1) continue;
       stud(m, "brass", ngon(12, 1, 0, 0, 0).map(([u, v]): Vec3 => [t.X(x) + u * 0.07, 1.86 + v * 0.07, s * (SPLASH.z + 0.012)]), [0, 0, -s * 0.012]);
-      namePlate(t, s, x, look.plateName);
+      if (look.plateName) namePlate(t, s, x, look.plateName);
     }
   }));
 }
@@ -343,6 +366,19 @@ function arched(x0: number, x1: number, y0: number, top: number, g: number): Pt[
   return [[xc - r, y0 + g], [xc + r, y0 + g], ...Array.from({ length: 7 }, (_, i): Pt => { const a = (Math.PI * i) / 6; return [xc + r * Math.cos(a), yc + r * Math.sin(a)]; })];
 }
 
+/** The North Eastern's oval number plate: brass figures and rim on a dark ground. */
+function numberPlate(t: Steam, s: number, text: string, z: number): void {
+  const m = t.m;
+  const oval = (k: number, d: number): Vec3[] => ngon(24, 1, 0, 0, 0).map(([u, v]): Vec3 => [t.X(13.515) + u * (0.3 - k), 1.815 + v * (0.19 - k), s * (z + d)]);
+  m.scope("number plate", () => {
+    stud(m, "brass", oval(0, 0.014), [0, 0, -s * 0.02]);
+    face(m, "plate", oval(0.022, 0.017), [0, 0, s]);
+    const [h, w, gap] = [0.15, 0.085, 0.03];
+    const u0 = t.X(13.515) - (s * strokeWidth(text, w, gap)) / 2;
+    m.facets("brass", strokeText(text, u0, 1.74, h, w, gap, s < 0, 0.025).map(([u, v]): Vec3 => [u, v, s * (z + 0.02)]), [0, 0, s]);
+  });
+}
+
 function cab(t: Steam, look: A2Look): void {
   const m = t.m;
   const { x0, x1, half, y0, eave } = CAB;
@@ -396,7 +432,8 @@ function cab(t: Steam, look: A2Look): void {
   m.scope("numbers", () => {
     for (const s of [-1, 1]) {
       panel(t, look, s, x0 + 0.1, x1 - 0.1, 1.46, 2.17, half, 0.05);
-      if (look.numberOnTender) stud(m, "brass", ngon(14, 1, 0, 0, 0).map(([u, v]): Vec3 => [t.X(13.5) + u * 0.1, 1.86 + v * 0.14, s * (half + 0.012)]), [0, 0, -s * 0.02]);
+      if (look.ner) numberPlate(t, s, look.number, half);
+      else if (look.numberOnTender) stud(m, "brass", ngon(14, 1, 0, 0, 0).map(([u, v]): Vec3 => [t.X(13.5) + u * 0.1, 1.86 + v * 0.14, s * (half + 0.012)]), [0, 0, -s * 0.02]);
       else lettering(t, look, s, look.number, 13.515, 1.68, 0.31, half, { w: 0.2, gap: 0.07, stroke: 0.054 });
     }
   });
@@ -529,10 +566,30 @@ function tenderBody(t: Steam, look: A2Look): void {
   m.scope("sides", () => {
     for (const s of [-1, 1]) {
       panel(t, look, s, x0 + 0.17, x1 - 0.14, y0 + 0.12, 2.55, half);
+      if (look.ner) {
+        const style = { w: 0.15, gap: 0.06, stroke: 0.042 };
+        lettering(t, look, s, "NORTH", 3.32 + s * 1.35, 1.9, 0.22, half, style);
+        nerArms(t, s, 3.32, 1.98, half);
+        lettering(t, look, s, "EASTERN", 3.32 - s * 1.35, 1.9, 0.22, half, style);
+        continue;
+      }
       const [h, y, pitch] = look.numberOnTender ? [0.22, 2.16, 1.0] : [0.31, 1.86, 1.12];
       [...look.tenderText].forEach((c, i) => lettering(t, look, s, c, 3.32 - s * (i - (look.tenderText.length - 1) / 2) * pitch, y, h, half, { w: h * 0.74, stroke: h * 0.19 }));
       if (look.numberOnTender) lettering(t, look, s, look.number, 3.32, 1.6, 0.35, half, { w: 0.25, gap: 0.1, stroke: 0.066 });
     }
+  });
+}
+
+/** The railway's arms: three shields in an oval garter under a crest. */
+function nerArms(t: Steam, s: number, x: number, y: number, z: number): void {
+  t.m.scope("arms", () => {
+    const shape = (mt: string, d: number, pts: Pt[]) => face(t.m, mt, pts.map(([u, v]): Vec3 => [t.X(x) + s * u, y + v, s * (z + d)]), [0, 0, s]);
+    const oval = (k: number): Pt[] => ngon(18, 1, 0, 0, 0).map(([u, v]): Pt => [u * (0.15 - k), v * (0.2 - k)]);
+    shape("letter", 0.006, oval(0));
+    shape("arms", 0.009, oval(0.022));
+    for (const [u, v] of [[-0.056, 0.05], [0.056, 0.05], [0, -0.085]] as Pt[])
+      shape("letter", 0.012, [[u, v - 0.06], [u + 0.042, v - 0.015], [u + 0.042, v + 0.05], [u - 0.042, v + 0.05], [u - 0.042, v - 0.015]]);
+    shape("letter", 0.006, [[-0.05, 0.205], [0.05, 0.205], [0.075, 0.27], [0, 0.3], [-0.075, 0.27]]);
   });
 }
 

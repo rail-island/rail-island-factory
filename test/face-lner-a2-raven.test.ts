@@ -9,7 +9,7 @@ import { isLeaf, type LeafNode, type TreeNode } from "../generator/sourceTree";
 import { lnerA2Raven, lnerA2RavenLod, lnerA3 } from "../generator/worldSteamLocos";
 
 type Model = ReturnType<typeof lnerA2Raven>;
-const LIVERIES = ["lner", "lner1930"] as const;
+const LIVERIES = ["lner", "lner1930", "ner", "worksGrey"] as const;
 function parts(m: Model, id?: string): LeafNode[] {
   const leaves = (n: TreeNode): LeafNode[] => (isLeaf(n) ? [n] : n.children.flatMap(leaves));
   const find = (n: TreeNode): LeafNode[] => (n.id.split("/").pop()!.replace(/-\d+$/, "") === id ? leaves(n) : isLeaf(n) ? [] : n.children.flatMap(find));
@@ -56,6 +56,19 @@ describe("Raven's LNER A2", () => {
     expect(cab("lner1930")).toBe(true);
     const foot = (livery: string) => box(letters(livery, "tender", "sides")).min[1]!;
     expect(foot("lner")).toBeLessThan(foot("lner1930") - 0.2);
+  });
+
+  it("carries the North Eastern's plate and lettering before it had a name", () => {
+    for (const livery of ["ner", "worksGrey"]) {
+      const m = lnerA2Raven({ livery });
+      expect(parts(m, "number-plate").length).toBeGreaterThan(0);
+      expect(parts(m, "name-plate")).toEqual([]);
+      const tender = lnerA2Raven({ livery, unit: "tender" });
+      // the arms stand in the middle of the words
+      const [arms, words] = [box(parts(tender, "arms")), box(parts(tender, "sides").filter((p) => p.material === "letter"))];
+      expect(arms.min[0]! - words.min[0]!).toBeCloseTo(words.max[0]! - arms.max[0]!, 1);
+    }
+    expect(parts(lnerA2Raven({ livery: "lner" }), "name-plate").length).toBeGreaterThan(0);
   });
 
   it.each(LIVERIES)("%s: inside the budget, no flickering faces, inside 2.75 m, the distant model as high", (livery) => {

@@ -3841,6 +3841,26 @@
         "size": 4,
         "page": 2
       },
+      "proc-vehicle-lner-a2-raven?livery=ner": {
+        "id": 1267,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lner-a2-raven?livery=ner&unit=tender": {
+        "id": 1271,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lner-a2-raven?livery=worksGrey": {
+        "id": 1275,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lner-a2-raven?livery=worksGrey&unit=tender": {
+        "id": 1279,
+        "size": 4,
+        "page": 2
+      },
       "proc-vehicle-lner-a2-raven?unit=tender": {
         "id": 1160,
         "size": 4,
