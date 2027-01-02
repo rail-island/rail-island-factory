@@ -17,6 +17,9 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-gkb-2016-922-im-graz-koflacherbahnhof.jpg` | GKB 2016 922 im Graz Köflacherbahnhof.jpg | https://commons.wikimedia.org/wiki/File:GKB_2016_922_im_Graz_K%C3%B6flacherbahnhof.jpg | Armin Ademovic | CC BY-SA 4.0 | sister ER20 (GKB): the face, its corners; body shape only |
 | `photo-beacon-rail-er-20-014.jpg` | Beacon Rail ER 20-014.jpg | https://commons.wikimedia.org/wiki/File:Beacon_Rail_ER_20-014.jpg | Armin Ademovic | CC BY-SA 4.0 | sister ER20, head-on at about 145 px/m: face width, windscreen, lamp boxes, top headlight, the roof's section; body shape only |
 | `photo-er20-1.jpg` | ER20-1.jpg | https://commons.wikimedia.org/wiki/File:ER20-1.jpg | LVT771 at de.wikipedia | CC BY-SA 3.0 de | sister ER20 (ER 20-006), almost square side-on: the profile (1-D projective fit over both buffers and both bogie centres, about 46 px/m), every window, door, grille, vent and joint along the left side; body shape only |
+| `photo-s03-714-drehgestell-2016-031.jpg` | S03 714 Drehgestell 2016 031.jpg | https://commons.wikimedia.org/wiki/File:S03_714_Drehgestell_2016_031.jpg | Falk2 | CC BY-SA 4.0 | 2016 031, the bogie under cab 2 square from the right at 268 px/m: frame, axle boxes, springs, dampers, guide, body brackets, step box, and the skirt's small lettering |
+| `photo-zicht-vanaf-breitenfurten-strabe-brug-2016-1.jpg` | Zicht vanaf Breitenfurten Strabe brug 2016 1.jpg | https://commons.wikimedia.org/wiki/File:Zicht_vanaf_Breitenfurten_Strabe_brug_2016_1.jpg | Smiley.toerist | CC BY-SA 4.0 | 2016 018 from a bridge, cab 2 leading: the light grey roof deck, the dark hatch with its two round ducts, the vents, the front half's fans |
+| `photo-s03-710-bf-wien-sud-2016-031.jpg` | S03 710 Bf Wien Süd, 2016 031.jpg | https://commons.wikimedia.org/wiki/File:S03_710_Bf_Wien_S%C3%BCd,_2016_031.jpg | Falk2 | CC BY-SA 4.0 | 2016 031, right side and face: both grilles behind the front cab, face, lamp boxes, buffers, steps, plough; the main camera of the measurements |
 
 ## Figures
 
@@ -25,4 +28,9 @@ de.wikipedia "OBB 2016" (infobox): 19,275 mm over the buffers, 2,870 mm wide, bo
 140 km/h, 100 built 2002 - 2004 (2016 001 - 100). These override the photo estimates. The
 running number 2016 038-8 is legible on `photo-austria-2016-01.jpg` (its check digit verified).
 The ER20 photographs (RTS, GKB, Beacon Rail, ER 20-006) inform the body only; the paint is
-from the three OBB photographs.
+from the OBB photographs.
+
+## Measurements
+
+One camera each was fitted to 2016 031 (S03 710), RTS 2016 905, ER 20-014 and ER 20-006, over shared points of the
+body and the published lengths (mean errors 1.1 - 2.9 px); the shape in `generator/atObb2016Body.ts` is read through them.
