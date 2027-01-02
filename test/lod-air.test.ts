@@ -7,6 +7,7 @@ import { AIRCRAFT } from "../generator/aircraft";
 import { SHIPS } from "../generator/ships";
 import { CABLE_CABINS } from "../generator/cableCabins";
 import { LEGACY_VEHICLES } from "../generator/legacyVehicles";
+import { proceduralId } from "../generator/modelId";
 import { coverageCombinations, type ParamValues, type ProceduralDesign } from "../generator/design";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
@@ -14,7 +15,7 @@ import { glbStats } from "../generator/glbStats";
 import { LOD_GLASS } from "../generator/lodKit";
 import { sample } from "./catalogCache";
 
-const GROUP = [...AIRCRAFT, ...SHIPS.filter((d) => d.id !== "proc-vehicle-cruise-ferry"), ...CABLE_CABINS, ...LEGACY_VEHICLES.filter((d) => d.id === "veh-cabin-classic")];
+const GROUP = [...AIRCRAFT, ...SHIPS.filter((d) => d.id !== "proc-vehicle-cruise-ferry"), ...CABLE_CABINS, ...LEGACY_VEHICLES.filter((d) => proceduralId(d.id) === "proc-vehicle-cabin-classic")];
 const budget = (d: ProceduralDesign) => (d.catalog?.category === "Aircraft" ? 200 : 100);
 const mats = (d: ProceduralDesign, v?: ParamValues) => {
   const { json, bin } = parseGlb(d.buildLod(v).toGlb(d.id));

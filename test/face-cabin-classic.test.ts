@@ -5,11 +5,12 @@
 import { describe, expect, it } from "vitest";
 import { CLASSIC, classicCabin } from "../generator/classicCabin";
 import { LEGACY_VEHICLES } from "../generator/legacyVehicles";
+import { proceduralId } from "../generator/modelId";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { collectTriangles, parseGlb, triBounds, type Tri } from "../generator/glbTriangles";
 import { insideSeen } from "./collision";
 
-const design = LEGACY_VEHICLES.find((d) => d.id === "veh-cabin-classic")!;
+const design = LEGACY_VEHICLES.find((d) => proceduralId(d.id) === "proc-vehicle-cabin-classic")!;
 const model = design.build();
 const glb = model.toGlb(design.id);
 const { json, bin } = parseGlb(glb);
