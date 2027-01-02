@@ -171,6 +171,25 @@ function rounded([a, b, y0, y1]: readonly [number, number, number, number], r: n
     for (let k = 0; k <= n; k++) { const w = ((a0 + (90 * k) / n) * Math.PI) / 180; out.push([cx + r * Math.cos(w), cy + r * Math.sin(w)]); }
   return out;
 }
+/** The returns of a convex sheet's edge, from `p0` off the side in to `p1`, facing away from the sheet (`out`) or to its middle: no gap to look under it along the side. */
+function rim(m: MeshBuilder, X: At, s: number, mat: string, loop: readonly Pt[], p0: number, p1: number, out = true): void {
+  const e = Math.sign(X(0) - X(1)) * (out ? 1 : -1), g = out ? 1 : -1;
+  let cd = 0, cy = 0;
+  for (const p of loop) { cd += p[0] / loop.length; cy += p[1] / loop.length; }
+  const at = (d: number, y: number, proud: number): Vec3 => { const v = inside(y, -proud); return [X(d), v[0], s * v[1]]; };
+  for (let k = 0; k < loop.length; k++) {
+    const p = loop[k]!, q = loop[(k + 1) % loop.length]!, ts: number[] = [0];
+    for (const f of SIDE) if ((f[0] - p[1]) * (f[0] - q[1]) < -1e-9) ts.push((f[0] - p[1]) / (q[1] - p[1]));
+    ts.push(1); ts.sort((a, b) => a - b);
+    let nd = q[1] - p[1], ny = p[0] - q[0];
+    if (nd * ((p[0] + q[0]) / 2 - cd) + ny * ((p[1] + q[1]) / 2 - cy) < 0) { nd = -nd; ny = -ny; }
+    for (let i = 0; i + 1 < ts.length; i++) {
+      const d0 = p[0] + (q[0] - p[0]) * ts[i]!, y0 = p[1] + (q[1] - p[1]) * ts[i]!, d1 = p[0] + (q[0] - p[0]) * ts[i + 1]!, y1 = p[1] + (q[1] - p[1]) * ts[i + 1]!;
+      const a = at(d0, y0, p0), b = at(d1, y1, p0), c = at(d1, y1, p1), d = at(d0, y0, p1);
+      m.facets(mat, [a, b, c, a, c, d], [-e * nd, g * ny, 0]);
+    }
+  }
+}
 
 /** The plug door in place of the kit's: a thick black frame, the leaf carrying the body's white, blue and dark bands, its tall rounded window. */
 export function drawDoor(m: MeshBuilder, b: SliceBody, X: At, s: number, d0: number, d1: number, _i: number): boolean {
@@ -178,14 +197,17 @@ export function drawDoor(m: MeshBuilder, b: SliceBody, X: At, s: number, d0: num
   m.scope("outline", () => {
     const o = FRAME, edge = rounded([d0 - o, d1 + o, DOOR_Y[0] - o, DOOR_Y[1] + o], 0.15, n), under = rounded([d0 + 0.04, d1 - 0.04, DOOR_Y[0] + 0.04, DOOR_Y[1] - 0.04], 0.08, n);
     for (let k = 0; k < leaf.length; k++) { const j = (k + 1) % leaf.length; paint(m, X, s, "doorEdge", [edge[k]!, edge[j]!, under[j]!, under[k]!], 0.005); }
+    rim(m, X, s, "doorEdge", edge, 0.005, -0.001);
+    rim(m, X, s, "doorEdge", under, 0.005, -0.03, false);
   });
   openable(m, (mm, open) => mm.moved(plugMove(open, s, ((d0 + d1) / 2 < b.length / 2 ? 1 : -1) * (X(d1) - X(d0))), () => {
     mm.scope("leaf", () => {
       for (const [mat, y0, y1] of [["white", 0, STRIPE[0]], ["blue", STRIPE[0], STRIPE[1]], ["white", STRIPE[1], BAND[0]], ["band", BAND[0], BAND[1]], ["white", BAND[1], 9]] as Array<[string, number, number]>) {
         const p = level(leaf, y0, y1);
         paint(mm, X, s, mat, p, 0.012);
-        paint(mm, X, s, "white", p, 0.0118, true);
+        paint(mm, X, s, "white", p, 0.006, true);
       }
+      rim(mm, X, s, "doorEdge", leaf, 0.012, 0.006);
       // the two lock buttons
       for (const d of [d1 - 0.07, d1 - 0.15]) paint(mm, X, s, "lock", ngon(8, 0.022, 0, d, 1.64) as Pt[], 0.018);
     });
@@ -231,7 +253,7 @@ function sideFittings(m: MeshBuilder, X: At, s: number, end: boolean, length: nu
   const run = s * Math.sign(X(0) - X(1)) > 0 ? -1 : 1;
   m.scope("doors", () => {
     for (const [a, b, w] of end ? END_DOORS : MID_DOORS) {
-      box("seam", a - 0.1, b + 0.1, 3.282, 3.298, 0.012);
+      box("seam", a - 0.1, b + 0.1, 3.282, 3.298, 0.012); rim(m, X, s, "seam", rect(a - 0.1, b + 0.1, 3.282, 3.298), 0.012, -0.001);
       // the emergency handle in its small frame on the stripe beside the door
       const k = w > 0 && !end ? a - 0.8 : b + 0.77;
       box("seam", k - 0.07, k + 0.07, 1.42, 1.75); box("white", k - 0.058, k + 0.058, 1.432, 1.738, 0.009); box("handle", k - 0.035, k + 0.035, 1.56, 1.69, 0.013);

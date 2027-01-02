@@ -66,6 +66,24 @@ describe("the CRH2G's face", () => {
     }
   });
 
+  it("closes the door frames and leaves to the skin: no edge left open to look under", () => {
+    // regression: the frame stood 5 mm and the leaf 12 mm off the side without returns, the car's inside showing along them
+    for (const unit of ["endCar", "middleCar"]) {
+      const tris = readTriangles(designGlb("proc-vehicle-cr-crh2g", { unit })).filter((t) => t.material === "doorEdge"), key = (p: V): string => p.map((v) => Math.round(v * 2000)).join();
+      // triangles standing across the side, facing along the car: the frame's outer and inner returns and the leaf's rim, both ways, on both sides
+      for (const side of [1, -1]) for (const way of [1, -1]) {
+        const across = tris.filter((t) => {
+          const [a, b, c] = t.p as readonly V[], u = b!.map((v, k) => v - a![k]!), w = c!.map((v, k) => v - a![k]!);
+          const n = [u[1]! * w[2]! - u[2]! * w[1]!, u[2]! * w[0]! - u[0]! * w[2]!, u[0]! * w[1]! - u[1]! * w[0]!], l = Math.hypot(...n);
+          return a![2] * side > 1 && l > 0 && (n[0]! * way) / l > 0.99;
+        });
+        const columns = new Set(across.flatMap((t) => (t.p as readonly V[]).map((p) => Math.round(p[0] * 200))));
+        expect(columns.size, `${unit} side ${side} way ${way}`).toBe(unit === "endCar" ? 3 : 6);
+        expect(new Set(across.flatMap((t) => (t.p as readonly V[]).map(key))).size).toBeGreaterThan(20);
+      }
+    }
+  });
+
   it("widens without a ridge into the cars' section", () => {
     for (const u of [0, 1, 2, 3, 4, 5, 6]) {
       const line = Array.from({ length: 40 }, (_, i) => nosePoint(u, 4.4 + (i * (JOIN - 4.4)) / 39));
