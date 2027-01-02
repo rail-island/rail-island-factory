@@ -99,6 +99,9 @@ The history below speaks of drafts in the old sense: models not confirmed.
   (docs/models/fs-e656.md), the GNR A1 and Raven's LNER A2 (docs/models/uk-trains.md), the Hamburg
   U-Bahn DT1 (docs/models/hha-dt1.md), the AKN VTA (docs/models/akn-vta.md) and the DB 470/870
   (docs/models/db-470.md); and two drafts, the Concorde and the Tatra T2.
+  The inbox of 2027-01-02: the Skoda 24Tr Citelis, 25Tr and 30Tr trolleybuses
+  (docs/models/world-buses-2.md), the UP FEF-3 (docs/models/us-steam.md), the FS ETR 300
+  Settebello (docs/models/fs-etr300.md) and the SNTF FLIRT (docs/models/sntf-flirt.md).
 The lists are kept apart from the designs, like `factTable.ts`: a design module is
 bundled into each of its models' JS files, so a flag stated there would rewrite them.
 
