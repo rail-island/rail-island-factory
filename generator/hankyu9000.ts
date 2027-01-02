@@ -30,7 +30,7 @@ const pane = (color: string): MaterialSpec => ({ color, metallic: 0.3, roughness
 const shiny = (color: string, metallic: number, roughness: number): MaterialSpec => ({ color, metallic, roughness });
 const COMMON: Record<string, MaterialSpec> = {
   // the glossy maroon, and the same in the shade of the eave, the doorways and the lamps' pockets
-  body: c("#641c2b", 0.2), bodyShade: c("#2b0b12", 0.45), hem: c("#5f3528", 0.6), gapStrip: c("#3b2023", 0.6),
+  body: c("#3a191b", 0.2), bodyShade: c("#19090b", 0.45), hem: c("#5f3528", 0.6), gapStrip: c("#3b2023", 0.6),
   roofG: c("#e4dccb", 0.5), roofShade: c("#8f887a", 0.7), hollow: c("#b9b1a1", 0.65), deck: c("#8b8780", 0.75),
   stainless: shiny("#9d9890", 0.35, 0.4), frameShade: c("#4a4744", 0.6), chrome: shiny("#dcdddd", 0.5, 0.2), silver: shiny("#d3d2cc", 0.35, 0.3), sill: c("#b9b8b3", 0.4), mullion: c("#1a1b1d", 0.5),
   glass: pane("#2c3d38"), screenGlass: pane("#1f2a2c"), black: c("#17181a", 0.5), white: c("#f2f1ec", 0.45), gold: shiny("#cdbb8c", 0.4, 0.35),
