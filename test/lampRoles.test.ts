@@ -49,6 +49,7 @@ const REDRAWN = [
   "cr-js",
   "cr-sy",
   "cr-df4",
+  "cr-df11",
   "cr-df8b",
   "cr-hxn5",
   "kpev-p8",
