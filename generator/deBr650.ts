@@ -1,258 +1,327 @@
-// The Stadler (Adtranz) RegioShuttle RS1, DB class 650: a single diesel railcar on the series kit
-// (shinkansen.ts) with its own cab face (seriesCab.ts) at both ends - the flat front leaning back
-// and rounding over into the roof, the big windscreen in its black surround with the destination
-// display, the two round headlights low on the face over the small lamps, the third lamp on the
-// crest, the buffers and screw coupling in the dark recess - its low-floor middle between the two
-// double doors a side, the raised ends over the bogies, and the trapezoid window bands with their
-// slanting pillars; the cooling and air-conditioning units on the roof and an exhaust behind each
-// cab. Matched to the photographs and figures in assets/db-650/ (SOURCES.md). See
-// docs/models/germany-trains.md.
+// The Stadler (Adtranz) Regio-Shuttle RS1 of DB Regio (class 650) and of the Ostdeutsche Eisenbahn (ODEG): a single
+// diesel railcar with a low floor between its two double doors a side, its sides a truss whose slanting posts show
+// through the window bands. The railcar itself is rs1Nose.ts (the cab end) and rs1Car.ts (the sides' fittings, the
+// roof, the bogies) on the series kit; here are the two German paints, numbers and signs, and the distant model.
+// See docs/models/germany-trains.md and assets/db-650/SOURCES.md.
 //
-// Heights over the rail. On the face, d behind its tip (the face's foot); elsewhere d behind the
-// body's front end (the face's join, JOIN behind the tip). The model is 24.2 m from tip to tip (the
-// buffers 0.65 m out, 25.5 m over them; the real body is 24.46 m): the photographs' positions along
-// the car are scaled about its middle by 24.2 / 24.46.
+// Measured with cameras solved for four photographs from the kit's own points (lamps, windscreen, window bands),
+// within about 2 px of 1280 px pictures: DB 650 322, ODEG VT 650.62 and VT 650.77, 650 077. d runs back from the front
+// cab's seam (rs1Car.ts), on the cab from behind the coupling plane (rs1Nose.ts); y up from the rail.
 
 import type { MeshBuilder } from "./meshBuilder.ts";
-import { ngon } from "./meshCore.ts";
+import type { Vec3 } from "./meshCore.ts";
+import type { ParamValues } from "./design.ts";
 import type { Pt } from "./sliceLoft.ts";
-import type { ShinkansenLivery, ShinkansenSeries } from "./shinkansen.ts";
+import { buildSeries, buildSeriesLod, seriesParams, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
 import { c, NO_NOSE } from "./seriesHelpers.ts";
-import { sideDecal, type SliceBody } from "./sliceBody.ts";
+import { strokeText } from "./strokeFont.ts";
+import { bars } from "./cd844Nose.ts";
 import { block } from "./vehicleParts.ts";
+import { BODY, drawRs1Nose, fan, JOIN, REACH, type Lay, type Rs1Front } from "./rs1Nose.ts";
+import { BAY, DOOR, DOOR_C, END_BAND, END_Y, LEN, LENGTH, MID_BAND, MID_Y, onSide, PIVOTS, rect, ROOF_POINTS, RS1_PAINT, rs1Bogie, rs1Fittings, UNDERSIDE, type OnSide, type Rs1Kind } from "./rs1Car.ts";
 
-const TRAFFIC_RED = "#ec0016";
+type At = (d: number) => number;
 
-/** Where the face meets the body: the cab's seam, where the crown has reached full height. */
-const JOIN = 1.3;
-/** The crown over the rail (3.70 m, de.wikipedia "Stadler Regio-Shuttle RS 1"). */
-const C = 3.7;
-/** The body from tip to tip and its own length between the joins. */
-const TIP_TO_TIP = 24.2;
-const L = TIP_TO_TIP - 2 * JOIN;
-/** A position along the car in the side photograph (m behind the front tip of its 24.46 m body) scaled onto the model, as d behind the body's front end. */
-const at = (p: number): number => TIP_TO_TIP / 2 + (p - 12.23) * (TIP_TO_TIP / 24.46) - JOIN;
-
-/**
- * The face's centre line, measured on the side-on photograph (19.25 px/m): upright from the foot to
- * the lamps, leaning back past the windscreen (0.18 m back at its middle) and rounding over into the
- * roof above the destination display, the crown reached 1.2 m behind the tip.
- */
-const PROFILE: Pt[] = [
-  [0.5, 0.02], [0.6, 0], [1.2, 0], [1.7, 0.03], [2.2, 0.08], [2.7, 0.17], [3.0, 0.27], [3.25, 0.42], [3.42, 0.6], [3.55, 0.8], [3.64, 1.0], [3.69, 1.18], [C, JOIN],
-];
-
-/** The windscreen's black surround (with the display at its head), the glass and the display. */
-const MASK = { lat: [-1.13, 1.13] as const, y: [1.88, 3.47] as const };
-const ROWS = [...new Set([...PROFILE.map(([y]) => y), 0.9, 1.88, 3.47])].sort((a, b) => a - b);
-
-/** A rectangle [lat0, lat1] x [y0, y1]. */
-const box = (l0: number, l1: number, y0: number, y1: number): Pt[] => [[l0, y0], [l1, y0], [l1, y1], [l0, y1]];
-
-/** The grille left of the face's centre: black, with four slats. */
-const GRILLE = { lat: [-0.64, -0.2] as const, y: [1.56, 1.73] as const };
-
-/** The DB logo on the face's centre under the windscreen, 0.28 by 0.2 m: its white ground inside the face's own red frame and the letters in bars (the ODEG's paint takes the face's yellow for both). */
-const LOGO: Pt = [0.03, 1.6];
-const logo = (pts: Pt[]): Pt[] => pts.map(([l, y]): Pt => [LOGO[0] + l * 0.7, LOGO[1] + (y - 2.115) * 1.05]);
-const LOGO_GROUND = logo(box(-0.185, 0.185, 2.035, 2.195));
-const LOGO_LETTERS: Pt[][] = ([
-  box(-0.14, -0.115, 2.065, 2.165), box(-0.115, -0.05, 2.065, 2.085), box(-0.115, -0.05, 2.145, 2.165), box(-0.05, -0.028, 2.085, 2.145),
-  box(0.02, 0.045, 2.065, 2.165), box(0.045, 0.11, 2.065, 2.085), box(0.045, 0.105, 2.105, 2.125), box(0.045, 0.11, 2.145, 2.165),
-  box(0.11, 0.132, 2.085, 2.105), box(0.105, 0.127, 2.125, 2.145),
-] as Pt[][]).map(logo);
-
-export const BR650_FACE: SeriesCabFace = {
-  dJoin: JOIN, dSide: 1.0, reach: 0.3, first: 2.4, roofFrom: C + 0.01, bulge: 0.04, tolerance: 0.03, cols: [5, 2, 1, 1],
-  profile: PROFILE,
-  // the face's corners rounded 0.3 m in plan, tightening where the face rounds over into the roof (inside the join)
-  corner: [[0.5, 0.25], [1.7, 0.28], [2.9, 0.3], [3.3, 0.35], [3.55, 0.3], [3.64, 0.2], [3.69, 0.06], [C, 0.02]],
-  rows: ROWS,
-  fields: [{ mat: "logoWhite", pts: LOGO_GROUND }],
-  masks: [{ lat: MASK.lat, y: MASK.y, r: 0.1, mat: "black" }],
-  panes: [{ lat: [-1.08, 1.08], y: [1.93, 3.22], r: 0.06 }],
-  // single layers on the skin (decals laid over one another would lie in one plane)
-  decals: [
-    // the destination display over the black surround, the coupler's recess between the buffers
-    { mat: "display", pts: box(-0.86, 0.86, 3.28, 3.45), fine: 2 },
-    { mat: "recess", pts: [[-0.74, 0.88], [0.74, 0.88], [0.74, 1.36], [0.66, 1.43], [-0.66, 1.43], [-0.74, 1.36]], fine: 1 },
-    // the grille's four slots, and the small lamps under the headlights
-    ...[0, 1, 2, 3].map((k) => ({ mat: "black", pts: box(GRILLE.lat[0], GRILLE.lat[1], GRILLE.y[0] + k * 0.045, GRILLE.y[0] + 0.03 + k * 0.045), fine: 1 })),
-    ...[1, -1].map((sd) => ({ mat: "lampHead", pts: box(sd * 0.9 - 0.09, sd * 0.9 + 0.09, 1.49, 1.56), fine: 1 })),
-    ...LOGO_LETTERS.map((pts) => ({ mat: "logoRed", pts, fine: 1 })),
-  ],
-  lamps: [[-0.9, 1.69, 0.105, "lampHead"], [0.9, 1.69, 0.105, "lampHead"], [0, 3.6, 0.055, "lampHead"]],
-  number: { lat: -0.68, y: 1.77, h: 0.085, mat: "faceNo" },
-  wipers: [[[0.03, 1.96], [0.92, 2.66]]],
-  lodGlass: { hw: 1.08, y: [1.93, 3.22] },
+/** The doors' sill, head and glass: 650 322 and VT 650.62 alike, lower at the head than the Czech cars'. */
+const DOOR_Y = [0.45, 2.87, 1.06, 2.47] as const;
+/** What a German unit has otherwise on its sides and roof: the broad posts, the louvres, the fairings' ramps down to the cab, the exhaust's horn. */
+const KIND: Rs1Kind = {
+  pillar: 0.13, halfLouvres: true, lintel: 2.93, horns: true, capsAt: [0.95],
+  cooler: [0.05, 2.1, 3.08, 5.84, 5.93, 6.02], climate: [10.6, 13.9, 15.3, 18.08, 18.2, 18.32],
 };
 
-/** The cab side window behind the face's corner (on the cab's flat side), its front edge raked with the face: [y, d front, d back] behind the tip. */
-const CAB_WINDOW: ReadonlyArray<readonly [number, number, number]> = [[2.44, 0.46, 1.16], [3.2, 0.8, 1.16]];
+// ---------------------------------------------------------------------------
+// signs
 
-const COMMON = {
-  black: c("#141618", 0.3), recess: c("#3a3d40", 0.6), slat: c("#5c6064", 0.5), display: { color: "#1b1d1f", metallic: 0.2, roughness: 0.15, glass: true },
-  roofBox: c("#e4e5e3", 0.45), grille: c("#2e3134", 0.7), exhaustPipe: c("#2b2c2e", 0.6),
+/** Triangles [u, v] read from the left, u 0 at the sign's left end. */
+type Put = (mat: string, tris: readonly Pt[]) => void;
+const ring = (w: number, h: number, r: number): Pt[] => [[r, 0], [w - r, 0], [w, r], [w, h - r], [w - r, h], [r, h], [0, h - r], [0, r]];
+/** The DB's box, w by h: a white line round a field of the ground's paint, the white plate and the red letters in it. */
+function dbBox(put: Put, w: number, h: number): void {
+  const t = h * 0.06, k = h * 0.14;
+  put("signWhite", bars([ring(w, h, h * 0.16)], t, true));
+  const x0 = k, x1 = w - k, y0 = k, y1 = h - k;
+  put("signWhite", fan(rect(x0, x1, y0, y1)));
+  // the letters over the plate: each a stem and its bows
+  const H = (y1 - y0) * 0.72, a = (x1 - x0) * 0.37, b = y0 + (y1 - y0 - H) / 2, s = H * 0.2, l = x0 + (x1 - x0) * 0.1, m = x0 + (x1 - x0) * 0.55;
+  const move = (u: number, p: readonly Pt[]): Pt[] => p.map((q): Pt => [u + q[0] * a, b + q[1] * H]);
+  put("logoRed", bars([move(l, [[0.1, 0], [0.1, 1], [0.62, 1], [0.95, 0.72], [0.95, 0.28], [0.62, 0], [0.1, 0]]), move(m, [[0.1, 0], [0.1, 1], [0.7, 1], [0.9, 0.84], [0.9, 0.64], [0.7, 0.52], [0.95, 0.36], [0.95, 0.16], [0.7, 0], [0.1, 0]]), move(m, [[0.1, 0.52], [0.7, 0.52]])], s));
+}
+/** The ODEG's letters `h` tall with three yellow wings on either side: its width is 4.9 h. */
+function odegMark(put: Put, h: number): void {
+  const w = h * 0.5, gap = h * 0.13, x0 = h * 1.25;
+  put("odegGreen", strokeText("ODEG", x0, 0, h, w, gap, false, h * 0.17).map((t): Pt => [t[0], t[1]]));
+  const x1 = x0 + 4 * w + 3 * gap;
+  for (let i = 0; i < 3; i++) {
+    const y = h * (0.08 + i * 0.34), long = h * (0.75 + i * 0.12);
+    put("odegYellow", fan(rect(x0 - h * 0.18 - long, x0 - h * 0.18, y, y + h * 0.15)));
+    put("odegYellow", fan(rect(x1 + h * 0.18, x1 + h * 0.18 + long, y, y + h * 0.15)));
+  }
+}
+const ODEG_W = 4.89;
+
+/** What the sides of one unit show. */
+type Signs = (at: { read: (d: number, y: number, proud?: number) => Put; lay: OnSide; s: number; D: At; m: MeshBuilder; X: At }) => void;
+
+/** Signs on both sides: the halves alike turned about, what the right side shows at d the left side shows at LEN - d. */
+function signs(m: MeshBuilder, X: At, draw: Signs): void {
+  const lay = onSide(m, X), e = Math.sign(X(0) - X(1));
+  for (const s of [1, -1]) m.scope(s > 0 ? "right signs" : "left signs", () => draw({
+    read: (d, y, proud = 0.007) => (mat, tris) => lay(mat, tris.map((t): Pt => [d - s * e * t[0], y + t[1]]), s, mat === "logoRed" ? proud + 0.004 : proud),
+    lay, s, D: (d) => (s > 0 ? d : LEN - d), m, X,
+  }));
+}
+const text = (t: string, h: number, w = h * 0.5, stroke = h * 0.15): Pt[] => strokeText(t, 0, 0, h, w, w * 0.3, false, stroke).map((q): Pt => [q[0], q[1]]);
+/** Beside every door: the class and the small signs under it, [d, ink]; the emergency release. */
+function doorSigns(lay: OnSide, read: (d: number, y: number, proud?: number) => Put, s: number, e: number, ink: string, figure: number): void {
+  for (const k of [1, -1]) for (const d of [3.95, 6.03]) {
+    const at = k > 0 ? d : LEN - d;
+    if (figure > 0) read(at + (s * e * figure) / 4, 2.3)(ink, text("2", figure, figure * 0.46, figure * 0.16));
+    for (const [y = 0, h = 0] of [[2.235, 0.012], [1.98, 0.012], [1.72, 0.012], [1.6, 0.012]].slice(figure > 0 ? 0 : 2)) lay(ink, fan(rect(at - 0.07, at + 0.07, y, y + h)), s, 0.006);
+    for (const [u = 0, y = 0] of [[-0.035, 2.11], [0.03, 2.06], [-0.01, 1.87], [0.035, 1.81], [-0.02, 1.66]].slice(figure > 0 ? 0 : 3)) lay(ink, fan(rect(at + u - 0.022, at + u + 0.022, y, y + 0.05)), s, 0.006);
+  }
+}
+/** A line of small groups along the skirt, not to be read: the full number, the keeper, the data. */
+const smallPrint = (lay: OnSide, s: number, at: At, ink: string): void => {
+  for (const [a, w] of [[6.5, 0.34], [6.9, 0.12], [7.55, 0.3], [8.4, 0.2], [10.3, 0.1], [11.9, 0.24], [13.2, 0.3], [14.2, 0.12]] as const) lay(ink, fan(rect(Math.min(at(a), at(a + w)), Math.max(at(a), at(a + w)), 0.61, 0.65)), s, 0.006);
 };
 
-/** DB Regio: traffic red, a light grey stripe low on the sides, light grey doors, the dark foot and underframe. */
-function dbRegio(title: string, number: string): ShinkansenLivery {
-  return {
-    title, number,
-    palette: { ...COMMON, red: c(TRAFFIC_RED), lightG: c("#d7dadc", 0.35), dark: c("#3c3f43", 0.7), roofG: c("#c9cccd", 0.55), faceNo: c("#f4f4f2"), logoWhite: c("#f4f4f2"), logoRed: c(TRAFFIC_RED) },
-    bands: [[0, 0.6, "dark"], [0.6, 0.95, "lightG"], [0.95, 9, "red"]],
-    front: [[0, 0.9, "dark"], [0.9, 9, "red"]],
-    doors: [[0, 9, "lightG"]],
-    roof: "roofG", skirt: "dark",
-  };
+// ---------------------------------------------------------------------------
+// the cab end's own pieces
+
+/** The front's number and marks, the destination in the display's yellow-green dots. */
+function destination(lay: Lay, words: string, w: number): void {
+  // the brackets and the i, whose dot would run into its stem at this size, are drawn apart
+  const t = strokeText(words.replace(/[()i]/g, " "), 0, 0, 0.085, w, w * 0.34, false, 0.0155).map((q): Pt => [q[0], q[1]]), pitch = w * 1.34, half = (words.length * pitch) / 2;
+  const put = (p: readonly Pt[]): void => lay("displayLit", "front", p.map((q): Pt => [half - q[0], 3.215 + q[1]]), 1, 0.014);
+  put(t);
+  for (let i = 0; i < words.length; i++) {
+    if (words[i] === "i") put([...fan(rect(i * pitch + w * 0.5 - 0.008, i * pitch + w * 0.5 + 0.008, -0.007, 0.052)), ...fan(rect(i * pitch + w * 0.5 - 0.008, i * pitch + w * 0.5 + 0.008, 0.07, 0.086))]);
+    if (words[i] === "(") put(bars([[[i * pitch + w * 0.8, 0.095], [i * pitch + w * 0.5, 0.06], [i * pitch + w * 0.5, 0.02], [i * pitch + w * 0.8, -0.012]]], 0.0145));
+    if (words[i] === ")") put(bars([[[i * pitch + w * 0.2, 0.095], [i * pitch + w * 0.5, 0.06], [i * pitch + w * 0.5, 0.02], [i * pitch + w * 0.2, -0.012]]], 0.0145));
+  }
+}
+/** The brake pipes' letters over the recess, the slots in the desk's front seen through the glass, seven less what a sign covers on the left. */
+function frontMarks(lay: Lay, ink: string, slots: number): void {
+  for (const s of [1, -1]) for (const [v, w] of [[0.64, 0.06], [0.42, 0.045]] as const) for (let i = 0; i < 3; i++) lay(ink, "front", fan(rect(s * v - w + i * w * 0.72, s * v - w + i * w * 0.72 + w * 0.42, 1.392, 1.432)), 1, 0.006);
+  for (let i = -3; i <= slots; i++) lay("slot", "front", fan(rect(i * 0.27 - 0.085, i * 0.27 + 0.085, 2.005, 2.027)), 1, 0.006);
+}
+/** In the recess over the beam: the riveted plate sloping back, the two horns, the cable from the corner's box. */
+function recessFittings(m: MeshBuilder, X: At): void {
+  const e = Math.sign(X(0) - X(1)), p = (d: number, y: number, v: number): Vec3 => [X(d), y, e * v];
+  const cube = (mat: string, d0: number, d1: number, y0: number, y1: number, v: number, w: number): void => block(m, mat, Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1)), y0, y1, e * v - w, e * v + w);
+  m.scope("recess fittings", () => {
+    m.facets("plateGrey", [p(0.3, 1.215, 0.56), p(0.3, 1.215, -0.56), p(0.49, 1.335, -0.56), p(0.3, 1.215, 0.56), p(0.49, 1.335, -0.56), p(0.49, 1.335, 0.56)], [e, 1, 0]);
+    for (const v of [0.4, -0.37]) { m.rod("hornGrey", p(0.06, 1.305, v), p(0.3, 1.305, v), 0.046, 6); m.rod("handle", p(0.045, 1.305, v), p(0.07, 1.305, v), 0.02, 6); }
+    const cable: readonly Vec3[] = [p(0.05, 1.25, -0.625), p(0.0, 1.16, -0.62), p(-0.05, 1.06, -0.585), p(-0.02, 0.98, -0.54)];
+    for (let i = 0; i + 1 < cable.length; i++) m.rod("hose", cable[i]!, cable[i + 1]!, 0.024, 5);
+    // the notch in the beam behind the brake pipes' cocks
+    cube("recess", -0.008, 0.02, 0.83, 1.12, -0.42, 0.17);
+    // the dark plate behind the hanging screw, the panel's two brackets at its foot
+    cube("bufferDark", -0.082, -0.04, 0.3, 0.335, 0, 0.17);
+    cube("bufferDark", -0.082, -0.04, 0.505, 0.66, 0, 0.17);
+    for (const s of [1, -1]) cube("bufferDark", -0.082, -0.04, 0.3, 0.66, s * 0.13, 0.04);
+  });
 }
 
-/** The ODEG's paint: silver sides, the cab ends and door bays yellow, green stripes and skirt, thin yellow lines fading toward the middle. */
-const ODEG_STRIPES: ReadonlyArray<readonly [number, number, number]> = [
-  // [y0, y1, how far behind the tip]: five lines over the end windows, shortening upward, and three under them
-  [2.86, 2.91, 4.9], [2.96, 3.01, 4.55], [3.06, 3.11, 4.2], [3.16, 3.21, 3.85], [3.26, 3.3, 3.5],
-  [1.31, 1.36, 4.6], [1.07, 1.12, 4.3], [0.97, 1.02, 3.6],
+// ---------------------------------------------------------------------------
+// the liveries
+
+interface Unit { livery: ShinkansenLivery; front: Rs1Front; bay: string; over: Pt; signs: Signs; extra?: (m: MeshBuilder, X: At) => void }
+
+/** The windscreen's surround with its upper corners left sharp. */
+const SQUARE_MASK: readonly Pt[] = [[0, 1.79], [1.05, 1.79], [1.077, 1.82], [1.19, 3.335], [1.183, 3.355], [0, 3.355]];
+/** What of it lies further back than the front's paint reaches: the strip along its upper edge. */
+const MASK_TOP: readonly [string, readonly Pt[]] = ["frameBlack", [[0.69, 3.288], [0.752, 3.355], [0.69, 3.355]]];
+/** The driver's desk through the windscreen: its grey front, and the blue hood over it. */
+const DESK: Rs1Front["behindScreen"] = [
+  ["deskShelf", [[0, 1.845], [1.0, 1.845], [1.03, 1.875], [1.05, 2.12], [0, 2.12]]],
+  ["deskHood", [[0, 2.12], [0.83, 2.12], [0.76, 2.3], [0.5, 2.43], [0, 2.43]]],
 ];
-function odeg(title: string, number: string): ShinkansenLivery {
-  const front = (p: number): Pt[] => [[0.6, p], [3.4, p]];
-  // the end sections' lines, and the same at the rear end (d behind the front tip)
-  const lines = ODEG_STRIPES.flatMap(([y0, y1, d]) => [
-    { mat: "yellow", front: [[y0, JOIN], [y1, JOIN]] as Pt[], back: [[y0, d], [y1, d]] as Pt[] },
-    { mat: "yellow", front: [[y0, TIP_TO_TIP - d], [y1, TIP_TO_TIP - d]] as Pt[], back: [[y0, TIP_TO_TIP - JOIN - 0.01], [y1, TIP_TO_TIP - JOIN - 0.01]] as Pt[] },
-  ]);
-  // the yellow bays round the doors: 0.3 m beside the leaves from the skirt to the roof, and over the doors (overDoors)
-  const bays = [at(6.27) + JOIN, TIP_TO_TIP - at(6.27) - JOIN].flatMap((dc) => [[dc - 1.1, dc - 0.8], [dc + 0.8, dc + 1.1]].map(([a, e]) => ({ mat: "yellow", front: front(a!), back: front(e!) })));
-  return {
-    title, number,
-    palette: { ...COMMON, silver: c("#e7e8e5", 0.35), yellow: c("#f3ae00", 0.4), green: c("#00705a", 0.45), roofG: c("#d9dbd9", 0.55), faceNo: c("#24302c"), logoWhite: c("#f3ae00", 0.4), logoRed: c("#f3ae00", 0.4) },
-    bands: [[0, 0.6, "green"], [0.6, 0.95, "green"], [0.95, 1.2, "silver"], [1.2, 1.26, "green"], [1.26, 1.42, "silver"], [1.42, 1.6, "green"], [1.6, 9, "silver"]],
-    front: [[0, 0.95, "green"], [0.95, 9, "yellow"]],
-    doors: [[0, 9, "yellow"]], overDoors: [[3.2, 3.3, "yellow"]],
-    roof: "roofG", skirt: "green",
-    endSweeps: [
-      // the yellow cab ends with the green stripes carried on round them
-      { mat: "yellow", front: [[0.6, -9], [3.4, -9]], back: [[0.6, JOIN + 0.06], [3.4, JOIN + 0.06]] },
-      { mat: "yellow", front: [[0.6, TIP_TO_TIP - JOIN - 0.06], [3.4, TIP_TO_TIP - JOIN - 0.06]], back: [[0.6, TIP_TO_TIP - JOIN - 0.01], [3.4, TIP_TO_TIP - JOIN - 0.01]] },
-      ...[[1.2, 1.26], [1.42, 1.6]].flatMap(([y0, y1]) => [
-        { mat: "green", front: [[y0!, -9], [y1!, -9]] as Pt[], back: [[y0!, JOIN + 0.06], [y1!, JOIN + 0.06]] as Pt[] },
-        { mat: "green", front: [[y0!, TIP_TO_TIP - JOIN - 0.06], [y1!, TIP_TO_TIP - JOIN - 0.06]] as Pt[], back: [[y0!, TIP_TO_TIP - JOIN - 0.01], [y1!, TIP_TO_TIP - JOIN - 0.01]] as Pt[] },
-      ]),
-      ...bays,
-      ...lines,
-    ],
-  };
-}
+const pane = (color: string) => ({ color, metallic: 0.25, roughness: 0.12, glass: true });
+/** Paints alike on both units: the glass light enough for the dark posts to stand out of it. */
+const GERMAN = {
+  ...RS1_PAINT, glass: pane("#586870"), screen: pane("#7b8f9a"), cabGlass: pane("#39464d"), display: pane("#4f5e62"), deskShelf: pane("#a3b0b2"), deskHood: pane("#7ba6c8"),
+  displayLit: c("#c3d65a", 0.4), cockYellow: c("#c0232b", 0.5), lampStrip: c("#1d2124", 0.4), hornGrey: c("#7d8486", 0.5), couplerSteel: c("#555a5e", 0.5), plateGrey: c("#33393d", 0.7), printGrey: c("#9aa0a3", 0.6), stepYellow: c("#5f6467", 0.6), bufferPlate: c("#45484b", 0.6), exhaustPipe: c("#94897b", 0.5), fairing: c("#e4e6e3", 0.45), signYellow: c("#dbae2c", 0.5),
+};
+/** The heights DB's stripe runs at: over the dark skirt's edge, 0.25 m high on body and face alike. */
+const DB_STRIPE = 0.985;
 
-/** Body spans of a double door's two 0.8 m leaves parting at d. */
-const door = (d: number): Array<readonly [number, number, number]> => [[d - 0.8, d, -1], [d, d + 0.8, 1]];
-export const DOOR_1 = at(6.27);
-const DOOR_2 = L - DOOR_1;
-/** The window bands: the end sections' (a black blank panel next to the cab) and the middle's, symmetric about the car's middle. */
-const END_WIN: readonly [number, number] = [0.04, at(4.95)];
-const BLANK = at(2.0);
-const MID_HALF = 4.53;
-const WIN_Y: readonly [number, number] = [1.65, 2.75];
-
-/**
- * The slanting pillars of the trapezoid window bands, [d at the head, d at the sill] behind the body's
- * front: the side photograph's six in the middle (V shapes about its centre) and two in each end window.
- */
-const PILLARS: ReadonlyArray<readonly [number, number]> = (() => {
-  const mid = L / 2;
-  const m: Array<readonly [number, number]> = [[-3.97, -3.53], [-1.98, -2.43], [-1.0, -0.56]];
-  const end: Array<readonly [number, number]> = [[at(2.48), at(2.87)], [at(4.37), at(3.98)]];
-  return [
-    ...end, ...end.map(([a, b]): readonly [number, number] => [L - a, L - b]),
-    ...m.map(([a, b]): readonly [number, number] => [mid + a, mid + b]), ...m.map(([a, b]): readonly [number, number] => [mid - a, mid - b]),
-  ];
-})();
-
-/** The roof units, the exhausts, the window pillars and the underfloor of the railcar. */
-/** `coolingTo`: where the front cooling unit ends (default 5.3 m; the CD units' stops at the first door bay, cd841.ts). */
-export function br650Fittings(m: MeshBuilder, b: SliceBody, X: (d: number) => number, coolingTo = 5.3): void {
-  const blk = (mat: string, d0: number, d1: number, y0: number, y1: number, z0: number, z1: number) => block(m, mat, Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1)), y0, y1, z0, z1);
-  m.scope("window pillars", () => {
-    const w = 0.06, [y0, y1] = [WIN_Y[0] + 0.04, WIN_Y[1] - 0.04];
-    for (const sd of [1, -1]) {
-      const tris: Pt[] = [];
-      for (const [top, foot] of PILLARS) tris.push([foot - w, y0], [foot + w, y0], [top + w, y1], [foot - w, y0], [top + w, y1], [top - w, y1]);
-      // the black blank panels next to the cabs
-      for (const [a, e] of [[END_WIN[0] + 0.04, BLANK], [L - BLANK, L - END_WIN[0] - 0.04]] as const) tris.push([a, y0], [e, y0], [e, y1], [a, y0], [e, y1], [a, y1]);
-      sideDecal(m, b, X, sd, "black", tris, 0.016);
-      // the transom over the hopper lights across each band (under the pillars)
-      const bars: Pt[] = [];
-      for (const [a, e] of [[BLANK, END_WIN[1] - 0.04], [L / 2 - MID_HALF + 0.04, L / 2 + MID_HALF - 0.04], [L - END_WIN[1] + 0.04, L - BLANK]] as const)
-        bars.push([a, 2.5], [e, 2.5], [e, 2.54], [a, 2.5], [e, 2.54], [a, 2.54]);
-      sideDecal(m, b, X, sd, "black", bars, 0.014);
-    }
-  });
-  m.scope("cab windows", () => {
-    // on the cab's flat side ahead of the join (d < 0), at both ends: a black frame and the glass
-    const [[ya, fa, ba], [yb, fb, bb]] = CAB_WINDOW as [readonly [number, number, number], readonly [number, number, number]];
-    const quad = (k: number, end: number): Pt[] => {
-      const dd = (dt: number) => (end > 0 ? dt - JOIN : L + JOIN - dt);
-      const p: Pt[] = [[dd(fa - k), ya - k], [dd(ba + k), ya - k], [dd(bb + k), yb + k], [dd(fb - k * 0.6), yb + k]];
-      return end > 0 ? [p[0]!, p[1]!, p[2]!, p[0]!, p[2]!, p[3]!] : [p[0]!, p[2]!, p[1]!, p[0]!, p[3]!, p[2]!];
-    };
-    for (const sd of [1, -1]) for (const end of [1, -1]) {
-      sideDecal(m, b, X, sd, "black", quad(0.04, end), 0.006);
-      sideDecal(m, b, X, sd, "cabGlass", quad(0, end), 0.011);
-    }
-  });
-  m.scope("roof equipment", () => {
-    // a low unit with grilles along its sides
-    const unit = (name: string, d0: number, d1: number) => m.scope(name, () => {
-      blk("roofBox", d0 + 0.3, d1 - 0.3, C - 0.1, C + 0.16, -0.82, 0.82);
-      blk("roofBox", d0, d1, C - 0.1, C + 0.11, -0.82, 0.82);
-      for (const sd of [1, -1]) for (let k = 0; k < 3; k++) {
-        const [a, e] = [d0 + 0.5 + k * ((d1 - d0 - 1.0) / 3) + 0.08, d0 + 0.5 + (k + 1) * ((d1 - d0 - 1.0) / 3) - 0.08];
-        blk("grille", a, e, C - 0.04, C + 0.07, sd > 0 ? 0.82 : -0.83, sd > 0 ? 0.83 : -0.82);
-      }
-    });
-    // the cooling unit over the front end section and the air conditioning over the rear of the middle
-    unit("cooling unit", 0.1, coolingTo);
-    unit("air conditioning", L / 2 - 0.4, DOOR_2 + 0.5);
-    // an exhaust behind each cab on the cab's left, the rear one on the other side (the photographs' black stacks)
-    for (const [d, z] of [[0.25, -0.55], [L - 0.25, 0.55]] as const)
-      m.scope("exhaust stack", () => {
-        const x = X(d);
-        m.emit("smoke", [x, C + 0.32, z], 0.06);
-        m.loft("exhaustPipe", ngon(8, 0.06, 0, x, z), C - 0.06, ngon(8, 0.06, 0, x, z), C + 0.22);
-        m.loft("exhaustPipe", ngon(10, 0.12, 0, x, z), C + 0.22, ngon(10, 0.09, 0, x, z), C + 0.32);
-      });
-  });
-  m.scope("underfloor", () => {
-    // the power packs beside the bogies under the raised ends, the tanks under the low floor
-    const y1 = 0.5;
-    for (const d of [5.75, L - 5.75]) blk("under", d - 0.7, d + 0.7, 0.28, y1, -1.0, 1.0);
-    blk("under", 7.2, 9.8, 0.3, y1, -0.95, 0.95);
-    blk("under", L - 9.8, L - 7.2, 0.3, y1, -0.95, 0.95);
-  });
-}
-
-export const BR650: ShinkansenSeries = {
-  // 25.5 m over the buffers, 24.46 m body, 2.9 m wide, 3.7 m high; low floor 0.6 m (de.wikipedia)
-  endLength: 25.5, midLength: 25.5, W: 1.45, Y: 0.95, S: 3.3, C, lean: 0.985, B: 0.5, A: 0.6,
-  nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: BR650_FACE,
-  // the window bands 1.65 - 2.75 m; double plug doors 1.6 m wide, a narrow window 0.3 m wide in each leaf
-  windows: [WIN_Y], windowW: 1.2, pitch: 1.6, door: [0.62, 3.2, 1.32, 2.76], doorW: 1.6, doorGlassW: 0.3,
-  layout: {
-    end: {
-      doors: [...door(DOOR_1), ...door(DOOR_2)],
-      windows: [END_WIN, [L / 2 - MID_HALF, L / 2 + MID_HALF], [L - END_WIN[1], L - END_WIN[0]]],
+/** DB Regio 650 322 (Radolfzell): traffic red up over the roof, a light grey stripe over the dark skirt, light grey doors. */
+const DB_REGIO: Unit = {
+  livery: {
+    title: "DB Regio", number: "650 322",
+    palette: {
+      ...GERMAN, red: c("#d8121f", 0.4), lightG: c("#d3d7d9", 0.4), dark: c("#4a4f54", 0.65), louvre: c("#a3131d", 0.5), flap: c("#c3c7c9", 0.5), line: c("#9c0f19", 0.5), logoRed: c("#d8121f", 0.4),
+      beamGrey: c("#50595f", 0.6), panelDark: c("#43484c", 0.65), skirtDark: c("#2c2f32", 0.75), lampBezel: c("#b3121c", 0.45), lampHead: { color: "#f0dfd4", roughness: 0.2, lamp: { role: "head" } },
     },
-    middle: { doors: [], windows: [] },
+    bands: [[0, BODY.Y, "dark"], [BODY.Y, DB_STRIPE, "lightG"], [DB_STRIPE, 9, "red"]],
+    doors: [[0, 9, "lightG"]], roof: "red", skirt: "dark",
   },
-  sidePanels: {
-    // the louvres over the end windows and over the middle's windows next to the doors (d behind the tip)
-    end: [[3.55, 4.48], [8.2, 9.15], [15.31, 16.26], [19.98, 20.91]].map(([a, e]) => ({ d: [at(a!) + JOIN, at(e!) + JOIN] as const, y: [2.9, 3.06] as const, kind: "louvres" as const, louvres: 6 })),
+  front: {
+    bands: [[0, BODY.Y, "dark"], [BODY.Y, DB_STRIPE, "lightG"], [DB_STRIPE, 9, "red"]],
+    panel: "panelDark", lip: "panelDark", recessFoot: 0.78, panelTop: 0.87, beam: "beamGrey", housing: "red", housingTop: "recess", skirtField: "skirtDark",
+    lampBar: null, lampRing: "lampBezel", headDisplay: true, displayBox: [0.9, 3.19, 3.325], tallCrest: true, number: "650 322", numberAt: [0.67, 1.685, 0.088], ink: "signWhite", print: "signWhite",
+    wiper: -1.12, closedHoses: true, mask: SQUARE_MASK, onFlank: [MASK_TOP], behindScreen: DESK,
+    marks: (lay) => {
+      destination(lay, "Friedrichshf Stadt", 0.053);
+      frontMarks(lay, "signWhite", 3);
+      dbBox((mat, tris) => lay(mat, "front", tris.map((t): Pt => [0.11 - t[0], 1.4 + t[1]]), 1, mat === "logoRed" ? 0.011 : 0.007), 0.3, 0.205);
+      for (const s of [1, -1]) lay("signYellow", "side", fan(rect(1.37, 1.47, 0.83, 0.93)), s, 0.006);
+    },
   },
-  // B'B': the bogies 17.1 m apart, 1.8 m wheelbase (the kit's least 2.05 m), 770 mm wheels
-  bogieCentres: 17.1, wheelR: 0.385, wheelbase: 2.2, traction: "diesel", single: true, endCoupler: "buffers",
-  fittings: (m, b, X) => br650Fittings(m, b, X),
-  // the front cooling unit in the distant model
-  lodRoof: { d: [JOIN + 0.1, JOIN + 5.3], hw: 0.82, y: [C - 0.1, C + 0.13], mat: "roofBox" },
-  liveries: { dbRegio: dbRegio("DB Regio", "650 322"), odeg: odeg("ODEG", "VT 650.62") },
-  weight: { end: 40, middle: 40 }, power: 514, maxspeed: 120,
+  bay: "red", over: [DOOR_C, DOOR_C],
+  signs: ({ read, lay, s, D, X }) => {
+    const e = Math.sign(X(0) - X(1));
+    doorSigns(lay, read, s, e, "signWhite", 0.3);
+    // REGIO and the DB's box under the end band: by the right side's front cab and the left side's rear one
+    // (650 322's right side is photographed; the left side as the car turned about)
+    const at = s > 0 ? 2.95 : LEN - 1.35;
+    read(at, 1.135)("signWhite", strokeText("REGIO", 0, 0, 0.262, 0.175, 0.045, false, 0.05).map((q): Pt => [q[0], q[1]]));
+    dbBox(read(at - s * e * 1.13, 1.105), 0.47, 0.32);
+    smallPrint(lay, s, D, "printGrey");
+    for (const k of [1, -1]) {
+      // the signs on the light stripe by the bogie, the lifting points' marks over the end bands and the middle's
+      const q = (d: number): number => (k > 0 ? d : LEN - d);
+      lay("signYellow", fan(rect(q(1.95) - 0.045, q(1.95) + 0.045, 0.79, 0.88)), s, 0.006);
+      lay("slot", fan(rect(q(1.72) - 0.07, q(1.72) + 0.07, 0.79, 0.9)), s, 0.006);
+      lay("lightG", fan(rect(q(1.72) - 0.045, q(1.72) + 0.045, 0.79, 0.865)), s, 0.01);
+      lay("signGreen", fan(rect(q(0.42) - 0.015, q(0.42) + 0.015, 0.8, 0.9)), s, 0.006);
+      for (const d of k > 0 ? [1.57, LEN / 2] : [1.57]) lay("signWhite", [...bars([rect(q(d) - 0.045, q(d) + 0.045, 2.8, 2.97)], 0.01, true), ...bars([[[q(d) - 0.02, 2.93], [q(d) + 0.02, 2.885], [q(d) - 0.01, 2.84]]], 0.014)], s, 0.006);
+    }
+  },
 };
+
+/** ODEG's green stripes, along the whole car and round the cab's corners, and the skirt's edge. */
+const THIN: Pt = [1.02, 1.09];
+const BROAD: Pt = [1.19, 1.371];
+/** The yellow lines on the end sections, [y0, y1, how far back from the seam they reach]: over the window and under it (VT 650.62, both ends alike). */
+const LINES: ReadonlyArray<readonly [number, number, number]> = [
+  [3.325, 3.366, 2.81], [3.23, 3.28, 2.97], [3.112, 3.142, 2.49], [2.96, 3.03, 1.71], [2.85, 2.925, 1.72], [2.76, 2.8, 1.84], [2.67, 2.716, 2.03],
+  [1.466, 1.502, 2.31], [1.392, 1.428, 2.15], [1.116, 1.16, 2.34], [0.935, 0.99, 2.96], [0.86, 0.905, 2.75], [0.77, 0.814, 3.46],
+];
+/** The body's half width at y: upright to the shoulder, leaning in over it. */
+const halfAt = (y: number): number => {
+  let a: Pt = [BODY.W, BODY.S];
+  for (const b of ROOF_POINTS) { if (y <= b[1]) return y <= a[1] ? a[0] : a[0] + ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]); a = b; }
+  return a[0];
+};
+const ODEG_BANDS: ShinkansenLivery["bands"] = [[0, BODY.Y, "odegGreen"], [BODY.Y, THIN[0], "silver"], [THIN[0], THIN[1], "odegGreen"], [THIN[1], BROAD[0], "silver"], [BROAD[0], BROAD[1], "odegGreen"], [BROAD[1], 9, "silver"]];
+
+/** ODEG VT 650.62 "Amt Schlaubetal" (Berlin-Lichtenberg): yellow cab ends and door bays, a light body with two green stripes, yellow lines running out from the ends. */
+const ODEG: Unit = {
+  livery: {
+    title: "ODEG", number: "VT 650.62",
+    palette: {
+      ...GERMAN, silver: c("#dfe1dd", 0.35), odegYellow: c("#f2a516", 0.4), odegGreen: c("#0e6e5d", 0.45), louvre: c("#8f8d84", 0.5), flap: c("#eceeec", 0.5), line: c("#a8700c", 0.5),
+      beamGrey: c("#50595f", 0.6), skirtDark: c("#0b4f45", 0.7), ink: c("#1d4a3f", 0.5), shieldBlack: c("#20251f", 0.5), shieldGold: c("#d8c568", 0.5), lampHead: { color: "#dcdcd4", roughness: 0.2, lamp: { role: "head" } },
+    },
+    bands: ODEG_BANDS,
+    doors: [[0, 9, "odegYellow"]], overDoors: [[DOOR_Y[1], BODY.S - 0.002, "odegYellow"]], roof: "silver", skirt: "odegGreen",
+    lodSides: [[0, 1.0, "odegGreen"], [1.0, BROAD[0], "silver"], [BROAD[0], BROAD[1], "odegGreen"], [BROAD[1], 9, "silver"]],
+  },
+  front: {
+    bands: [[0, BODY.Y, "odegGreen"], [BODY.Y, 9, "odegYellow"]],
+    panel: "odegGreen", lip: "odegGreen", recessFoot: 0.78, panelTop: 0.83, beam: "beamGrey", housing: "odegYellow", housingTop: "recess", skirtField: "skirtDark",
+    lampBar: null, headDisplay: true, displayBox: [0.9, 3.19, 3.325], number: "VT 650.62", numberAt: [-0.06, 1.495, 0.118], ink: "ink", print: "ink",
+    closedHoses: true, mask: SQUARE_MASK, onFlank: [MASK_TOP, ["odegGreen", rect(0.69, 1.61, THIN[0], THIN[1])], ["odegGreen", rect(0.69, 1.61, BROAD[0], BROAD[1])]], behindScreen: DESK,
+    // the stripes begin at the corners
+    onFace: [["odegGreen", rect(1.19, 1.47, THIN[0], THIN[1])], ["odegGreen", rect(1.19, 1.47, BROAD[0], BROAD[1])]],
+    marks: (lay) => {
+      destination(lay, "OE36 Frankfurt (Oder)", 0.045);
+      frontMarks(lay, "ink", 0);
+      odegMark((mat, tris) => lay(mat, "front", tris.map((t): Pt => [0.96 - t[0], 1.875 + t[1]]), 1, 0.007), 0.145);
+      for (const s of [1, -1]) shield((mat, tris, proud) => lay(mat, "side", tris, s, proud), s);
+    },
+  },
+  bay: "odegYellow", over: [BAY[0] + 0.007, BAY[1] - 0.007],
+  signs: ({ read, lay, s, D, X }) => {
+    const e = Math.sign(X(0) - X(1));
+    doorSigns(lay, read, s, e, "ink", 0);
+    odegMark(read(LEN / 2 + s * e * ((0.47 * ODEG_W) / 2), 2.69), 0.47);
+    // "Ostdeutsche Eisenbahn" under it, and the address under the stripes
+    for (const [u, w] of [[-0.47, 0.4], [0.42, 0.46]] as const) { const d = LEN / 2 + u; lay("ink", fan(rect(d - w, d + w, 2.57, 2.595)), s, 0.006); }
+    const www = bars([0, 1, 2].map((i): Pt[] => [0, 1, 2, 3, 4].map((k): Pt => [i * 0.11 + k * 0.021, k % 2 ? 0.008 : 0.085])), 0.016);
+    read(LEN / 2 + s * e * 0.66, 0.84)("ink", [...www, ...text(".odeg.info", 0.13, 0.075, 0.016).map((q): Pt => [q[0] + 0.31, q[1]])]);
+    smallPrint(lay, s, D, "printGrey");
+  },
+  extra: (m, X) => {
+    const lay = onSide(m, X);
+    for (const s of [1, -1]) for (const k of [1, -1]) {
+      const at = (d: number): number => (k > 0 ? d : LEN - d);
+      // the bays beside the doors, from the skirt to the shoulder
+      for (const [a, b] of [[BAY[0] + 0.007, DOOR[0] - 0.002], [DOOR[1] + 0.002, BAY[1] - 0.007]] as const) lay("odegYellow", fan(rect(at(a), at(b), BODY.Y + 0.001, BODY.S - 0.002)), s, 0.0025);
+      for (const [y0, y1, d] of LINES) {
+        const z0 = halfAt(y0) + 0.0035, z1 = halfAt(y1) + 0.0035;
+        m.facets("odegYellow", fan([[at(0.026), 0], [at(d), 0], [at(d), 1], [at(0.026), 1]]).map((q): Vec3 => [X(q[0]), q[1] ? y1 : y0, s * (q[1] ? z1 : z0)]), [0, 0.2, s]);
+      }
+    }
+  },
+};
+
+/** The arms of the Amt Schlaubetal on the cab's side: the white brook on green, the cog on black, the leaves on yellow. */
+function shield(put: (mat: string, tris: readonly Pt[], proud: number) => void, s: number): void {
+  // u from the shield's left edge as read, v over its point, 0.46 m wide and tall
+  const D = (u: number): number => 0.945 - s * (u - 0.2), on = (p: readonly Pt[]): Pt[] => p.map((q): Pt => [D(q[0]), 1.65 + q[1]]);
+  put("odegGreen", on(fan([[0.0, 0.46], [0.0, 0.17], [0.05, 0.08], [0.2, 0.0], [0.2, 0.46]])), 0.006);
+  put("shieldBlack", on(fan([[0.2, 0.22], [0.4, 0.22], [0.4, 0.46], [0.2, 0.46]])), 0.006);
+  put("shieldGold", on(fan([[0.2, 0.22], [0.2, 0.0], [0.35, 0.08], [0.4, 0.17], [0.4, 0.22]])), 0.006);
+  const brook: Pt[] = [];
+  for (let i = 0; i <= 8; i++) brook.push([0.1 + (i % 2 ? 0.03 : -0.03), 0.43 - i * 0.045]);
+  put("signWhite", on(bars([brook], 0.035)), 0.01);
+  put("signYellow", on(bars([Array.from({ length: 6 }, (_, i): Pt => [0.3 + 0.055 * Math.cos((i * Math.PI) / 3), 0.345 + 0.065 * Math.sin((i * Math.PI) / 3)])], 0.024, true)), 0.01);
+  put("odegGreen", on(bars([[[0.27, 0.06], [0.3, 0.18]], [[0.24, 0.13], [0.34, 0.16]], [[0.25, 0.19], [0.35, 0.1]]], 0.025)), 0.01);
+}
+
+// ---------------------------------------------------------------------------
+// the series
+
+const FACE = (u: Unit): SeriesCabFace => ({
+  dJoin: JOIN, dSide: JOIN, first: DOOR[0] + JOIN, reach: REACH, roofFrom: 9, cols: [1, 1, 1, 1],
+  profile: [[0.6, JOIN], [BODY.C, JOIN]], corner: [[0.6, 0.5], [BODY.C, 0.5]], rows: [0.6, BODY.C],
+  panes: [], lodGlass: { hw: 1.0, y: [1.8, 3.107] },
+  own: (m, e, xTip) => { const X = (d: number): number => e * (xTip - d); drawRs1Nose(m, X, u.front); recessFittings(m, X); },
+  lodBands: u === ODEG ? [[0, 0.8, "odegGreen"], [0.8, 9, "odegYellow"]] : [[0, 0.85, "dark"], [0.85, 9, "red"]],
+  lod: { profile: [[0.6, 0], [1.8, 0], [3.107, 0.55], [BODY.C, 1.3]], corner: [[0.6, 0.4], [3.107, 0.35], [BODY.C, 0.3]], cornerDepth: [[0.6, 1.0], [3.107, 0.8], [BODY.C, 0.25]], rows: [0.6, 1.8, 3.107, BODY.C] },
+});
+
+const leaves = (d: number): Array<[number, number, number]> => { const w = (DOOR[1] - DOOR[0]) / 2; return [[d - w, d, -1], [d, d + w, 1]]; };
+const mirrorOf = (p: Pt): [number, number] => [LEN - p[1], LEN - p[0]];
+
+function series(u: Unit): ShinkansenSeries {
+  return {
+    // 25.5 m over the buffers, 2.9 m wide, 3.7 m high; low floor 0.6 m between the doors (de.wikipedia)
+    endLength: LENGTH, midLength: LENGTH, W: BODY.W, Y: BODY.Y, S: BODY.S, C: BODY.C, lean: 1, B: 0.6, A: 0.68, tiltSection: { wa: 0.99, wl: 0.984, roof: ROOF_POINTS },
+    railcarUnderside: UNDERSIDE, wholeSkirt: true,
+    // straight between the foot's bends: no slices but there
+    reshape: (b) => ({ ...b, stations: [0, ...UNDERSIDE.B.map((p) => p[0]).filter((d) => d > 1e-6 && d < b.length - 1e-6), b.length] }),
+    nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: FACE(u),
+    windows: [END_Y, MID_Y], windowW: 1.2, pitch: 1.6, windowFrameMat: "frameBlack",
+    door: DOOR_Y, doorW: (DOOR[1] - DOOR[0]) / 2, doorGlassW: 0.35, noDoorStep: true,
+    layout: {
+      end: { doors: [...leaves(DOOR_C), ...leaves(LEN - DOOR_C)], windows: [], rows: [[[END_BAND[0], END_BAND[1]], mirrorOf(END_BAND)], [[MID_BAND[0], MID_BAND[1]]]] },
+      middle: { doors: [], windows: [] },
+    },
+    endNumberAt: [LEN / 2 - 0.62, 0.66, 0.05],
+    // B'B': 17.1 m between the bogies, 1.8 m wheelbase (the kit's own bogie needs 2.05 m: only its skirt and cabin read it), 770 mm wheels
+    bogieCentres: PIVOTS, wheelR: 0.385, wheelbase: 2.05, drawBogie: rs1Bogie, traction: "diesel", exhaustInFittings: true, single: true,
+    endCoupler: "buffers", bufferGap: REACH, ownCabCoupler: true, bufferBeam: false, noGangways: true,
+    fittings: (m, b, X) => {
+      rs1Fittings(m, b, X, u.bay, u.over, true, KIND);
+      m.scope("signs", () => signs(m, X, u.signs));
+      if (u.extra) m.scope("side paint", () => u.extra!(m, X));
+    },
+    // the cooler's fairing in the distant model
+    lodRoof: { d: [JOIN + 2.1, JOIN + 6.0], hw: 1.0, y: [BODY.C - 0.1, 3.87], mat: "fairing" },
+    liveries: { dbRegio: DB_REGIO.livery, odeg: ODEG.livery },
+    weight: { end: 40, middle: 40 }, power: 514, maxspeed: 120,
+  };
+}
+
+const BY_LIVERY: Record<string, ShinkansenSeries> = { dbRegio: series(DB_REGIO), odeg: series(ODEG) };
+export const BR650: ShinkansenSeries = BY_LIVERY.dbRegio!;
+export const BR650_PARAMS = seriesParams(BR650);
+const seriesOf = (v?: ParamValues): ShinkansenSeries => BY_LIVERY[String(v?.livery ?? "dbRegio")] ?? BR650;
+export function db650(v?: ParamValues): MeshBuilder { return buildSeries(seriesOf(v), BR650_PARAMS, v); }
+export function db650Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(seriesOf(v), BR650_PARAMS, v); }

@@ -6,6 +6,7 @@ import { DESIGNS } from "../generator/generate.ts";
 const REDRAWN = [
   "renfe-269",
   "drg-e18",
+  "db-650",
   "renfe-319",
   "jnr-dd51",
   "csd-t499",
