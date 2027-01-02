@@ -1,7 +1,7 @@
 # prague-metro-81-71m references
 
 **Covers** - provenance of the `prague-metro-81-71m` model's references: photographs and published figures.
-**Code** - `generator/pragueMetro8171m.ts` (`references: "prague-metro-81-71m"`)
+**Code** - `generator/pragueMetro8171m.ts` (`references: "prague-metro-81-71m"`), `generator/pragueMetro8171mNose.ts`, `generator/pragueMetro8171mCar.ts` (the measurements)
 **See also** - [docs/models/prague-metro-81-71m.md](../../docs/models/prague-metro-81-71m.md), [docs/models/world-fleet.md](../../docs/models/world-fleet.md)
 
 ## Photographs
@@ -38,7 +38,12 @@ rear end car carries 3102 and the middle cars 3349 on: illustrative numbers in t
 
 ## Drawing (not stored)
 
-A side drawing of the 81-71M cab end that the user supplied (no licence, so not kept here) gave the upright
-face with its 0.36 m rounding into the roof, the cab door (0.42 - 1.02 m behind the face, a tall light with a cross
-bar), the door lights, the lower red line's height (1.50 - 1.63 m) and its 0.19 m step down just behind the cab
-door, and the mirror on its arm ahead of the face (measured at about 115 px/m).
+A side drawing of the 81-71M cab end that the user supplied (no licence, so not kept here) gave the first version
+its face profile, cab door, kink and mirror. The present model takes all of them from the photographs, which
+place the cab door (0.60 - 1.19 m behind the emblem), the kink (0.24 m, ramp 1.48 - 1.76 m) and the dome differently.
+
+## Cameras
+
+The cameras of 3101, 3189, 3315 and the test track at Zlicin were adjusted together on 101 points seen in them
+(1.3 px mean error), scaled by the published width and height; every dimension of the front and the end car's side
+in the code is read through them. Bogies, ribs, windows and the fleet number's place also come from 3349.
