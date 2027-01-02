@@ -149,6 +149,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-airbus-a380": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its tall forehead, low cockpit, long swept fin, gull-bent wing and 22-wheel gear." },
   ],
+  "proc-vehicle-airbus-beluga": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the cargo bulge, lowered cockpit, upward cargo door, wingtip fences, end-plate fins and titles measured from a three-view and photographs.", budget: 10_000 },
+  ],
   "proc-vehicle-airbus-h145": [
     { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it as the five-blade version with its cabin glazing, shrouded tail rotor, skids, and ambulance and police liveries measured from photographs.", budget: 10_000 },
   ],
@@ -232,6 +235,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-boeing-737": [
     { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the nose, cockpit windows, doors, engines, wings, gear and airline liveries measured from photographs.", budget: 10_000 },
   ],
+  "proc-vehicle-boeing-747": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the upper deck, cockpit panes, both window rows, cranked wing, winglets, engines and airline liveries measured from a three-view and photographs.", budget: 10_000 },
+  ],
   "proc-vehicle-br-9f": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 92203 and 92220 with their tenders." },
   ],
@@ -287,6 +293,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-bussing-d2u": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (visor over the windscreen, chrome grille bars, three-leaf rear door)." },
     { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the windows should be drawn in the plain dark glass every distant model uses." },
+  ],
+  "proc-vehicle-cabin-classic": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it as the twelve-sided red and ivory cabin of 1928 with its roof, hanger and eight-wheel carriage measured from photographs.", budget: 8_000 },
   ],
   "proc-vehicle-cablecar-cabin": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as the Ulriken car, with a short rounded body, red hoops and a cranked hanger arm." },
@@ -610,6 +619,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-csd-dsk": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it from photographs of its own type, with its duckets, end platform, railings and stove chimney." },
+  ],
+  "proc-vehicle-csd-m112": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the tall chimney, domed boiler, open cab, boarded luggage room, footboards and moving valve gear measured from photographs.", budget: 16_000 },
   ],
   "proc-vehicle-csd-m131": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with flat ends, chrome lamps, a drum headlamp, a clean roof, new windows and full running gear." },
@@ -942,6 +954,12 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-kintetsu-hinotori": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with a near-vertical chamfered nose, a wide coupler recess, the raised premium car, wine red paint and separate underfloor cases." },
+  ],
+  "proc-vehicle-legacy-covered-wagon": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild its three bodies (covered, refrigerated, sliding roof) with their doors, roofs, running gear and lettering measured from photographs.", budget: 16_000 },
+  ],
+  "proc-vehicle-legacy-heavy-wagon": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it as the ten-axle low loader with curved goosenecks, well deck, five-axle bogies and two booths measured from photographs.", budget: 16_000 },
   ],
   "proc-vehicle-lisbon-metro-ml95": [
     { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the wide windscreen, three-ledge bumpers, ribbed sides, bent door leaves, the tall cab door window and new bogies." },
