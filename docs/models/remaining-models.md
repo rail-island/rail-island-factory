@@ -43,8 +43,8 @@ liner with metre geometry; the legacy mapping compensates only old placements.
 ## Freight additions
 
 The Pao and Wap draw their loads as hidden load parts ([loads.md](loads.md)); the
-`cargo` parameter they once gained is gone. Nas with a tram and Pao with a bus are intentionally omitted; both legacy IDs map to their corresponding empty wagon. New covered wagons share `body=box|beer|sliding` (Z, Lp,
-Zaz), with different length, roof profile, door span and axle arrangement. Vte is
+`cargo` parameter they once gained is gone. Nas with a tram and Pao with a bus are intentionally omitted; both legacy IDs map to their corresponding empty wagon. The covered wagon's `body=box|beer|sliding` (Z, Lp,
+Zaz) was redrawn after photographs ([wagons.md](wagons.md), "The covered wagon"). Vte is
 a short two-axle open wagon, Uaaikk a bogie low loader with a dropped deck, stakes
 and an end brake shelter; its well carries a power transformer (goods, one unit in two
 steps: the tank on its bearers, then the radiators and bushings) or a flat bed's steel
