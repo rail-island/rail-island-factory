@@ -239,7 +239,7 @@ steam locomotives (whose `running` clip turns their wheels with the rods):
 | Model | What rolls | Nodes |
 | --- | --- | --- |
 | `proc-vehicle-cd-150` | each wheelset: the axle and both spoked wheels | `wheelset-1` .. `wheelset-4`, children of `bogie0` and `bogie1` |
-| `proc-vehicle-tatra-815-tipper`, `proc-vehicle-praga-rv` | each wheel's rim, hub and eight nuts | `wheel-front-left-spin`, `wheel-front-right-spin`, `wheel-rear-<1, 2>-<left, right>` |
+| `proc-vehicle-tatra-815-tipper`, `proc-vehicle-praga-rv` | each wheel's rim, hub and eight nuts (the Praga's six, with its tread blocks) | `wheel-front-left-spin`, `wheel-front-right-spin`, `wheel-rear-<1, 2>-<left, right>` |
 | `proc-vehicle-mercedes-atego-1224` | the same, one rear axle | `wheel-front-<left, right>-spin`, `wheel-rear-1-<left, right>` |
 | `proc-vehicle-iveco-daily` | each wheel's rim with its ring of holes and the hub cap | the same |
 | the confirmed buses ([buses.md](buses.md)) | each outer wheel's rim, hub and ten nuts (an inner twin is a plain tyre) | `wheel-front-<left, right>-spin`, `wheel-rear-<1, 2>-<left, right>` (the axles behind the steered one, front first; on an articulated bus in its section's node) |
