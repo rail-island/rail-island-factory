@@ -1,14 +1,14 @@
 # North American freight cars and the San Francisco cable car
 
 **Covers** - the cupola caboose (`proc-vehicle-us-caboose`), the 50 ft boxcar (`proc-vehicle-us-boxcar`), the double-stack well car (`proc-vehicle-us-well-car`) and the San Francisco cable car (`proc-vehicle-sf-cable-car`): measures, parameters, the double-stack gauge, deviations and tests.
-**Code** - `generator/usFreight.ts` (`US_FREIGHT`), `generator/usHoodKit.ts` (`paintedSweep`, `knuckleCoupler`), `test/usTransit.test.ts`, `assets/us-caboose/`, `assets/us-boxcar/`, `assets/us-well-car/`, `assets/sf-cable-car/`
+**Code** - `generator/usFreight.ts` (`US_FREIGHT`), `generator/usCaboose.ts` and `generator/usCabooseParts.ts` (the caboose), `generator/usHoodKit.ts` (`paintedSweep`, `knuckleCoupler`), `test/usTransit.test.ts`, `test/face-us-caboose.test.ts`, `assets/us-caboose/`, `assets/us-boxcar/`, `assets/us-well-car/`, `assets/sf-cable-car/`
 **See also** - [loads.md](loads.md), [us-transit.md](us-transit.md), [loading-gauge.md](loading-gauge.md), [wagons.md](wagons.md), [trams.md](trams.md)
 
 ## The designs
 
 | id | title | parameters (default first) | over couplers | triangles |
 |---|---|---|---|---|
-| `proc-vehicle-us-caboose` | Cupola caboose | `livery`: `santaFe` (red), `unionPacific` (yellow) | 11.10 m | 6,700 / 6,800 |
+| `proc-vehicle-us-caboose` | Cupola caboose | `livery`: `santaFe` (red), `unionPacific` (yellow) | 11.10 m | 14,200 / 10,700 |
 | `proc-vehicle-us-boxcar` | 50 ft boxcar | `livery`: `boxcarRed`, `railbox` | 16.87 m | 9,300 / 8,200 |
 | `proc-vehicle-us-well-car` | Double-stack well car | - (its two containers a hidden `goods` load part, [loads.md](loads.md)) | 19.35 m | 8,700 at rest / 13,300 loaded |
 | `proc-vehicle-sf-cable-car` | San Francisco cable car | `livery`: `powell` (Powell Street car), `california` (California Street car) | 8.38 m / 9.22 m | 7,000 / 8,200 |
@@ -20,21 +20,23 @@ body and length with it, so it is not a finish parameter.
 
 - **Caboose** - two steel cupola cabooses measured from photographs (assets/us-caboose/SOURCES.md);
   the livery chooses the car as photographed, both 11.1 m over the couplers with the end sills and
-  the roof's overhang at +-5.07 m, the side sheets from 0.90 m, on the boxcar's three-piece trucks.
-  `santaFe` is Santa Fe Ce-3 999457 (104 px/m): an 8.68 m body to a 3.07 m eave, the cupola offset
-  toward the -x end (1.74 m long, 4.35 m high, a two-pane window a side; on its outer end the
-  number "457" and a vent), two windows a side, the yellow stripe at 1.8 m, "ATSF" and the number
-  in white (the cross herald left out), the roof walk with its cross boards, the roof's overhang
-  hooded over the platforms, the end grab irons painted white. `unionPacific` is UP 25687
-  (49.8 px/m): an 8.12 m body, the cupola centred (2.48 m long, 4.24 m high, a two-lamp signal on
-  each side), three windows a side (the other side the same turned end for end), "UNION PACIFIC"
-  and "UP 25687" in red (the shield left out), no roof walk, the roof, railings and ladders red.
-  Both: end platforms with three-tread steps at each corner, the end railing with its gate, a door
-  with its window in each end wall (UP: a window beside it) and the number over it (Santa Fe),
-  a ladder at one corner of each end (the corners turned end for end) rising through the overhang
-  with its rails bent over as grab hoops, the brake wheel on the -x end's railing, marker lamps at
-  the end walls' upper corners (white ahead, red behind), the round stove pipe (a smoke emitter),
-  the side sills, centre sill, reservoir, brake cylinder and a tool box under the right side.
+  the roof's overhang at +-5.07 m. `santaFe` is Santa Fe Ce-3 999457 (104 px/m): an 8.68 m riveted
+  body, arched roofs (eave 3.22 m, crown 3.45 m, cupola crown 4.53 m), the cupola flush with the sides
+  toward the -x end, 1.74 m long, with a visor and wind wings at its two-pane side windows and "457"
+  between the two windows of each end; two windows a side, the cross herald under the cupola, the
+  yellow stripe, "ATSF" and the number, the roof walk with its cross boards, white grab irons, cast
+  trucks with leaf springs (5 ft 6 in wheelbase). `unionPacific` is UP 25687: an 8.40 m body, gabled
+  roofs with deep red fascias (eave 3.10 m, crown 3.25 m, cupola crown 4.40 m), the cupola centred,
+  1.72 m long, one wide window a side and a two-lens signal on each end; three windows a side (the
+  other side the same turned end for end), the shield, "UNION PACIFIC" and "UP 25687" in red with a
+  dark edge, boards at the head of each ladder, black sills, steps and coil-spring trucks.
+  Both: open end platforms under the roof's overhang, steps at each corner (three treads between thin
+  side plates, the lowest gap open), railings, a door set back in each end wall, a ladder left of the
+  middle of each end whose rails go on over the roof's edge as tall pipe hoops, the brake stand with its
+  spoked wheel right of it, shaded platform lamps, a marker lamp on the overhang's edge (white ahead,
+  red behind), the guyed stove pipe (a smoke emitter), air hoses at the couplers and the boxes,
+  reservoir and brake gear below. The distant model keeps the body between its platforms, the
+  overhanging roof, the cupola, every side window and the Santa Fe stripe.
 - **Boxcar** - a 1970s 70-ton Plate C car measured from photographs (assets/us-boxcar/SOURCES.md):
   the body 15.7 m long, its eave at 4.42 m and the shallow roof ridge at 15 ft 1 in; seven exterior
   hat-section posts (11 cm out, sloping flanks) each side of the door and the side sill; the diagonal-panel roof (ten panels, seam caps
@@ -101,7 +103,7 @@ body and length with it, so it is not a finish parameter.
 
 - The well car rides on the boxcar's 70-ton trucks (33 in wheels, 5 ft 8 in wheelbase), where the
   real car's 100-ton trucks have 36 in wheels and a 5 ft 10 in wheelbase.
-- The caboose rides on the boxcar's 70-ton trucks (5 ft 8 in wheelbase; the photographed caboose trucks measure 5 ft 6 in).
+- UP 25687 is drawn with the pipe hoops and boards over its ladders that the preserved car has lost (as on its sisters 25599 and 25590).
 - The cable car's grip into the slot is a lever and a shank; its wheels stand on the game's standard gauge (the real cars run on 3 ft 6 in), and the truck centres are estimated (the photographs hide the trucks).
 
 ## Checking
@@ -110,3 +112,6 @@ body and length with it, so it is not a finish parameter.
 budget, without coplanar faces, at its length on two supports (the cable car's per line); the well
 car's double stack, a hidden load part, against the US and double-stack gauges; the Powell car's single grip
 section, headlamp and rear tail lamp against the California car's two grip sections and headlamps.
+`test/face-us-caboose.test.ts` (the caboose): the hoops over the roof, the arched and the gabled roofs
+and their overhang, the cupola's place and panes, the open steps, both ends' fittings, the heralds,
+the lamps and the distant model.
