@@ -184,7 +184,7 @@ model.
 | Faccs, Falls, Wap hoppers | coal, iron-ore, grain, stone, sand heaps over an inner tub | the tub's floor |
 | US double-stack well car | two containers (containers, 2: lower, upper) | well deck |
 | CR C70, IR BOXN (open unit) | coal, iron-ore, grain, stone, sand heaps | floor |
-| Vte (legacy open wagon) | coal, iron-ore, grain, stone, sand heaps | floor 1.2 m |
+| Vte (legacy open wagon) | coal, iron-ore, grain, stone, sand heaps | floor 1.16 m |
 | Uaaikk (legacy heavy wagon) | a power transformer on bearers (goods, 2), five tubes (steel, 5), 18 logs (wood, 9), lumber (2 x 2, 3 high: 12), cement (8 x 2 pallets: 16) | well deck 0.6 m |
 | animal-rail mine tub | coal, iron-ore, stone, sand heaps (a mine or quarry sends no grain) | the tub's floor |
 | Tatra 815 tipper, world-truck tippers, the T909's trailers, the truck kit's dump bodies with `load: gravel` | coal, iron-ore, grain, stone, sand heaps | the bin's floor |

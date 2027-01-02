@@ -1,6 +1,6 @@
 # Remaining Creator models
 **Covers** - fountains, castles and other historical buildings, remaining transport models and freight variants.
-**Code** - `generator/fountains.ts`, `generator/legacyBuildings.ts`, `generator/legacyVehicles.ts`, `generator/wagonExtras.ts`, `generator/wagons.ts`, `generator/freightWagons.ts`, `generator/hopperWagons.ts`
+**Code** - `generator/fountains.ts`, `generator/legacyBuildings.ts`, `generator/legacyVehicles.ts`, `generator/wagonExtras.ts`, `generator/vteWagon.ts`, `generator/wagons.ts`, `generator/freightWagons.ts`, `generator/hopperWagons.ts`
 **See also** - [legacy-mapping.md](legacy-mapping.md), [reproductions.md](reproductions.md), [wagons.md](wagons.md), [freight-wagons.md](freight-wagons.md)
 
 ## Buildings
@@ -58,6 +58,12 @@ spacing. Small buffer/axle details follow that mechanical standard rather than t
 low-resolution reference's painted rectangles. Freight numbers on the new bodies
 are illustrative valid UIC numbers, not claims about photographed individual cars.
 See the source folder for provenance and the measured comparison.
+
+The Vte (`generator/vteWagon.ts`) is drawn after one photographed wagon, 21 54 553 8 567-8 of
+the Ceska Lipa batch: 10.00 m over the buffers, 6.00 m between the axles, 8.76 m inside, one
+double door a side, tipping end walls and truss rods. Its heights, posts and door were measured
+by solving the photograph's camera (the module's head gives the figures); the running gear
+comes from a sister in colour. The sources are in `assets/legacy-open-wagon/`.
 
 ## Verification
 
