@@ -42,6 +42,8 @@ const COVERED = new Set([
   "proc-vehicle-ir-memu",
   // the ladders under its cab doors and the truss beside the wheels (photograph of 1099.011, Mariazell 2004)
   "proc-vehicle-obb-1099",
+  // the shallow boxes under its sill hang beside each bogie's inner wheels, 2.15 - 3.03 m from the middle (photo-obb-2043-005-side, photo-obb-2043-54-waldviertel)
+  "proc-vehicle-obb-2043",
   // the walkway's ladder hangs from the side sill over the front bogie, between its second and third axle (photographs of 0096, 0433 and 0408)
   "proc-vehicle-cr-hxn5",
   // the step under its cab door and the open step box on the frame beside the leading axle (photo-cdt-cc-7107, photo-cc-7121-miramas)
