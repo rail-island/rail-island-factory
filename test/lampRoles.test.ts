@@ -34,7 +34,7 @@ const REDRAWN = [
   "renfe-s106", "reefer-semi-truck", "cd-180", "br-class-158", "amtrak-acela", "sncf-regio2n", "sncf-z20500", "mack-granite-dump",
   "up-big-boy", "cd-140", "cd-169", "american-truck", "cd-110", "mtr-m-train", "db-474", "db-472", "csd-m296", "kenworth-c500-log",
   "mtr-airport-express", "cd-842", "cr-cr400af", "cr-blue-arrow", "ns-flirt", "br-class-142", "shinkansen-700",
-  "cr-crh2a", "cr-crh2e", "kenworth-w900", "citroen-h-van", "ge-es44ac", "cr-hxd2", "dr-243", "ir-wdm2", "cd-781", "jnr-c62", "jnr-c57", "ford-transit-mk1", "emd-sd40-2", "emd-sd70ace",
+  "cr-crh2a", "cr-crh2e", "cr-crh2g", "kenworth-w900", "citroen-h-van", "ge-es44ac", "cr-hxd2", "dr-243", "ir-wdm2", "cd-781", "jnr-c62", "jnr-c57", "ford-transit-mk1", "emd-sd40-2", "emd-sd70ace",
   "cr-china-star",
   "cr-ss8",
   "cr-ss4",

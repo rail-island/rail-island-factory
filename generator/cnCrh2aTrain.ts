@@ -2,7 +2,7 @@
 // kit (shinkansen.ts) with a nose of its own (cnCrh2aNose.ts) and its own skirts, windows, doors, roof and
 // bogies (cnCrh2aCar.ts); the paint and the train here. Measured on the photographs in assets/cr-crh2a/
 // (SOURCES.md); see docs/models/china-units.md, "The CRH2A's body". The CRH2E (cnCrh2e.ts) shares
-// this drawing, the CRH2G stands on the older one in cnCrh2a.ts.
+// this drawing, the CRH2G (cnCrh2g.ts) its body, bogies and pantographs under a nose of its own.
 // Published: end car 25.7 m, intermediate cars 25 m, 3.38 m wide (drawn 3.26 m in the gauge), 3.7 m high,
 // bogie centres 17.5 m, 2.5 m wheelbase, 860 mm wheels.
 

@@ -1,7 +1,7 @@
 # China's units: bodies (3)
 
 **Covers** - how ten more of China's multiple units are drawn, measured from their photographs: the CRH1A and CRH1E, the CRH2E sleeper and the CRH2G, the CRH3A, the CRH5G, the CRH6F, the two power-car trains of around 2000, the DJJ1 "Blue Arrow" and the DJJ2 "China Star", and the CRH380AM-0204 test train - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCrh1a.ts`, `generator/cnCrh1aNose.ts`, `generator/cnCrh1aCar.ts`, `test/face-cr-crh1a.test.ts`, `generator/cnCrh1e.ts`, `generator/cnCrh1eNose.ts`, `generator/cnCrh1eCar.ts`, `generator/cnCrh2e.ts`, `generator/cnCrh2eNose.ts`, `generator/cnCrh2eCar.ts`, `test/face-cr-crh2e.test.ts`, `generator/cnCrh2g.ts`, `generator/cnCrh3a.ts`, `generator/cnCrh5g.ts`, `generator/cnCrh5gNose.ts`, `generator/cnCrh5gCar.ts`, `generator/cnCrh6f*.ts`, `generator/cnBlueArrow.ts`, `generator/cnChinaStar.ts`, `generator/cnCrh380am.ts`, `generator/cnCrh380amNose.ts`, `generator/cnCrh380amCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
+**Code** - `generator/cnCrh1a.ts`, `generator/cnCrh1aNose.ts`, `generator/cnCrh1aCar.ts`, `test/face-cr-crh1a.test.ts`, `generator/cnCrh1e.ts`, `generator/cnCrh1eNose.ts`, `generator/cnCrh1eCar.ts`, `generator/cnCrh2e.ts`, `generator/cnCrh2eNose.ts`, `generator/cnCrh2eCar.ts`, `test/face-cr-crh2e.test.ts`, `generator/cnCrh2g*.ts`, `test/face-cr-crh2g.test.ts`, `generator/cnCrh3a.ts`, `generator/cnCrh5g.ts`, `generator/cnCrh5gNose.ts`, `generator/cnCrh5gCar.ts`, `generator/cnCrh6f*.ts`, `generator/cnBlueArrow.ts`, `generator/cnChinaStar.ts`, `generator/cnCrh380am.ts`, `generator/cnCrh380amNose.ts`, `generator/cnCrh380amCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md) (the first eight units, among them the CRH2A, CRH5A and CR200J these build on), [china-units-2.md](china-units-2.md) (the CR300, CR450 and CRH380B/CL/D), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CRH1A's body
@@ -36,42 +36,12 @@ Pantographs on the fourth car from either end, the leading one raised. 16 cars i
 
 ## The CRH2G's body
 
-`generator/cnCrh2g.ts` (`proc-vehicle-cr-crh2g`): the 8-car, 250 km/h cold-, wind- and
-sand-resistant CRH2 of 2015 (CRRC Sifang, also CRRC Puzhen), with the CRH2E "NG" sets' long nose in
-place of the CRH2A's E2-1000 face. The series kit with the CRH2A's body section (`...CRH2A`) and its own
-cab face, measured on `assets/cr-crh2g/` (the square side photograph of 0001 at 83 px/m from the 2.5 m
-wheelbase and the 3.7 m roof; the front three-quarters of 0001 and 4072 for the face).
-
-- **Lengths**: 25.7 m end cars and 25 m intermediate cars (201.4 m over 8 cars, painted on the cars). The
-  face joins the body 7.45 m behind the tip (the CRH2A's 9.2 m); the passenger door follows at
-  7.73 - 8.65 m, its tall window 0.45 m wide (2.05 - 2.92 m). Leading bogie 4.0 m behind the tip, 17.5 m
-  bogie centres. Skirt bottom `B` 0.55 m (the CRH2A's 0.66 m): the grey side skirts hang lower.
-- **Nose**: one convex centre line from the snout's foot (0.55 m, 0.26 m back) to the tip 0.84 m up, the
-  bonnet rising ever steeper: 1.43 m at 0.58 m back, 2.1 m at 1.67 m, 2.73 m at 2.87 m, 3.24 m at 4.08 m,
-  3.64 m at 5.95 m, the roof at the join. Plan: the corner the whole half width, 4 m deep below 1.8 m,
-  2.2 m from 2.4 m up - a broad top on which the windscreen and mask lie, hardly seen from the side (as
-  the photographs show). The coupler hatch is only a seam outline (`hatchSeam` decals, 0.83 m half
-  width, 0.56 - 1.535 m) with a split down the middle: no cover, knob or lip. `test/cnCrh2gNose.test.ts`
-  holds the profile one smooth convex curve (the painted lines 1 cm proud left out).
-- **Face**: a grey mask (`paint`, within 1.1 m of the centre line) over the top of the nose round the
-  windscreen and back along the roof to the join, its sides narrowing down to the hatch's top at 1.56 m;
-  the windscreen 2.6 - 3.42 m, +-0.98 m, split down the middle; a slanted lamp unit at each lower corner
-  (1.82 - 2.52 m, its red tail lamp in the top); the characters "Hexie hao" (`ink`) at 1.62 m.
-- **Livery** (`crh`, "CRH blue"): white; the grey lower body to 0.96 m, wrapping under the snout's sides;
-  the blue stripe 1.58 - 1.68 m, rising over the bonnet to its crest 5.2 m back (1.73 - 1.83 m) and diving
-  to its point 0.71 m behind the tip, 1.11 m up; the dark window band 1.86 - 2.73 m along every car, its
-  front end slanting from 7.49 m (foot) to 6.53 m (top corner); three dark strokes ahead of it, slanting
-  forward going up and shorter toward the nose; the almond cab side window 3.71 - 5.25 m, 2.51 - 2.98 m.
-- **Windows**: the end car seven 1.38 m windows at a 2.03 m pitch from 9.48 m, a display over the door's
-  rear; the intermediate cars the CRH2A's layout. All in the dark band.
-- **Roof and running gear**: a raised air-conditioning unit (sloped ends, dark grilles) at the end car's
-  inner end and at each intermediate car's front end; the CRH2A's pantograph on its cover on cars 4 and
-  6 of eight; a grey plough set back under the snout (0.9 - 2.2 m back, down to 0.13 m).
-- **Figures**: 6M2T, 7,200 kW assumed (six motor cars of 4 x 300 kW; no published figure found), given
-  as 900 kW a car; 44 t end cars, 46 t intermediate cars; 250 km/h. Seats 48 (the first-class end car), 83
-  an intermediate car on average (613 in eight cars).
-- **Budget**: 15,340 triangles the end car, 9,320 an intermediate car; the distant model 92 / 98, 392
-  for four cars, 494 for eight.
+`generator/cnCrh2g.ts`: the cold- and sand-resistant CRH2 of 2015, the set CRH2G-2422, on the CRH2A's body (china-units.md) with a hull of its own
+(`cnCrh2gHull.ts`, `cnCrh2gNose.ts`, `cnCrh2gCar.ts`), measured with cameras fitted to five photographs in `assets/cr-crh2g/`. The nose joins at 8.2 m: the
+tip 0.85 m up, the oval windscreen 2.6 - 4.86 m back in a dark frame on the grey mask, a crease from the hatch to the cab window, a lip flaring from the
+neck to 0.14 m; every paint edge is cut into the skin. Skirts to 0.2 m with openings 0.63 m high, doors in black frames (8.3 - 9.25 m), a door at both ends
+of every other car, a louvred roof unit at each car's end away from car 1, pantographs on cars 4 and 6 of eight, the first raised. The intermediate cars'
+skirt louvres are guessed. 7,200 kW is assumed (six motor cars of 4 x 300 kW), 900 kW a car. `test/face-cr-crh2g.test.ts` and `cnCrh2gNose.test.ts` hold it.
 
 ## The CRH3A's body
 
