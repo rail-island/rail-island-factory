@@ -53,7 +53,7 @@ standing room); exterior triangles at the defaults.
 | `veh-lisbon-remodelado` | Lisbon Remodelado | 1 | 8.4 x 2.3 x 3.25 | retro, 2 cabs | T | pole | 900 | 1936 / 58 | 3,576 | - |
 | `veh-milan-ventotto` | Milan Ventotto | 1 | 13.6 x 2.35 x 3.35 | retro | BB | diamond | 1445 | 1928 / 130 | 5,018 | - |
 | `veh-florence-sirio` | AnsaldoBreda Sirio | 5 | 32.4 x 2.4 x 3.4 | modern, 2 cabs | BBB | arm | 1435 | 2002 / 190 | 8,884 | livery: florence, milan, gothenburg |
-| `veh-alstom-citadis` | Alstom Citadis 402 | 7 | 44 x 2.4 x 3.3 | faces, 2 cabs | BBBB | arm | 1435 | 2006 / 300 | 22,748 | livery: bordeaux, dublin, dubai |
+| `veh-alstom-citadis` | Alstom Citadis 402 | 7 | 44 x 2.4 x 3.3 | faces, 2 cabs | BBBB | arm | 1435 | 2006 / 300 | 26,508 | livery: bordeaux, dublin, dubai |
 | `veh-alstom-citadis-x05` | Alstom Citadis X05 | 5 | 33.6 x 2.65 x 3.3 | modern, 2 cabs | BBB | arm | 1435 | 2016 / 210 | 8,916 | livery: sydney, nice |
 | `veh-alstom-tfs` | Alstom TFS | 3 | 30.3 x 2.3 x 3.3 | modern, 2 cabs | BBBB | arm | 1435 | 1987 / 170 | 8,946 | - |
 | `veh-translohr` | Translohr STE3 | 5 | 29.8 x 2.2 x 2.89 | pointed, 2 cabs | GGGG | arm | 1435 | 2006 / 127 | 7,266 | - |
@@ -261,7 +261,7 @@ four or more (a design with a length parameter takes its longest).
 ## Parameters
 
 - `livery` - operators' colours; a finish parameter only where the liveries share one paint
-  stack (the test checks that only the colours differ). The Citadis 402's Dubai livery is wider,
+  stack (the test checks that only the colours differ). The Citadis 402's liveries have noses of their own (Dubai's is wider too),
   the Urbos 3's Kaohsiung livery has no pantograph (it runs on supercapacitors), so neither is a
   finish there.
 - `length` - the Combino's 3, 5 or 7 sections, the ULF A and B, the Berlin Flexity short and long.

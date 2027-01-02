@@ -151,6 +151,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-alstom-citadis": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it as Bordeaux's Citadis with its own front, side and rear shapes (egg-shaped nose, single lamp, slate arch)." },
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", budget: 37_000, prompt: "Redraw the weakest rebuilt tram to the new length-based budget: skirts to the street, a detailed roof and sides, and Dublin's and Dubai's own noses." },
   ],
   "proc-vehicle-american-440": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild Jupiter and No. 119 from their own photographs, with open cabs, lamp brackets, cowcatchers, new running gear and tenders." },

@@ -94,6 +94,8 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Alstom Citadis 402 Bordeaux.jpg", url: "https://commons.wikimedia.org/wiki/File:Alstom_Citadis_402_Bordeaux.jpg" },
     { title: "Wikimedia Commons: Citadis 402 LUAS green line.jpg", url: "https://commons.wikimedia.org/wiki/File:Citadis_402_LUAS_green_line.jpg" },
     { title: "Wikimedia Commons: Bordeaux tram on bridge.jpg", url: "https://commons.wikimedia.org/wiki/File:Bordeaux_tram_on_bridge.jpg" },
+    { title: "Wikimedia Commons: Citadis dublin.jpg", url: "https://commons.wikimedia.org/wiki/File:Citadis_dublin.jpg" },
+    { title: "Wikimedia Commons: Dubai Alstom Citadis 402.jpg", url: "https://commons.wikimedia.org/wiki/File:Dubai_Alstom_Citadis_402.jpg" },
   ],
   "proc-vehicle-alstom-citadis-x05": [
     { title: "Wikipedia: Citadis", url: "https://en.wikipedia.org/wiki/Citadis" },
