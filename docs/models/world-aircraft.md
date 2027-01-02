@@ -112,7 +112,7 @@ defaults (budget 10,000, LOD 200). Parameters list their values, the default fir
 | `veh-shinmaywa-us2` | ShinMaywa US-2 | boat nose, high wing, turboprop x4, T tail, tricycle | 33.46 x 33.15 x 9.8 | - | 2007 / 20 | 4,500 |
 | `veh-boeing-314` | Boeing 314 Clipper | boat nose, high wing, radial x4, triple tail, none (fixed) | 32.31 x 46.36 x 8.41 | - | 1939 / 74 | 3,944 |
 | `veh-sikorsky-s92` | Sikorsky S-92 | own module (`s92.ts`): 4-blade rotor, canted tail rotor, retractable wheels | 17.1 x 17.16 (rotor) x 4.95 | livery: offshore, rescue | 2004 / 19 | 9,193 |
-| `veh-airbus-h145` | Airbus Helicopters H145 | rotor kit: 5-blade rotor, fenestron, skids | 11.64 x 11 (rotor) x 3.96 | livery: airAmbulance, police | 2014 / 9 | 1,814 |
+| `veh-airbus-h145` | Airbus Helicopters H145 | own module (`h145.ts`): 5-blade rotor, fenestron, skids | 11.69 x 10.8 (rotor) x 3.7 | livery: airAmbulance, police | 2014 / 9 | 9,898 |
 | `veh-mil-mi8` | Mil Mi-8 | own module (`mi8.ts`): 5-blade rotor, tail rotor, wheels | 18.17 x 21.3 (rotor) x 5.65 (over the tail rotor) | livery: aeroflot, utair | 1967 / 24 | 9,842 |
 | `veh-bell-206` | Bell 206 JetRanger | own module (`bell206.ts`): 2-blade teetering rotor, tail rotor, skids | 9.5 x 10.16 (rotor) x 3.27 | colour: blue, red, green, gold, black | 1967 / 4 | 8,981 |
 | `veh-zeppelin-nt` | Zeppelin NT | airship: envelope, Y fins, gondola, three propellers | 75.1 x 14.16 (diameter) | livery: zeppelin, goodyear | 1997 / 12 | 2,596 |
@@ -244,7 +244,7 @@ sponsons, the fin, the stabilizer, skids or wheels (a retractable gear is the pa
 windows, doors and a `Scheme`. The main rotor is the part `rotor` (pivot on the mast at the hub), the tail rotor
 or the fenestron's fan the part `tailrotor` (pivot on its hub, turning about Z); the clip
 **`rotor`** (drive `time`, `ROTOR_PERIOD` = 0.48 s, 12 samples) turns the main rotor once,
-anticlockwise seen from above on the US designs and clockwise on the Airbus and Mil ones,
+anticlockwise seen from above on the US designs and the H145, clockwise on the Mil one,
 and the tail rotor four times. Each step is under half a turn, so the interpolation turns the
 right way, and the loop closes on the first pose. Each main blade is its own child node
 `rotor-blade-<n>` on the hub, and the main and tail rotors have their blur discs `rotor-disc`
@@ -273,6 +273,12 @@ chin windows in a coloured nose, deep sponsons to the window line, the wedge of 
 low over the housing, blades with swept and drooped tips, the canted tail rotor and the stabilizer both to
 starboard, a small door to port and the sliding door to starboard. Its liveries are photographed: V8-GAS
 (offshore, Brunei Shell Petroleum) and G-MCGK (rescue, HM Coastguard).
+
+The **Airbus H145** (BK117 D-3) is drawn by `generator/h145.ts` (measurements in its comments, test
+`test/face-airbus-h145.test.ts`): the egg-shaped cabin closing in clamshell doors, chin windows, the cowling
+with its two intakes and turned-out exhausts, the domed five-blade head, the slim boom, the shrouded fan under
+the fin, the arched skids. Its liveries are photographed: D-HXFA (DRF Luftrettung, without its wing emblem) and
+the Saxon police's helicopter, whose registration no photograph shows, so none is drawn.
 
 `airship(spec)` builds the Zeppelin NT: a body of revolution, three fins in a Y (one on top),
 the gondola with its wheel on the ground, the two side propellers on outriggers and the stern

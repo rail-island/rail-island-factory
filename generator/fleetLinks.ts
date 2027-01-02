@@ -80,7 +80,17 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-airbus-h145": [
     { title: "Wikipedia: Eurocopter EC145", url: "https://en.wikipedia.org/wiki/Eurocopter_EC145" },
-    { title: "Wikimedia Commons: 121st Medical Company fly UH-72A Lakota helicopters.jpg", url: "https://commons.wikimedia.org/wiki/File:121st_Medical_Company_fly_UH-72A_Lakota_helicopters.jpg" },
+    { title: "Wikimedia Commons: Airbus Helicopters H145 D3 Polizeihubschrauber Sachsen.jpg", url: "https://commons.wikimedia.org/wiki/File:Airbus_Helicopters_H145_D3_Polizeihubschrauber_Sachsen.jpg" },
+    { title: "Wikimedia Commons: 2024-05-18 Christoph 80 in Weiden Seitenansicht Vorne.jpeg", url: "https://commons.wikimedia.org/wiki/File:2024-05-18_Christoph_80_in_Weiden_Seitenansicht_Vorne.jpeg" },
+    { title: "Wikimedia Commons: Christoph 51 D-HXFA am Standort in Pattonville - D-HXFA-EDTQ-nah.jpg", url: "https://commons.wikimedia.org/wiki/File:Christoph_51_D-HXFA_am_Standort_in_Pattonville_-_D-HXFA-EDTQ-nah.jpg" },
+    { title: "Wikimedia Commons: 2024-05-17 Christoph 80 HDSG vor dem Hangar Heckansicht.jpeg", url: "https://commons.wikimedia.org/wiki/File:2024-05-17_Christoph_80_HDSG_vor_dem_Hangar_Heckansicht.jpeg" },
+    { title: "Wikimedia Commons: Airbus Helicopters H145 D3 (55027593755).jpg", url: "https://commons.wikimedia.org/wiki/File:Airbus_Helicopters_H145_D3_(55027593755).jpg" },
+    { title: "Wikimedia Commons: 2024-08-02 Christoph 80 vor dem Hangar - Materialbest\u00fcckung.jpg", url: "https://commons.wikimedia.org/wiki/File:2024-08-02_Christoph_80_vor_dem_Hangar_-_Materialbest%C3%BCckung.jpg" },
+    { title: "Wikimedia Commons: 2025-05-30 Christoph80 vor dem Hangar auf Landeplattform D-HXFE.jpg", url: "https://commons.wikimedia.org/wiki/File:2025-05-30_Christoph80_vor_dem_Hangar_auf_Landeplattform_D-HXFE.jpg" },
+    { title: "Wikimedia Commons: Luxembourg Air Rescue (Airbus H145 D3) LX-HSL.jpg", url: "https://commons.wikimedia.org/wiki/File:Luxembourg_Air_Rescue_(Airbus_H145_D3)_LX-HSL.jpg" },
+    { title: "Wikimedia Commons: Airbus ACH145 (MBB BK117 D-3).jpg", url: "https://commons.wikimedia.org/wiki/File:Airbus_ACH145_(MBB_BK117_D-3).jpg" },
+    { title: "Wikimedia Commons: Rettungshubschrauber - Kennung D-HXFD - DRF-Luftrettung GmbH auf Basis einer H-145 (BK-117D3) - Sichtung im September 2023 im Osterzgebirge.jpg", url: "https://commons.wikimedia.org/wiki/File:Rettungshubschrauber_-_Kennung_D-HXFD_-_DRF-Luftrettung_GmbH_auf_Basis_einer_H-145_(BK-117D3)_-_Sichtung_im_September_2023_im_Osterzgebirge.jpg" },
+    { title: "Wikimedia Commons: 2024-05-13 Christoph80 HXFH wartet auf naechsten Einsatz.jpeg", url: "https://commons.wikimedia.org/wiki/File:2024-05-13_Christoph80_HXFH_wartet_auf_naechsten_Einsatz.jpeg" },
   ],
   "proc-vehicle-alexandria-double-deck": [
     { title: "Wikipedia: Trams in Alexandria", url: "https://en.wikipedia.org/wiki/Trams_in_Alexandria" },
