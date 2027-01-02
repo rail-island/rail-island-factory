@@ -343,7 +343,7 @@ model's id (beneath the title, in the bar, in the specs' Id) a preview shows its
 exactly as a saved game stores it (`gameId`, e.g. `platforms_shared`), or nothing when it draws
 no set type (a texture, the cable-car pylon); `shownId` in `src/catalogQuery.ts`.
 
-A model with **sounds** (a vehicle's horn and engine, a building's bell;
+A model with **sounds** (a vehicle's horn, engine, wheels and doors, a building's bell;
 [../models/sounds.md](../models/sounds.md)) shows a **Sounds** block
 (`src/SoundsPanel.tsx`) above the tabs, for the variant on screen (`slotsFor`):
 - each slot: its name, the design's title (a link to its page on
@@ -351,7 +351,8 @@ A model with **sounds** (a vehicle's horn and engine, a building's bell;
 - a horn: a button per call the model makes (its `calls`) and one for the
   player's Horn, each played as the game plays it; a call the model does not
   make is silent in the game, so it has no button; a ship's horn, which has no calls, and a bell: Play;
-- an engine: Start/Stop, and a slider for each value the game drives (a diesel's
+- doors: a button per sound they make (`open`, `close`, `warn`);
+- an engine and the wheels (`rolling`): Start/Stop, and a slider for each value the game drives (a diesel's
   revs and effort, a steam beat's rate and effort), which a running engine takes
   at once (`slotControls`). A diesel (its design has `state`) starts and shuts
   down the way the game does it: Start sets `state` to `start` (its start: coughs,

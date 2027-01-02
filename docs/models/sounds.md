@@ -1,8 +1,8 @@
 # Sounds
 
-**Covers** - which sound each model makes: the slots (a vehicle's horn and
-engine, a building's bell), the table that states them by hand and what is
-derived from a vehicle's traction, weight and hull length, the character parameters a slot pins and
+**Covers** - which sound each model makes: the slots (a vehicle's horn, engine,
+wheels and doors, a building's bell), the table that states them by hand and what is
+derived from a vehicle's traction, weight, speed, year and hull length, the character parameters a slot pins and
 the runtime ones the game sets, the variants' overrides, the checks, the export,
 the bells, and the factory's committed copy of the sound designs
 (`pnpm import:sounds`).
@@ -35,9 +35,11 @@ does not have, and plays nothing there.
 | Slot | On | Plays | The game sets |
 |---|---|---|---|
 | `horn` | rail and road vehicles, ships | a one-shot | `call` (why it sounds), where the design has one |
-| `engine` | rail and road vehicles, helicopters | a loop | `rpm`, `load`, `state` (a diesel's revs, effort and whether it runs), `rate`, `intensity` (a steam beat), `speed`, `load` (an electric's share of its top speed and effort) or `spin`, `load` (a helicopter rotor's speed and effort), whichever the design has |
+| `engine` | every vehicle with something that runs | a loop | `rpm`, `load`, `state` (a diesel's revs, effort and whether it runs), `rate`, `intensity` (a steam beat), `speed`, `load` (an electric's share of its top speed and effort) or `spin`, `load`, `reverse` (a rotor's or an aeroplane engine's speed and effort, a jet's reversers), whichever the design has |
 | `bell` | buildings | a one-shot | nothing |
 | `call` | animal-drawn vehicles | a one-shot, played only by the player's Horn (in place of `horn`) | nothing |
+| `rolling` | rail vehicles, animal-drawn ones excepted | a loop beside the engine's: the wheels on the rail | `kmh`, `cars`, `place` (`open`, `bridge`, `tunnel`) |
+| `doors` | rail vehicles that carry passengers, buses | a one-shot | `call` (`open`, `warn`, `close`) |
 
 A slot is `{ id, params?, calls? }`: a rail-island-music design id and the
 values of its **character** parameters pinned for this model (pitch, size,
@@ -50,7 +52,8 @@ does not list is silent: the game plays nothing for it, so a model with no
 `calls` sounds no horn of its own accord. The player's Horn (`player`) always
 sounds and is never listed. The check refuses a call the design's `call`
 parameter lacks, `player`, a duplicate, and `calls` on a design with no `call`
-(a ship's horn, a bell).
+(a ship's horn, a bell). `doors` lists its calls the same way: `open`, `close`, and
+`warn` for the doors that beep before they close.
 
 ## Stated by hand: `generator/soundTable.ts`
 
@@ -94,12 +97,28 @@ the game keeps no rule of its own:
 | rail, `traction: "electric"`, top speed 200 km/h or more (`HIGH_SPEED_KMH`) | `loco-horn` by weight; calls `crossing`, `tunnel` | `electric-engine-shinkansen` (the TGVs, the Shinkansen) |
 | rail, `traction: "electric"`, group `unit` or `metro` | `loco-horn` by weight; calls `crossing`, `tunnel` | `electric-engine-converter` (three-phase converters) |
 | rail, `traction: "electric"`, any other group (a locomotive) | `loco-horn` by weight; calls `crossing`, `tunnel` | `electric-engine-resistor` (blowers, gears, the controller's notches) |
-| rail, group `tram` (any traction but `animal`) | `tram-bell`; calls `departure` | none |
+| rail, group `tram` (any traction but `animal`) | `tram-bell`; calls `departure` | `electric-engine-tram` on an electric one, `drive` `modern` from 1994 (`MODERN_TRAM_YEAR`), else `classic`; none on a cable tram |
 | every other rail vehicle (coaches, wagons) | `loco-horn` by weight; calls `crossing`, `tunnel` | none |
-| ship | `ship-horn`, pitch 196 Hz (20 studs) to 70 Hz (120 studs), 0.7 to 2.2 s; the world fleet's steamships state a `steam-whistle` in the table ([world-ships.md](world-ships.md)) | - |
+| ship | `ship-horn`, pitch 196 Hz (20 studs) to 70 Hz (120 studs), 0.7 to 2.2 s; the world fleet's steamships state a `steam-whistle` in the table ([world-ships.md](world-ships.md)) | `ship-engine-diesel`, size 0 (20 studs) to 1 (120); the piston steamers, paddle steamers and ships under sail or oar state theirs in the table |
 | road vehicle, group `bus` | none | `diesel-engine-bus`, as measured (no size) |
 | road vehicle, group `truck` | none | `diesel-engine-truck`, as measured (no size) |
-| aircraft, cable cars | none | none (the helicopters state theirs in the table, below) |
+| aeroplane, 700 km/h or more (`JET_KMH`) | none | `jet-engine-small` under 30 t (`SMALL_JET_TONNES`), else `jet-engine-airliner`, size 0 (40 t) to 1 (560 t); the table states the supersonic ones, the Yak-40 and three whose game weight is not the real type's |
+| slower aeroplane | none | `propeller-engine`, size 0 (0.5 t) to 1 (30 t), 4, 8 or 12 cylinders by weight (a turboprop too: no design fits it better) |
+| helicopter | none | stated in the table, below |
+| cable car cabin | none | `cable-car-cabin` |
+
+Beside these, every rail vehicle that is not animal-drawn has `rolling`:
+`rail-rolling`, `smooth` 0 (60 km/h) to 0.9 (200 km/h) by its top speed (`railRolling`).
+One that carries passengers has `doors` (`railDoors`), by its group and the year its
+type entered service (`factTable.ts`):
+
+| Group | `doors-sliding` | else |
+|---|---|---|
+| `metro`, `tram` | always (a cable tram has no doors) | - |
+| `unit` | from 1960 (`POWER_DOOR_YEAR`) | `doors-coach` |
+| `coach` | from 1990 | `doors-coach` |
+
+From 1990 (`DOOR_WARNING_YEAR`) sliding doors also `warn`. A bus has `doors-bus`.
 
 Only a steam locomotive whistles as it leaves a platform (`STEAM_CALLS`) and a
 tram rings its bell as it moves off from a stop (`TRAM_CALLS`, the two short
@@ -183,7 +202,7 @@ comes into view near the camera.
 meta is built:
 
 - a design must not set `game.sounds` itself;
-- a vehicle may use only `horn` and `engine`, a building only `bell`, and a
+- a vehicle may use only `horn`, `engine`, `call`, `rolling` and `doors`, a building only `bell`, and a
   building's bell has no variants;
 - a slot's design must be in the factory's copy of the sounds, of the slot's kind;
 - a pinned parameter must exist, be in range (or a listed choice) and not be a

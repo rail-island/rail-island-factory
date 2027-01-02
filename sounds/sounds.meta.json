@@ -6,17 +6,27 @@
   {
    "id": "trains",
    "title": "Trains",
-   "description": "Locomotives and the railway: horns, whistles, the exhaust beat, diesel engines (railcars, shunters, mainline locomotives, buses and trucks) running, starting and stopping, electric locomotives and trains old and new, the Shinkansen, the level crossing's bell and the tram bell."
+   "description": "Locomotives and the railway: horns, whistles, the exhaust beat, diesel engines (railcars, shunters, mainline locomotives, buses and trucks) running, starting and stopping, electric locomotives and trains old and new, the Shinkansen, trams, the wheels on the rail, the level crossing's bell, the tram bell and a crash."
   },
   {
    "id": "ships",
    "title": "Ships",
-   "description": "Vessels in port and at sea."
+   "description": "Vessels in port and at sea: the horn, and motor ships, steamers, paddle steamers and a sailing ship under way."
   },
   {
    "id": "aircraft",
    "title": "Aircraft",
-   "description": "Aircraft in the air and on the pad: the helicopter's rotor and turbine."
+   "description": "Aircraft in the air and on the pad: the helicopter's rotor and turbine, jets and propellers."
+  },
+  {
+   "id": "cablecars",
+   "title": "Cable cars",
+   "description": "A cabin gliding on its rope and the machinery of its stations."
+  },
+  {
+   "id": "stations",
+   "title": "Stations",
+   "description": "What is heard at a stop: doors opening and closing, the people waiting, and the station chimes."
   },
   {
    "id": "animals",
@@ -31,12 +41,17 @@
   {
    "id": "nature",
    "title": "Nature",
-   "description": "Ambient life of the land: woods and their birds."
+   "description": "Ambient life of the land: woods and their birds, the woods at night and the murmur of a town."
   },
   {
    "id": "bells",
    "title": "Bells",
    "description": "Tower bells tolling: a village church, Westminster's Great Bell and Notre-Dame's bourdon."
+  },
+  {
+   "id": "rewards",
+   "title": "Rewards",
+   "description": "What the player hears when something is given to them: tokens earned, a gift arriving and taken, an item bought."
   },
   {
    "id": "editor",
@@ -793,6 +808,138 @@
    }
   },
   {
+   "id": "electric-engine-tram",
+   "title": "Electric tram",
+   "category": "trains",
+   "description": "A tram under way: gears whining up with its speed, over a low hum, or a modern tram's singing inverter.",
+   "kind": "loop",
+   "params": [
+    {
+     "name": "speed",
+     "title": "Speed",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "default": 0.5
+    },
+    {
+     "name": "load",
+     "title": "Pull",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.5
+    },
+    {
+     "name": "drive",
+     "title": "Drive",
+     "kind": "choice",
+     "values": [
+      {
+       "value": "classic",
+       "title": "Classic"
+      },
+      {
+       "value": "modern",
+       "title": "Modern"
+      }
+     ],
+     "default": "classic"
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 3475,
+    "nodesAtStart": 19,
+    "nodesPerSecond": 0,
+    "seconds": null,
+    "params": 4
+   }
+  },
+  {
+   "id": "rail-rolling",
+   "title": "Train wheels",
+   "category": "trains",
+   "description": "A train's wheels on the rail: a rumble that grows with its speed and length, the ta-dam of the rail joints at lower speeds, hollow on a bridge and closed in in a tunnel.",
+   "kind": "loop",
+   "params": [
+    {
+     "name": "kmh",
+     "title": "Speed",
+     "kind": "number",
+     "min": 0,
+     "max": 350,
+     "step": 1,
+     "default": 70,
+     "unit": "km/h"
+    },
+    {
+     "name": "cars",
+     "title": "Cars",
+     "kind": "number",
+     "min": 1,
+     "max": 20,
+     "step": 1,
+     "default": 5
+    },
+    {
+     "name": "place",
+     "title": "Where",
+     "kind": "choice",
+     "values": [
+      {
+       "value": "open",
+       "title": "Open line"
+      },
+      {
+       "value": "bridge",
+       "title": "Bridge"
+      },
+      {
+       "value": "tunnel",
+       "title": "Tunnel"
+      }
+     ],
+     "default": "open"
+    },
+    {
+     "name": "smooth",
+     "title": "Smoothness",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.2
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 4090,
+    "nodesAtStart": 22,
+    "nodesPerSecond": 0,
+    "seconds": null,
+    "params": 5
+   }
+  },
+  {
    "id": "crossing-bell",
    "title": "Level crossing bell",
    "category": "trains",
@@ -897,6 +1044,40 @@
    }
   },
   {
+   "id": "train-crash",
+   "title": "Train crash",
+   "category": "trains",
+   "description": "Two trains colliding: an impact, crumpling steel, a scrape off the rail and debris settling.",
+   "kind": "oneShot",
+   "params": [
+    {
+     "name": "size",
+     "title": "Size",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.5
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 3664,
+    "nodesAtStart": 89,
+    "nodesPerSecond": null,
+    "seconds": 2.9,
+    "params": 2
+   }
+  },
+  {
    "id": "ship-horn",
    "title": "Ship horn",
    "category": "ships",
@@ -939,6 +1120,196 @@
     "nodesPerSecond": null,
     "seconds": 2.2,
     "params": 3
+   }
+  },
+  {
+   "id": "ship-engine-diesel",
+   "title": "Motor ship",
+   "category": "ships",
+   "description": "A motor ship under way: its diesel's throb, quick in a small boat and slow and deep in a big ship, the ventilation's hum and the wash along the hull.",
+   "kind": "loop",
+   "params": [
+    {
+     "name": "speed",
+     "title": "Speed",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "default": 0.7
+    },
+    {
+     "name": "load",
+     "title": "Pull",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.5
+    },
+    {
+     "name": "size",
+     "title": "Size",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.5
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 3240,
+    "nodesAtStart": 19,
+    "nodesPerSecond": 0,
+    "seconds": null,
+    "params": 4
+   }
+  },
+  {
+   "id": "ship-engine-steam",
+   "title": "Steamer",
+   "category": "ships",
+   "description": "A steamer under way: the soft beat of its big engines, a breath of steam and the wash along the hull.",
+   "kind": "loop",
+   "params": [
+    {
+     "name": "speed",
+     "title": "Speed",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "default": 0.7
+    },
+    {
+     "name": "load",
+     "title": "Pull",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.5
+    },
+    {
+     "name": "size",
+     "title": "Size",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.5
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 3106,
+    "nodesAtStart": 17,
+    "nodesPerSecond": 0,
+    "seconds": null,
+    "params": 4
+   }
+  },
+  {
+   "id": "ship-engine-paddle",
+   "title": "Paddle steamer",
+   "category": "ships",
+   "description": "A paddle steamer under way: the floats slapping the water one after another, the wheel's churning and the engine breathing slowly.",
+   "kind": "loop",
+   "params": [
+    {
+     "name": "speed",
+     "title": "Speed",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "default": 0.7
+    },
+    {
+     "name": "load",
+     "title": "Pull",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.5
+    },
+    {
+     "name": "size",
+     "title": "Size",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.5
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 3369,
+    "nodesAtStart": 19,
+    "nodesPerSecond": 0,
+    "seconds": null,
+    "params": 4
+   }
+  },
+  {
+   "id": "ship-sail",
+   "title": "Sailing ship",
+   "category": "ships",
+   "description": "A ship under sail: the water rushing along her hull, the wind in the rigging and a creak of timber now and then.",
+   "kind": "loop",
+   "params": [
+    {
+     "name": "speed",
+     "title": "Speed",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "default": 0.7
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 3212,
+    "nodesAtStart": 13,
+    "nodesPerSecond": 0,
+    "seconds": null,
+    "params": 2
    }
   },
   {
@@ -1000,6 +1371,638 @@
     "nodesPerSecond": 0,
     "seconds": null,
     "params": 5
+   }
+  },
+  {
+   "id": "jet-engine-airliner",
+   "title": "Airliner jet",
+   "category": "aircraft",
+   "description": "An airliner's turbofans: the fan whining as it taxis, a deep roar with a buzz-saw edge at take-off, a soft rush in cruise and the reversers' roar after landing.",
+   "kind": "loop",
+   "params": [
+    {
+     "name": "spin",
+     "title": "Engine speed",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "default": 0.8
+    },
+    {
+     "name": "load",
+     "title": "Thrust",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.6
+    },
+    {
+     "name": "reverse",
+     "title": "Reverse thrust",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0
+    },
+    {
+     "name": "size",
+     "title": "Size",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.5
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 4402,
+    "nodesAtStart": 24,
+    "nodesPerSecond": 0,
+    "seconds": null,
+    "params": 5
+   }
+  },
+  {
+   "id": "jet-engine-small",
+   "title": "Light jet",
+   "category": "aircraft",
+   "description": "A business jet's small turbofans: a high whine on the ground and a light, hissing roar at take-off.",
+   "kind": "loop",
+   "params": [
+    {
+     "name": "spin",
+     "title": "Engine speed",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "default": 0.8
+    },
+    {
+     "name": "load",
+     "title": "Thrust",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.6
+    },
+    {
+     "name": "reverse",
+     "title": "Reverse thrust",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0
+    },
+    {
+     "name": "size",
+     "title": "Size",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.5
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 4399,
+    "nodesAtStart": 24,
+    "nodesPerSecond": 0,
+    "seconds": null,
+    "params": 5
+   }
+  },
+  {
+   "id": "jet-engine-supersonic",
+   "title": "Supersonic jet",
+   "category": "aircraft",
+   "description": "Concorde's four turbojets: a low, ragged roar that rasps with full thrust, with hardly any whine.",
+   "kind": "loop",
+   "params": [
+    {
+     "name": "spin",
+     "title": "Engine speed",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "default": 0.8
+    },
+    {
+     "name": "load",
+     "title": "Thrust",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.6
+    },
+    {
+     "name": "reverse",
+     "title": "Reverse thrust",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0
+    },
+    {
+     "name": "size",
+     "title": "Size",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.5
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 4404,
+    "nodesAtStart": 24,
+    "nodesPerSecond": 0,
+    "seconds": null,
+    "params": 5
+   }
+  },
+  {
+   "id": "propeller-engine",
+   "title": "Propeller aeroplane",
+   "category": "aircraft",
+   "description": "A piston engine and its propeller: the blades' drone, the cylinders' burble under it and the wash, deeper the bigger the engine.",
+   "kind": "loop",
+   "params": [
+    {
+     "name": "spin",
+     "title": "Engine speed",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "default": 0.8
+    },
+    {
+     "name": "load",
+     "title": "Thrust",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.6
+    },
+    {
+     "name": "size",
+     "title": "Size",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.5
+    },
+    {
+     "name": "cylinders",
+     "title": "Cylinders",
+     "kind": "number",
+     "min": 4,
+     "max": 12,
+     "step": 1,
+     "default": 4
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 5574,
+    "nodesAtStart": 17,
+    "nodesPerSecond": 0,
+    "seconds": null,
+    "params": 5
+   }
+  },
+  {
+   "id": "cable-car-cabin",
+   "title": "Cable car cabin",
+   "category": "cablecars",
+   "description": "A cabin gliding on its rope: the rollers' soft whirr, the rope's hum, the wind round the cabin and its hanger creaking now and then.",
+   "kind": "loop",
+   "params": [
+    {
+     "name": "speed",
+     "title": "Speed",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "default": 1
+    },
+    {
+     "name": "size",
+     "title": "Size",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.3
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 3363,
+    "nodesAtStart": 12,
+    "nodesPerSecond": 0,
+    "seconds": null,
+    "params": 3
+   }
+  },
+  {
+   "id": "cable-car-station",
+   "title": "Cable car station",
+   "category": "cablecars",
+   "description": "A cable car station's machinery: the drive motor's hum, the great wheel's rumble and the rope clicking over the sheaves, as fast as the rope runs.",
+   "kind": "loop",
+   "params": [
+    {
+     "name": "speed",
+     "title": "Speed",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "default": 1
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 3043,
+    "nodesAtStart": 11,
+    "nodesPerSecond": 0,
+    "seconds": null,
+    "params": 2
+   }
+  },
+  {
+   "id": "doors-sliding",
+   "title": "Sliding doors",
+   "category": "stations",
+   "description": "A modern train's, metro's or tram's doors: a hiss and a slide, a soft thud as the leaves meet, and the beeps that warn before they close.",
+   "kind": "oneShot",
+   "params": [
+    {
+     "name": "call",
+     "title": "Call",
+     "kind": "choice",
+     "values": [
+      {
+       "value": "open",
+       "title": "Opening"
+      },
+      {
+       "value": "close",
+       "title": "Closing"
+      },
+      {
+       "value": "warn",
+       "title": "Warning"
+      }
+     ],
+     "default": "open"
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 4255,
+    "nodesAtStart": 14,
+    "nodesPerSecond": null,
+    "seconds": 1.6,
+    "params": 2
+   }
+  },
+  {
+   "id": "doors-coach",
+   "title": "Coach doors",
+   "category": "stations",
+   "description": "An old coach's hinged doors: latches and a creak as they open, a slam or two as they shut.",
+   "kind": "oneShot",
+   "params": [
+    {
+     "name": "call",
+     "title": "Call",
+     "kind": "choice",
+     "values": [
+      {
+       "value": "open",
+       "title": "Opening"
+      },
+      {
+       "value": "close",
+       "title": "Closing"
+      }
+     ],
+     "default": "open"
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 4253,
+    "nodesAtStart": 23,
+    "nodesPerSecond": null,
+    "seconds": 1.1,
+    "params": 2
+   }
+  },
+  {
+   "id": "doors-bus",
+   "title": "Bus doors and air brake",
+   "category": "stations",
+   "description": "A bus at a stop: the brakes let their air go as the doors fold open with a hiss, and another hiss and a clap shut them.",
+   "kind": "oneShot",
+   "params": [
+    {
+     "name": "call",
+     "title": "Call",
+     "kind": "choice",
+     "values": [
+      {
+       "value": "open",
+       "title": "Opening"
+      },
+      {
+       "value": "close",
+       "title": "Closing"
+      }
+     ],
+     "default": "open"
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 4251,
+    "nodesAtStart": 12,
+    "nodesPerSecond": null,
+    "seconds": 1.4,
+    "params": 2
+   }
+  },
+  {
+   "id": "platform-crowd",
+   "title": "Platform crowd",
+   "category": "stations",
+   "description": "People waiting on a platform: a murmur of voices nobody can make out, with steps and shuffling, fuller the more there are.",
+   "kind": "loop",
+   "params": [
+    {
+     "name": "people",
+     "title": "People",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.5
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 6615,
+    "nodesAtStart": 43,
+    "nodesPerSecond": 0,
+    "seconds": null,
+    "params": 2
+   }
+  },
+  {
+   "id": "station-chime-morning",
+   "title": "Morning chime",
+   "category": "stations",
+   "description": "A station chime: a light vibraphone phrase climbing in uneven steps and settling.",
+   "kind": "oneShot",
+   "params": [
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 5055,
+    "nodesAtStart": 37,
+    "nodesPerSecond": null,
+    "seconds": 3.06,
+    "params": 1
+   }
+  },
+  {
+   "id": "station-chime-harbour",
+   "title": "Harbour chime",
+   "category": "stations",
+   "description": "A station chime: slow low bells, like buoys in a harbour.",
+   "kind": "oneShot",
+   "params": [
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 4999,
+    "nodesAtStart": 33,
+    "nodesPerSecond": null,
+    "seconds": 3.57,
+    "params": 1
+   }
+  },
+  {
+   "id": "station-chime-meadow",
+   "title": "Meadow chime",
+   "category": "stations",
+   "description": "A station chime: a quick, playful marimba figure.",
+   "kind": "oneShot",
+   "params": [
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 5022,
+    "nodesAtStart": 43,
+    "nodesPerSecond": null,
+    "seconds": 1.82,
+    "params": 1
+   }
+  },
+  {
+   "id": "station-chime-lantern",
+   "title": "Lantern chime",
+   "category": "stations",
+   "description": "A station chime: soft paired bells in the minor, for an evening platform.",
+   "kind": "oneShot",
+   "params": [
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 5035,
+    "nodesAtStart": 49,
+    "nodesPerSecond": null,
+    "seconds": 3.12,
+    "params": 1
+   }
+  },
+  {
+   "id": "station-chime-valley",
+   "title": "Valley chime",
+   "category": "stations",
+   "description": "A station chime: a vibraphone call and its echo an octave below.",
+   "kind": "oneShot",
+   "params": [
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 5034,
+    "nodesAtStart": 37,
+    "nodesPerSecond": null,
+    "seconds": 2.87,
+    "params": 1
+   }
+  },
+  {
+   "id": "station-chime-summit",
+   "title": "Summit chime",
+   "category": "stations",
+   "description": "A station chime: a marimba striding down and leaping to a bright last note.",
+   "kind": "oneShot",
+   "params": [
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 5040,
+    "nodesAtStart": 37,
+    "nodesPerSecond": null,
+    "seconds": 1.7,
+    "params": 1
    }
   },
   {
@@ -1331,6 +2334,83 @@
    }
   },
   {
+   "id": "woods-night",
+   "title": "Night in the woods",
+   "category": "nature",
+   "description": "The woods after dark: crickets chirping near and far, and an owl hooting once in a while.",
+   "kind": "loop",
+   "params": [
+    {
+     "name": "density",
+     "title": "Density",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.6
+    },
+    {
+     "name": "owl",
+     "title": "Owl",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.6
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 3122,
+    "nodesAtStart": 11,
+    "nodesPerSecond": 0,
+    "seconds": null,
+    "params": 3
+   }
+  },
+  {
+   "id": "city-murmur",
+   "title": "City murmur",
+   "category": "nature",
+   "description": "A town heard from above: a low, steady hum of far streets that swells and settles, fuller the denser the town.",
+   "kind": "loop",
+   "params": [
+    {
+     "name": "density",
+     "title": "Density",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.6
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 2676,
+    "nodesAtStart": 8,
+    "nodesPerSecond": 0,
+    "seconds": null,
+    "params": 2
+   }
+  },
+  {
    "id": "church-bell",
    "title": "Church bell",
    "category": "bells",
@@ -1523,6 +2603,124 @@
     "nodesPerSecond": null,
     "seconds": 32.2,
     "params": 5
+   }
+  },
+  {
+   "id": "token-coins",
+   "title": "Tokens",
+   "category": "rewards",
+   "description": "Tokens earned: gold coins clinking, one clink per coin.",
+   "kind": "oneShot",
+   "params": [
+    {
+     "name": "coins",
+     "title": "Coins",
+     "kind": "number",
+     "min": 1,
+     "max": 5,
+     "step": 1,
+     "default": 1
+    },
+    {
+     "name": "pitch",
+     "title": "Pitch",
+     "kind": "number",
+     "min": 0.8,
+     "max": 1.25,
+     "step": 0.01,
+     "default": 1
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 2779,
+    "nodesAtStart": 23,
+    "nodesPerSecond": null,
+    "seconds": 0.27,
+    "params": 3
+   }
+  },
+  {
+   "id": "gift-fanfare",
+   "title": "Gift arrives",
+   "category": "rewards",
+   "description": "A gift has arrived: a short brass fanfare into a held chord, with a cymbal's shimmer.",
+   "kind": "oneShot",
+   "params": [
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 3507,
+    "nodesAtStart": 66,
+    "nodesPerSecond": null,
+    "seconds": 2.6,
+    "params": 1
+   }
+  },
+  {
+   "id": "gift-take",
+   "title": "Gift taken",
+   "category": "rewards",
+   "description": "A gift taken into the collection: the wrapping torn open, then a glittering arpeggio rising into a chord.",
+   "kind": "oneShot",
+   "params": [
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 2749,
+    "nodesAtStart": 55,
+    "nodesPerSecond": null,
+    "seconds": 2.44,
+    "params": 1
+   }
+  },
+  {
+   "id": "shop-buy",
+   "title": "Bought",
+   "category": "rewards",
+   "description": "An item bought with tokens: the register's clack, coins into the till and its ka-ching.",
+   "kind": "oneShot",
+   "params": [
+    {
+     "name": "level",
+     "title": "Level",
+     "kind": "number",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "metrics": {
+    "jsBytes": 3479,
+    "nodesAtStart": 60,
+    "nodesPerSecond": null,
+    "seconds": 1.67,
+    "params": 1
    }
   },
   {
