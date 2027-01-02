@@ -1,7 +1,7 @@
 # Freight wagons
 
 **Covers** - the freight wagons transferred from vlakosimdb (Nas, Ua, Raj), the Eas, its `type` Eanos and the Rah tank wagon redrawn after photographs, the loads of the Nas, Ua and Eas as hidden load parts, the shared wagon parts, the native-raster comparison and the tests.
-**Code** - `generator/wagons.ts`, `generator/easWagon.ts`, `generator/cdCargoEanos.ts`, `generator/openWagonKit.ts`, `generator/rahTankWagon.ts`, `generator/wagonParts.ts`, `generator/wagonTransfers.ts`, `generator/coachTransfers.ts` (`ALL_TRANSFERS`), `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`, `generator/strokeFont.ts`, `test/wagons.test.ts`, `test/cdCargoEanos.test.ts`, `test/face-eas-open-wagon.test.ts`, `test/face-rah-tank-wagon.test.ts`, `assets/wagon-eas/`, `assets/cd-cargo-eanos/`, `assets/wagon-rah/`
+**Code** - `generator/wagons.ts`, `generator/easWagon.ts`, `generator/cdCargoEanos.ts`, `generator/openWagonKit.ts`, `generator/coveredWagon*.ts`, `generator/rahTankWagon.ts`, `generator/wagonParts.ts`, `generator/wagonTransfers.ts`, `generator/coachTransfers.ts` (`ALL_TRANSFERS`), `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`, `generator/strokeFont.ts`, `test/wagons.test.ts`, `test/cdCargoEanos.test.ts`, `test/face-eas-open-wagon.test.ts`, `test/face-rah-tank-wagon.test.ts`, `assets/wagon-eas/`, `assets/cd-cargo-eanos/`, `assets/wagon-rah/`
 **See also** - [loads.md](loads.md), [freight-wagons.md](freight-wagons.md) (the container, flat, sliding-wall and hopper wagons that build on these parts), [vehicles.md](vehicles.md), [parameters.md](parameters.md), [csd-coaches.md](csd-coaches.md) (the comparison method), the sources under `assets/wagon-<name>/` (`SOURCES.md`, `COMPARISON*.md`)
 
 ## The designs
@@ -195,6 +195,13 @@ Its loads are the Eas's, the logs in sixteen bundles.
 `game.variants` for `type: eanos`: 24 t, 100 km/h (the Eas 23.5 t, 90 km/h); capacity variant 66 t (the Eas 58 t);
 OpenTTD: a variant of 66 t and a preset `{ type: eanos }`. Fact table: `yearVariants` 1999 (the Eas 1970).
 Simplified on both: the smallest tables' figures are bars. Guessed: the Eanos's second side is the first turned end for end.
+
+## The covered wagon (`legacy-covered-wagon`)
+
+Each `body` is one photographed wagon with its own number (`assets/legacy-covered-wagon/`): **Z** CD Cargo's grain-flap Gbgkks `21 54 1533 647-2`
+(two axles 8.00 m apart, 14.02 m over the buffers), **Lp** Interfrigo's Ibbhps `01 54 8262 158-6` (the same lengths), **Zaz** the sliding-roof Taes
+`81 54 0812 752-1` (two plate-frame bogies, 16.52 m). `coveredWagonGear.ts` holds the link suspension, the bogie and the underframe, `coveredWagonBody.ts`
+the roof sheet, posts, shutters and signs. Guessed: the Lp's plain end, the Zaz's second end and its handwheel's side. `test/face-legacy-covered-wagon.test.ts`.
 
 ## Tests
 

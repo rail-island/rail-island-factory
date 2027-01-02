@@ -140,7 +140,7 @@ export function y25Bogie(c: Wagon, xc: number): void {
 }
 
 /** A wheelset: the axle between two wheels, their worn treads and the dark of their discs either side (the axle's ends are in the boxes). */
-function y25Wheelset(m: MeshBuilder, x: number, r: number): void {
+export function y25Wheelset(m: MeshBuilder, x: number, r: number): void {
   const ay = r * Math.cos(Math.PI / 24);
   m.sweep("wheel", "z", ngon(8, 0.09, 0, x, ay), -0.67, ngon(8, 0.09, 0, x, ay), 0.67, false);
   for (const s of [-1, 1]) {

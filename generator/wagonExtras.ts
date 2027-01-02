@@ -1,43 +1,21 @@
 // Remaining freight body families from the native XML profiles.
 import { MeshBuilder, type Ring } from './meshBuilder.ts';
-import type { GameProperties } from './design.ts';
 import { WAGON_PALETTE, Wagon } from './wagonParts.ts';
 import { drawGearLod, freightWagonLod, openBoxPart, roofBoxPart, wagonAxles, wagonBogies, wagonBox, zSweep } from './lodSteam.ts';
 import type { LodPart } from './lodKit.ts';
 import { BULK_LOOKS, LOAD_PALETTE, bulkLoads, cementLoadPart, itemLoadPart, loadLodPart, lumberLoadPart } from './loadKit.ts';
 import { WAGON_CATALOG } from './wagons.ts';
 import { numberLines } from './freightWagonParts.ts';
-import { resolveParams, type ParamValues, type ParamSpec, type ProceduralDesign } from './design.ts';
+import type { ProceduralDesign } from './design.ts';
 import { loadPart } from './loadPart.ts';
-const BODY:ParamSpec[]=[{name:'body',title:'Body',default:'box',values:[{value:'box',title:'Z'},{value:'beer',title:'Lp'},{value:'sliding',title:'Zaz'}]}];
+import { COVERED_WAGON_PARAMS, LEGACY_COVERED_WAGON_GAME, coveredWagon, coveredWagonLod } from './coveredWagon.ts';
+/** The covered freight wagon has its own module. */
+export { coveredWagon, coveredWagonLod };
 const palette={body:{color:'#934b34'},rib:{color:'#ad6044'},roof:{color:'#665b53'},cream:{color:'#dddcc7'},frame:{color:'#292a29'},ink:{color:'#e4dec8'},glass:{color:'#647a81',glass:true}};
 function chassis(c:Wagon,length:number,axles:number[],bogies=false):void {
  const m=c.m;
  m.scope('underframe',()=>{c.box('frame',.5,length-.5,.78,1.1,-1.3,1.3);for(const x of axles){if(bogies)c.freightBogie(x,1.9);else{c.wheelset(c.X(x),.46);m.axleAt(c.X(x),.46*Math.cos(Math.PI/24));}}});
  for(const s of [-1,1])m.scope(s>0?'front gear':'rear gear',()=>c.drawGear(s,s>0?length:0,s>0?length-.45:.45,s>0?length-.5:.5,.8,1.1,1.4,'frame'));
-}
-export function coveredWagon(given?:ParamValues):MeshBuilder {
- const {body}=resolveParams(BODY,given),beer=body==='beer',sliding=body==='sliding';
- const length=beer?11.9:sliding?16.4:14,h=beer?4.1:sliding?4.2:3.9,wall=beer?3.5:sliding?3.7:3.4;
- const c=new Wagon({...palette,body:beer?palette.cream:palette.body},length/2),m=c.m;
- chassis(c,length,beer?[2.45,9.45]:sliding?[2.75,13.65]:[3,11.1],sliding);
- m.scope('body',()=>{
-  c.box('body',.55,length-.55,1.1,wall,-1.4,1.4);
-  const roof:Ring=[[-1.4,wall],[-1.2,wall+.2],[-.7,h-.1],[-.2,h],[.2,h],[.7,h-.1],[1.2,wall+.2],[1.4,wall]];
-  m.sweep('roof','x',roof,c.X(.54),roof,c.X(length-.54));
-  for(const s of [-1,1]){
-   m.scope(s>0?'right side':'left side',()=>{
-    if(beer){for(let y=1.3;y<wall;y+=.2)c.sideBox('roof',s,.6,length-.6,y,y+.025,1.4,1.415);}
-    else for(let x=.7;x<length-.6;x+=1.3)c.sideBox('rib',s,x,x+.075,1.12,wall,1.4,1.48);
-    const doorW=beer?2:sliding?5.1:2.5;
-    c.sideBox('body',s,(length-doorW)/2,(length+doorW)/2,1.12,wall-.12,1.48,1.51);
-    for(const x of [(length-doorW)/2,(length+doorW)/2,length/2])c.sideBox('rib',s,x,x+.055,1.12,wall-.12,1.51,1.54);
-    c.sideBox('frame',s,length/2+.12,length/2+.17,1.9,2.25,1.535,1.545);
-    c.sideBox('rib',s,(length-doorW)/2-.2,(length+doorW)/2+.2,wall-.08,wall,1.48,1.53);
-    c.letters(s,1.49,1.5,numberLines('21 54 1500 001-1','CD',1.35,.09),'ink');
-   });
-  }
- });return m;
 }
 export function vteWagon():MeshBuilder {
  const c=new Wagon({...palette,...LOAD_PALETTE},4.9),m=c.m;chassis(c,9.8,[1.95,7.85]);
@@ -111,17 +89,6 @@ function chassisLod(length:number,axles:number[],bogies=false):LodPart[] {
  const C=length/2;
  return [bogies?wagonBogies(C,axles.map(x=>[x,1.9] as const),.78):wagonAxles(C,axles,.78),drawGearLod(C,[[.45,.5],[length-.5,length-.45]],.8,1.1,1.4,'frame')];
 }
-/** The covered wagon from afar: frame, walls and roof as one shell in each body's colours. */
-export function coveredWagonLod(given?:ParamValues):MeshBuilder {
- const {body}=resolveParams(BODY,given),beer=body==='beer',sliding=body==='sliding';
- const length=beer?11.9:sliding?16.4:14,h=beer?4.1:sliding?4.2:3.9,wall=beer?3.5:sliding?3.7:3.4;
- const hw=[[.78,1.4],[wall,1.4],[wall+.2,1.2],[h-.1,.7],[h,.2]] as const;
- return freightWagonLod({
-  palette:{...WAGON_PALETTE,...palette,body:beer?palette.cream:palette.body},
-  shells:[wagonBox(length/2,.55,length-.55,hw,[[.78,1.1,'frame'],[1.1,wall,'body'],[wall,h,'roof']],{roof:'roof'})],
-  parts:chassisLod(length,beer?[2.45,9.45]:sliding?[2.75,13.65]:[3,11.1],sliding),
- });
-}
 /** The Vte from afar: the floor on its frame and the open body, seen into from above. */
 export function vteWagonLod():MeshBuilder {
  return freightWagonLod({
@@ -161,20 +128,8 @@ export function heavyWagonLod():MeshBuilder {
  });
 }
 
-/** What the game needs of it beyond its geometry (design.ts GameProperties). */
-const LEGACY_COVERED_WAGON_GAME: GameProperties = {
-  weight: 30,
-  power: 0,
-  maxspeed: 120,
-  accel: null,
-  variants: [
-    { params: { body: 'beer' }, maxspeed: 90 },
-    { params: { body: 'sliding' }, weight: 40 },
-  ],
-};
-
 export const WAGON_EXTRAS:ProceduralDesign[]=[
- {id:'veh-legacy-covered-wagon',game:LEGACY_COVERED_WAGON_GAME,title:'Covered Freight Wagon',build:coveredWagon,buildLod:coveredWagonLod,params:BODY},
+ {id:'veh-legacy-covered-wagon',game:LEGACY_COVERED_WAGON_GAME,title:'Covered Freight Wagon',build:coveredWagon,buildLod:coveredWagonLod,params:COVERED_WAGON_PARAMS,references:'legacy-covered-wagon'},
  {id:'veh-legacy-open-wagon',game:{ weight: 15, power: 0, maxspeed: 100, accel: null },title:'Vte Open Wagon',build:vteWagon,buildLod:vteWagonLod},
  {id:'veh-legacy-heavy-wagon',game:{ weight: 49, power: 0, maxspeed: 90, accel: null },title:'Uaaikk Low Loader',build:heavyWagon,buildLod:heavyWagonLod},
-].map(d=>({...d,catalog:WAGON_CATALOG,references:'remaining-wagons'}));
+].map(d=>({...d,catalog:WAGON_CATALOG,references:'references' in d?d.references:'remaining-wagons'}));
