@@ -901,3 +901,13 @@ and white change-over plate. See [remaining-models.md](remaining-models.md).
 six flush doors a side with brass drop lights, lever handles and hinges; a lid over the slot above each; a low arched roof with
 cover strips, a green arched fascia with deep shoulders and a step board over each platform; rails, a gate with bowed grips,
 a folded bridge plate and three treads; a hand brake at the rear end alone; long leaf springs, a truss rod with one post.
+
+## CSD Be31 (`csd-be31`)
+
+`generator/csdBe31.ts`; the coach Ce 3-2252, measurements at the head of the module, photographs in
+[SOURCES.md](../../assets/csd-be31/SOURCES.md); held by `test/face-csd-be31.test.ts`.
+
+- **Ends**: vestibules 2.4 m wide, the roof standing 0.3 m out over their doors with a dark underside; an end door
+  behind two gate wings and a bridge plate; a ladder on one side, a step board on the other; a step stage on the roof.
+- **Sides**: beaded panels of 0.81 m; seven metal-framed windows, the last pair closer; shaded white lettering.
+- **Below**: 2.5 m leaf springs on shackles, W-shaped axle guards, a truss with one post, battery box, dynamo, pipes.
