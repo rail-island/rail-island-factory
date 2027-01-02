@@ -101,6 +101,7 @@ export const ROAD_WATER_AIR: Readonly<Record<string, VehicleCapacityEntry>> = {
   "proc-vehicle-skoda-24tr": { seats: 99, source: "Skoda 24Tr: 30 seats and 69 standing (Czech Wikipedia)" },
   "proc-vehicle-skoda-24tr-citelis": { seats: 99, source: "Skoda 24Tr: 30 seats and 69 standing (Czech Wikipedia)" },
   "proc-vehicle-skoda-25tr": { seats: 150, source: "Skoda 25Tr: 40 seats and 110 standing (Czech Wikipedia)" },
+  "proc-vehicle-karosa-axer": { seats: 72, source: "Karosa C 956 Axer 12M: 51 seats and 21 standing (Czech Wikipedia)" },
   "proc-vehicle-skoda-30tr": { seats: 92, source: "Skoda 30Tr: 28-32 seats and up to 62 standing (Czech Wikipedia)" },
   "proc-vehicle-skoda-15tr": { seats: 160, source: "Skoda 15Tr articulated: about 160 passengers (approx.)" },
   "proc-vehicle-ship-cable-layer": { nothing: true, source: "a cable-laying vessel: crew and its own cable only" },

@@ -1570,6 +1570,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-skoda-25tr": [
     { date: "2027-01-01", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the Skoda 25Tr trolleybus in the liveries of Zlin, Brno and Plzen." },
   ],
+  "proc-vehicle-karosa-axer": [
+    { date: "2027-01-02", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the Karosa Axer 12M (C 956.1074) in the livery of Zlin and some other one.", budget: 12_000 },
+  ],
   "proc-vehicle-skoda-30tr": [
     { date: "2027-01-02", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the Skoda 30Tr trolleybus in the livery of Zlin and another city." },
   ],

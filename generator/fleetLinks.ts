@@ -980,6 +980,19 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-kamaz-54901": [
     { title: "Wikimedia Commons: \u041a\u0410\u041c\u0410\u0417-54901.jpg", url: "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%90%D0%9C%D0%90%D0%97-54901.jpg" },
   ],
+  "proc-vehicle-karosa-axer": [
+    { title: "Wikipedia (cs): Karosa C 956", url: "https://cs.wikipedia.org/wiki/Karosa_C_956" },
+    { title: "Wikimedia Commons: Karosa Axer 12M C956.1074 on Prad\u011bd.jpg", url: "https://commons.wikimedia.org/wiki/File:Karosa_Axer_12M_C956.1074_on_Prad%C4%9Bd.jpg" },
+    { title: "Wikimedia Commons: Zl\u00edn (118).jpg", url: "https://commons.wikimedia.org/wiki/File:Zl%C3%ADn_(118).jpg" },
+    { title: "Wikimedia Commons: Karosa Axer Jilemnice a.JPG", url: "https://commons.wikimedia.org/wiki/File:Karosa_Axer_Jilemnice_a.JPG" },
+    { title: "Wikimedia Commons: Irisbus Axer 12M 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Irisbus_Axer_12M_1.jpg" },
+    { title: "Wikimedia Commons: Praha, Florenc, Karosa Axer \u010cSAD Uhersk\u00e9 hradi\u0161t\u011b.JPG", url: "https://commons.wikimedia.org/wiki/File:Praha,_Florenc,_Karosa_Axer_%C4%8CSAD_Uhersk%C3%A9_hradi%C5%A1t%C4%9B.JPG" },
+    { title: "Wikimedia Commons: Jansk\u00e9 L\u00e1zn\u011b, n\u00e1m\u011bst\u00ed Svobody, Karosa C 956 Axer 12M RZ 2H1 6708 (01).jpg", url: "https://commons.wikimedia.org/wiki/File:Jansk%C3%A9_L%C3%A1zn%C4%9B,_n%C3%A1m%C4%9Bst%C3%AD_Svobody,_Karosa_C_956_Axer_12M_RZ_2H1_6708_(01).jpg" },
+    { title: "Wikimedia Commons: Olomouc, Fakultn\u00ed nemocnice, Axer, VYDOS BUS, zezadu.jpg", url: "https://commons.wikimedia.org/wiki/File:Olomouc,_Fakultn%C3%AD_nemocnice,_Axer,_VYDOS_BUS,_zezadu.jpg" },
+    { title: "Wikimedia Commons: Praha, Dejvice, Autobus DP D\u011b\u010d\u00edn.JPG", url: "https://commons.wikimedia.org/wiki/File:Praha,_Dejvice,_Autobus_DP_D%C4%9B%C4%8D%C3%ADn.JPG" },
+    { title: "Wikimedia Commons: Karosa Axer Jilemnice c.JPG", url: "https://commons.wikimedia.org/wiki/File:Karosa_Axer_Jilemnice_c.JPG" },
+    { title: "Wikimedia Commons: Olomouc, Fakultn\u00ed nemocnice, Axer, VYDOS BUS.jpg", url: "https://commons.wikimedia.org/wiki/File:Olomouc,_Fakultn%C3%AD_nemocnice,_Axer,_VYDOS_BUS.jpg" },
+  ],
   "proc-vehicle-karosa-long": [
     { title: "Wikimedia Commons: Karosa b741 ta.jpg", url: "https://commons.wikimedia.org/wiki/File:Karosa_b741_ta.jpg" },
     { title: "Wikimedia Commons: Praha, V\u00edt\u011bzn\u00e9 n\u00e1m\u011bst\u00ed, Karosa B 941.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha,_V%C3%ADt%C4%9Bzn%C3%A9_n%C3%A1m%C4%9Bst%C3%AD,_Karosa_B_941.jpg" },

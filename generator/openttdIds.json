@@ -441,6 +441,7 @@
     "proc-vehicle-junkers-ju52": 599,
     "proc-vehicle-kamaz-5320": 380,
     "proc-vehicle-kamaz-54901": 381,
+    "proc-vehicle-karosa-axer": 959,
     "proc-vehicle-karosa-long": 64,
     "proc-vehicle-karosa-renault-citybus-12m": 65,
     "proc-vehicle-karosa-renault-citybus-18m": 66,
@@ -7049,6 +7050,22 @@
       "proc-vehicle-kamaz-54901?body=tank": {
         "id": 1246,
         "size": 6
+      },
+      "proc-vehicle-karosa-axer?": {
+        "id": 3759,
+        "size": 4
+      },
+      "proc-vehicle-karosa-axer?livery=decin": {
+        "id": 3767,
+        "size": 4
+      },
+      "proc-vehicle-karosa-axer?livery=kad": {
+        "id": 3771,
+        "size": 4
+      },
+      "proc-vehicle-karosa-axer?livery=vydos": {
+        "id": 3763,
+        "size": 4
       },
       "proc-vehicle-karosa-long?": {
         "id": 464,

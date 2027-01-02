@@ -779,6 +779,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-irisbus-crossway-le": pax(95, null, { presets: presets(...each("version", "city"), ...each("livery", "dpmb", "dpp", "veolia")) }), // approx.
   "proc-vehicle-solaris-urbino-iv": pax(95, null, { variants: [at({ length: "18" }, { capacity: 145 })], presets: presets(...each("length", "18"), ...each("drive", "cng", "electric"), ...each("livery", "dpo", "mpk")) }), // approx.
   "proc-vehicle-sor-ns": pax(95, null, { variants: [at({ length: "18" }, { capacity: 150 })], presets: presets(...each("length", "18"), ...each("fuel", "cng"), ...each("livery", "dpb", "dpmk", "pmdp")) }), // approx.
+  "proc-vehicle-karosa-axer": pax(72, null, { presets: presets(...each("livery", "vydos", "decin", "kad")) }),
   "proc-vehicle-skoda-30tr": pax(92, null, { presets: presets(...each("livery", "hradec", "teplice")) }),
   "proc-vehicle-sor-nb12": pax(100, null, { presets: presets(...each("livery", "dpmb")) }), // approx.
   "proc-vehicle-ikarus-55": pax(41, null, { presets: presets() }), // approx.
