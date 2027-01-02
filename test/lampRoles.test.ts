@@ -36,6 +36,7 @@ const REDRAWN = [
   "cr-china-star",
   "cr-ss8",
   "cr-ss4",
+  "cr-ss1",
   "cr-hxd3d",
   "sncf-x73500",
   "ns-1200",

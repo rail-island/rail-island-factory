@@ -16,9 +16,11 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-ss1202-20111117.jpg` | SS1202 20111117.jpg | https://commons.wikimedia.org/wiki/File:SS1202_20111117.jpg | 颐园新居 | CC BY-SA 3.0 | an early unit with the louvre side, nearly head-on: the face's outline and the vee's proportions, the two-tier louvre columns with windows between them, the walkway railings |
 | `photo-ss1-0675-20111117.jpg` | SS1 0675 20111117.jpg | https://commons.wikimedia.org/wiki/File:SS1_0675_20111117.jpg | 颐园新居 | CC BY-SA 3.0 | the cab roof: the rounded cap with its rim over the windscreens, the headlight drum on its front, the louvred resistor housing behind it |
 | `photo-ss1245-200908.jpg` | SS1245 200908.jpg | https://commons.wikimedia.org/wiki/File:SS1245_200908.jpg | 颐园新居 | CC BY-SA 3.0 | the pantographs: single-arm, the rear one raised, inboard of the resistor housings |
+| `photo-china-railways-ss1-008-in-1968.jpg` | China Railways SS1-008 in 1968.jpg | https://commons.wikimedia.org/wiki/File:China_Railways_SS1-008_in_1968.jpg | 铁道部（交通部）田心机车车辆工厂 | Public domain | the same unit in its first years: its resistor housings and the single-arm pantographs inboard of them |
 
-The modelled unit is SS1 008 (plates "韶山1 008"), preserved at the China Railway Museum, in the green
-and yellow livery of the photographs of 2015 and 2017. The model's plates show the digits only ("1008").
+The modelled unit is SS1 008 (plates "韶山1008"), preserved at the China Railway Museum, in the green
+and yellow livery of the photographs of 2015 and 2017. The model's plates read the same; its roof line, the
+side no photograph of 008 shows and the depot lettering follow the later units above.
 
 ## Published figures
 
@@ -30,4 +32,4 @@ From the Chinese Wikipedia article "韶山1型电力机车" (infobox and text) a
 - a pantograph on the roof over each bogie, the main circuit breaker in the middle, braking resistors at both
   ends of the roof; carbon-strip single-arm pantographs from unit 0007 on, replacing the first units' diamonds.
 
-The bogie centres are not published; 10.9 m is read from the side photograph.
+The bogie centres are not published; 10.7 m is read from the photographs (cameras solved together).

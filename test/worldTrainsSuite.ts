@@ -40,6 +40,8 @@ const COVERED = new Set([
   "proc-vehicle-db-218",
   // the ladder under its cab door hangs over the front bogie's leading wheel (photo-ss4-1072-on-no-1-bridge, photo-201806-ss4g-0849)
   "proc-vehicle-cr-ss4",
+  // the steps under its cab doors hang over the bogies' outer wheels (photo-ss1-008-crm, photo-ss1-0681, photo-ss1202)
+  "proc-vehicle-cr-ss1",
   // the ladders under its doorways: ahead of the leading axle and over both bogies (photo-ernakulam-quilon-memu-at-kottayam, 13029)
   "proc-vehicle-ir-memu",
   // the ladders under its cab doors and the truss beside the wheels (photograph of 1099.011, Mariazell 2004)
