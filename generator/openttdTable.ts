@@ -1225,7 +1225,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-br-class-86": loco(ELRL, { presets: presets(...each("livery", "intercity")) }),
   "proc-vehicle-lner-a4": loco(RAIL, { presets: presets({ unit: "tender" }, { livery: "brGreen" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-gnr-a1": loco(RAIL, { presets: presets({ unit: "tender" }, { livery: "lner" }, { livery: "lner1470" }, { livery: "thompson" }, { livery: "thompson", unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
-  "proc-vehicle-lner-a2-raven": loco(RAIL, { presets: presets({ unit: "tender" }, { livery: "lner1930" }, { livery: "lner1930", unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
+  "proc-vehicle-lner-a2-raven": loco(RAIL, { presets: presets({ unit: "tender" }, { livery: "lner1930" }, { livery: "lner1930", unit: "tender" }, { livery: "ner" }, { livery: "ner", unit: "tender" }, { livery: "worksGrey" }, { livery: "worksGrey", unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-lner-a3": loco(RAIL, {
     presets: presets({ unit: "tender" }, ...each("livery", "brGreen", "usTour", "preserved", "wartimeBlack")),
     formations: [formation("with tender", {}, { unit: "tender" }), formation("US tour", { livery: "usTour" }, { unit: "tender", livery: "usTour" }, { unit: "tender", livery: "usTour", tender: "water" })],

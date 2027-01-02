@@ -64,7 +64,7 @@ export const WORLD_STEAM: Record<string, SteamDesign> = {
     liveries: { gnr: { title: "GNR 1470", palette: { paint: "#5d944b", wheel: "#528544", frame: "#4c2b22", smokebox: "#26282c" }, number: "1470" }, lner1470: { title: "LNER 1470N", palette: { paint: "#5d944b", wheel: "#528544", frame: "#1b1c1e", smokebox: "#26282c" }, number: "1470N" }, lner: { title: "LNER 4474", palette: { paint: "#5d944b", wheel: "#528544", frame: "#1b1c1e", smokebox: "#26282c" }, number: "4474" }, thompson: { title: "Thompson 4470", palette: { paint: "#20345f", wheel: "#20345f", frame: "#1b1c1e", smokebox: "#26282c" }, number: "4470" } } },
   // Raven's A2 is drawn from its own spec (lnerA2Raven.ts); this entry gives the title, the measures and the livery keys
   "proc-vehicle-lner-a2-raven": { base: { ...UK, top: 4.04, title: "LNER A2 Raven", lead: 2, coupled: 3, trail: 1, leadD: 0.946, coupledD: 2.032, trailD: 1.149, boilerR: 0.94, deflectors: "none", domes: 1, noValveGear: true, palette: { paint: "#5d944b", wheel: "#528544", frame: "#1b1c1e", smokebox: "#26282c" }, tender: { length: 7.35, axles: 3, d: 1.149 }, number: "2402" },
-    liveries: { lner: { title: "LNER 2402", palette: { paint: "#5d944b", wheel: "#528544", frame: "#1b1c1e", smokebox: "#26282c" }, number: "2402" }, lner1930: { title: "LNER 2400", palette: { paint: "#5d944b", wheel: "#528544", frame: "#1b1c1e", smokebox: "#26282c" }, number: "2400" } } },
+    liveries: { lner: { title: "LNER 2402", palette: { paint: "#5d944b", wheel: "#528544", frame: "#1b1c1e", smokebox: "#26282c" }, number: "2402" }, lner1930: { title: "LNER 2400", palette: { paint: "#5d944b", wheel: "#528544", frame: "#1b1c1e", smokebox: "#26282c" }, number: "2400" }, ner: { title: "NER 2400", palette: { paint: "#6f9a4a", wheel: "#648d43", frame: "#1b1c1e", smokebox: "#26282c" }, number: "2400" }, worksGrey: { title: "Works grey", palette: { paint: "#8e918d", wheel: "#858884", frame: "#747773", smokebox: "#26282c" }, number: "2400" } } },
   "proc-vehicle-gwr-castle": GWR_CASTLE_WORLD,
   "proc-vehicle-lms-black-five": LMS_BLACK_FIVE_WORLD,
   // the Coronation is drawn from its own spec (lmsCoronation.ts, without the casing lmsDuchess.ts); this entry gives the title, the measures and the livery keys
@@ -233,7 +233,7 @@ const gnrA1Game: GameProperties = {
 /** Raven's A2: 101.5 and 46.6 long tons; the power is the A3's figure scaled by the tractive effort. */
 const lnerA2RavenGame: GameProperties = {
   ...steamGame(103.1, 1180, 160, 47.3),
-  variants: [{ params: { unit: "tender" }, weight: 47.3, power: 0 }, { params: { unit: "tender", livery: "lner1930" }, weight: 47.3, power: 0 }],
+  variants: ["", "lner1930", "ner", "worksGrey"].map((livery) => ({ params: { unit: "tender", ...(livery ? { livery } : {}) }, weight: 47.3, power: 0 })),
 };
 
 const design = (id: string, build: (v?: ParamValues) => MeshBuilder, buildLod: (v?: ParamValues) => MeshBuilder, game: GameProperties, references: string, loadingGauge?: "uk" | "us"): ProceduralDesign => ({

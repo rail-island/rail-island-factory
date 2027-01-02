@@ -1120,6 +1120,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-lner-a2-raven": [
     { date: "2026-12-29", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Raven Class, the LNER's Pacific designed by Vincent Raven." },
+    { date: "2027-01-02", kind: "changed", by: "Claude Opus 5.6", prompt: "Add more of its historical liveries: works grey and the North Eastern Railway's Saxony green." },
   ],
   "proc-vehicle-lner-a3": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with its own boiler, cab, running gear and tender." },
