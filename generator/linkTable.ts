@@ -79,6 +79,21 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-cd-y-coach": [
     { title: "Tillig: dining car WRRm of the CSD", url: "https://shop.tillig.com/en/tt-model-railways/tt-passenger-coaches/4-axle/dining-car-wrrm-csd.html" },
   ],
+  "proc-vehicle-boeing-747": [
+    { title: "Wikipedia: Boeing 747-400", url: "https://en.wikipedia.org/wiki/Boeing_747-400" },
+    { title: "Wikimedia Commons: Boeing 747 family v1.0.png", url: "https://commons.wikimedia.org/wiki/File:Boeing_747_family_v1.0.png" },
+    { title: "Wikimedia Commons: D-ABVM@PEK (20230315142007).jpg", url: "https://commons.wikimedia.org/wiki/File:D-ABVM@PEK_(20230315142007).jpg" },
+    { title: "Wikimedia Commons: Lufthansa Boeing 747-400 D-ABVM departing Boston August 2025 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Lufthansa_Boeing_747-400_D-ABVM_departing_Boston_August_2025_1.jpg" },
+    { title: "Wikimedia Commons: G-CIVG Boeing 744 British Airways (13894798513).jpg", url: "https://commons.wikimedia.org/wiki/File:G-CIVG_Boeing_744_British_Airways_(13894798513).jpg" },
+    { title: "Wikimedia Commons: G-CIVG Boeing 744 British Airways Tail (13894783823).jpg", url: "https://commons.wikimedia.org/wiki/File:G-CIVG_Boeing_744_British_Airways_Tail_(13894783823).jpg" },
+    { title: "Wikimedia Commons: PH-BFG Boeing 747-406 KLM Royal Dutch Airlines taxiing at Schiphol (AMS - EHAM), The Netherlands, 18may2014, pic-1.JPG", url: "https://commons.wikimedia.org/wiki/File:PH-BFG_Boeing_747-406_KLM_Royal_Dutch_Airlines_taxiing_at_Schiphol_(AMS_-_EHAM),_The_Netherlands,_18may2014,_pic-1.JPG" },
+    { title: "Wikimedia Commons: Boeing 747 Lufthansa front view.jpg", url: "https://commons.wikimedia.org/wiki/File:Boeing_747_Lufthansa_front_view.jpg" },
+    { title: "Wikimedia Commons: 747-Gear.jpg", url: "https://commons.wikimedia.org/wiki/File:747-Gear.jpg" },
+    { title: "Wikimedia Commons: KLM Boeing 747-400, PH-BFN@AMS,19.04.2008-508bt - Flickr - Aero Icarus.jpg", url: "https://commons.wikimedia.org/wiki/File:KLM_Boeing_747-400,_PH-BFN@AMS,19.04.2008-508bt_-_Flickr_-_Aero_Icarus.jpg" },
+    { title: "Wikimedia Commons: PH-BFG KLM Royal Dutch Airlines Boeing 747-406 at Schiphol (AMS - EHAM), The Netherlands, 16may2014, pic-4.JPG", url: "https://commons.wikimedia.org/wiki/File:PH-BFG_KLM_Royal_Dutch_Airlines_Boeing_747-406_at_Schiphol_(AMS_-_EHAM),_The_Netherlands,_16may2014,_pic-4.JPG" },
+    { title: "Wikimedia Commons: British Airways Boeing 747-400 tails at Heathrow.jpg", url: "https://commons.wikimedia.org/wiki/File:British_Airways_Boeing_747-400_tails_at_Heathrow.jpg" },
+    { title: "Wikimedia Commons: Queen of the skies, up close (8609385251).jpg", url: "https://commons.wikimedia.org/wiki/File:Queen_of_the_skies,_up_close_(8609385251).jpg" },
+  ],
   "proc-vehicle-cta-5000": [
     { title: "Wikipedia: 5000-series (CTA)", url: "https://en.wikipedia.org/wiki/5000-series_(CTA)" },
   ],

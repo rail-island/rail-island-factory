@@ -6,7 +6,7 @@ two-seat airplane), the reference GLBs and photos they reproduce,
 their axes, datums, sizes and triangle budget, the airline liveries of the A380 and the
 737, the small airplane's colours, the retractable-gear parts, the body/decal technique they are built with, and where
 they deviate from the references.
-**Code** - `generator/aircraft.ts`, `generator/a380.ts`, `generator/aeroA10.ts`, `generator/lightJet.ts`, `generator/strokeFont.ts` (the Beluga's titles), `generator/meshCore.ts` (`sweep`, `loft`, `slab`, `facets`, `part`), `generator/vehicleParts.ts` (`block`), `test/referenceModels.test.ts`, `test/aircraft.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`, `.agents/skills/aircraft/SKILL.md`
+**Code** - `generator/aircraft.ts`, `generator/a380.ts`, `generator/boeing747.ts`, `generator/aeroA10.ts`, `generator/lightJet.ts`, `generator/strokeFont.ts` (the Beluga's titles), `generator/meshCore.ts` (`sweep`, `loft`, `slab`, `facets`, `part`), `generator/vehicleParts.ts` (`block`), `test/referenceModels.test.ts`, `test/aircraft.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`, `.agents/skills/aircraft/SKILL.md`
 **See also** - [vehicles.md](vehicles.md) (the road and rail vehicles, `sweep`, parts), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [export.md](export.md), [source-tree.md](source-tree.md)
 
 ## The designs
@@ -72,6 +72,16 @@ on short pylons ahead of the leading edge; the tailplane and the fin with its do
 fillet. The gear part has a twin-wheel nose leg and two twin-wheel main legs (track
 5.72 m, wheelbase 15.6 m).
 
+### Boeing 747-400
+
+Drawn by its own module, `generator/boeing747.ts`, whose header holds the measurements: a three-view and
+photographs in `assets/boeing-747/`, at the real size (70.66 m, nose +X). The hull of two circles carries the
+stretched upper deck with its six high cockpit panes; both window rows, five doors a side and the upper deck's
+door, the belly fairing, the cranked wing with canted winglets and four flap-track fairings a side, the fin and
+18 wheels. Engines as the photographed aircraft has them: CF6 with a bare metal core, or British Airways'
+RB211 with one long cowl. Fields are cut with `paint` as on the A380. Up to 9,300 triangles;
+`test/face-boeing-747.test.ts`.
+
 ### Light jet
 
 A Learjet 45XR, drawn by its own module, `generator/lightJet.ts`, whose header holds the measurements
@@ -127,6 +137,7 @@ schemes, with simplified tail emblems and no titles:
 |---|---|
 | A380 | with the registration as photographed, no title: `neutral`, `emirates` (A6-EDY, UAE flag from the belly up the fin), `singapore` (9V-SKK, gold bird on navy, navy, orange and gold bands), `qantas` (VH-OQJ, red tail, white kangaroo, silver edge), `lufthansa` (D-AIMA, the crane's yellow disc on the navy fin, grey belly), `britishAirways` (G-XLEA, navy belly and engines, speedmarque, waving flag fin) |
 | 737 | `neutral` (navy fin and winglets), `ryanair` (blue belly, engines and fin, yellow harp), `southwest` (Heart: bold blue over silver, sunrise yellow and warm red stripes), `united` (2019: runway grey belly, rhapsody blue swoop, blue fin with globe, blue engines), `klm` (sky blue over white, dark blue cheatline, white crown), `turkish` (red fin with white roundel) |
+| 747 | with the registration as photographed, no title: `neutral` (navy fin), `britishAirways` (G-CIVG, navy belly and engines, speedmarque on the upper deck, waving flag fin), `lufthansa` (D-ABVM, 2018: navy tail from a slant, the crane in its ring), `klm` (PH-BFG, sky blue over a dark blue line and pale grey, blue crown on a white fin) |
 
 A `Livery` (`aircraft.ts`) gives the fuselage paint `skin(s, a)` by section height
 (s = the sine of a section edge's angle, -1 keel to 1 crown) and position along the
@@ -192,10 +203,10 @@ separate import step.
 | `proc-vehicle-boeing-747` | 70.66 / 64.44 / 19.41 | neutral, British Airways, Lufthansa, KLM |
 | `proc-vehicle-airbus-beluga` | 56.15 / 44.84 / 17.24 | Airbus Transport International white and blue |
 
-### How the wide bodies are shaped
+### How the MD-11 and the Beluga are shaped
 
-A wide-body fuselage section is the outline of two egg-shaped **lobes** (`hullSec`):
-the lower lobe is the round fuselage, the upper one the 747's upper deck or the
+Their fuselage section is the outline of two egg-shaped **lobes** (`hullSec`):
+the lower lobe is the round fuselage, the upper one the
 Beluga's cargo bulge (the MD-11 has none). The outline is their convex hull with
 the switch between the lobes blended over 0.3 m, so the join is a smooth, slightly
 waisted flank and the seam never jumps between section points from one station to
@@ -210,13 +221,13 @@ tail cone. Because a blended section can be slightly concave, the windscreen
 
 Reference dimensions used (metres, gear down):
 
-| | MD-11 | 747-400 | Beluga A300-600ST |
-|---|---|---|---|
-| fuselage | 6.02 round, keel 1.99 | 6.5 wide, main deck crown 8.95, hump crown 10.42 | A300 lobe 5.64 under a 7.7 m bulge, crown 11.62 |
-| nose tip height | 4.25 | 4.55 | 3.95 (lowered cockpit) |
-| wing | LE sweep ~38 deg, crank at 9.4 m, upper and lower winglets | LE sweep ~40 deg, crank at 12 m, winglets canted out 29 deg | LE sweep ~32 deg, crank at 8.6 m, wingtip fences |
-| engines (semi-span) | 8.6 and the centre engine through the fin root | 11.9 and 21.0 | 7.6 |
-| gear | nose, two 4-wheel bogies (track 10.6), 2-wheel centre leg | nose, wing bogies at 5.5 and body bogies at 1.9 | nose, two 4-wheel bogies (track 9.6) |
+| | MD-11 | Beluga A300-600ST |
+|---|---|---|
+| fuselage | 6.02 round, keel 1.99 | A300 lobe 5.64 under a 7.7 m bulge, crown 11.62 |
+| nose tip height | 4.25 | 3.95 (lowered cockpit) |
+| wing | LE sweep ~38 deg, crank at 9.4 m, upper and lower winglets | LE sweep ~32 deg, crank at 8.6 m, wingtip fences |
+| engines (semi-span) | 8.6 and the centre engine through the fin root | 7.6 |
+| gear | nose, two 4-wheel bogies (track 10.6), 2-wheel centre leg | nose, two 4-wheel bogies (track 9.6) |
 
 The MD-11 has the DC-10's round nose, a long tail cone ending under the centre
 engine, the centre engine on a broad fairing with the fin rising from its top,
@@ -225,14 +236,6 @@ represents the freighter and omits passenger windows. Swissair uses a red
 cheatline under the windows, silver belly and engines, and a white cross on a red
 tail; KLM uses sky blue over a white belly with a dark blue line between and a
 simplified white crown; FedEx uses a purple fin and orange accent.
-
-The 747's upper deck is a blunt dome rising from just above the nose bullet past
-the steeply raked windscreen to the hump's level crown, which runs back to about
-the wing root and fairs into the main deck crown by d = 32 m. Two window rows
-(main and upper deck), five doors a side, four turbofans on pylons, canted
-winglets and four four-wheel main bogies. British Airways has a blue belly and
-simplified Union flag tail; Lufthansa has a white fuselage and blue fin with a
-simplified white crane ring.
 
 The Beluga's front is unlike an ordinary airliner's: the lower fuselage runs
 forward as a long, narrow bill whose chin rises gently over the last 17 m to a
@@ -249,8 +252,7 @@ crosses), so its edge is one straight diagonal from the keel at x = -16 up and
 back, not a staircase of whole triangles. "AIRBUS BELUGA" titles run along the bulge on
 both sides, drawn with the stroke font (`strokeFont.ts`) and split into short
 triangles (`splitLong`) so the flat letters follow the curved skin. It has no
-passenger windows or airline selector. The other wide bodies omit operator
-titles and detailed logos. All finishes remain below 10,000 triangles (the
-British Airways 747 is the largest, about 9,900), with finite geometry, real
+passenger windows or airline selector. The MD-11 omits operator
+titles and detailed logos. All finishes remain below 10,000 triangles, with finite geometry, real
 bounding dimensions and no coplanar material overlaps checked in
 `test/aircraft.test.ts`.
