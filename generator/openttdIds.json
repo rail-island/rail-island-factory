@@ -833,6 +833,7 @@
     "proc-vehicle-sncf-x3800": 193,
     "proc-vehicle-sncf-x73500": 194,
     "proc-vehicle-sncf-z20500": 189,
+    "proc-vehicle-sntf-flirt": 958,
     "proc-vehicle-solaris-tramino": 768,
     "proc-vehicle-solaris-trollino": 340,
     "proc-vehicle-solaris-urbino-12e": 463,
@@ -5436,6 +5437,26 @@
       "proc-vehicle-sncf-z20500?unit=middleCar": {
         "id": 6554,
         "size": 6
+      },
+      "proc-vehicle-sntf-flirt?": {
+        "id": 1267,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-sntf-flirt?formation=4 cars": {
+        "id": 1279,
+        "size": 10,
+        "page": 2
+      },
+      "proc-vehicle-sntf-flirt?livery=redGreen": {
+        "id": 1275,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-sntf-flirt?unit=middleCar": {
+        "id": 1271,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-sqns-container-wagon?": {
         "id": 1552,
