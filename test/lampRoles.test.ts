@@ -108,6 +108,7 @@ const REDRAWN = [
   "db-423",
   "talgo-iii",
   "ns-3700",
+  "obb-2043",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {
