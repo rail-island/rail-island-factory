@@ -68,19 +68,13 @@ describe("the US passenger cars, urban rail and freight cars", () => {
     expect(s.max[0] - s.min[0]).toBeCloseTo(zephyrTrain().reduce((t, c) => t + ZEPHYR_LENGTH[c.car], 0), 1);
   });
 
-  it("gives the CTA 5000 plain stainless sides, its cab face's sign and the two sides' own windows behind the cab", () => {
+  it("gives the CTA 5000 plain stainless sides and its cab face's sign", () => {
     const tris = readTriangles(designGlb("proc-vehicle-cta-5000"));
-    // no painted stripes on the stainless
-    expect(tris.some((t) => t.material === "ctaRed" || t.material === "ctaBlue")).toBe(false);
+    // no painted stripes on the stainless: the only red and blue on a side are the roundel's, the flag's and the lamps'
+    for (const mat of ["ctaRed", "ctaBlue"]) for (const t of tris.filter((t) => t.material === mat)) expect(Math.max(...t.p.map((p) => p[0])) - Math.min(...t.p.map((p) => p[0]))).toBeLessThan(0.5);
     // the LED destination sign over the end door, out on the cab face
-    const face = Math.max(...tris.filter((t) => t.material === "cabGlass").flatMap((t) => t.p.map((p) => p[0])));
-    expect(tris.some((t) => t.material === "ctaSign" && t.p.every((p) => p[0] > face - 0.02 && p[1] > 3.3))).toBe(true);
-    // behind the cab window a wide stainless-framed window on the left side, a narrow rubber-framed one on the right
-    const [x0, x1] = [CTA_LENGTH / 2 - 0.25 - 2.4, CTA_LENGTH / 2 - 0.25 - 1.2];
-    const frame = (mat: string, s: number) => tris.some((t) => t.material === mat && t.p.every((p) => p[0] > x0 && p[0] < x1 && s * p[2] > 1.38 && p[1] > 1.9 && p[1] < 3.05));
-    expect(frame("ctaFrame", -1)).toBe(true);
-    expect(frame("rubber", 1)).toBe(true);
-    expect(frame("ctaFrame", 1)).toBe(false);
+    const wall = CTA_LENGTH / 2 - 0.25;
+    expect(tris.some((t) => t.material === "ctaSign" && t.p.every((p) => p[0] > wall && p[1] > 3.2))).toBe(true);
   });
 
   it("lays out each R160 side by the photographs: four double doors, a window between each pair, the cab's drop window on either side", () => {

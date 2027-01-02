@@ -81,6 +81,7 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-cta-5000": [
     { title: "Wikipedia: 5000-series (CTA)", url: "https://en.wikipedia.org/wiki/5000-series_(CTA)" },
+    { title: "Chicago 'L'.org: 5000-series cars", url: "https://www.chicago-l.org/trains/roster/5000mkII.html" },
   ],
   "proc-vehicle-light-jet": [
     { title: "Wikipedia: Learjet 45", url: "https://en.wikipedia.org/wiki/Learjet_45" },
