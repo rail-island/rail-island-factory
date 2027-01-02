@@ -82,6 +82,27 @@ export interface Rs1Front {
   number: string;
   ink: string;
   print: string;
+  /** The number's left end as looked at, its foot and height, where it does not stand over the grille. */
+  numberAt?: readonly [v: number, y: number, h: number];
+  /** A bezel in this paint round the round lamps' lens, inside the black ring. */
+  lampRing?: string;
+  /** The display's half width, and its lower and upper edge. */
+  displayBox?: readonly [hw: number, y0: number, y1: number];
+  /** The windscreen's surround, where not MASK. */
+  mask?: readonly Pt[];
+  /** The third lamp fills its strip over the brow. */
+  tallCrest?: true;
+  /** How far across the wiper lies, 1 to the right as the face is looked at: negative for one lying to the left. */
+  wiper?: number;
+  /** The front panel's upper edge beside the recess, under the buffers. */
+  panelTop?: number;
+  /** Paint seen through the windscreen, and paint on the face under the lamps and the recess: convex outlines [z, y], both halves alike. */
+  behindScreen?: ReadonlyArray<readonly [mat: string, outline: readonly Pt[]]>;
+  onFace?: ReadonlyArray<readonly [mat: string, outline: readonly Pt[]]>;
+  /** The same on the cab's side, from FRONT_END back: outlines [d, y]. */
+  onFlank?: ReadonlyArray<readonly [mat: string, outline: readonly Pt[]]>;
+  /** The hoses' pieces are closed at their bends. */
+  closedHoses?: true;
   /** Anything else on the skin: `lay` puts triangles seen from ahead [v, y] or from the side [d, y] on it. */
   marks?: (lay: Lay, e: number) => void;
 }
@@ -112,16 +133,19 @@ function fields(f: Rs1Front): Field[] {
   const y = f.recessFoot;
   return [
     front("lampTail", ellipse(LAMP, [0.03, 0.03], 8)),
-    front("lampHead", ellipse(LAMP, [0.082, 0.082], 12)),
+    ...(f.lampRing ? [front("lampHead", ellipse(LAMP, [0.074, 0.074], 12)), front(f.lampRing, ellipse(LAMP, [0.095, 0.095], 12))] : [front("lampHead", ellipse(LAMP, [0.082, 0.082], 12))]),
     front("frameBlack", ellipse(LAMP, [0.108, 0.108], 12)),
     ...(f.lampBar ? [] : [front("lampSmall", rect(SMALL[0] + 0.018, SMALL[1] - 0.018, SMALL[2] + 0.018, SMALL[3] - 0.018)), front("frameBlack", rect(...SMALL))]),
     front(OPEN, [[0, y], [0.7, y], [0.7, 1.33], [0.665, 1.367], [0, 1.367]]),
+    ...(f.behindScreen ?? []).map((q) => front(q[0], q[1])),
     front("screen", SCREEN),
-    front("frameBlack", MASK),
+    front("frameBlack", f.mask ?? MASK),
     side("cabGlass", CAB_GLASS),
     side("frameBlack", CAB_WINDOW),
+    ...(f.onFace ?? []).map((q) => front(q[0], q[1])),
+    ...(f.onFlank ?? []).map((q) => side(q[0], q[1])),
     front(f.lip, rect(0, PANEL_Z, 0.2, LIP_Y)),
-    front(f.panel, rect(0, PANEL_Z, 0.2, y)),
+    front(f.panel, rect(0, PANEL_Z, 0.2, f.panelTop ?? y)),
     side(f.skirtField, [[0.6, 0.38], [1.3, 0.34], [1.57, 0.42], [1.57, 0.69], [0.72, 0.665], [0.65, 0.54]]),
   ];
 }
@@ -156,12 +180,15 @@ function details(m: MeshBuilder, X: At, f: Rs1Front, on: Place): void {
     for (let k = 0; k < 5; k++) for (const [a, b] of [[0.455, 0.64], [0.25, 0.435]] as const) lay("slot", "front", fan(rect(a, b, 1.495 + k * 0.029, 1.512 + k * 0.029)), 1, 0.006);
     for (const [a, b, c, d] of [[0.222, 0.668, 1.472, 1.478], [0.222, 0.668, 1.652, 1.658], [0.222, 0.228, 1.478, 1.652], [0.662, 0.668, 1.478, 1.652]] as const) lay("line", "front", fan(rect(a, b, c, d)), 1, 0.005);
   });
-  m.scope("number", () => lay(f.ink, "front", strokeText(f.number, 0, 0, 0.1, 0.047, 0.0145, false, 0.017).map((t): Pt => [0.735 - t[0], 1.675 + t[1]]), 1, 0.006));
+  if (f.numberAt) m.scope("number", () => { const [v, y, h] = f.numberAt!; lay(f.ink, "front", strokeText(f.number, 0, 0, h, h * 0.47, h * 0.15, false, h * 0.155).map((t): Pt => [v - t[0], y + t[1]]), 1, 0.006); });
+  else m.scope("number", () => lay(f.ink, "front", strokeText(f.number, 0, 0, 0.1, 0.047, 0.0145, false, 0.017).map((t): Pt => [0.735 - t[0], 1.675 + t[1]]), 1, 0.006));
   if (f.headDisplay) m.scope("display", () => {
-    lay("display", "front", [...fan(rect(0.4, 0.78, 3.185, 3.31)), ...fan(rect(0, 0.4, 3.185, 3.31)), ...fan(rect(-0.4, 0, 3.185, 3.31)), ...fan(rect(-0.78, -0.4, 3.185, 3.31))], 1, 0.006);
+    const [hw, y0, y1] = f.displayBox ?? [0.78, 3.185, 3.31];
+    lay("display", "front", [...fan(rect(0.4, hw, y0, y1)), ...fan(rect(0, 0.4, y0, y1)), ...fan(rect(-0.4, 0, y0, y1)), ...fan(rect(-hw, -0.4, y0, y1))], 1, f.displayBox ? 0.01 : 0.006);
     // the dark strip with the third lamp over the brow
     lay("lampStrip", "front", [3.36, 3.45, 3.54, 3.6].flatMap((y, i, a) => (i + 1 < a.length ? fan([[0.13 - i * 0.004, y], [-0.13 + i * 0.004, y], [-0.126 + i * 0.004, a[i + 1]!], [0.126 - i * 0.004, a[i + 1]!]]) : [])), 1, 0.006);
-    lay("lampSmall", "front", fan(rect(-0.07, 0.07, 3.38, 3.44)), 1, 0.01);
+    if (f.tallCrest) lay("lampSmall", "front", [3.385, 3.45, 3.54, 3.585].flatMap((y, i, a) => (i + 1 < a.length ? fan(rect(-0.085, 0.085, y, a[i + 1]!)) : [])), 1, 0.011);
+    else lay("lampSmall", "front", fan(rect(-0.07, 0.07, 3.38, 3.44)), 1, 0.01);
   });
   else m.scope("third lamp", () => {
     lay("lampStrip", "front", fan(rect(-0.09, 0.09, 3.155, 3.325)), 1, 0.005);
@@ -171,7 +198,7 @@ function details(m: MeshBuilder, X: At, f: Rs1Front, on: Place): void {
     for (const [a, b] of [[0.33, 0.43], [0.0, 0.1], [-0.11, -0.01], [-0.22, -0.12]] as const) lay("displayLit", "front", fan(rect(a, b, 1.95, 1.985)), 1, 0.017);
   });
   m.scope("wiper", () => {
-    const p = (v: number, y: number, o: number): Vec3 => on("front", [e * v, y], 1, o);
+    const k = f.wiper ?? 1, p = (v: number, y: number, o: number): Vec3 => on("front", [e * v * k, y], 1, o);
     m.rod("rubber", p(0.012, 1.666, 0), p(0.012, 1.666, 0.05), 0.026, 8);
     m.rod("rubber", p(0.012, 1.666, 0.045), p(-0.5, 2.2, 0.055), 0.013, 6);
     m.rod("rubber", p(0.012, 1.7, 0.03), p(-0.47, 2.2, 0.035), 0.008, 4);
@@ -206,7 +233,7 @@ function foot(m: MeshBuilder, X: At, f: Rs1Front): void {
   const cube = (mat: string, d0: number, d1: number, y0: number, y1: number, v0: number, v1: number): void => block(m, mat, Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1)), y0, y1, Math.min(e * v0, e * v1), Math.max(e * v0, e * v1));
   const p = (d: number, y: number, v: number): Vec3 => [X(d), y, e * v];
   /** A bent pipe. */
-  const pipe = (mat: string, r: number, q: readonly Vec3[]): void => { for (let i = 0; i + 1 < q.length; i++) m.rod(mat, q[i]!, q[i + 1]!, r, 4, false); };
+  const pipe = (mat: string, r: number, q: readonly Vec3[]): void => { for (let i = 0; i + 1 < q.length; i++) m.rod(mat, q[i]!, q[i + 1]!, r, 4, f.closedHoses === true); };
   /** A bolt's head on a plate looking ahead. */
   const bolt = (d: number, y: number, v: number): void => m.facets("handle", fan(rect(v - 0.011, v + 0.011, y - 0.011, y + 0.011)).map((q) => p(d, q[1], q[0])), [e, 0, 0]);
   m.scope("buffers", () => {
