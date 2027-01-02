@@ -370,6 +370,24 @@ layout by a projective fit over the axles of Marianske Lazne No. 52.
 - **Differs**: no free photograph of the tail was found, so it is the Citybus's, and No. 52's white is carried across it;
   the advertisements on the side boards and the small lettering are left out.
 
+## skoda-24tr-citelis
+
+`generator/skoda24trCitelis.ts` on the Citelis 12M's body (`irisbusCitelis.ts`, through its `CitelisDress`): the 24Tr built from the
+end of 2005, as Zlin No. 220, Plzen No. 511 and Teplice No. 171 (1B), 214, 509 and 167 (1A). 11.99 m, axles at 2.71 and 8.83 m
+(published); the hoods' ends by a projective fit over the axles of Plzen No. 511.
+
+- **Front**: the Citelis's, with the Skoda badge on a bumper without a registration plate; the mark and the number under the
+  windscreen, Plzen's on a yellow plate.
+- **1B's roof**: a hood from a dome over the windscreen to 3.46 m, rounded along both sides, the poles in a well between its side
+  boards; a gap right across (0.5 m; 1.5 m on Plzen's early ones, the brake resistor showing in it); a second hood to the tail.
+- **1A's roof**: the air conditioner's white dome, then the Citybus 24Tr's traction container with its lid, side boards and
+  resistors (`skoda24tr.ts` `roof`).
+- **Side and tail**: two groups of louvres in the door side's corner with a rising crease between, two grilles in the flap; Teplice's
+  tail and its corners yellow; Plzen's number on a yellow plate by the front wheel.
+- **Differs**: no free photograph of a 1A in these three liveries was found, so they wear the 1B's colours; Teplice's tail is
+  yellow by its corner alone; the blind slats of the driver's side corner are drawn as open louvres, the gear on the tail's roof,
+  crests, operators' lettering and advertisements are left out.
+
 ## skoda-25tr
 
 `generator/skoda25tr.ts` on the Citelis 18M's body (`irisbusCitelis.ts`, through its `CitelisDress`): the version of 2007 on

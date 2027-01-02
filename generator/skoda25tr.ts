@@ -27,22 +27,23 @@ const POLES = { at: 8.2, hinge: 3.53 } as const;
 
 // --- the liveries ----------------------------------------------------------------------
 
-interface Livery {
+/** What a livery sets on the Skoda trolleybuses with the Citelis body (the 24Tr's are skoda24trCitelis.ts). */
+export interface Livery {
   colours: Record<string, string>;
   route: string;
-  /** The running number, on the paint or on Plzen's yellow plate, and where it stands on the front. */
+  /** The running number, on the paint or on Plzen's yellow plate, and where it stands on the front (with the wheelchair sign), if it does. */
   number: string;
-  front: number;
+  front?: number;
   plated?: boolean;
   mark?: "zlin" | "brno";
 }
 
-const COMMON = {
+export const COMMON = {
   band: "#15181c", black: "#1c1e20", housing: "#b9bec4", gutter: "#a9adb0", ventBar: "#4b5056", seam: "#9a9d9c", white: "#f6f6f3", signBlue: "#1d63b5",
   pole: "#8b949c", tip: "#d9c23c", gear: "#33363a", resistor: "#6b5a4a", bellows: "#8d8a84", signText: "#b9dc4a",
 };
 
-const LIVERIES: Record<string, Livery> = {
+export const LIVERIES: Record<string, Livery> = {
   // No. 3615
   brno: { colours: { body: "#f1f0eb", skirt: "#dc2a22", skirtDark: "#a81d18", stripe: "#f1f0eb", edge: "#f1f0eb", rail: "#f1f0eb", pod: "#efece3", ink: "#c8242a" }, route: "25 STARY LISKOVEC", number: "3615", front: 0.58, mark: "brno" },
   // No. 523
@@ -55,7 +56,7 @@ export const SKODA25_LIVERIES: ReadonlyArray<[string, string]> = [["brno", "DPMB
 
 // --- the ends --------------------------------------------------------------------------
 
-function frontMarks(m: MeshBuilder, n: CabNose, l: Livery): void {
+export function frontMarks(m: MeshBuilder, n: CabNose, l: Livery): void {
   m.scope("badge", () => badge(n, 0.078, 0.645, -0.014));
   // the plate's bare recess and the two towing covers beside it
   m.scope("plate recess", () => {
@@ -63,10 +64,11 @@ function frontMarks(m: MeshBuilder, n: CabNose, l: Livery): void {
     n.plate("skirt", 0, 0.44, rectangle(0.63, 0.12), 0.01, 0.02);
     for (const s of [-1, 1]) n.plate("skirtDark", s * 0.47, 0.5, rectangle(0.04, 0.06), 0.008, 0.03);
   });
-  m.scope("number", () => {
+  const at = l.front;
+  if (at !== undefined) m.scope("number", () => {
     const half = 0.05 * l.number.length + 0.02;
-    if (l.plated) panel(m, n, "plateYellow", l.front - half, l.front + half, 0.94, 1.07, 0.006);
-    letter(m, n, l.plated ? "black" : "ink", l.number, l.front, 0.955, 0.1, l.plated ? 0.012 : 0.006);
+    if (l.plated) panel(m, n, "plateYellow", at - half, at + half, 0.94, 1.07, 0.006);
+    letter(m, n, l.plated ? "black" : "ink", l.number, at, 0.955, 0.1, l.plated ? 0.012 : 0.006);
   });
   if (l.mark === "zlin") m.scope("mark", () => n.decal("ink", bars(ZLIN_MARK, 0.014).flatMap(fan).map(([a, y]): Pt => [a - 0.1, y * 0.85 + 0.96]), 0.006));
   // the city's name between two rows of bars
@@ -74,7 +76,7 @@ function frontMarks(m: MeshBuilder, n: CabNose, l: Livery): void {
     letter(m, n, "ink", "BRNO", 0.08, 0.975, 0.05, 0.006);
     for (const [a, h] of [[-0.12, 0.05], [0.27, 0.05], [0.31, 0.09]] as const) panel(m, n, "ink", a - 0.007, a + 0.007, 0.975, 0.975 + h, 0.006);
   });
-  m.scope("wheelchair sign", () => {
+  if (at !== undefined) m.scope("wheelchair sign", () => {
     const at = l.plated ? -0.83 : -0.7;
     panel(m, n, "signBlue", at - 0.07, at + 0.07, 0.93, 1.07, 0.006);
     panel(m, n, "white", at - 0.035, at - 0.02, 0.97, 1.05, 0.011);
@@ -83,7 +85,7 @@ function frontMarks(m: MeshBuilder, n: CabNose, l: Livery): void {
   });
 }
 
-function rearMarks(m: MeshBuilder, n: CabNose, l: Livery): void {
+export function rearMarks(m: MeshBuilder, n: CabNose, l: Livery): void {
   m.scope("number", () => letter(m, n, l.plated ? "black" : "ink", l.number, 0.56, 1.28, 0.11, 0.006));
   // the flap's two grilles on the door side
   m.scope("flap grilles", () => { for (const [y0, k] of [[1.84, 4], [1.52, 4]] as const) for (let i = 0; i < k; i++) panel(m, n, "grille", 0.34, 0.8, y0 + i * 0.06, y0 + 0.034 + i * 0.06, 0.006); });
@@ -91,14 +93,17 @@ function rearMarks(m: MeshBuilder, n: CabNose, l: Livery): void {
 
 // --- the sides -------------------------------------------------------------------------
 
+/** The door side's tail corner on a bus `length` long: nine louvres, and the crease under them. */
+export function cornerLouvres(c: CityCtx, length: number): void {
+  for (let i = 0; i < 9; i++) onSide(c, "corner louvres", "grille", 1, length - 0.74, length - 0.46, 2.24 + i * 0.058, 2.27 + i * 0.058, 0.01);
+  c.d.fit("corner crease", c.x(length - 0.58), () => paintSide(c, 1, "seam", [[[length - 0.78, 1.94], [length - 0.4, 2.1], [length - 0.4, 2.116], [length - 0.78, 1.956]]], 0.005));
+}
+
 function sideMarks(c: CityCtx, sd: number, l: Livery): void {
   // the coloured rail under the hood, clear of the joint
   for (const [a, b] of [[0.55, CITELIS_BODIES[0]![1] - 0.05], [CITELIS_BODIES[1]![0] + 0.05, SKODA25_LENGTH - 0.9]] as const) onSide(c, "roof rail", "rail", sd, a, b, 2.825, 2.862, 0.02);
   // the door side's corner: long louvres under the roof, over a crease rising to the tail
-  if (sd > 0) {
-    for (let i = 0; i < 9; i++) onSide(c, "corner louvres", "grille", sd, SKODA25_LENGTH - 0.74, SKODA25_LENGTH - 0.46, 2.24 + i * 0.058, 2.27 + i * 0.058, 0.01);
-    c.d.fit("corner crease", c.x(SKODA25_LENGTH - 0.58), () => paintSide(c, sd, "seam", [[[SKODA25_LENGTH - 0.78, 1.94], [SKODA25_LENGTH - 0.4, 2.1], [SKODA25_LENGTH - 0.4, 2.116], [SKODA25_LENGTH - 0.78, 1.956]]], 0.005));
-  }
+  if (sd > 0) cornerLouvres(c, SKODA25_LENGTH);
   const at = sd > 0 ? 3.75 : 0.95;
   c.d.fit("side number", c.x(at), () => sideText(c, sd, l.plated ? "black" : "ink", l.number, at, 1.06, 0.1, 0.06, 0.007));
   if (l.mark === "zlin") c.d.fit("side mark", c.x(6.9), () => {
@@ -109,16 +114,16 @@ function sideMarks(c: CityCtx, sd: number, l: Livery): void {
 
 // --- the roof --------------------------------------------------------------------------
 
-const FOOT = 2.93;
+export const FOOT = 2.93;
 /** The hood's top over the front section, and over the rear one. */
 const TOP = 3.47;
 const REAR_TOP = 3.4;
-const HALF = 1.17;
+export const HALF = 1.17;
 /** The well the poles stand in, between the front hood's side boards. */
 const WELL = [7.35, 8.92] as const;
 
 /** The hood's shoulder from the side to the top, one side: [out from the centre line, height], `k` of the full height. */
-const shoulder = (half: number, top: number): Pt[] => {
+export const shoulder = (half: number, top: number): Pt[] => {
   const h = top - FOOT;
   return [[half, FOOT], [half - 0.015, FOOT + h * 0.45], [half - 0.07, FOOT + h * 0.74], [half - 0.18, FOOT + h * 0.92], [half - 0.36, top]];
 };
@@ -129,7 +134,7 @@ const hoodRing = (half: number, top: number): Ring => {
 };
 
 /** A closed hood through `stations` [u, half width, top], front first. */
-function hood(c: CityCtx, group: string, stations: ReadonlyArray<readonly [number, number, number]>, lod: readonly [number, number], top: number): void {
+export function hood(c: CityCtx, group: string, stations: ReadonlyArray<readonly [number, number, number]>, lod: readonly [number, number], top: number): void {
   c.d.roofItem(c.x(lod[1]), c.x(lod[0]), -HALF + 0.06, HALF - 0.06, FOOT, top, "pod");
   c.d.fit(group, c.x((stations[0]![0] + stations[stations.length - 1]![0]) / 2), () => {
     const m = c.m();
@@ -155,7 +160,7 @@ function hood(c: CityCtx, group: string, stations: ReadonlyArray<readonly [numbe
 const fan3 = (ring: readonly Vec3[]): Vec3[] => ring.slice(1, -1).flatMap((p, i) => [ring[0]!, p, ring[i + 2]!]);
 
 /** A seam across a hood at u, a thin dark strip over its skin. */
-function seam(c: CityCtx, u: number, top: number): void {
+export function seam(c: CityCtx, u: number, top: number): void {
   c.d.fit("hood seams", c.x(u), () => {
     const ring = [...hoodRing(HALF, top)].slice(1, -1);
     const grown: Ring = ring.map(([z, y]) => [z * 1.004, y + 0.005]);

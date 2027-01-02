@@ -2221,6 +2221,17 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: \u0160koda 26Tr - 567 (DP Plze\u0148) a \u0160koda 24Tr Citybus - 501 (DP Plze\u0148).jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_26Tr_-_567_(DP_Plze%C5%88)_a_%C5%A0koda_24Tr_Citybus_-_501_(DP_Plze%C5%88).jpg" },
     { title: "Wikimedia Commons: Trolejbusy \u0160KODA 24Tr MDML 52 & 55 (Mari\u00e1nsk\u00e9 L\u00e1zn\u011b - City Service).jpg", url: "https://commons.wikimedia.org/wiki/File:Trolejbusy_%C5%A0KODA_24Tr_MDML_52_%26_55_(Mari%C3%A1nsk%C3%A9_L%C3%A1zn%C4%9B_-_City_Service).jpg" },
   ],
+  "proc-vehicle-skoda-24tr-citelis": [
+    { title: "Wikipedia (cs): \u0160koda 24Tr", url: "https://cs.wikipedia.org/wiki/%C5%A0koda_24Tr" },
+    { title: "Wikimedia Commons: Zl\u00edn, \u0160koda 24Tr Irisbus Citelis \u010d. 220.jpg", url: "https://commons.wikimedia.org/wiki/File:Zl%C3%ADn,_%C5%A0koda_24Tr_Irisbus_Citelis_%C4%8D._220.jpg" },
+    { title: "Wikimedia Commons: 24Tr v \u0158etenic\u00edch.jpg", url: "https://commons.wikimedia.org/wiki/File:24Tr_v_%C5%98etenic%C3%ADch.jpg" },
+    { title: "Wikimedia Commons: Pardubice, Vozovna Dukla, \u0160koda 24Tr.JPG", url: "https://commons.wikimedia.org/wiki/File:Pardubice,_Vozovna_Dukla,_%C5%A0koda_24Tr.JPG" },
+    { title: "Wikimedia Commons: Romania Timisoara RATT Skoda trolleybus (9491899351).jpg", url: "https://commons.wikimedia.org/wiki/File:Romania_Timisoara_RATT_Skoda_trolleybus_(9491899351).jpg" },
+    { title: "Wikimedia Commons: \u0160koda 24Tr \u010d. 507 v Plzni.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_24Tr_%C4%8D._507_v_Plzni.jpg" },
+    { title: "Wikimedia Commons: Plze\u0148, Vozovna Cukrovarsk\u00e1, 24Tr.JPG", url: "https://commons.wikimedia.org/wiki/File:Plze%C5%88,_Vozovna_Cukrovarsk%C3%A1,_24Tr.JPG" },
+    { title: "Wikimedia Commons: Plze\u0148, Americk\u00e1, trolejbus \u0160koda 24Tr.jpg", url: "https://commons.wikimedia.org/wiki/File:Plze%C5%88,_Americk%C3%A1,_trolejbus_%C5%A0koda_24Tr.jpg" },
+    { title: "Wikimedia Commons: Trol \u0160koda 24Tr Irisbus Jihlava.jpg", url: "https://commons.wikimedia.org/wiki/File:Trol_%C5%A0koda_24Tr_Irisbus_Jihlava.jpg" },
+  ],
   "proc-vehicle-skoda-25tr": [
     { title: "Wikipedia (cs): \u0160koda 25Tr", url: "https://cs.wikipedia.org/wiki/%C5%A0koda_25Tr" },
     { title: "Wikimedia Commons: \u0160koda 25Tr Irisbus 3615, Brno, Hlinky 02.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_25Tr_Irisbus_3615,_Brno,_Hlinky_02.jpg" },

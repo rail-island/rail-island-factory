@@ -47,6 +47,8 @@ export interface CitelisDress {
   rear: (m: MeshBuilder, n: CabNose) => void;
   side: (c: CityCtx, sd: number) => void;
   roof: (c: CityCtx) => void;
+  /** The corners a round lamp has, 12 unless given (the short body leaves fewer triangles for a trolleybus's roof). */
+  lampSides?: number;
 }
 
 // --- the front -------------------------------------------------------------------------
@@ -83,8 +85,8 @@ function frontFittings(m: MeshBuilder, n: CabNose, own?: CitelisDress): void {
       patch(m, n, "seam", wind(grown), 0.006);
       patch(m, n, "housing", wind(leaf), 0.017);
       for (const [lat, y, r, mat] of [[1.1, 1.0, 0.045, "lampAmber"], [1.075, 0.86, 0.06, "lampHead"], [0.925, 0.785, 0.058, "lampHead"]] as const) {
-        n.plate("frame", s * lat, y, disc(r + 0.014, 12), 0.034, 0.05);
-        n.plate(mat, s * lat, y, disc(r, 12), 0.04, 0.05);
+        n.plate("frame", s * lat, y, disc(r + 0.014, own?.lampSides ?? 12), 0.034, 0.05);
+        n.plate(mat, s * lat, y, disc(r, own?.lampSides ?? 12), 0.04, 0.05);
       }
     });
     m.scope("fog lamps", () => {
@@ -145,8 +147,8 @@ function rearFittings(m: MeshBuilder, n: CabNose, own?: CitelisDress): void {
   m.scope("lamps", () => {
     for (const s of [-1, 1]) {
       for (const [lat, mat] of [[0.95, "lampRed"], [0.74, "lampRed"], [0.53, "lampHead"]] as const) {
-        n.plate("frame", s * lat, 0.8, disc(0.085, 12), 0.01, 0.03);
-        n.plate(mat, s * lat, 0.8, disc(0.07, 12), 0.016, 0.03);
+        n.plate("frame", s * lat, 0.8, disc(0.085, own?.lampSides ?? 12), 0.01, 0.03);
+        n.plate(mat, s * lat, 0.8, disc(0.07, own?.lampSides ?? 12), 0.016, 0.03);
       }
       n.plate("reflector", s * 0.95, 0.56, rectangle(0.12, 0.05), 0.01, 0.03);
     }

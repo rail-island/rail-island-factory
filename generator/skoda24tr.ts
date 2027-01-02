@@ -23,7 +23,7 @@ const LENGTH = 11.99;
 const AXLES = [2.71, 8.83] as const;
 
 /** Where the poles turn: metres from the nose, and above the road. */
-const POLES = { at: 5.4, hinge: 3.42 } as const;
+export const POLES = { at: 5.4, hinge: 3.42 } as const;
 
 // --- the liveries ----------------------------------------------------------------------
 
@@ -146,10 +146,11 @@ function sideMarks(c: CityCtx, sd: number, l: Livery): void {
 /** A hood's outline [z, y]: upright-ish sides leaning in from `foot` to `top` with a bevelled shoulder. */
 const hoodRing = (half: number, foot: number, top: number, lean: number): Ring => [[-half, foot], [half, foot], [half - lean, top - 0.05], [half - lean - 0.06, top], [-half + lean + 0.06, top], [-half + lean, top - 0.05]];
 
-function roof(c: CityCtx): void {
+/** The roof; `acLift` raises the air conditioner for a body whose roof is higher (skoda24trCitelis.ts). */
+export function roof(c: CityCtx, acLift = 0): void {
   const foot = 2.87;
   const TOP = 3.32;
-  roofHood(c, "air conditioning", "ac", foot, [[0.66, 0.34, 2.97], [0.78, 0.4, 3.04], [1.12, 0.4, 3.05], [1.22, 0.36, 2.98]], [0.7, 1.2]);
+  roofHood(c, "air conditioning", "ac", foot, [[0.66, 0.34, 2.97 + acLift], [0.78, 0.4, 3.04 + acLift], [1.12, 0.4, 3.05 + acLift], [1.22, 0.36, 2.98 + acLift]], [0.7, 1.2]);
   // the traction container's hood, its front sloping back, and the lid on it
   c.d.roofItem(c.x(5.0), c.x(1.35), -1.12, 1.12, foot, TOP, "pod");
   c.d.fit("traction container", c.x(3.2), () => {
@@ -179,7 +180,7 @@ function roof(c: CityCtx): void {
 }
 
 /** The poles' gear in the gap: a dark base, and for each pole its turntable, the pair of springs and the cable loop; the hooks they are tied under. */
-function poleGear(c: CityCtx): void {
+export function poleGear(c: CityCtx): void {
   const { at, hinge } = POLES;
   c.d.fit("pole base", c.x(at), () => {
     const m = c.m();
