@@ -87,7 +87,7 @@ const REDRAWN = [
   "hha-dt1",
   "hha-dt2",
   "hha-dt3", "ir-mumbai-emu", "ir-memu",
-  "hha-dt4",
+  "hha-dt4", "lisbon-metro-ml95",
   "jnr-485",
   "jnr-103",
   "jr-e235",

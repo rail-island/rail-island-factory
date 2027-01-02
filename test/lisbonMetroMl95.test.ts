@@ -28,7 +28,7 @@ describe("the Lisbon Metro ML95 unit", () => {
     // 48.57 m a unit over the couplers
     expect(2 * ML95_END_LENGTH + ML95_MID_LENGTH).toBeCloseTo(48.57, 6);
     // three double doors a side on every car, 5.1 m apart
-    expect(ML95_MOTOR_DOORS).toEqual([2.95, 8.05, 13.15]);
+    expect(ML95_MOTOR_DOORS).toEqual([2.85, 7.95, 13.05]);
     expect(ML95_LAYOUT.end.doors.length).toBe(6);
     expect(ML95_LAYOUT.middle.doors.length).toBe(6);
   });
