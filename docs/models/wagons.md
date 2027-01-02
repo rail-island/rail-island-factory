@@ -24,7 +24,8 @@ The webapp shows these vlakosimdb vehicles as `train-truck-n-nas-2`,
 `-n-nas-full-1..3`, `-n-ua-1..3`, `-n-ua-empty`, `-n-eas`, `-n-eas-drevo`,
 `-n-eas-uhlo`, `-n-raj-2` and `-n-rah-1-2`: the underscore folders, not the
 older hyphenated duplicates (`n-nas`, `n-raj`, `n-rah#1`). `n_nas-full#4` (a
-CKD T6 tram as the load) and `n_uaaikk` were not transferred.
+CKD T6 tram as the load) and `n_uaaikk` were not transferred
+(the low loader is drawn after photographs, [remaining-models.md](remaining-models.md)).
 
 All are rigid, one GLB node, `category: "Rail vehicles"`, `group: "wagon"`
 (`WAGON_CATALOG`). They fit the 3.1 m by 4.7 m envelope; the Raj's hopper lids

@@ -10,7 +10,7 @@ Measurements use actual GLB vertices in metres, including fittings. Source envel
 | n_lp | beer | 11.90 | 3.09 | 4.10 | 4.10 | -0.00 | 2072 |
 | n_zaz | sliding | 16.40 | 3.09 | 4.20 | 4.20 | -0.00 | 3504 |
 | n_vte | default | 9.80 | 3.06 | 2.80 | 2.70 | +0.10 | 1924 |
-| n_uaaikk | default | 22.30 | 3.02 | 2.70 | 1.30 | +1.40 | 3482 |
+| n_uaaikk | first model, since redrawn (`assets/legacy-heavy-wagon/`) | 22.30 | 3.02 | 2.70 | 1.30 | +1.40 | 3482 |
 
 The Vte top rail adds 0.10 m above the source side panel. Uaaikk whole-model height includes the end shelter and stakes; its dropped deck follows the source 0.20–1.30 m section, so the whole-model height difference is not deck error. Covered wagon widths include protruding door handles; the structural body is 2.80 m wide. Lp uses a simplified common body profile and should not be treated as a literal copy of its wider source shell.
 

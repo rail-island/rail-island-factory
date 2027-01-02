@@ -158,6 +158,11 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Open railway wagons Eanos", url: "https://commons.wikimedia.org/wiki/Category:Open_railway_wagons_Eanos" },
     { title: "Zdopravy.cz: CD Cargo buys 700 wagons for coal and timber", url: "https://zdopravy.cz/cd-cargo-koupi-700-vagonu-na-uhli-a-drevo-pujde-o-kombinaci-ojetych-a-novych-vozu-7736/" },
   ],
+  "proc-vehicle-legacy-heavy-wagon": [
+    { title: "Wikimedia Commons: 10-axle waggon Uaai \u010cD 2.JPG", url: "https://commons.wikimedia.org/wiki/File:10-axle_waggon_Uaai_%C4%8CD_2.JPG" },
+    { title: "Wikimedia Commons: 10-axle waggon Uaai \u010cD 5.JPG", url: "https://commons.wikimedia.org/wiki/File:10-axle_waggon_Uaai_%C4%8CD_5.JPG" },
+    { title: "Wikimedia Commons: \u010cSD Class Uaai", url: "https://commons.wikimedia.org/wiki/Category:%C4%8CSD_Class_Uaai" },
+  ],
   "proc-vehicle-emd-f7": [
     { title: "Wikipedia: EMD F7", url: "https://en.wikipedia.org/wiki/EMD_F7" },
     { title: "The Diesel Shop: EMD F7 data", url: "https://www.thedieselshop.us/Data%20EMD%20F7.HTML" },

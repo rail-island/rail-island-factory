@@ -58,6 +58,12 @@ low-resolution reference's painted rectangles. Freight numbers on the new bodies
 are illustrative valid UIC numbers, not claims about photographed individual cars.
 See the source folder for provenance and the measured comparison.
 
+The low loader (`generator/uaaiLowLoader.ts`, `assets/legacy-heavy-wagon/`, held by
+`test/face-legacy-heavy-wagon.test.ts`) is CD Cargo's ten-axle Uaai 82 54 9950 366-2 after photographs: 26.68 m, an
+8 m well between two curved goosenecks, each on a turntable ring over a five-axle bogie. Booths, brake gear, steps and
+buffers stand on the bogies and turn with them, so on a curve they follow the track and the girder does not. 14,000
+triangles empty, 15,900 with the cement; its distant model keeps the two booths' panes (`LOD_GLASS`).
+
 ## Verification
 
 The standard suites check deterministic GLB/JS parity, valid parameter combinations,

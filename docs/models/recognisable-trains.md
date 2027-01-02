@@ -888,3 +888,9 @@ photographs ([SOURCES.md](../../assets/csd-t499/SOURCES.md)).
 `generator/cd814.ts` and `cd814Cab.ts` (the cab); held by `test/face-cd-814.test.ts`. A deep raked screen under a silver cap,
 the silver mask with four lamps and the regionova sign, a front panel set back between cheeks, a narrow round-cornered cab
 window beside the door; the 814's green hump over a bulged apron, the 914's yellow bowl between two green points.
+
+## Uaaikk low loader (`legacy-heavy-wagon`)
+
+`generator/uaaiLowLoader.ts`; held by `test/face-legacy-heavy-wagon.test.ts`. A well deck between two S-shaped goosenecks, five-axle
+bogies with leaf springs and arched frames, a turntable ring, an arched pale booth with railings at each end, eight stakes, the red
+and white change-over plate. See [remaining-models.md](remaining-models.md).
