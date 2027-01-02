@@ -29,7 +29,7 @@ const SILL: ReadonlyArray<Pt> = [[0, 0.84], [5.05, 0.84], [5.4, 0.755], [6.88, 0
 /** The beam's plate, set back between the swept corners. */
 const BEAM_X = 7.16;
 /** The headstock's plan on the reader's left and right: [x, |z|] from the side to the flat front. */
-const HEAD: ReadonlyArray<Pt> = [[6.88, WALL], [7.05, 1.43], [7.18, 1.31], [7.24, 1.17], [BEAM_X, 1.165]];
+const HEAD: ReadonlyArray<Pt> = [[6.88, WALL], [7.05, 1.43], [7.18, 1.31], [7.205, 1.17], [BEAM_X, 1.165]];
 
 export const BUFFER_Y = 1.03;
 const BUFFER_Z = 0.875;
@@ -153,22 +153,23 @@ export function headstock(m: MeshBuilder, half: number, redCock: boolean): void 
   const strip = (mat: string, d: number, y0: number, y1: number): void => {
     for (let i = 0; i + 1 < path.length; i++) {
       const a = path[i]!, b = path[i + 1]!, n: Vec3 = [a[1] - b[1], 0, b[0] - a[0]];
+      const back = (p: Pt): number => p[0] - (p[0] > 7 ? 0.01 : 0);
       const o = (p: Pt): Pt => [p[0] + (p[0] > 7 ? d : 0), p[1] + Math.sign(p[1]) * (Math.abs(p[1]) > 1.2 ? d : 0)];
       const p = o(a), q = o(b);
       m.facets(mat, quadPts([p[0], y0, p[1]], [q[0], y0, q[1]], [q[0], y1, q[1]], [p[0], y1, p[1]]), n);
       if (d > 0) {
-        m.facets("underframe", quadPts([a[0] - 0.01, y0, a[1]], [b[0] - 0.01, y0, b[1]], [b[0] - 0.01, y1, b[1]], [a[0] - 0.01, y1, a[1]]), [-n[0], 0, -n[2]]);
-        m.facets(mat, quadPts([p[0], y1, p[1]], [q[0], y1, q[1]], [b[0] - 0.01, y1, b[1]], [a[0] - 0.01, y1, a[1]]), [0, 1, 0]);
-        m.facets(mat, quadPts([p[0], y0, p[1]], [q[0], y0, q[1]], [b[0] - 0.01, y0, b[1]], [a[0] - 0.01, y0, a[1]]), [0, -1, 0]);
+        m.facets("underframe", quadPts([back(a), y0, a[1]], [back(b), y0, b[1]], [back(b), y1, b[1]], [back(a), y1, a[1]]), [-n[0], 0, -n[2]]);
+        m.facets(mat, quadPts([p[0], y1, p[1]], [q[0], y1, q[1]], [back(b), y1, b[1]], [back(a), y1, a[1]]), [0, 1, 0]);
+        m.facets(mat, quadPts([p[0], y0, p[1]], [q[0], y0, q[1]], [back(b), y0, b[1]], [back(a), y0, a[1]]), [0, -1, 0]);
       }
     }
   };
   m.scope("beam", () => {
     strip("frameGrey", 0, 0.755, 1.3);
     strip("frameGrey", 0.018, 0.735, 0.79);
-    for (const s of [-1, 1]) m.facets("frameGrey", quadPts([6.88, 0.735, s * (WALL + 0.018)], [6.87, 0.735, s * (WALL - 0.002)], [6.87, 0.79, s * (WALL - 0.002)], [6.88, 0.79, s * (WALL + 0.018)]), [-1, 0, 0]);
+    for (const s of [-1, 1]) m.facets("frameGrey", quadPts([6.88, 0.735, s * (WALL + 0.018)], [6.88, 0.735, s * WALL], [6.88, 0.79, s * WALL], [6.88, 0.79, s * (WALL + 0.018)]), [-1, 0, 0]);
     // the ledge along its foot, closed below
-    block(m, "frameGrey", 7.1, 7.235, 0.737, 0.787, -1.16, 1.16);
+    block(m, "frameGrey", 7.1, 7.235, 0.737, 0.787, -1.172, 1.172);
     const under: Vec3[] = [];
     for (let i = 0; i + 2 < HEAD.length; i++) {
       const a = HEAD[i]!, b = HEAD[i + 1]!, w = 1.16;
@@ -176,9 +177,7 @@ export function headstock(m: MeshBuilder, half: number, redCock: boolean): void 
     }
     under.push(...quadPts([6.88, 0.756, -1.16], [BEAM_X, 0.756, -1.16], [BEAM_X, 0.756, 1.16], [6.88, 0.756, 1.16]));
     m.facets("underframe", under, [0, -1, 0]);
-    // over the set-back beam, under the tread plate
-    m.facets("underframe", quadPts([BEAM_X - 0.01, 1.272, -1.17], [7.25, 1.272, -1.17], [7.25, 1.272, 1.17], [BEAM_X - 0.01, 1.272, 1.17]), [0, -1, 0]);
-    block(m, "underframe", 6.8, 6.87, 0.76, 1.25, -1.46, 1.46);
+    block(m, "underframe", 6.8, 6.89, 0.757, 1.25, -1.46, 1.46);
     block(m, "frameGrey", BEAM_X - 0.01, 7.18, 0.86, 1.2, -0.42, -0.16);
     block(m, "frameGrey", BEAM_X - 0.01, 7.18, 0.86, 1.2, 0.16, 0.62);
   });
@@ -259,6 +258,8 @@ export function plough(m: MeshBuilder, mat: string): void {
         m.facets(mat, quadPts(point(a, j, 0), point(b, j, 0), point(b, j + 1, 0), point(a, j + 1, 0)), n);
         m.facets("underframe", quadPts(point(a, j, 0.018), point(b, j, 0.018), point(b, j + 1, 0.018), point(a, j + 1, 0.018)), [-n[0], 0, -n[2]]);
       }
+      // the head's edge, seen from above beside the headstock
+      m.facets(mat, quadPts(point(a, 0, 0), point(b, 0, 0), point(b, 0, 0.018), point(a, 0, 0.018)), [0, 1, 0]);
       m.facets(mat, quadPts(point(a, ROWS, 0), point(b, ROWS, 0), point(b, ROWS, 0.018), point(a, ROWS, 0.018)), [0, -1, 0]);
     }
     for (const c of [cols[0]!, cols[cols.length - 1]!]) for (let j = 0; j < ROWS; j++) m.facets(mat, quadPts(point(c, j, 0), point(c, j + 1, 0), point(c, j + 1, 0.018), point(c, j, 0.018)), [-1, 0, 0]);
@@ -293,9 +294,8 @@ export function bogie(m: MeshBuilder, xc: number): void {
             sweepZ(m, "bogie", [[x - 0.19, 0.25], [x + 0.19, 0.25], [x + 0.26, 0.31], [x - 0.26, 0.31]], side(s, 0.87, 1.08));
             for (const q of [-0.315, 0.315]) {
               const r = ngon(6, 0.122, 0, x + q, s * 0.975);
-              m.prism("spring", r, 0.36, 0.465);
-              m.prism("spring", r, 0.49, 0.59, false);
-              m.prism("rubber", ngon(6, 0.095, 0, x + q, s * 0.975), 0.46, 0.5, false);
+              m.prism("spring", r, 0.36, 0.59);
+              m.prism("rubber", ngon(6, 0.127, 0, x + q, s * 0.975), 0.462, 0.492);
             }
           });
         }

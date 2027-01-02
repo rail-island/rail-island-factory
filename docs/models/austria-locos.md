@@ -115,7 +115,7 @@
 - **Figures** (German Wikipedia, the series 2043.05 - 77): 15.76 m over buffers, B'B', bogies 8.0 m apart, wheelbase 2.5 m, wheels 950 mm; 70 t, 1,104 kW, 110 km/h.
 - **Recognised by** (`test/face-obb-2043.test.ts`): three top lamps in a low arched hood, the sharp edge from the two-pane face into the roof, ten openings a side, the legs and rubber springs over each bogie, the hollow plough under its own beam.
 - **Guessed**: 2043 043's left side (the right one turned about, its emblem ahead of the door) and the "2" end of its roof (as on 2043 005); the bogies' inner parts.
-- **Triangles**: 15,719 (traffic red 15,897); the distant model within 100.
+- **Triangles**: 15,627 (traffic red 15,805); the distant model within 100.
 
 ## OBB 1099 (`proc-vehicle-obb-1099`)
 

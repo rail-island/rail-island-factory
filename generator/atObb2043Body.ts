@@ -155,7 +155,8 @@ export function treadPlate(m: MeshBuilder): void {
     for (let i = 1; i < q.length; i++) out.push([q[i]![0], Math.min(q[i]![1], 1.545)]);
     return out;
   };
-  const a = path(-0.03), b = path(0.09);
+  // carried in under the skin, over the headstock's set-back beam: nothing is open between them
+  const a = path(-0.1), b = path(0.09);
   for (let i = 0; i + 1 < a.length; i++) {
     const p = a[i]!, q = a[i + 1]!, r = b[i + 1]!, s = b[i]!;
     m.facets("tread", [[p[0], y1, p[1]], [q[0], y1, q[1]], [r[0], y1, r[1]], [p[0], y1, p[1]], [r[0], y1, r[1]], [s[0], y1, s[1]]], [0, 1, 0]);
@@ -459,8 +460,8 @@ export function cabEnd(m: MeshBuilder, l: EndLook): void {
     for (const i of nodes) tube.push([q[i]![0], y, -q[i]![1]]);
     for (let i = nodes.length - 2; i >= 0; i--) tube.push([q[nodes[i]!]![0], y, q[nodes[i]!]![1]]);
     pipe(m, l.pod === "light" ? "body" : l.pod, tube, 0.015, 5);
-    for (const r of [-0.95, -0.24, 0.1, 0.95]) m.rod("fitting", FACE.at(r, y - 0.025, -0.01), FACE.at(r, y - 0.005, 0.055), 0.011, 4, false);
-    for (const s of [-1, 1]) for (const x of [6.4, 6.82]) m.rod("fitting", [x, y - 0.025, s * 1.47], [x, y - 0.005, s * 1.535], 0.011, 4, false);
+    for (const r of [-0.95, -0.24, 0.1, 0.95]) m.rod("fitting", FACE.at(r, y - 0.025, -0.01), FACE.at(r, y, 0.05), 0.009, 4, false);
+    for (const s of [-1, 1]) for (const x of [6.4, 6.82]) m.rod("fitting", [x, y - 0.025, s * 1.47], [x, y, s * 1.53], 0.009, 4, false);
   });
   m.scope("corner rail", () => {
     // at the reader's right-hand corner only
@@ -659,7 +660,7 @@ export function roofGear(m: MeshBuilder, mat: string, unit043: boolean): void {
       const x = 5.9, z = -1.05;
       m.loft("exhaust", ngon(8, 0.1, 0, x, z), 3.9, ngon(8, 0.055, 0, x, z), 4.08);
       m.prism("exhaust", ngon(8, 0.055, 0, x, z), 4.08, 4.24, false);
-      m.loft("exhaust", ngon(12, 0.055, 0, x, z), 4.22, ngon(12, 0.106, 0, x, z), 4.25);
+      m.loft("exhaust", ngon(12, 0.04, 0, x, z), 4.215, ngon(12, 0.106, 0, x, z), 4.25);
       m.prism("exhaust", ngon(12, 0.106, 0, x, z), 4.25, 4.58);
     });
     m.scope("whip aerial", () => m.loft("rubber", ngon(8, 0.032, 0, 5.9, -0.29), 4.08, ngon(8, 0.014, 0, 5.9, -0.29), 4.52));

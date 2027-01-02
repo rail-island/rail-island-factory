@@ -7,6 +7,7 @@ import { obb2043, obb2043Lod, OBB2043_LENGTH } from "../generator/atObb2043.ts";
 import { EAVE, EDGE_REACH, FLOOR, pflatsch, ROW } from "../generator/atObb2043Body.ts";
 import { findCoplanarOverlaps } from "../generator/coplanar.ts";
 import { collectTriangles, parseGlb, type Tri } from "../generator/glbTriangles.ts";
+import { insideSeen } from "./collision";
 import { isLeaf, type LeafNode, type TreeNode } from "../generator/sourceTree.ts";
 
 const leaves = (n: TreeNode): LeafNode[] => (isLeaf(n) ? [n] : n.children.flatMap(leaves));
@@ -92,6 +93,16 @@ for (const [livery, number] of UNITS)
         const out = (b: { min: number[]; max: number[] }): number => (e > 0 ? b.max[0]! : -b.min[0]!);
         expect(out(blade) - out(beam)).toBeGreaterThan(0.1);
         expect(box(new RegExp(`^${end}/plough/rail-guards/`)).min[1]!).toBeLessThan(0.1);
+      }
+    });
+
+    it("shows no slit at either end: the tread plate, the beam under it, the plough's head", () => {
+      const all = tris.map((t) => t.p);
+      for (const [, e] of ENDS) {
+        // from ahead, level and a little from above and below (a slit of 2 mm shows from above only);
+        // up to the tread plate: over it the side panes and lettering, single faces a few mm off the
+        // skin, show their backs to a ray this flat along the side
+        for (const fall of [0.04, -0.04, -0.1, -0.16]) expect(insideSeen(all, [-e, fall, 0.03 * e], 0.01).filter((p) => e * p[0] > 6.5 && p[1] < FLOOR + 0.01), `end ${e}, ${fall}`).toEqual([]);
       }
     });
 
