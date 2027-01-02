@@ -808,7 +808,10 @@
     "proc-vehicle-skoda-15t": 727,
     "proc-vehicle-skoda-15tr": 337,
     "proc-vehicle-skoda-24tr": 913,
+    "proc-vehicle-skoda-24tr-citelis": 956,
+    "proc-vehicle-skoda-25tr": 955,
     "proc-vehicle-skoda-29t": 729,
+    "proc-vehicle-skoda-30tr": 957,
     "proc-vehicle-skoda-706-rt": 377,
     "proc-vehicle-skoda-706-rto": 477,
     "proc-vehicle-small-airplane": 79,
@@ -830,6 +833,7 @@
     "proc-vehicle-sncf-x3800": 193,
     "proc-vehicle-sncf-x73500": 194,
     "proc-vehicle-sncf-z20500": 189,
+    "proc-vehicle-sntf-flirt": 958,
     "proc-vehicle-solaris-tramino": 768,
     "proc-vehicle-solaris-trollino": 340,
     "proc-vehicle-solaris-urbino-12e": 463,
@@ -3842,22 +3846,22 @@
         "page": 2
       },
       "proc-vehicle-lner-a2-raven?livery=ner": {
-        "id": 1267,
+        "id": 1289,
         "size": 4,
         "page": 2
       },
       "proc-vehicle-lner-a2-raven?livery=ner&unit=tender": {
-        "id": 1271,
+        "id": 1293,
         "size": 4,
         "page": 2
       },
       "proc-vehicle-lner-a2-raven?livery=worksGrey": {
-        "id": 1275,
+        "id": 1297,
         "size": 4,
         "page": 2
       },
       "proc-vehicle-lner-a2-raven?livery=worksGrey&unit=tender": {
-        "id": 1279,
+        "id": 1301,
         "size": 4,
         "page": 2
       },
@@ -5453,6 +5457,26 @@
       "proc-vehicle-sncf-z20500?unit=middleCar": {
         "id": 6554,
         "size": 6
+      },
+      "proc-vehicle-sntf-flirt?": {
+        "id": 1267,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-sntf-flirt?formation=4 cars": {
+        "id": 1279,
+        "size": 10,
+        "page": 2
+      },
+      "proc-vehicle-sntf-flirt?livery=redGreen": {
+        "id": 1275,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-sntf-flirt?unit=middleCar": {
+        "id": 1271,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-sqns-container-wagon?": {
         "id": 1552,
@@ -7743,6 +7767,22 @@
         "id": 862,
         "size": 6
       },
+      "proc-vehicle-skoda-24tr-citelis?": {
+        "id": 3731,
+        "size": 4
+      },
+      "proc-vehicle-skoda-24tr-citelis?livery=plzen": {
+        "id": 3739,
+        "size": 4
+      },
+      "proc-vehicle-skoda-24tr-citelis?livery=teplice": {
+        "id": 3743,
+        "size": 4
+      },
+      "proc-vehicle-skoda-24tr-citelis?version=1a": {
+        "id": 3735,
+        "size": 4
+      },
       "proc-vehicle-skoda-24tr?": {
         "id": 3623,
         "size": 4
@@ -7759,9 +7799,33 @@
         "id": 3635,
         "size": 4
       },
+      "proc-vehicle-skoda-25tr?": {
+        "id": 3719,
+        "size": 4
+      },
+      "proc-vehicle-skoda-25tr?livery=plzen": {
+        "id": 3723,
+        "size": 4
+      },
+      "proc-vehicle-skoda-25tr?livery=zlin": {
+        "id": 3727,
+        "size": 4
+      },
       "proc-vehicle-skoda-29t?": {
         "id": 2396,
         "size": 8
+      },
+      "proc-vehicle-skoda-30tr?": {
+        "id": 3747,
+        "size": 4
+      },
+      "proc-vehicle-skoda-30tr?livery=hradec": {
+        "id": 3751,
+        "size": 4
+      },
+      "proc-vehicle-skoda-30tr?livery=teplice": {
+        "id": 3755,
+        "size": 4
       },
       "proc-vehicle-skoda-706-rt?": {
         "id": 1204,
