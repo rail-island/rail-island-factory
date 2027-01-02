@@ -32,6 +32,7 @@ const REDRAWN = [
   "cr-crh2a", "cr-crh2e", "kenworth-w900", "citroen-h-van", "ge-es44ac", "cr-hxd2", "dr-243", "ir-wdm2", "cd-781", "jnr-c62", "jnr-c57", "ford-transit-mk1", "emd-sd40-2", "emd-sd70ace",
   "cr-china-star",
   "cr-ss8",
+  "cr-ss4",
   "cr-hxd3d",
   "sncf-x73500",
   "ns-1200",

@@ -1,7 +1,7 @@
 # China's locomotives, coach and wagons: bodies
 
 **Covers** - how each of China's locomotives, its coach and its wagons is drawn, measured from photographs and drawings: the HXN5, HXD1, HXD2, HXD3D, HXD3C, SS1, SS8, SS4, DF4, DF11, DF8B and DF12, the QJ, SY and JS steam engines, the 25-series coach and the C70 / P70 wagons.
-**Code** - `generator/cnHxn5.ts`, `generator/cnHxn5Gear.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3dGear.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8*.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b*.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs*.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/cnCoach25Body.ts`, `generator/worldCoaches.ts`, `generator/cnC70*.ts`, `generator/cnP70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-25t-coach.test.ts`, `test/face-cr-c70-wagon.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-df8b.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-hxd3d.test.ts`, `test/face-cr-hxn5.test.ts`, `test/face-cr-js.test.ts`, `test/face-cr-qj.test.ts`, `test/face-cr-ss8.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnHxn5.ts`, `generator/cnHxn5Gear.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3dGear.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8*.ts`, `generator/cnSs4*.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b*.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs*.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/cnCoach25Body.ts`, `generator/worldCoaches.ts`, `generator/cnC70*.ts`, `generator/cnP70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-25t-coach.test.ts`, `test/face-cr-c70-wagon.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-df8b.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-hxd3d.test.ts`, `test/face-cr-hxn5.test.ts`, `test/face-cr-js.test.ts`, `test/face-cr-qj.test.ts`, `test/face-cr-ss4.test.ts`, `test/face-cr-ss8.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md), [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md) (the multiple units), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md)
 
 ## The CR HXN5's body
@@ -131,36 +131,22 @@ shell, measured through five cameras fitted together to `assets/cr-ss8/`. Publis
 
 ## The SS4's body
 
-`generator/cnSs4.ts`, the improved SS4G, measured from the photographs in `assets/cr-ss4/` (SOURCES.md; SS4
-1081 and 0844 by projective fits along both sides, 1089A head-on, 1072B three-quarter, 0849 for the roof) and
-the published figures. Drawn as SS4 1072 (sections 1072A and 1072B).
+`generator/cnSs4.ts` (paint, sections, distant model), `cnSs4Body.ts`, `cnSs4Roof.ts`, `cnSs4Gear.ts` and `cnSs4Kit.ts` (outlines, pipes): the improved
+SS4G as SS4 1072 (Baotou depot), measured through five cameras solved together for `assets/cr-ss4/` (SOURCES.md). x below is ahead of the joint.
 
-- **Two sections.** Two identical single-cab Bo-Bo sections of 16.416 m over the couplers (32.832 m), coupled
-  back to back: one articulated vehicle of two sections hinged at the coupler plane between them (as the HXD1),
-  a dark bellows over the 0.3 m between the flat inner ends, a knuckle coupler at each cab 0.55 m ahead of the
-  face. Bogie centres 8.7 m, 2.9 m wheelbase, 1.25 m wheels (measured; not published).
-- **Cab.** The face flat and upright from the side's foot (1.0 m) to the eave (3.56 m), its corners rounded
-  0.17 m; the cab's hipped roof cap slopes back 0.62 m and in to the 4.02 m crown, the big round headlight
-  (3.86 m) on its front, two horns beside it and a louvred box behind. Two large windscreens (0.08 - 1.27 m
-  from the middle, 2.65 - 3.34 m) with hanging wipers and trims under them; the CR emblem (red disc, white ring
-  and rail, 2.3 m) between the lamp boxes (0.72 - 1.3 m, 1.86 - 2.14 m: white lamp outboard, red inboard) and
-  two small markers; the dark grey stripe (1.55 - 1.69 m) with the light blue and red handrail at its foot; the
-  red number plate "SS4 1072A" / "B" on the light blue below; the light blue skirt down to 0.62 m over the
-  first 1.1 m, the coupler pocket, the hoses and the red barred plough.
-- **Sides** (both alike, mirrored, d behind the face): a small fixed cab window (0.22 - 0.47 m) and the sliding
-  one (0.72 - 1.26 m, 2.62 - 3.34 m) with its folded mirror, the number plate under them, the cab door
-  (1.58 - 2.06 m) between long grab rails, the steps before the front wheel; then the machine room's recessed
-  louvred grille (2.95 - 14.45 m, 1.8 - 2.85 m, darker frame) and six portholes (4.35 - 14.85 m, 2.1 m apart) in
-  the cream band.
-- **Livery.** Light blue `#4a9ccb` below; the cab cream `#eadd9f` above the dark grey stripe on face and sides
-  to 2.3 m behind the face, cap included; the cream porthole band (2.95 - 3.38 m) to the inner end; light blue
-  roof shoulders and crown with dark cover seams; colours sampled from 1072, 1081 and 1089.
-- **Roof.** A single-arm pantograph behind each cab (base 2.0 - 3.45 m behind the face, hinge to the rear, knee
-  toward the cab; the rear section's raised, as on 1081), the big louvred box (3.6 - 5.6 m), the low louvred
-  box (6.5 - 7.85 m), the high voltage line on insulators, the main breaker and the resistor stacks.
-- **Distant model.** Both sections with the cab cream, the porthole band, the grille as a band, windscreens,
-  skirts, bogies, frames, the big boxes and pantographs: 196 triangles of 200. The full model: 19,820
-  triangles (about 9,900 a section).
+- **Two sections** of 16.416 m over the couplers, back to back: one articulated vehicle hinged at the coupler plane, a dark bellows nearly flush
+  with the walls in the 0.3 m between the blunt ends and a dark recess below it. Front section A with its pantograph folded, rear section B raised.
+- **Face**: a crease at 2.57 m stands out at 16.08 m; the screens lean back 15 degrees above it, the lamps' plane leans in 12 degrees below it to
+  the perforated ledge at 1.58 m; the blue skirt is upright. The cap's rim stands 0.05 m out over the face and the cab's sides, dark below, the
+  cap slopes back to 4.07 m with the big headlight on its edge. Emblem disc, upright lamp boxes, two sockets, warnings, number plates.
+- **Lower edge**: 1.155 m over the bogies, falling in short slopes to the front skirt (0.70 m, from 15.09 m) and to the one beside the joint.
+- **Pilot**: three red tubes bowed round under the skirt, each narrower than the one above, over a tapering blade with a step at each end.
+- **Sides** alike: two cab windows, the cab door between its rails (13.69 - 14.2 m) over a ladder, the pleated grille (1.48 - 12.87 m) and six wide
+  portholes in a cream band with a rounded end. The roof follows in two blue slopes with seams.
+- **Roof**: air conditioner, horns and aerial on the cab; the pantograph hinged at 11.5 m, its knee over the cab's rear edge; a tall louvred hood on
+  the left (9.6 m) and one on the right (5.9 m), a low one between; the line on red-brown insulators, the transformer, switch and breaker.
+- **Running gear**: bogies 8.2 m apart, wheelbase 2.9 m (measured, not published); coils, upright dampers and low traction bars, the transformer's
+  box flush with the sides. 31,662 triangles of 32,000 (two sections); distant model 200 of 200.
 
 ## The CR DF4 Dongfeng's body
 
