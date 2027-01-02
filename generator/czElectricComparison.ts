@@ -57,7 +57,7 @@ export const COMPARED: readonly ComparedDesign[] = [
     mapping: "side column px = 79.5 - 10 x, row = 10 (6 - y); front column = 10 (1.5 - z)",
   },
   {
-    id: "proc-vehicle-cd-140", title: "CD 140 040", folder: "cd-140", build: () => cd140(),
+    id: "proc-vehicle-cd-140", title: "CD 140 004", folder: "cd-140", build: () => cd140(),
     project: (v, p) => (v === "x_front" ? front(p) : [85.5 - p[0] / (0.1 * (14.5 / 16.1)), 10 * (6 - p[1])]),
     canvas: { x_front: [30, 60], z_right: [180, 60] },
     files: { x_front: "native/x_both.bmp", z_right: "native/z_both.bmp" },
