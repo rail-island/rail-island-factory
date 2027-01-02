@@ -612,11 +612,17 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-curitiba-biarticulado": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (black hood and triangular lamps, slanted cab window, five high doors, rounded rear window)." },
   ],
+  "proc-vehicle-db-101": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the flat raked face, two-pane windscreen, corner panels, open headstock, roof slopes and bogies measured from photographs.", budget: 16_000 },
+  ],
   "proc-vehicle-db-103": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with an egg-shaped nose, a wrapped windscreen, two louvre rows and 103 237-4, 228-3 and 233-3 each in its own state." },
   ],
   "proc-vehicle-db-111": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its wide flat face, third lamp and lettered badge below the windscreen, and short two-panel grilles." },
+  ],
+  "proc-vehicle-db-120": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the kinked face, tight brow, chamfered upper sides, filter bays, rail guards and sprung bogies measured from photographs.", budget: 16_000 },
   ],
   "proc-vehicle-db-212": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its nearly full-width hoods, louvred doors, thin arched cab roof and new bogies." },
@@ -935,8 +941,14 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-ns-sgm": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the curved face, the open coupler bay, the blue sweep to the roof and the photographed doors and windows." },
   ],
+  "proc-vehicle-nyc-r160": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the cab face, lamps, destination signs, door and window rhythm, roof units and trucks measured from photographs.", budget: 16_000 },
+  ],
   "proc-vehicle-obb-1099": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the riveted truss frame, rounded light-framed windscreens, drum headlamps, the lamp on the roof edge and a braced pantograph." },
+  ],
+  "proc-vehicle-obb-1110": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the folded face, ringed lamps, rimmed roof with its sloped hood, six-wheel bogies, and each livery's own pantographs and plough.", budget: 16_000 },
   ],
   "proc-vehicle-obb-2016": [
     { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the creased face, a deep plough under the buffers, large lettering, different grilles on each side and full bogies." },
@@ -1466,6 +1478,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-sf-cable-car": [
     { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Trams look too generic: correct its bowed three-sided ends, arched end windows, saloon window band and hooded clerestory." },
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the Powell roof hoods, close wood-framed windows, slatted benches, grip levers, grab poles and painted scrolls of the two lines.", budget: 10_000 },
   ],
   "proc-vehicle-shinkansen-0": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its round bullet nose, framed cab, plough, an own layout for every car, and each paint on the build photographed." },
@@ -1675,6 +1688,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-up-fef-3": [
     { date: "2027-01-01", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Union Pacific FEF-3, the big American express steam locomotive." },
     { date: "2027-01-02", kind: "changed", by: "Claude Opus 5.6", prompt: "Add real and fantasy liveries and more road numbers: black 8444, 837 and 839, two-tone grey 844, 8444 and 843, a maroon 842 and a yellow and brown 838." },
+  ],
+  "proc-vehicle-us-boxcar": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the photographed lettering, bare metal roof, stepped side sill, detailed ends with the hand brake, and real trucks in both liveries.", budget: 16_000 },
   ],
   "proc-vehicle-us-caboose": [
     { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with open steps, tall ladder hoops, arched and gabled cupola roofs, railway heralds and sprung trucks." },
