@@ -573,6 +573,7 @@
     "proc-vehicle-ns-sng": 212,
     "proc-vehicle-ns-v250": 215,
     "proc-vehicle-ns-virm": 208,
+    "proc-vehicle-nyc-20th-century-limited": 959,
     "proc-vehicle-nyc-hudson": 131,
     "proc-vehicle-nyc-hudson-j1": 917,
     "proc-vehicle-nyc-r160": 136,
@@ -4289,6 +4290,26 @@
       "proc-vehicle-ns-virm?unit=middleCar": {
         "id": 7028,
         "size": 8
+      },
+      "proc-vehicle-nyc-20th-century-limited?": {
+        "id": 1393,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-nyc-20th-century-limited?unit=dining": {
+        "id": 1401,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-nyc-20th-century-limited?unit=observation": {
+        "id": 1405,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-nyc-20th-century-limited?unit=roomette": {
+        "id": 1397,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-nyc-hudson-j1?": {
         "id": 385,

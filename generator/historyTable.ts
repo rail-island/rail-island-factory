@@ -1277,6 +1277,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-ns-virm": [
     { date: "2026-12-24", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with a broad rounded face with a wide windscreen, two-leaf doors with narrow rounded windows, low roof fairings, and new paint, bogies, coupler and roof." },
   ],
+  "proc-vehicle-nyc-20th-century-limited": [
+    { date: "2027-01-02", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the 20th Century Limited of 1938; build the train's cars to run behind its streamlined Hudson.", budget: 16000 },
+  ],
   "proc-vehicle-nyc-hudson": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with a round boiler and piping, a tall nose fin with its grille, a narrow shroud with ladders and stacked cylinder covers." },
   ],

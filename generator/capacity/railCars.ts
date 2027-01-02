@@ -64,6 +64,11 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
     source: "CR 25T soft sleeper 36 berths, 25B hard seat 118 seats (Wikipedia)",
     variants: [{ params: { unit: "hardSeat" }, seats: 118 }],
   },
+  "proc-vehicle-nyc-20th-century-limited": {
+    seats: 22,
+    source: "1938 consist (streamlinerschedules.com): 4 compartments, 2 drawing rooms, 4 double bedrooms (22 berths); 10 roomettes, 5 double bedrooms (20); 38-seat diner; observation car with 32 lounge seats and two rooms (4)",
+    variants: [{ params: { unit: "roomette" }, seats: 20 }, { params: { unit: "dining" }, seats: 38 }, { params: { unit: "observation" }, seats: 36 }],
+  },
   "proc-vehicle-jnr-ohafu33": { seats: 80, source: "JNR OHaFu 33: 80 seats (Wikipedia ja: OHa 35 series; painted on OHaFu 33 2424, assets/jnr-ohafu33)" },
   "proc-vehicle-tra-blue-coach": {
     seats: 68,

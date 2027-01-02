@@ -125,6 +125,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `ge-v8` | GE 2-C+C-2 V8 | train ELRL | 1940 | 0 PASS | 120 / 67 | 2 | - |
 | `prr-gg1` | PRR GG1 | train ELRL | 1935 | 0 PASS | 138 / 79 | 3 | - |
 | `amtrak-superliner` | Amtrak Superliner | train RAIL | 1979 | 74 PASS | 51 / 14 | 2 | - |
+| `nyc-20th-century-limited` | NYC 20th Century Limited | train RAIL | 1938 | 22 PASS | 33 / 8 | 4 | - |
 | `amtrak-acela` | Acela Express | train ELRL | 2000 | 0 PASS | 183 / 102 | 4 | 8 cars |
 | `budd-rdc` | Budd RDC | train RAIL | 1949 | 90 PASS | 80 / 33 | 2 | - |
 | `pioneer-zephyr` | Pioneer Zephyr | train RAIL | 1934 | 0 PASS | 67 / 19 | 3 | 3 cars |

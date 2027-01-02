@@ -43,7 +43,7 @@ export interface CabFacts {
 const DRIVING = new Set(["endCar", "powerCar", "train", "motorCar", "drivingTrailer", "headCar", "cabCar", "engine", "aUnit", "locomotive", "singleDeckEnd", "bdnrf"]);
 const NOT_DRIVING = new Set([
   "middleCar", "trailer", "trailerAx", "trailerBx", "endTrailer", "coach", "observation", "dining", "restaurant", "cafe", "bar", "buffetCar", "firstClass", "businessClass",
-  "greenCar", "pantographCar", "singleDeckCar", "car683", "car685", "car686", "bn", "abn", "bikeCar", "couchette", "sleeper", "bUnit", "tender",
+  "greenCar", "pantographCar", "singleDeckCar", "car683", "car685", "car686", "bn", "abn", "bikeCar", "couchette", "sleeper", "roomette", "bUnit", "tender",
 ]);
 
 const NORTH_AMERICA = new Set(["us", "ca"]);
