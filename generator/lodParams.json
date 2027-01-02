@@ -461,9 +461,7 @@
     "unit",
     "cars"
   ],
-  "proc-vehicle-amtrak-superliner": [
-    "unit"
-  ],
+  "proc-vehicle-amtrak-superliner": [],
   "proc-vehicle-animal-bus-knifeboard-omnibus": [
     "animal",
     "team"

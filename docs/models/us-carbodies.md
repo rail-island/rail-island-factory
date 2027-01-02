@@ -1,7 +1,7 @@
 # North American carbody locomotives and the Acela
 
 **Covers** - the streamlined North American designs (`proc-vehicle-emd-f7`, `proc-vehicle-emd-f40ph`, `proc-vehicle-ge-p42dc`, `proc-vehicle-siemens-alc42`, `proc-vehicle-prr-gg1`, `proc-vehicle-amtrak-superliner`, `proc-vehicle-amtrak-acela`): measures, liveries, the carbody kit they are lofted with, the Acela's cars and train, deviations and tests.
-**Code** - `generator/usCarbodies.ts` (`US_CARBODIES`), `generator/emdF7.ts`, `generator/emdF7Nose.ts`, `generator/usF40ph.ts`, `generator/usF40phNose.ts`, `generator/usF40phUnder.ts`, `generator/usP42dc.ts`, `generator/usP42dcShell.ts`, `generator/usP42dcPaint.ts`, `generator/usP42dcNose.ts`, `generator/usP42dcUnder.ts`, `generator/usAlc42.ts`, `generator/usAlc42Nose.ts`, `generator/usAlc42Under.ts`, `generator/usGg1.ts`, `generator/usGg1Body.ts`, `generator/usGg1Under.ts`, `generator/carbodyKit.ts`, `generator/sliceBody.ts`, `generator/amtrakAcela.ts`, `generator/amtrakAcelaNose.ts`, `test/usCarbodies.test.ts`, `test/face-emd-f7.test.ts`, `test/face-emd-f40ph.test.ts`, `test/face-ge-p42dc.test.ts`, `test/face-siemens-alc42.test.ts`, `test/face-prr-gg1.test.ts`, `test/face-amtrak-acela.test.ts`, `assets/emd-f7/`, `assets/emd-f40ph/`, `assets/ge-p42dc/`, `assets/siemens-alc42/`, `assets/prr-gg1/`, `assets/amtrak-superliner/`, `assets/amtrak-acela/`
+**Code** - `generator/usCarbodies.ts` (`US_CARBODIES`), `generator/emdF7.ts`, `generator/emdF7Nose.ts`, `generator/usF40ph.ts`, `generator/usF40phNose.ts`, `generator/usF40phUnder.ts`, `generator/usP42dc.ts`, `generator/usP42dcShell.ts`, `generator/usP42dcPaint.ts`, `generator/usP42dcNose.ts`, `generator/usP42dcUnder.ts`, `generator/usAlc42.ts`, `generator/usAlc42Nose.ts`, `generator/usAlc42Under.ts`, `generator/usGg1.ts`, `generator/usGg1Body.ts`, `generator/usGg1Under.ts`, `generator/usSuperliner.ts`, `generator/usSuperlinerShell.ts`, `generator/usSuperlinerPaint.ts`, `generator/usSuperlinerEnd.ts`, `generator/usSuperlinerUnder.ts`, `generator/carbodyKit.ts`, `generator/sliceBody.ts`, `generator/amtrakAcela.ts`, `generator/amtrakAcelaNose.ts`, `test/usCarbodies.test.ts`, `test/face-emd-f7.test.ts`, `test/face-emd-f40ph.test.ts`, `test/face-ge-p42dc.test.ts`, `test/face-siemens-alc42.test.ts`, `test/face-prr-gg1.test.ts`, `test/face-amtrak-superliner.test.ts`, `test/face-amtrak-acela.test.ts`, `assets/emd-f7/`, `assets/emd-f40ph/`, `assets/ge-p42dc/`, `assets/siemens-alc42/`, `assets/prr-gg1/`, `assets/amtrak-superliner/`, `assets/amtrak-acela/`
 **See also** - [us-diesels.md](us-diesels.md), [loading-gauge.md](loading-gauge.md), [shinkansen-0.md](shinkansen-0.md), [vehicles.md](vehicles.md), [openttd-figures.md](openttd-figures.md)
 
 ## The designs
@@ -13,7 +13,7 @@
 | `proc-vehicle-ge-p42dc` | GE P42DC Genesis | `livery`: `phaseV`, `phaseIII`, `via` | 21.03 m | 14,300 - 16,000 |
 | `proc-vehicle-siemens-alc42` | Siemens ALC-42 Charger | `livery`: `phaseVII`, `midwest` (an SC-44 in the Amtrak Midwest scheme) | 21.79 m | 14,800 - 16,000 |
 | `proc-vehicle-prr-gg1` | PRR GG1 | `livery`: `brunswick`, `tuscan`, `pennCentral` | 24.23 m | 14,400 - 15,900 |
-| `proc-vehicle-amtrak-superliner` | Amtrak Superliner | `unit`: `coach`, `sleeper` | 25.91 m | 11,500 - 11,600 |
+| `proc-vehicle-amtrak-superliner` | Amtrak Superliner | `unit`: `coach`, `sleeper` | 25.91 m | 15,500 - 15,600 |
 | `proc-vehicle-amtrak-acela` | Acela Express | `unit`: `powerCar`, `businessClass`, `firstClass`, `cafe`, `train` (`cars` 3 - 8, default 4) | 21.22 m power car, 26.64 m coach | about 15,200 the power car, 9,800 - 10,300 a coach with its cabin |
 
 All are drawn at their real size to the US loading gauge ([loading-gauge.md](loading-gauge.md)),
@@ -91,26 +91,13 @@ from the surface toward the front (`crownLamp`).
   from the cab. Running gear in `usGg1Under.ts`: 2-C+C-2, two hinged cast driving frames with spoked 57 in wheels, two
   cast guiding trucks, decks and pilots. The rear pantograph is raised, the front one folded.
   Measurements in assets/prr-gg1/SOURCES.md.
-- **Amtrak Superliner** - the bi-level long-distance car, measured on photographs of coach 34515 and
-  a sleeper side-on, the end of coach 34122 and the ends of sleepers 32112 and 32038
-  (assets/amtrak-superliner/SOURCES.md has the measurements): 85 ft long and 16 ft 2 in high, the
-  nearly flat roof with rounded corners (`roofPower` 3.2) and its flutes, the slightly leaning sides,
-  the body ending 0.88 m over the trucks and its side carried down to 0.25 m over the low floor
-  between them (u -7.25 to 6.6 m from the middle, clear of the trucks' inner wheels, the drop-centre underframe), the corner steps at
-  the ends. Phase IVb paint: the red line under the lower windows, two red pinstripes over the blue
-  band (2.40 - 2.60 m) under the upper windows, "SUPERLINER" in the band and the number over it near
-  the right-hand end, the travel mark beside the door; the stainless end walls plain. The lower deck
-  fluted under the blue band and on the low floor's skirt. Windows with rounded corners, the wide
-  ones split by a mullion. The coach: 11 upper windows (1.62 m, 1.97 m pitch); below, a narrow
-  window and two pairs under the 3rd to 5th, the plug door 2.1 m on (its narrow window), the big
-  air-conditioning grille over the +X truck and six locker doors over the other. The sleeper: five
-  roomette windows, the stairwell's narrow window and five bedroom windows upstairs; downstairs
-  a narrow window and two pairs, the door, a small window and the grille. The left sides carry the
-  windows at the same places (the sleeper's corridor beside the bedrooms narrower windows, assumed)
-  and a narrow louvre with lockers at the end instead of the grille. The ends: the diaphragm's
-  black face plate over the upper deck with the end door's window, collision posts, red markers,
-  a grab iron, the end sill; grab irons beside the door and at the corners. The door opens onto
-  the lower deck's cabin over the low floor (`slDoor`).
+- **Amtrak Superliner** (`usSuperliner*.ts`) - coach 34515 and sleeper 32011 in Phase IVb paint, measured through cameras
+  fitted to their photographs (assets/amtrak-superliner/SOURCES.md). 85 ft long, 16 ft 2 in high; the side folds in below the
+  red line, ends 1.10 m up over the trucks and 0.38 m up at the low floor between them. Eleven paired windows upstairs on both
+  sides, three below (the sleeper a fourth); the plug door and its rails; the big grille at the reader's right end of either
+  side, louvre and equipment doors at the left (the sides differ); the fluting is relief. `usSuperlinerEnd.ts`: diaphragm with
+  the framed curtain door, collision posts, markers, orange boxes, sockets and hoses, buffer beams, coupler.
+  `usSuperlinerUnder.ts`: MD 76 trucks with the gooseneck equaliser beam and the arched frame, their anchors, the corner steps.
 - **Acela Express** - its own modules, `generator/amtrakAcela.ts` and `generator/amtrakAcelaNose.ts`
   (tested in test/face-amtrak-acela.test.ts), measured on fourteen photographs. The power car: the
   two-pane windscreen raked about 34 degrees under the numbered navy cab roof, four lamps in the blue smile, the
@@ -124,16 +111,16 @@ from the surface toward the front (`crownLamp`).
 
 Simplified schemes: colour fields, stripes and plain stroke letters, no heralds or logos
 (but the F40PH's Amtrak wordmark, the F7's nose emblems and the Acela's simplified leaf and wordmarks).
-Running numbers are illustrative, but for the F40PH's 406 and 257 and the GG1's 4935, 4913 and 4879 (photographed units).
+Running numbers are illustrative, but for the F40PH's 406 and 257 and the GG1's 4935, 4913 and 4879 and the Superliner's 34515 and 32011 (photographed units).
 
 ## Deviations
 
-- The trucks are the diesel toolkit's generic cast truck (the Superliner's is not modelled in detail); the Acela's tilt is not drawn. The cafe car's window layout
+- The trucks are the diesel toolkit's generic cast truck (not the Superliner's); the Acela's tilt is not drawn. The cafe car's window layout
   and the first class car's left side are not confirmed by a photograph.
 - The P42DC's VIA nose lettering follows sister unit 910; the rear end follows Amtrak 95 and 161 in every livery;
   the radiator fan's opening is assumed; the small print is drawn as blocks.
-- The Superliner's left sides were not photographed side-on: their layout follows the right sides
-  and the sleeper's corridor windows are assumed. Places along the car are good to about 0.3 m.
+- The Superliner's left side follows sleepers 32058, 32087 and 32038; the coach's is assumed to be the same but for the
+  fourth window. Both ends are drawn alike, after coach 34122.
 - No free photograph shows the Charger's rear wall: its door, lamps and rails are assumed.
 - The P42DC's and ALC-42's interiors and the Acela's driving cab are not drawn. The F7 set's units
   are hinged as one articulated vehicle, not coupled loose.
