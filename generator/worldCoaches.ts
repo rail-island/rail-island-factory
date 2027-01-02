@@ -28,6 +28,7 @@ import { SNCF_GRAND_CONFORT } from "./frGrandConfort.ts";
 import { CIWL, ciwlCoach, ciwlCoachLod } from "./frCiwl.ts";
 import { SBB_IC2000, ic2000Far, ic2000Model } from "./sbbIc2000.ts";
 import { SBB_EW4, ew4Model, ew4ModelLod } from "./sbbEw4Coach.ts";
+import { BR_MK1, mk1Model, mk1ModelLod } from "./gbMk1Coach.ts";
 
 type Band = readonly [number, number, string];
 
@@ -342,8 +343,6 @@ export const coachDesign = (id: string, title: string, s: WorldCoach, params: Pa
   id, title, build, buildLod, params, game: coachGame(s), catalog: COACH_CATALOG, references, ...(loadingGauge ? { loadingGauge } : {}),
 });
 
-const c = (hex: string, r = 0.45) => paint(hex, r);
-
 // ---------------------------------------------------------------------------
 // Germany: the Intercity coaches (Avmz first class, Bpmz second class, 26.4 m)
 
@@ -378,19 +377,8 @@ export { GLACIER } from "./glacierCoach.ts";
 // ---------------------------------------------------------------------------
 // The United Kingdom: BR's Mk1 coaches, on the W6a gauge
 
-export const BR_MK1: WorldCoach = {
-  length: 19.66, W: 1.37, Y: 1.35, S: 3.1, C: 3.86, B: 1.0, A: 1.15, rows: [[1.9, 2.7]], doorIn: 0.55, doorW: 0.7, door: [1.15, 2.95],
-  bogieCentres: 14.17, wheelR: 0.46, wheelbase: 2.6, coupler: "buffers", maxspeed: 145,
-  types: {
-    tso: { title: "Open second", windows: 8, windowW: 1.55, number: "E4383", weight: 33 },
-    bsk: { title: "Brake second", windows: 5, windowW: 1.45, number: "M35021", weight: 35 },
-  },
-  liveries: {
-    crimsonCream: { title: "Crimson, cream", palette: { crimson: c("#7a1f2e"), cream: c("#e6dcc0"), roofG: c("#3a3d40", 0.7), skirtG: c("#1d1e20", 0.8) }, bands: [[0, 1.8, "crimson"], [1.8, 2.8, "cream"], [2.8, 9, "crimson"]], roof: "roofG", skirt: "skirtG" },
-    maroon: { title: "BR maroon", palette: { maroon: c("#5a1a24"), lining: c("#d9b54a"), roofG: c("#3a3d40", 0.7), skirtG: c("#1d1e20", 0.8) }, bands: [[0, 2.8, "maroon"], [2.8, 2.84, "lining"], [2.84, 9, "maroon"]], roof: "roofG", skirt: "skirtG" },
-    southernGreen: { title: "Southern green", palette: { green: c("#1f5d3a"), roofG: c("#3a3d40", 0.7), skirtG: c("#1d1e20", 0.8) }, bands: [[0, 9, "green"]], roof: "roofG", skirt: "skirtG" },
-  },
-};
+// The Mark 1 draws itself (gbMk1Coach.ts)
+export { BR_MK1 } from "./gbMk1Coach.ts";
 
 // ---------------------------------------------------------------------------
 // India: the LHB and ICF coaches, broad-gauge bodies on the 3.3 m gauge
@@ -417,8 +405,8 @@ export function sbbIc2000(v?: ParamValues): MeshBuilder { return ic2000Model(P.i
 export function sbbIc2000Lod(_v?: ParamValues): MeshBuilder { return ic2000Far(); }
 export function glacierExpress(v?: ParamValues): MeshBuilder { return glacierCoach(P.glacier, v); }
 export function glacierExpressLod(v?: ParamValues): MeshBuilder { return glacierCoachLod(P.glacier, v); }
-export function brMk1(v?: ParamValues): MeshBuilder { return buildCoach(BR_MK1, P.mk1, v); }
-export function brMk1Lod(v?: ParamValues): MeshBuilder { return buildCoachLod(BR_MK1, P.mk1, v); }
+export function brMk1(v?: ParamValues): MeshBuilder { return mk1Model(P.mk1, v); }
+export function brMk1Lod(v?: ParamValues): MeshBuilder { return mk1ModelLod(P.mk1, v); }
 export function irLhbCoach(v?: ParamValues): MeshBuilder { return lhbCoach(P.lhb, v); }
 export function irLhbCoachLod(v?: ParamValues): MeshBuilder { return lhbCoachLod(P.lhb, v); }
 export function irIcfCoach(v?: ParamValues): MeshBuilder { return icfCoach(P.icf, v); }

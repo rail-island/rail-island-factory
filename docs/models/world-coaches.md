@@ -1,7 +1,7 @@
 # Coaches in a few measures
 
 **Covers** - the coach generator on the passenger car builder: the measures a coach design states, its types of car and liveries, and the designs drawn with it.
-**Code** - `generator/worldCoaches.ts` (`WorldCoach`, `buildCoach`, `buildCoachLod`, `coachDesign`, `WORLD_COACHES`), `generator/deIcCoach.ts`, `generator/deIcCoachBody.ts` (the DB Intercity coaches, drawn by their own module), `generator/sbbEw4Coach.ts`, `generator/sbbEw4CoachBody.ts` (the SBB EW IV, likewise), `generator/sbbIc2000.ts` (the SBB IC 2000, likewise), `generator/glacierCoach.ts` (the Glacier Express coach, likewise), `generator/nlIcrCoach.ts`, `generator/nlIcrCoachBody.ts` (the NS ICR, likewise), `generator/usTransit.ts` (`drawCar`, `carLod`, the `buffers` coupler)
+**Code** - `generator/worldCoaches.ts` (`WorldCoach`, `buildCoach`, `buildCoachLod`, `coachDesign`, `WORLD_COACHES`), `generator/deIcCoach.ts`, `generator/deIcCoachBody.ts` (the DB Intercity coaches, drawn by their own module), `generator/sbbEw4Coach.ts`, `generator/sbbEw4CoachBody.ts` (the SBB EW IV, likewise), `generator/sbbIc2000.ts` (the SBB IC 2000, likewise), `generator/glacierCoach.ts` (the Glacier Express coach, likewise), `generator/nlIcrCoach.ts`, `generator/nlIcrCoachBody.ts` (the NS ICR, likewise), `generator/gbMk1Coach.ts` (the BR Mark 1, likewise, with `gbMk1CoachShape.ts`, `gbMk1CoachBody.ts`, `gbMk1CoachEnd.ts`, `gbMk1CoachGear.ts` and `gbMk1CoachParts.ts`), `generator/usTransit.ts` (`drawCar`, `carLod`, the `buffers` coupler)
 **See also** - [us-transit.md](us-transit.md) (the car builder), [germany-trains.md](germany-trains.md)
 
 A `WorldCoach` states a locomotive-hauled coach: its length over the buffers (or
@@ -44,4 +44,4 @@ distant body, the bogies' top and extra parts). The IC 2000, which once used the
 | `proc-vehicle-ir-lhb-coach` | India | 24.0 m, knuckle couplers; its own layout (`generator/inLhbCoach.ts`) | `ac3`, `chairCar` | `rajdhani`, `shatabdi`, `humsafar`, `tejas` |
 | `proc-vehicle-ir-icf-coach` | India | 22.3 m | `sleeper`, `general` | `blue`, `maroon` |
 | `proc-vehicle-cr-25t-coach` | China | 26.6 m, knuckle couplers | `softSleeper`, `hardSeat` | `z25t`, `green25b` |
-| `proc-vehicle-br-mk1-coach` | the United Kingdom | 19.66 m, W6a gauge | `tso`, `bsk` | `crimsonCream`, `maroon`, `southernGreen` |
+| `proc-vehicle-br-mk1-coach` | the United Kingdom | 20.27 m, W6a gauge | `tso`, `bsk` | `crimsonCream`, `maroon`, `southernGreen` |

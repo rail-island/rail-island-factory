@@ -34,7 +34,7 @@ The catalog had no British train before; the archived webapp Eurostar is now the
 | `proc-vehicle-lms-coronation` | LMS Coronation | steam, own spec (`lmsCoronation.ts`) | `unit`, `livery` (`crimson`, `blue`, `black`; without the casing `duchess`, `brBlue`, `brGreen`, `brMaroon`, `lmsBlack`, `blueGrey`; streamlined `grey`) | 4-6-2, 2.057 m drivers, 22.50 m; streamlined: 6229 Duchess of Hamilton in crimson and gold, 6220 Coronation in blue and silver, 6245 City of London in wartime black, 6229 in the works grey of 1938; without the casing (`lmsDuchess.ts`): 6233 Duchess of Sutherland in LMS crimson, 46242 City of Glasgow in British Railways blue, 46233 in green, 46238 City of Carlisle in maroon with the yellow cab stripe of 1964, 6230 Duchess of Buccleuch in lined black, 6234 Duchess of Abercorn in blue-grey |
 | `proc-vehicle-br-9f` | BR 9F | steam, own spec (`br9f.ts`) | `unit`, `livery` (`brBlack`, `eveningStar`) | 2-10-0, 1.52 m drivers, high boiler, double chimney, 20.17 m; 92203 Black Prince in black, 92220 Evening Star in lined green ([recognisable-steam.md](recognisable-steam.md)) |
 | `proc-vehicle-rocket` | Stephenson's Rocket | steam, no cab, no valve gear | `unit`, `version` (`rainhill`, `rebuilt`) | 0-2-2, 1.435 m drivers; 47 km/h |
-| `proc-vehicle-br-mk1-coach` | BR Mk1 coach | coach | `unit` (`tso`, `bsk`), `livery` (`crimsonCream`, `maroon`, `southernGreen`) | 19.66 m; 145 km/h |
+| `proc-vehicle-br-mk1-coach` | BR Mk1 coach | coach | `unit` (`tso`, `bsk`), `livery` (`crimsonCream`, `maroon`, `southernGreen`) | 20.27 m over the gangways, 19.66 m body; 145 km/h |
 
 ## Deviations
 
@@ -86,6 +86,11 @@ The catalog had no British train before; the archived webapp Eurostar is now the
   Science Museum: bare dark iron, 8 degree cylinders, a drum smokebox, a thin chimney, a wooden beam "No 1".
   The feed pump's ram rides on the right crosshead (`crossheadParts`, `cylinder.incline`: animation.md). The
   tender, its barrel across it, is the same for both. Test: `test/rocket.test.ts`.
+- **Mark 1 coach.** Its own modules (`generator/gbMk1Coach.ts`, its shape, body, end and gear files beside it;
+  [world-coaches.md](world-coaches.md)). Each type and livery is one photographed coach (assets/br-mk1-coach/SOURCES.md)
+  with its number and bogies: BR1, and cast Commonwealth ones under the green brake second S 35464. The length is over
+  the gangways' faces, which stand before the drawn-back buffers. The passengers' doors open, the guard's and luggage
+  doors are drawn shut. Tests: `test/face-br-mk1-coach.test.ts`.
 - **1938 Stock.** A metro on the series kit: no collector is drawn (the tube's conductor
   rails are not modelled); the bogies carry the shoe gear on its grey beam.
 
