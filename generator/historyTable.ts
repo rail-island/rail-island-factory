@@ -381,6 +381,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-citroen-h-van": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with a wedge nose, ribbed panels, round wings, taller rubber-framed windows and small round tail lamps." },
   ],
+  "proc-vehicle-ciwl-car": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with vestibules set back under the roof, oval door windows, serif brass lettering, a new crest and swan-neck bogies." },
+  ],
   "proc-vehicle-concorde": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "A player asked for Concorde: rebuild the draft from photographs with the ogee wing, paired box nacelles, the visor over a drooping nose, the filleted fin and the British Airways and Air France liveries." },
     { date: "2026-12-29", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Rebuild Concorde with the newest skills: a visor that sinks into the drooping nose, the upright windscreen, a cambered wing, open intakes, detailed landing gear and the British Airways livery of 1984." },
@@ -647,6 +650,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-dhr-b-class": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild now No. 788, with inclined cylinders and full valve gear, a bulging saddle tank, the open cab and a rounded rear with railings." },
   ],
+  "proc-vehicle-dmrc-rs1": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the curled front door over a real coupler, outside-hung doors, a ribbed roof with louvred units and new bogies." },
+  ],
   "proc-vehicle-dnt-184-5": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with its upright face and overhanging brow, paired lamps, louvred roof, sprung bogies and the photographed green livery." },
   ],
@@ -667,6 +673,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-drg-01": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with its shaped rods, plate frames, full pipework and boiler fittings, photographed deflectors and a riveted tender." },
+  ],
+  "proc-vehicle-drg-e18": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with semicircular cab ends, a projecting roof rim, white-rimmed buffers, the real roof equipment and sprung plate frames." },
   ],
   "proc-vehicle-drg-e94": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it as E 94 192 with tall louvres, a pierced frame, heavy covered bogies and a deep roof visor." },
@@ -839,6 +848,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-jnr-dd51": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with corrected hood and cab proportions, lamps in square housings, fitted end beams and frames and tanks below the walkway." },
   ],
+  "proc-vehicle-jnr-ef66": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the keeled nose, hood and lamp housings measured from four locomotives, its three own bogies and crossed-arm pantographs." },
+  ],
   "proc-vehicle-jnr-ohafu33": [
     { date: "2026-12-29", kind: "created", by: "Claude Opus 5.6", prompt: "Add the JNR OHaFu 33, Japan's steel passenger coach with a guard's compartment." },
   ],
@@ -898,6 +910,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-renfe-319": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the framed twin headlight, the broken Renfe arrow, a cab face overhanging the apron, a peaked plough and heavy bogies." },
   ],
+  "proc-vehicle-renfe-440": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the gangway door recessed between two cab halves, square bumpers, a stepped skirt, roof cowls and its own bogies." },
+  ],
   "proc-vehicle-sbb-ew4-coach": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with tall door windows, the grille inside the end window, a ribbed roof with its intake and a photographed coach per livery and class." },
   ],
@@ -906,6 +921,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-sbb-rae-tee": [
     { date: "2026-12-31", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the round top lamp, three windscreens, lamp pods, drum coupler cover and the machine car with four pantographs." },
+  ],
+  "proc-vehicle-sbb-roter-pfeil": [
+    { date: "2027-01-02", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the blunt full-width bonnet, torpedo lamps, faired buffers and the deep skirt over the bogies." },
   ],
   "proc-vehicle-shinkansen-100": [
     { date: "2027-01-01", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the older vehicles with the newest skills: rebuild it with the long rounded nose, slanted lamps, narrower skirt, the production trains' wide windows and new bogies." },
