@@ -108,7 +108,7 @@ export const COACH_TRANSFERS: readonly CoachTransfer[] = [
   { key: "csd_bam", title: "CSD Bam", id: "proc-vehicle-csd-bam", folder: "csd-bam", native: "native", centre: 11.15, report: "COMPARISON.md", doc: { code: ["generator/csdBam.ts", "generator/csdBamEnd.ts"], title: "CSD coaches", path: "docs/models/csd-coaches.md" } },
   { key: "csd_bdmtee", title: "CSD Bdmtee", id: "proc-vehicle-csd-bdmtee", folder: "csd-bdmtee", native: "native", centre: 13.2, report: "COMPARISON.md", doc: { code: ["generator/csdBdmtee.ts"], title: "CSD coaches", path: "docs/models/csd-coaches.md" } },
   { key: "csd_be31", title: "CSD Be31", id: "proc-vehicle-csd-be31", folder: "csd-be31", native: "native", centre: 7.8, report: "COMPARISON.md" },
-  { key: "csd_bi20", title: "CSD Bi20", id: "proc-vehicle-csd-bi20", folder: "csd-bi20", native: "native", centre: 6.3, report: "COMPARISON.md" },
+  { key: "csd_bi20", title: "CSD Bi20", id: "proc-vehicle-csd-bi20", folder: "csd-bi20", native: "native", centre: 6.3, report: "COMPARISON.md", doc: { code: ["generator/csdBi20.ts"], title: "CSD coaches", path: "docs/models/csd-coaches.md" } },
   bmo("csd_bmo", "CSD Bmo", "csd"),
   bmo("cd_bmo_1", "CD Bmo#1", "cdBlue"),
   bmo("cd_bmo_2", "CD Bmo#2", "cdBlueGrey"),

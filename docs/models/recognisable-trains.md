@@ -888,3 +888,10 @@ photographs ([SOURCES.md](../../assets/csd-t499/SOURCES.md)).
 `generator/cd814.ts` and `cd814Cab.ts` (the cab); held by `test/face-cd-814.test.ts`. A deep raked screen under a silver cap,
 the silver mask with four lamps and the regionova sign, a front panel set back between cheeks, a narrow round-cornered cab
 window beside the door; the 814's green hump over a bulged apron, the 914's yellow bowl between two green points.
+
+## CSD Bi20 (`csd-bi20`)
+
+`generator/csdBi20.ts`; held by `test/face-csd-bi20.test.ts`. A composite ([SOURCES.md](../../assets/csd-bi20/SOURCES.md)):
+six flush doors a side with brass drop lights, lever handles and hinges; a lid over the slot above each; a low arched roof with
+cover strips, a green arched fascia with deep shoulders and a step board over each platform; rails, a gate with bowed grips,
+a folded bridge plate and three treads; a hand brake at the rear end alone; long leaf springs, a truss rod with one post.
