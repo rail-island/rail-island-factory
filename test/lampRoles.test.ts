@@ -123,6 +123,7 @@ const REDRAWN = [
   "ns-3700",
   "db-vt98",
   "obb-2043",
+  "sf-cable-car",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {

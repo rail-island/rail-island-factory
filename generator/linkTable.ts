@@ -356,6 +356,10 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-sf-cable-car": [
     { title: "Wikipedia: San Francisco cable car system", url: "https://en.wikipedia.org/wiki/San_Francisco_cable_car_system" },
+    { title: "Wikimedia Commons: San Francisco cable car no. 24 en 2016.JPG", url: "https://commons.wikimedia.org/wiki/File:San_Francisco_cable_car_no._24_en_2016.JPG" },
+    { title: "Wikimedia Commons: Cable Car No. 25 and Alcatraz Island.jpg", url: "https://commons.wikimedia.org/wiki/File:Cable_Car_No._25_and_Alcatraz_Island.jpg" },
+    { title: "Wikimedia Commons: San Francisco (CA, USA), Powell-Mason Cable Car Turnaround -- 2022 -- 2975.jpg", url: "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Powell-Mason_Cable_Car_Turnaround_--_2022_--_2975.jpg" },
+    { title: "Wikimedia Commons: San Francisco cable car No 58 California Street in 2022-a.jpg", url: "https://commons.wikimedia.org/wiki/File:San_Francisco_cable_car_No_58_California_Street_in_2022-a.jpg" },
   ],
   "proc-vehicle-shinkansen-100": [
     { title: "Wikipedia: 100 Series Shinkansen", url: "https://en.wikipedia.org/wiki/100_Series_Shinkansen" },
