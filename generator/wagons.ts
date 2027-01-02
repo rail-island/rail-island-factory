@@ -1,14 +1,14 @@
-// The freight wagons transferred from vlakosimdb: four designs, three of them
+// The freight wagons transferred from vlakosimdb: three designs, two of them
 // with their loads as hidden load parts (loadKit.ts, docs/models/loads.md). Each follows its simplemodel's XML clip shapes
 // (alongx sections, alongy plans, alongz elevations) and the native BMPs at
 // 0.1 m a pixel (assets/wagon-<name>/native/<key>/landmarks.json):
 //
 //   veh-nas-flat-wagon     n_nas, n_nas-full#1..#3   loads: wood, steel (tubes), goods (reels), lumber, cement
 //   veh-ua-open-wagon      n_ua-empty, n_ua#1..#3    loads: coal, iron ore, grain, stone, sand (the sand heap), wood
-//   veh-eas-open-wagon     n_eas, n_eas-drevo, -uhlo loads: coal, iron ore, grain, stone, sand, wood
 //   veh-raj-hopper-wagon   n_raj                     fixed
 //
-// The Rah tank wagon is drawn after photographs in its own module (rahTankWagon.ts).
+// The Eas (easWagon.ts), its type Eanos (cdCargoEanos.ts) and the Rah tank wagon (rahTankWagon.ts)
+// are drawn after photographs in their own modules.
 //
 // Source coordinates are the JT7 ones: x along the wagon from 0, y up from the
 // rail, +z the z_dec side; the model is (x - centre, y, z) with the centre midway
@@ -22,6 +22,7 @@ import { WAGON_PALETTE, Wagon } from "./wagonParts.ts";
 import { wagonLod, type WagonLodItem } from "./lodClassic.ts";
 import { resolveParams } from "./design.ts";
 import { RAH_NUMBER, rahTankWagon, rahTankWagonLod } from "./rahTankWagon.ts";
+import { EAS_NUMBER, easWagon, easWagonLod } from "./easWagon.ts";
 import { EANOS_GAME, cdCargoEanos, cdCargoEanosLod } from "./cdCargoEanos.ts";
 
 /** The game-catalog fields of the wagons: rail vehicles in their own `wagon` group. */
@@ -41,7 +42,7 @@ export const WAGON_CATALOG: CatalogFields = {
 export const WAGON_NUMBERS = {
   nas: { number: "31 54 4870 116-1", source: "illustrative: the native lettering is not legible; UIC format of a CD flat wagon" },
   ua: { number: "21 54 5352 118-3", source: "illustrative: the native lettering is not legible; UIC format of a CD open wagon" },
-  eas: { number: "21 54 5927 504-0", source: "read from the native z_dec.bmp (21 RIV / 54 CD / 592 7 504-1); the printed check digit 1 does not verify, corrected to 0" },
+  eas: { number: EAS_NUMBER, source: "read from photo-2018-02-22-135-31-54-5954-664-6-at-bahnhof-herzogenburg-aust.jpg (the file title agrees)" },
   raj: { number: "31 54 0835 102-3", source: "illustrative: the native lettering is not legible; UIC format of a CD hopper wagon" },
   rah: { number: RAH_NUMBER, source: "read from photo-w7716042-3356-stat-brniste2012.jpg (the file title agrees)" },
 } as const;
@@ -72,21 +73,8 @@ function numberLines(number: string, keeper: string, y: number, h: number, pitch
 
 // --- the open wagons: Eas and Ua ---------------------------------------------------
 
-const EAS_PALETTE: Record<string, MaterialSpec> = {
-  body: { color: "#6f2302", roughness: 0.7 },
-  bodyDark: { color: "#541a01", roughness: 0.75 },
-  bodyLight: { color: "#822802", roughness: 0.7 },
-  inside: { color: "#5a1d02", roughness: 0.85 },
-  doorFrame: { color: "#3e2f24", roughness: 0.7 },
-};
-
-/** The Eas side stanchions (XML alongz `bok`): source x of each 0.1 m post, corner posts included. */
-const EAS_POSTS = [0.3, 1.4, 2.5, 3.6, 4.7, 5.8, 6.9, 8.0, 9.1, 10.2, 11.3, 12.4, 13.5];
-/** The two-leaf doors: the posts that frame them (x of the left, middle and right posts). */
-const EAS_DOORS = [[2.5, 3.6, 4.7], [9.1, 10.2, 11.3]];
-
 /**
- * The Eas's `type`: the Eas of the vlakosimdb transfer (default) or CD Cargo's Eanos, the
+ * The Eas's `type`: CD Cargo's Eas (easWagon.ts, default) or its Eanos, the
  * longer bogie open wagon with fixed end walls measured on photographs (cdCargoEanos.ts).
  */
 export const EAS_PARAMS: readonly ParamSpec[] = [
@@ -99,91 +87,10 @@ function easType(params: ParamValues = {}): string | undefined {
   return resolveParams(EAS_PARAMS, known).type;
 }
 
-/** The Eas high-sided open wagon (vlakosimdb n_eas, n_eas-drevo, n_eas-uhlo), or its `type` Eanos (cdCargoEanos.ts). */
+/** The Eas high-sided open wagon (easWagon.ts), or its `type` Eanos (cdCargoEanos.ts). */
 export function easOpenWagon(params?: ParamValues): MeshBuilder {
   if (easType(params) === "eanos") return cdCargoEanos();
-  const c = new Wagon({ ...EAS_PALETTE, ...LOAD_PALETTE }, 6.95);
-  const m = c.m;
-  m.scope("body", () => {
-    m.scope("floor", () => c.box("inside", 0.4, 13.5, 0.9, 1.1, -1.3, 1.3));
-    for (const e of [-1, 1])
-      m.scope(`${endName(e)} wall`, () => {
-        const [x0, x1] = e < 0 ? [0.3, 0.4] : [13.5, 13.6];
-        // the end posts and rails (XML `side`) stand outside the wall, x 0.2..0.3 and 13.6..13.7
-        const xo = e < 0 ? [0.2, 0.3] : [13.6, 13.7];
-        m.scope("wall", () => c.box("body", x0, x1, 1.1, 3.2, -1.3, 1.3));
-        m.scope("top rail", () => c.box("body", xo[0]!, x1, 3.2, 3.3, -1.3, 1.3));
-        [-1.3, -0.5, 0.4, 1.2].forEach((z, i) => m.scope(`post ${i + 1}`, () => c.box("bodyDark", xo[0]!, xo[1]!, 1.1, 3.1, z, z + 0.1)));
-        [1.9, 3.0].forEach((y, i) => m.scope(`rail ${i + 1}`, () => c.box("bodyDark", xo[0]!, xo[1]!, y, y + 0.1, -1.3, 1.3)));
-      });
-    for (const s of [1, -1])
-      m.scope(sideName(s), () => {
-        m.scope("wall", () => c.sideBox("body", s, 0.3, 13.6, 0.9, 3.2, 1.3, 1.4));
-        m.scope("top rail", () => c.sideBox("body", s, 0.2, 13.7, 3.2, 3.3, 1.3, 1.5));
-        m.scope("solebar", () => c.sideBox("bodyDark", s, 0.3, 13.6, 0.8, 0.9, 1.2, 1.42));
-        const doorPost = (x: number) => EAS_DOORS.some((d) => d.includes(x));
-        m.scope("stanchions", () => {
-          EAS_POSTS.forEach((x, i) =>
-            m.scope(`stanchion ${i + 1}`, () => {
-              // a door post is dark below the door and grey above (in the door's scope)
-              c.sideBox("bodyDark", s, x, x + 0.1, 0.9, doorPost(x) ? 1.1 : 3.2, 1.4, 1.5);
-            }),
-          );
-        });
-        EAS_DOORS.forEach(([a, mid, b], i) =>
-          m.scope(`door ${i + 1}`, () => {
-            m.scope("frame", () => {
-              c.sideBox("doorFrame", s, a! + 0.1, b!, 1.1, 1.2, 1.4, 1.46);
-              c.sideBox("doorFrame", s, a!, b! + 0.1, 3.2, 3.3, 1.5, 1.505);
-            });
-            m.scope("posts", () => [a!, mid!, b!].forEach((x, k) => m.scope(`post ${k + 1}`, () => c.sideBox("doorFrame", s, x, x + 0.1, 1.1, 3.2, 1.4, 1.5))));
-            m.scope("leaves", () => {
-              for (const [x0, x1] of [[a! + 0.1, mid!], [mid! + 0.1, b!]]) c.sideBox("bodyLight", s, x0!, x1!, 1.2, 3.2, 1.4, 1.415);
-            });
-          }),
-        );
-        // the data panel and number at the x = 0 end of the +z side, the far end of the -z side
-        const x0 = s > 0 ? 0.4 : 12.5;
-        m.scope("data panel", () => c.sideBox("plate", s, x0, x0 + 1.0, 1.2, 1.8, 1.4, 1.41));
-        m.scope("running number", () => c.letters(s, 1.416, x0 + 0.5, numberLines(WAGON_NUMBERS.eas.number, "\u010cD", 2.2, 0.1, 0.2)));
-        m.scope("label", () => c.sideBox("letter", s, s > 0 ? 1.6 : 11.5, s > 0 ? 2.4 : 12.3, 2.3, 2.6, 1.4, 1.405));
-      });
-  });
-  m.scope("underframe", () => {
-    c.box("underframe", 0.4, 13.5, 0.62, 0.8, -0.18, 0.18);
-    m.scope("brake cylinder", () => c.logX("underframe", 5.3, 6.1, 0.55, 0.62, 0.14, 10));
-    m.scope("reservoir", () => c.logX("underframe", 7.4, 8.8, -0.55, 0.6, 0.18, 10));
-  });
-  for (const e of [-1, 1])
-    m.scope(endName(e), () => (e < 0 ? c.drawGear(-1, 0, 0.2, 0.31, 0.78, 1.1, 1.38) : c.drawGear(1, 13.9, 13.7, 13.59, 0.78, 1.1, 1.38)));
-  m.scope("running gear", () => {
-    m.scope("bogie 1", () => c.freightBogie(2.35, 2.0));
-    m.scope("bogie 2", () => c.freightBogie(11.45, 2.0));
-  });
-  // the loads on the floor at 1.1 m (docs/models/loads.md): a bulk heap per bulk look, the logs
-  const floor: Vec3 = [c.X(6.95), 1.1, 0];
-  bulkLoads(m, floor, (mat) => {
-    // the native load's visual hull: an elevation of four mounds and a section peaked mid-width
-    const elev: Array<[number, number]> = [[0.4, 3.15], [0.9, 3.4], [1.7, 3.5], [3.6, 3.4], [5.9, 3.5], [8.3, 3.4], [9.0, 3.5], [9.6, 3.4], [11.7, 3.5], [12.3, 3.5], [13.5, 3.15]];
-    const sect: Array<[number, number]> = [[-1.3, 3.15], [-0.65, 3.4], [-0.4, 3.5], [0.4, 3.5], [0.7, 3.4], [1.3, 3.15]];
-    m.scope("heap", () => c.heap(mat, 0.4, 13.5, 1.3, 26, 8, (x, z) => Math.min(lerp(elev, x), lerp(sect, z))));
-  });
-  // a stepped load: a bundle a step, from one end
-  itemLoadPart(m, ["wood"], floor, 15, (item) =>
-    m.scope("logs", () => {
-      // fifteen bundles of five logs laid across the wagon, their tops 3.7 to 3.9 m (the native n_eas-drevo)
-      for (let i = 0; i < 15; i++)
-        item(i, () => m.scope(`bundle ${i + 1}`, () => {
-          // the end bundles rest on the end walls' top rails, as the native load reaches 0.3..13.6 m
-          const x = 0.735 + i * 0.888;
-          const r = 0.145;
-          const lift = [0, 0.04, 0, 0.06][i % 4]! + (i === 14 ? 0.08 : 0);
-          for (const d of [-0.29, 0, 0.29]) c.logZ(i % 2 ? "loadBark" : "loadBarkDark", x + d, 3.3 + lift, -1.27 + (i % 3) * 0.01, 1.27 - (i % 2) * 0.015, r, 8, "loadLogEnd");
-          for (const d of [-0.145, 0.145]) c.logZ(i % 2 ? "loadBarkDark" : "loadBark", x + d, 3.3 + 0.25 + lift, -1.25 + (i % 2) * 0.02, 1.25 - (i % 3) * 0.02, r, 8, "loadLogEnd");
-        }));
-    }),
-  );
-  return m;
+  return easWagon();
 }
 
 const UA_PALETTE: Record<string, MaterialSpec> = {
@@ -501,16 +408,7 @@ export function rajHopperWagon(): MeshBuilder {
 /** The Eas from afar: the open body with its inside, its doors, the stanchions and underframe (optional) and the load; the Eanos its own. */
 export function easOpenWagonLod(params?: ParamValues): MeshBuilder {
   if (easType(params) === "eanos") return cdCargoEanosLod();
-  const items: WagonLodItem[] = [
-    { name: "body", kind: "tub", x: [0.2, 13.7], y: [0.8, 3.3], hz: 1.45, t: 0.15, floor: 1.1, outer: "body", inner: "inside" },
-    { name: "underframe", optional: 10, kind: "block", x: [3.8, 10.0], y: [0.5, 0.8], z: 0.6, side: "underframe", top: false },
-    { name: "doors", kind: "panels", rects: EAS_DOORS.map(([a, , b]) => [a! + 0.1, b!, 1.2, 3.2] as const), z: 1.46, mat: "bodyLight" },
-    { name: "stanchions", optional: 15, kind: "panels", rects: EAS_POSTS.filter((x) => !EAS_DOORS.some((d) => d.includes(x))).map((x) => [x, x + 0.1, 0.9, 3.2] as const), z: 1.5, mat: "bodyDark" },
-  ];
-  for (const look of BULK_LOOKS) items.push({ name: "heap", load: { commodities: look.commodities, floor: 1.1 }, kind: "heap", x: [0.4, 13.5], y: [3.15, 3.5], hz: 1.28, inset: 0.6, ridge: 0.4, mat: look.mat });
-  // the bundles lie across: their log ends face the sides
-  items.push({ name: "logs", load: { commodities: ["wood"], floor: 1.1 }, kind: "block", x: [0.3, 13.6], y: [3.15, 3.9], z: 1.27, side: "loadLogEnd", end: "loadBark", top: "loadBarkDark" });
-  return wagonLod({ palette: { ...WAGON_PALETTE, ...EAS_PALETTE, ...LOAD_PALETTE }, centre: 6.95, bogies: [[2.35, 2.0], [11.45, 2.0]], items });
+  return easWagonLod();
 }
 
 /** The Ua from afar: the open body with its inside, the stanchions and underframe (optional) and the load. */
