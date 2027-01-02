@@ -82,6 +82,19 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-cta-5000": [
     { title: "Wikipedia: 5000-series (CTA)", url: "https://en.wikipedia.org/wiki/5000-series_(CTA)" },
   ],
+  "proc-vehicle-airbus-beluga": [
+    { title: "Wikipedia: Airbus Beluga", url: "https://en.wikipedia.org/wiki/Airbus_Beluga" },
+    { title: "Wikimedia Commons: Airbus A300 Beluga v1.0.png", url: "https://commons.wikimedia.org/wiki/File:Airbus_A300_Beluga_v1.0.png" },
+    { title: "Wikimedia Commons: Hamburg-Finkenwerder Airport Airbus Transport International Airbus A300B4-608ST F-GSTD (DSC09656).jpg", url: "https://commons.wikimedia.org/wiki/File:Hamburg-Finkenwerder_Airport_Airbus_Transport_International_Airbus_A300B4-608ST_F-GSTD_(DSC09656).jpg" },
+    { title: "Wikimedia Commons: Airbus A300-600ST Beluga F-GSTD (44223723964).jpg", url: "https://commons.wikimedia.org/wiki/File:Airbus_A300-600ST_Beluga_F-GSTD_(44223723964).jpg" },
+    { title: "Wikimedia Commons: Airbus Beluga, ILA 2024, Schoenefeld (ILA44680).jpg", url: "https://commons.wikimedia.org/wiki/File:Airbus_Beluga,_ILA_2024,_Schoenefeld_(ILA44680).jpg" },
+    { title: "Wikimedia Commons: F-GSTD (51917072837).jpg", url: "https://commons.wikimedia.org/wiki/File:F-GSTD_(51917072837).jpg" },
+    { title: "Wikimedia Commons: Airbus Beluga at ILA 2024, Schoenefeld (P1180911).jpg", url: "https://commons.wikimedia.org/wiki/File:Airbus_Beluga_at_ILA_2024,_Schoenefeld_(P1180911).jpg" },
+    { title: "Wikimedia Commons: Airbus Beluga F-GSTD climbing at ILA-2024.JPG", url: "https://commons.wikimedia.org/wiki/File:Airbus_Beluga_F-GSTD_climbing_at_ILA-2024.JPG" },
+    { title: "Wikimedia Commons: Airbus A300B4-608ST (cn 776, F-GSTD) 2024-06-09 Andre Gerwing Collection ID 020875.jpg", url: "https://commons.wikimedia.org/wiki/File:Airbus_A300B4-608ST_(cn_776,_F-GSTD)_2024-06-09_Andre_Gerwing_Collection_ID_020875.jpg" },
+    { title: "Wikimedia Commons: Airbus Beluga, ILA 2024, Schoenefeld (ILA43968).jpg", url: "https://commons.wikimedia.org/wiki/File:Airbus_Beluga,_ILA_2024,_Schoenefeld_(ILA43968).jpg" },
+    { title: "Wikimedia Commons: Airbus Beluga, ILA 2024, Schoenefeld (ILA44683).jpg", url: "https://commons.wikimedia.org/wiki/File:Airbus_Beluga,_ILA_2024,_Schoenefeld_(ILA44683).jpg" },
+  ],
   "proc-vehicle-light-jet": [
     { title: "Wikipedia: Learjet 45", url: "https://en.wikipedia.org/wiki/Learjet_45" },
     { title: "Wikimedia Commons: Irish Air Corps, 258, Learjet 45 (37433216741).jpg", url: "https://commons.wikimedia.org/wiki/File:Irish_Air_Corps,_258,_Learjet_45_(37433216741).jpg" },
