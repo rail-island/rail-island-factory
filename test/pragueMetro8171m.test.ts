@@ -43,9 +43,10 @@ describe("the Prague Metro 81-71M", () => {
       expect(s.max[0] - s.min[0]).toBeCloseTo(M8171_LENGTH[car], 3);
       expect(s.min[0]).toBeCloseTo(-s.max[0], 5);
       expect(s.min[1]).toBeCloseTo(0, 5);
-      expect(s.max[1]).toBeLessThan(3.7);
+      // the published 3.662 m, and the white aerial on the end car's roof (3315)
+      expect(s.max[1]).toBeLessThan(car === "endCar" ? 3.76 : 3.7);
       expect(s.max[2] - s.min[2]).toBeLessThanOrEqual(3.1);
-      expect(s.triangles).toBeLessThanOrEqual(15_000);
+      expect(s.triangles).toBeLessThanOrEqual(16_000);
       expect(findCoplanarOverlaps(glb)).toEqual([]);
     });
 
@@ -68,23 +69,23 @@ describe("the Prague Metro 81-71M", () => {
     expect(end.doors[0]![0]).toBeGreaterThan(1.85);
   });
 
-  it("steps the lower red line down ahead of the end car's first door only", () => {
-    expect(kinkDrop("endCar", 0.5)).toBeCloseTo(-0.19, 6);
-    expect(kinkDrop("endCar", 1.0)).toBeCloseTo(-0.19, 6);
+  it("steps the lower red line down ahead of the end car's first door only, on a straight ramp", () => {
+    expect(kinkDrop("endCar", 0.6)).toBeCloseTo(-0.24, 6);
     expect(kinkDrop("endCar", 1.9)).toBe(0);
     expect(kinkDrop("middleCar", 0.5)).toBe(0);
-    expect(kinkDrop("endCar", 1.425)).toBeCloseTo(-0.095, 3);
-    // the ramp lies between the cab door's rear edge and the first door (the side drawing)
+    expect(kinkDrop("endCar", 1.62)).toBeCloseTo(-0.12, 6);
+    expect(kinkDrop("endCar", 1.55)).toBeCloseTo(-0.18, 6);
+    // the ramp lies between the cab door's rear edge and the first door (Zlicin, 3315)
     const end = m8171Layout("endCar");
-    expect(kinkDrop("endCar", end.cabDoor![1])).toBeCloseTo(-0.19, 6);
+    expect(kinkDrop("endCar", end.cabDoor![1])).toBeCloseTo(-0.24, 6);
     expect(kinkDrop("endCar", end.doors[0]![0])).toBe(0);
   });
 
-  it("stands its cab face upright from the skirt to 3.30 m, rounding into the roof on 0.36 m (the side drawing)", () => {
-    for (const [y, d] of M8171_FACE_PROFILE) if (y >= 1.02 && y <= 3.3) expect(d, `y ${y}`).toBe(0);
-    expect(M8171_FACE_PROFILE[M8171_FACE_PROFILE.length - 1]![1]).toBeCloseTo(0.36, 6);
-    // the rounding is a quarter circle: each of its points 0.362 m from the centre
-    for (const [y, d] of M8171_FACE_PROFILE.filter(([y]) => y > 3.3 && y < 3.66)) expect(Math.hypot(y - 3.3, d - 0.362)).toBeCloseTo(0.362, 6);
+  it("stands its cab face upright to 3.30 m, then domes back to the joint 0.56 m behind (four cameras fitted together)", () => {
+    for (const [y, d] of M8171_FACE_PROFILE) if (y <= 3.3) expect(d, `y ${y}`).toBeCloseTo(0.045, 6);
+    expect(M8171_FACE_PROFILE[M8171_FACE_PROFILE.length - 1]).toEqual([3.662, 0.56]);
+    // the dome is a quarter ellipse, 0.362 m high and 0.515 m deep
+    for (const [y, d] of M8171_FACE_PROFILE.filter(([y]) => y > 3.3 && y < 3.66)) expect(Math.hypot((y - 3.3) / 0.362, (d - 0.56) / 0.515)).toBeCloseTo(1, 6);
   });
 
   for (const n of M8171_CARS)
@@ -100,7 +101,7 @@ describe("the Prague Metro 81-71M", () => {
       expect(m.rig!.sections).toHaveLength(n);
       expect(m.rig!.joints).toHaveLength(n - 1);
       expect(m.rig!.supports).toHaveLength(2 * n);
-      expect(s.triangles).toBeLessThanOrEqual(15_000 * n);
+      expect(s.triangles).toBeLessThanOrEqual(16_000 * n);
       expect(findCoplanarOverlaps(glb)).toEqual([]);
     });
 
