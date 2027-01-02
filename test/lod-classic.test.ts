@@ -7,7 +7,7 @@ import { collectTriangles, parseGlb } from '../generator/glbTriangles';
 import { glbStats } from '../generator/glbStats';
 import { LOD_GLASS } from '../generator/lodKit';
 import { coachLod } from '../generator/lodClassic';
-import { csdBi20 } from '../generator/csdCoaches';
+import { csdBi20Far } from '../generator/csdBi20';
 import { sample } from './catalogCache';
 
 // The classic group's dedicated LODs (lodClassic.ts): the CD 150 and CD 230, the
@@ -77,9 +77,9 @@ describe('classic LODs', () => {
   });
 
   it('records a coach builder without changing its full model', () => {
-    const before = csdBi20().toGlb('x');
-    coachLod(() => csdBi20());
-    expect(csdBi20().toGlb('x')).toEqual(before);
+    const before = csdBi20Far().toGlb('x');
+    coachLod(() => csdBi20Far());
+    expect(csdBi20Far().toGlb('x')).toEqual(before);
   });
 
   it('shows each wagon load in its own colours', () => {
