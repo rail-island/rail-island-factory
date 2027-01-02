@@ -41,29 +41,39 @@ export interface SoundsCatalog {
 export const SOUNDS_CATALOG = catalog as SoundsCatalog;
 
 /** Every slot, in the order the site and the export list them. */
-export const SOUND_SLOTS: readonly SoundSlotName[] = ["horn", "engine", "bell", "call"];
+export const SOUND_SLOTS: readonly SoundSlotName[] = ["horn", "engine", "bell", "call", "rolling", "doors"];
 
-/** What each slot plays: a one-shot horn or bell, a loop engine. */
-export const SLOT_KINDS: Record<SoundSlotName, "oneShot" | "loop"> = { horn: "oneShot", engine: "loop", bell: "oneShot", call: "oneShot" };
+/** What each slot plays: a one-shot horn, bell or doors, a loop engine or wheels. */
+export const SLOT_KINDS: Record<SoundSlotName, "oneShot" | "loop"> = { horn: "oneShot", engine: "loop", bell: "oneShot", call: "oneShot", rolling: "loop", doors: "oneShot" };
 
 /**
  * The parameters the game sets on each slot as it plays: never pinned by a model.
  * A horn's call is why it sounds; an engine's revs, effort and whether it runs
  * (diesel: `state`), its beat rate and effort (steam) or its speed and effort
- * (electric) and a helicopter rotor's speed (`spin`) follow the vehicle frame by frame.
+ * (electric) and a rotor's or an aeroplane engine's speed (`spin`; `reverse` its
+ * reversers) follow the vehicle frame by frame, as do the speed, the length and the
+ * place (open line, bridge, tunnel) of a train's wheels. Doors play the `call` they make.
  */
 export const RUNTIME_PARAMS: Record<SoundSlotName, readonly string[]> = {
   horn: ["call"],
-  engine: ["rpm", "load", "state", "rate", "intensity", "speed", "spin"],
+  engine: ["rpm", "load", "state", "rate", "intensity", "speed", "spin", "reverse"],
   bell: [],
   call: [],
+  rolling: ["kmh", "cars", "place"],
+  doors: ["call"],
 };
 
 /** The calls the game makes on a horn by itself; `player` is the player's and always sounds. */
 export const AUTO_CALLS: readonly string[] = ["departure", "crossing", "tunnel"];
 
+/** What doors do at a stop: open, warn that they are about to close, close. */
+export const DOOR_CALLS: readonly string[] = ["open", "close", "warn"];
+
+/** The calls each slot may list. */
+const SLOT_CALLS: Partial<Record<SoundSlotName, readonly string[]>> = { horn: AUTO_CALLS, doors: DOOR_CALLS };
+
 /** The slots a vehicle may have, and a building's. */
-export const VEHICLE_SLOTS: readonly SoundSlotName[] = ["horn", "engine", "call"];
+export const VEHICLE_SLOTS: readonly SoundSlotName[] = ["horn", "engine", "call", "rolling", "doors"];
 export const BUILDING_SLOTS: readonly SoundSlotName[] = ["bell"];
 
 /** What is wrong with one slot, against the imported designs; empty when it plays. */
@@ -84,10 +94,11 @@ export function slotProblems(slot: SoundSlotName, value: SoundSlot, sounds: Soun
   }
   if (value.calls) {
     const call = design.params.find((x) => x.name === "call");
-    if (slot !== "horn" || !call || call.kind !== "choice") out.push(`${slot}: "${value.id}" has no call, so it takes no calls`);
+    const allowed = SLOT_CALLS[slot];
+    if (!allowed || !call || call.kind !== "choice") out.push(`${slot}: "${value.id}" has no call, so it takes no calls`);
     else {
       for (const c of value.calls) {
-        if (!AUTO_CALLS.includes(c)) out.push(`${slot}: call "${c}" is not one the game makes by itself (${AUTO_CALLS.join(", ")})`);
+        if (!allowed.includes(c)) out.push(`${slot}: call "${c}" is not one the game makes by itself (${allowed.join(", ")})`);
         else if (!call.values.some((x) => x.value === c)) out.push(`${slot}: "${value.id}" has no call "${c}"`);
       }
       if (new Set(value.calls).size !== value.calls.length) out.push(`${slot}: a call is listed twice`);
@@ -226,6 +237,59 @@ export function tramBell(): SoundSlot {
   return { id: "tram-bell", calls: [...TRAM_CALLS] };
 }
 
+/** A tram this new or newer runs on inverters; an older one's gears whine over its motor-generator's or its fan's hum. */
+export const MODERN_TRAM_YEAR = 1994;
+
+/** An electric tram's motors. The game sets `speed` and `load`. */
+export function tramEngine(year: number | undefined): SoundSlot {
+  return { id: "electric-engine-tram", params: { drive: (year ?? 0) >= MODERN_TRAM_YEAR ? "modern" : "classic" } };
+}
+
+const SMOOTH_SLOW_KMH = 60;
+const SMOOTH_FAST_KMH = 200;
+
+/** A rail vehicle's wheels: the faster it was built to run, the smoother. The game sets `kmh`, `cars` and `place`. */
+export function railRolling(maxspeed: number | null | undefined): SoundSlot {
+  const t = clamp(((maxspeed ?? 0) - SMOOTH_SLOW_KMH) / (SMOOTH_FAST_KMH - SMOOTH_SLOW_KMH), 0, 1);
+  return { id: "rail-rolling", params: { smooth: Number((0.9 * t).toFixed(2)) } };
+}
+
+/** The first year a unit, and a coach, has power doors by default; a metro train and a tram always have. */
+export const POWER_DOOR_YEAR = { unit: 1960, coach: 1990 } as const;
+/** From this year on the doors beep before they close. */
+export const DOOR_WARNING_YEAR = 1990;
+
+/**
+ * The doors of a rail vehicle that carries passengers, by its group and the year it
+ * entered service: sliding doors or an old coach's hinged ones, and whether they warn.
+ */
+export function railDoors(group: string | undefined, year: number | undefined): SoundSlot | undefined {
+  if (group !== "coach" && group !== "unit" && group !== "metro" && group !== "tram") return undefined;
+  const y = year ?? 0;
+  const power = group === "metro" || group === "tram" || y >= POWER_DOOR_YEAR[group];
+  if (!power) return { id: "doors-coach", calls: ["open", "close"] };
+  return { id: "doors-sliding", calls: y >= DOOR_WARNING_YEAR ? ["open", "close", "warn"] : ["open", "close"] };
+}
+
+/** An aeroplane this fast (km/h) or faster is a jet, a slower one a propeller aeroplane. */
+export const JET_KMH = 700;
+/** A jet under this weight (t) sounds as a business jet. */
+export const SMALL_JET_TONNES = 30;
+
+/** An aeroplane's engine from its speed and weight; the game sets `spin`, `load` and `reverse`. */
+export function aeroplaneEngine(tonnes: number, maxspeed: number): SoundSlot {
+  const size = (lo: number, hi: number) => Number(clamp((tonnes - lo) / (hi - lo), 0, 1).toFixed(2));
+  if (maxspeed < JET_KMH) return { id: "propeller-engine", params: { size: size(0.5, 30), cylinders: tonnes < 2 ? 4 : tonnes < 4 ? 8 : 12 } };
+  return tonnes < SMALL_JET_TONNES
+    ? { id: "jet-engine-small", params: { size: size(5, SMALL_JET_TONNES) } }
+    : { id: "jet-engine-airliner", params: { size: size(40, 560) } };
+}
+
+/** A motor ship's diesel from its hull length in studs: the longer, the slower it fires. */
+export function shipEngine(hullStuds: number): SoundSlot {
+  return { id: "ship-engine-diesel", params: { size: Number(clamp((hullStuds - SHIP_SMALL) / (SHIP_BIG - SHIP_SMALL), 0, 1).toFixed(2)) } };
+}
+
 /** A road vehicle's engine: a bus's turbocharged six, a truck's air-cooled V8, each as measured. */
 export function roadEngine(group: string | undefined): SoundSlot | undefined {
   if (group === "bus") return { id: "diesel-engine-bus" };
@@ -247,6 +311,8 @@ export interface SoundSource {
   traction?: string;
   /** A ship's hull length on the game's map, in studs. */
   hullStuds?: number;
+  /** The year the type entered service (factTable.ts): a tram's motors and a train's doors go by it. */
+  year?: number;
 }
 
 /**
@@ -256,15 +322,19 @@ export interface SoundSource {
  * locomotive its exhaust beat, a diesel its engine (a railcar's, a shunter's or a
  * mainline one) and an electric its motors (a resistor locomotive's, a unit's
  * converters, a high-speed train's); a bus or a truck its diesel engine; a ship
- * its horn. Aircraft and cable cars get none: no designs fit them yet. A tram's
- * traction (electric, cable) sounds no engine: only its bell.
+ * its horn and its diesel; an aeroplane its jets or its propeller; a cable car's
+ * cabin the sound of its rollers. Every rail vehicle has its wheels, and one that
+ * carries passengers its doors, as a bus has. A cable tram has no motor of its own.
  */
 export function derivedSounds(src: SoundSource, weight: number | null | undefined, maxspeed?: number | null): SoundMapping {
   if (src.category === "Rail vehicles") {
     if (weight == null) return {};
     const steam = src.traction === "steam";
-    if (src.group === "tram") return { horn: tramBell() };
-    const out: SoundMapping = { horn: railHorn(steam, weight) };
+    const common: SoundMapping = { rolling: railRolling(maxspeed) };
+    const doors = src.traction === "cable" ? undefined : railDoors(src.group, src.year);
+    if (doors) common.doors = doors;
+    if (src.group === "tram") return { horn: tramBell(), ...(src.traction === "electric" ? { engine: tramEngine(src.year) } : {}), ...common };
+    const out: SoundMapping = { horn: railHorn(steam, weight), ...common };
     if (steam) out.engine = { id: "steam-chuff" };
     else if (src.traction === "diesel") out.engine = dieselEngine(weight, src.group);
     else if (src.traction === "electric") out.engine = electricEngine(src.group, maxspeed);
@@ -272,9 +342,11 @@ export function derivedSounds(src: SoundSource, weight: number | null | undefine
   }
   if (src.category === "Road vehicles") {
     const engine = roadEngine(src.group);
-    return engine ? { engine } : {};
+    return engine ? { engine, ...(src.group === "bus" ? { doors: { id: "doors-bus", calls: ["open", "close"] } } : {}) } : {};
   }
-  if (src.category === "Ships" && src.hullStuds) return { horn: shipHorn(src.hullStuds) };
+  if (src.category === "Ships" && src.hullStuds) return { horn: shipHorn(src.hullStuds), engine: shipEngine(src.hullStuds) };
+  if (src.category === "Aircraft" && weight != null && maxspeed) return { engine: aeroplaneEngine(weight, maxspeed) };
+  if (src.category === "Cable car") return { engine: { id: "cable-car-cabin" } };
   return {};
 }
 

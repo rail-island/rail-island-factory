@@ -56,6 +56,10 @@ describe("a slot's controls", () => {
     const steam = slotControls("engine", soundById("steam-chuff")!.params);
     expect(steam.kind === "drive" && steam.sliders.map((s) => s.name)).toEqual(["rate", "intensity"]);
     expect(steam.kind === "drive" && steam.states).toBe(false);
+    const wheels = slotControls("rolling", soundById("rail-rolling")!.params);
+    expect(wheels.kind === "drive" && wheels.sliders.map((s) => s.name)).toEqual(["kmh", "cars"]);
+    const doors = slotControls("doors", soundById("doors-sliding")!.params, ["open", "close"]);
+    expect(doors.kind === "calls" && doors.calls.map((c) => c.value)).toEqual(["open", "close"]);
     expect(slotControls("horn", soundById("ship-horn")!.params)).toEqual({ kind: "play" });
     expect(slotControls("bell", soundById("big-ben")!.params)).toEqual({ kind: "play" });
   });

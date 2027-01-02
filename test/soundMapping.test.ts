@@ -15,10 +15,15 @@ import {
   electricEngine,
   HIGH_SPEED_KMH,
   MAINLINE_TONNES,
+  aeroplaneEngine,
+  railDoors,
   railHorn,
+  railRolling,
+  shipEngine,
   shipHorn,
   slotProblems,
   tramBell,
+  tramEngine,
   soundIdsOf,
   soundsFor,
   unknownTableIds,
@@ -85,28 +90,60 @@ describe("a slot's check", () => {
 
 describe("the derived defaults", () => {
   it("give a steam locomotive a whistle and its beat, a diesel and an electric a horn and its engine, a tram its bell, the rest a horn", () => {
-    expect(derivedSounds({ category: "Rail vehicles", traction: "steam" }, 90)).toEqual({ horn: railHorn(true, 90), engine: { id: "steam-chuff" } });
-    expect(derivedSounds({ category: "Rail vehicles", traction: "diesel" }, 90)).toEqual({ horn: railHorn(false, 90), engine: dieselEngine(90) });
-    expect(derivedSounds({ category: "Rail vehicles", group: "unit", traction: "diesel" }, 45)).toEqual({ horn: railHorn(false, 45), engine: dieselEngine(45, "unit") });
+    expect(derivedSounds({ category: "Rail vehicles", traction: "steam" }, 90)).toEqual({ rolling: railRolling(null), horn: railHorn(true, 90), engine: { id: "steam-chuff" } });
+    expect(derivedSounds({ category: "Rail vehicles", traction: "diesel" }, 90)).toEqual({ rolling: railRolling(null), horn: railHorn(false, 90), engine: dieselEngine(90) });
+    expect(derivedSounds({ category: "Rail vehicles", group: "unit", traction: "diesel" }, 45)).toEqual({ rolling: railRolling(null), doors: railDoors("unit", undefined), horn: railHorn(false, 45), engine: dieselEngine(45, "unit") });
     expect(derivedSounds({ category: "Rail vehicles", group: "loco", traction: "electric" }, 90, 120)).toEqual({
+      rolling: railRolling(120),
       horn: railHorn(false, 90),
       engine: { id: "electric-engine-resistor" },
     });
-    expect(derivedSounds({ category: "Rail vehicles", group: "unit", traction: "electric" }, 60, 160)).toEqual({
+    expect(derivedSounds({ category: "Rail vehicles", group: "unit", traction: "electric", year: 1997 }, 60, 160)).toEqual({
+      rolling: railRolling(160),
+      doors: railDoors("unit", 1997),
       horn: railHorn(false, 60),
       engine: { id: "electric-engine-converter" },
     });
-    expect(derivedSounds({ category: "Rail vehicles", group: "unit", traction: "electric" }, 60, HIGH_SPEED_KMH)).toEqual({
+    expect(derivedSounds({ category: "Rail vehicles", group: "unit", traction: "electric", year: 1981 }, 60, HIGH_SPEED_KMH)).toEqual({
+      rolling: railRolling(HIGH_SPEED_KMH),
+      doors: railDoors("unit", 1981),
       horn: railHorn(false, 60),
       engine: { id: "electric-engine-shinkansen" },
     });
-    expect(derivedSounds({ category: "Rail vehicles", group: "tram" }, 17, 50)).toEqual({ horn: tramBell() });
+    expect(derivedSounds({ category: "Rail vehicles", group: "tram", traction: "electric", year: 1962 }, 17, 50)).toEqual({ horn: tramBell(), engine: tramEngine(1962), rolling: railRolling(50), doors: railDoors("tram", 1962) });
+    // a cable tram has no motor, and no doors
+    expect(derivedSounds({ category: "Rail vehicles", group: "tram", traction: "cable" }, 17, 15)).toEqual({ horn: tramBell(), rolling: railRolling(15) });
     expect(tramBell()).toEqual({ id: "tram-bell", calls: ["departure"] });
-    expect(derivedSounds({ category: "Rail vehicles" }, 30)).toEqual({ horn: railHorn(false, 30) });
-    expect(derivedSounds({ category: "Road vehicles", group: "bus" }, 12)).toEqual({ engine: { id: "diesel-engine-bus" } });
+    expect(derivedSounds({ category: "Rail vehicles" }, 30)).toEqual({ rolling: railRolling(null), horn: railHorn(false, 30) });
+    expect(derivedSounds({ category: "Road vehicles", group: "bus" }, 12)).toEqual({ engine: { id: "diesel-engine-bus" }, doors: { id: "doors-bus", calls: ["open", "close"] } });
     expect(derivedSounds({ category: "Road vehicles", group: "truck" }, 36)).toEqual({ engine: { id: "diesel-engine-truck" } });
     expect(derivedSounds({ category: "Road vehicles" }, 12)).toEqual({});
-    expect(derivedSounds({ category: "Ships", hullStuds: 70 }, 500)).toEqual({ horn: shipHorn(70) });
+    expect(derivedSounds({ category: "Ships", hullStuds: 70 }, 500)).toEqual({ horn: shipHorn(70), engine: shipEngine(70) });
+    expect(derivedSounds({ category: "Aircraft" }, 80, 880)).toEqual({ engine: aeroplaneEngine(80, 880) });
+    expect(derivedSounds({ category: "Cable car" }, null, 20)).toEqual({ engine: { id: "cable-car-cabin" } });
+  });
+
+  it("go by the year for a train's doors and a tram's motors", () => {
+    expect(railDoors("coach", 1970)).toEqual({ id: "doors-coach", calls: ["open", "close"] });
+    expect(railDoors("coach", 2014)!.calls).toContain("warn");
+    expect(railDoors("unit", 1949)!.id).toBe("doors-coach");
+    expect(railDoors("unit", 1964)).toEqual({ id: "doors-sliding", calls: ["open", "close"] });
+    expect(railDoors("metro", 1938)).toEqual({ id: "doors-sliding", calls: ["open", "close"] });
+    expect(railDoors("metro", 1996)!.calls).toContain("warn");
+    expect(railDoors("loco", 2000)).toBeUndefined();
+    expect(railDoors("wagon", 2000)).toBeUndefined();
+    expect(tramEngine(1962).params).toEqual({ drive: "classic" });
+    expect(tramEngine(2009).params).toEqual({ drive: "modern" });
+  });
+
+  it("smooth a fast train's wheels, and tell a jet from a propeller", () => {
+    expect(railRolling(60).params!.smooth).toBe(0);
+    expect(railRolling(300).params!.smooth).toBe(0.9);
+    expect(aeroplaneEngine(0.6, 220)).toEqual({ id: "propeller-engine", params: { size: 0, cylinders: 4 } });
+    expect(aeroplaneEngine(10, 700).id).toBe("jet-engine-small");
+    expect(aeroplaneEngine(560, 1020)).toEqual({ id: "jet-engine-airliner", params: { size: 1 } });
+    expect(shipEngine(20).params!.size).toBe(0);
+    expect(shipEngine(300).params!.size).toBe(1);
   });
 
   it("deepen with weight and hull length as the game's rules did", () => {
@@ -147,13 +184,13 @@ describe("a design's exported sounds", () => {
     };
     expect(declaredSounds(design, table)).toBe(table["proc-vehicle-loco"]);
     const out = withSounds(design.game as ExportedGame, design, { category: "Rail vehicles", traction: "diesel" }, table)!;
-    expect(out.sounds).toEqual({ horn: railHorn(false, 60), engine: { id: "diesel-engine-two-stroke", params: { size: 1 } } });
+    expect(out.sounds).toEqual({ horn: railHorn(false, 60), engine: { id: "diesel-engine-two-stroke", params: { size: 1 } }, rolling: railRolling(1) });
     // the heavier variant's horn is deeper; its engine stays the declared one
     expect(out.variants![0]!.sounds).toEqual({ horn: railHorn(false, 140) });
     // a variant only the table lists is appended with its parameters and sounds alone
     expect(out.variants![1]).toEqual({ params: { livery: "mute" }, sounds: { horn: null } });
     expect(soundsFor(out, { livery: "heavy" }).horn).toEqual(railHorn(false, 140));
-    expect(soundsFor(out, { livery: "mute" })).toEqual({ engine: { id: "diesel-engine-two-stroke", params: { size: 1 } } });
+    expect(soundsFor(out, { livery: "mute" })).toEqual({ engine: { id: "diesel-engine-two-stroke", params: { size: 1 } }, rolling: railRolling(1) });
     expect(soundsFor(out, {})).toEqual(out.sounds);
   });
 
@@ -181,8 +218,7 @@ describe("a design's exported sounds", () => {
     // an animal-drawn tram rings it too, and has its team's hoof beat and call besides (teamSounds)
     const trams = vehicles.filter((v) => v.group === "tram" && v.id !== "proc-vehicle-steam-tram");
     for (const t of trams) {
-      if (t.id.startsWith("proc-vehicle-animal-tram-")) expect(t.game!.sounds!.horn, t.id).toEqual(tramBell());
-      else expect(t.game!.sounds, t.id).toEqual({ horn: tramBell() });
+      expect(t.game!.sounds!.horn, t.id).toEqual(tramBell());
     }
     const steam = vehicles.find((v) => v.id === "proc-vehicle-steam-tram")!;
     expect(steam.game!.sounds!.horn!.id).toBe("steam-whistle");
@@ -194,7 +230,7 @@ describe("a design's exported sounds", () => {
     expect(steam.game!.sounds!.horn!.id).toBe("steam-whistle");
     expect(steam.game!.sounds!.engine!.id).toBe("steam-chuff");
     const diesel = vehicles.find((v) => v.traction === "diesel" && v.group === "loco")!;
-    expect(diesel.game!.sounds).toEqual({ horn: railHorn(false, diesel.game!.weight!), engine: dieselEngine(diesel.game!.weight!, "loco") });
+    expect(diesel.game!.sounds).toEqual({ horn: railHorn(false, diesel.game!.weight!), engine: dieselEngine(diesel.game!.weight!, "loco"), rolling: railRolling(diesel.game!.maxspeed) });
     const railcar = vehicles.find((v) => v.traction === "diesel" && v.group === "unit")!;
     expect(railcar.game!.sounds!.engine!.id).toBe("diesel-engine-railcar");
     expect(byId("proc-vehicle-cd-781").game!.sounds!.engine!.id).toBe("diesel-engine-mainline");
@@ -209,17 +245,20 @@ describe("a design's exported sounds", () => {
     expect(engineOf("proc-vehicle-cd-169")).toBe("electric-engine-converter");
     expect(engineOf("proc-vehicle-ice-1")).toBe("electric-engine-converter");
     expect(engineOf("proc-vehicle-cd-451")).toBe("electric-engine-resistor");
-    // an electric or cable tram sounds no engine of its own: it keeps the derived bell alone
-    for (const v of vehicles.filter((x) => x.group === "tram" && (x.traction === "electric" || x.traction === "cable") && !SOUND_TABLE[x.id])) {
-      expect(v.game!.sounds!.engine, v.id).toBeUndefined();
+    // an electric tram runs its own motors by its year, a cable tram none
+    for (const v of vehicles.filter((x) => x.group === "tram" && !SOUND_TABLE[x.id])) {
+      if (v.traction === "electric") expect(v.game!.sounds!.engine!.id, v.id).toBe("electric-engine-tram");
+      if (v.traction === "cable") expect(v.game!.sounds!.engine, v.id).toBeUndefined();
       expect(v.game!.sounds!.horn!.id, v.id).toBe("tram-bell");
     }
+    expect(byId("proc-vehicle-tatra-t3").game!.sounds!.engine!.params).toEqual({ drive: "classic" });
+    expect(byId("proc-vehicle-skoda-15t").game!.sounds!.engine!.params).toEqual({ drive: "modern" });
     for (const v of vehicles.filter((x) => x.traction === "electric" && x.group !== "tram")) {
       expect(v.game!.sounds!.engine, v.id).toBeDefined();
       if (!SOUND_TABLE[v.id]?.sounds?.engine) expect(v.game!.sounds!.engine, v.id).toEqual(electricEngine(v.group, v.game!.maxspeed));
     }
     const bus = vehicles.find((v) => v.group === "bus")!;
-    expect(bus.game!.sounds).toEqual({ engine: { id: "diesel-engine-bus" } });
+    expect(bus.game!.sounds).toEqual({ engine: { id: "diesel-engine-bus" }, doors: { id: "doors-bus", calls: ["open", "close"] } });
     const truck = vehicles.find((v) => v.group === "truck")!;
     expect(truck.game!.sounds).toEqual({ engine: { id: "diesel-engine-truck" } });
     // a livery that weighs more blows a different horn (CD 163's cd362 variant: 87 t)
@@ -256,6 +295,37 @@ describe("a design's exported sounds", () => {
     // hydrofoil was 26.67 m long, so 40 studs, whatever the new model measures
     expect(byId("proc-vehicle-hydrofoil-ferry").game!.sounds!.horn).toEqual(shipHorn(40));
     expect(byId("proc-vehicle-passenger-ferry").game!.sounds!.horn).toEqual(shipHorn(48));
+  });
+});
+
+describe("the vehicles that were silent", () => {
+  const slots = (id: string) => byId(id).game!.sounds!;
+
+  it("have an engine: every aircraft, ship and cabin, and no train is without its wheels", () => {
+    for (const v of vehicles) {
+      if (["Aircraft", "Ships", "Cable car"].includes(v.category)) expect(v.game!.sounds!.engine, v.id).toBeDefined();
+      if (v.category === "Rail vehicles" && v.traction !== "animal") expect(v.game!.sounds!.rolling?.id, v.id).toBe("rail-rolling");
+      if (v.category === "Rail vehicles" && ["unit", "metro"].includes(v.group!)) expect(v.game!.sounds!.doors, v.id).toBeDefined();
+    }
+  });
+
+  it("sound like what they are", () => {
+    expect(slots("proc-vehicle-concorde").engine!.id).toBe("jet-engine-supersonic");
+    expect(slots("proc-vehicle-airbus-a380").engine).toEqual({ id: "jet-engine-airliner", params: { size: 1 } });
+    expect(slots("proc-vehicle-light-jet").engine!.id).toBe("jet-engine-small");
+    for (const id of ["small-airplane", "aero-a10"]) expect(slots(`proc-vehicle-${id}`).engine!.id, id).toBe("propeller-engine");
+    for (const id of ["ship-swiss-paddle", "ship-elbe-paddle"]) expect(slots(`proc-vehicle-${id}`).engine!.id, id).toBe("ship-engine-paddle");
+    for (const id of ["ship-olympic", "ship-ss-great-britain"]) expect(slots(`proc-vehicle-${id}`).engine!.id, id).toBe("ship-engine-steam");
+    expect(slots("proc-vehicle-ship-cutty-sark").engine!.id).toBe("ship-sail");
+    // a tug fires faster than a big tanker
+    expect(slots("proc-vehicle-ship-harbour-tug").engine!.params!.size).toBeLessThan(slots("proc-vehicle-ship-product-tanker").engine!.params!.size as number);
+  });
+
+  it("refuse a door's call the design lacks, and its call pinned", () => {
+    expect(slotProblems("doors", { id: "doors-sliding", calls: ["open", "close", "warn"] })).toEqual([]);
+    expect(slotProblems("doors", { id: "doors-bus", calls: ["warn"] })).toHaveLength(1);
+    expect(slotProblems("doors", { id: "doors-bus", calls: ["departure"] })).toHaveLength(1);
+    expect(slotProblems("rolling", { id: "rail-rolling", params: { kmh: 50 } })).toHaveLength(1);
   });
 });
 
