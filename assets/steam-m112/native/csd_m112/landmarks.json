@@ -31,7 +31,7 @@
     "body/roof"
    ],
    "tolerancePixels": 2,
-   "uncertainty": "XML walk / back"
+   "uncertainty": "XML walk / back; the photograph's eave is 0.1 m lower"
   },
   {
    "id": "chimney",
@@ -47,7 +47,7 @@
     "body/chimney"
    ],
    "tolerancePixels": 2,
-   "uncertainty": "XML funnel"
+   "uncertainty": "XML funnel; the photograph of 403 puts it 0.17 m further back"
   },
   {
    "id": "dome",
@@ -63,7 +63,7 @@
     "body/domes"
    ],
    "tolerancePixels": 4,
-   "uncertainty": "XML dome clip 1.8..3.2 m; the foot inside the boiler is hidden, so the bottom edge is not measurable (model foot at 2.16 m)"
+   "uncertainty": "XML dome clip 1.8..3.2 m; the foot inside the boiler is hidden, so the bottom edge is not measurable (the model's flange runs down into the barrel to 1.98 m)"
   },
   {
    "id": "wheel-1",
@@ -78,8 +78,8 @@
    "nodes": [
     "wheelset-1/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px"
+   "tolerancePixels": 3,
+   "uncertainty": "wheel tyre; the published wheel is 1,015 mm where the drawing paints 0.8 m, and the photograph of 403 puts both axles 0.2 m further back"
   },
   {
    "id": "wheel-2",
@@ -94,8 +94,8 @@
    "nodes": [
     "wheelset-2/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px"
+   "tolerancePixels": 3,
+   "uncertainty": "wheel tyre; the published wheel is 1,015 mm where the drawing paints 0.8 m, and the photograph of 403 puts both axles 0.2 m further back"
   }
  ]
 }

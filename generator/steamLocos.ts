@@ -13,7 +13,6 @@ import type { CatalogFields, GameProperties, ParamSpec, ParamValues, ProceduralD
 import { resolveParams } from "./design.ts";
 import type { MeshBuilder } from "./meshBuilder.ts";
 import { buildLoco, type LocoSpec } from "./steamLoco.ts";
-import { mirrored, type Pt, type Steam } from "./steamParts.ts";
 import { steamLocoLod } from "./lodSteam.ts";
 import { csd386Far, csd386Spec } from "./csd386.ts";
 import { csd433LodSpec, csd433Spec } from "./csd433.ts";
@@ -22,6 +21,7 @@ import { csd456LodSpec, csd456Spec } from "./csd456.ts";
 import { csd477LodSpec, csd477Spec } from "./csd477.ts";
 import { csd498LodSpec, csd498Spec } from "./csd498.ts";
 import { csd556LodSpec, csd556Spec } from "./csd556.ts";
+import { csdM112LodSpec, csdM112Spec } from "./csdM112.ts";
 import { csd636Engine, csd636EngineLod } from "./csd636.ts";
 import { csd636TenderLod, csd636TenderSpec } from "./csd636Tender.ts";
 
@@ -49,14 +49,6 @@ export const UNIT_PARAM: ParamSpec = {
     { value: "tender", title: "Tender" },
   ],
 };
-
-/** Thin lining strips framing a panel on a constant-section body's side. */
-function liningFrame(t: Steam, sec: Pt[], s: number, x0: number, x1: number, y0: number, y1: number, w = 0.035): void {
-  t.sidePanel(sec, "lining", s, x0, x1, y1 - w, y1, 0.008, 0.01);
-  t.sidePanel(sec, "lining", s, x0, x1, y0, y0 + w, 0.008, 0.01);
-  t.sidePanel(sec, "lining", s, x0, x0 + w, y0 + w, y1 - w, 0.008, 0.01);
-  t.sidePanel(sec, "lining", s, x1 - w, x1, y0 + w, y1 - w, 0.008, 0.01);
-}
 
 // --- CSD 433.0 -----------------------------------------------------------------
 //
@@ -117,69 +109,7 @@ export function csd477(): MeshBuilder {
 
 // --- CSD M 112.0 -------------------------------------------------------------------------
 //
-// A two-axle steam railcar (vlakosimdb csd_m112): a small boiler 0.4..3.9 about
-// y 1.7 in a low casing, a tall chimney and a second stack, an open cab
-// 3.1..4.9 and a panelled van body 4.9..7.9 under one roof. One cylinder per
-// side, 3.8..4.4, drives the front axle (2.05) through a main rod running
-// forward; the rear axle (5.85) is a carrying axle. The number is illustrative.
-
-const BODY_M112: Pt[] = [[1.1, 1.1], [1.1, 3.1], [1.0, 3.2], [0.5, 3.3]];
-
-function csdM112Spec(): LocoSpec {
-  const body = mirrored(BODY_M112);
-  return {
-    title: "CSD M 112.0",
-    palette: {
-      paint: { color: "#232325", roughness: 0.6 },
-      coach: { color: "#3d6a3a", roughness: 0.55 },
-      lining: { color: "#7fa06c", roughness: 0.55 },
-      roof: { color: "#7a7c7e", roughness: 0.8 },
-      wheel: { color: "#3a3b3e", roughness: 0.6 },
-      frame: { color: "#232325", roughness: 0.65 },
-    },
-    heads: [0, 8.4],
-    beams: { y0: 0.75, y1: 1.15, half: 1.22, length: [0.5, 0.5] },
-    boiler: { x0: 0.45, x1: 3.9, y: 1.7, r: 0.58, smokebox: 0.8 },
-    chimney: { x: 0.9, top: 3.85, r: 0.18 },
-    domes: [{ x: 2.3, top: 3.15, r: 0.38 }],
-    prisms: [
-      { name: "frame", x0: 0.5, x1: 7.9, half: [[1.2, 0.8], [1.2, 1.1]], mat: "black" },
-      { name: "boiler casing", x0: 1.3, x1: 3.1, half: [[1.1, 1.1], [1.1, 1.95], [1.05, 2.0]] },
-      { name: "van body", x0: 4.9, x1: 7.9, half: BODY_M112, mat: "coach" },
-      { name: "roof", x0: 3.05, x1: 8.05, half: [[1.15, 3.25], [1.05, 3.35], [0.5, 3.45]], mat: "roof" },
-      { name: "cab sides", x0: 3.2, x1: 4.9, half: [[1.1, 1.1], [1.1, 2.1]], mat: "coach" },
-    ],
-    gear: {
-      wheels: [{ x: 2.05, d: 0.85, spokes: 10 }, { x: 5.85, d: 0.85, spokes: 10, outsideBoxes: true }],
-      engines: [{ coupled: [0], main: 0, cylinder: { x0: 3.8, x1: 4.4, y: 0.55, r: 0.2 }, crank: 0.15, phase: -0.6 }],
-      cylinderZ: 1.0,
-      reference: 0,
-      wheelMaterial: "wheel",
-    },
-    lamps: { front: [[0.55, 1.15, 0.85], [0.55, 1.15, -0.85]], rear: [[7.85, 1.15, 0.85], [7.85, 1.15, -0.85]] },
-    number: { text: "M 112.001", side: [3.95, 1.45, 1.1], front: [0.38, 1.3] },
-    extras: (t) => {
-      const m = t.m;
-      m.scope("second stack", () => t.cylY("smokebox", 1.6, 0, 2.1, 3.3, 0.16, 12));
-      m.scope("cab front wall", () => {
-        // the wall with its window opening above the boiler casing
-        for (const s of [-1, 1]) t.sideBox("coach", s, 3.1, 3.2, 1.1, 3.28, 0.5, 1.1);
-        t.box("coach", 3.1, 3.2, 1.1, 2.2, -0.5, 0.5);
-        t.box("coach", 3.1, 3.2, 2.9, 3.28, -0.5, 0.5);
-        t.endPanel("glass", 1, 3.1, -0.48, 0.48, 2.22, 2.88);
-      });
-      m.scope("van panels", () => {
-        for (const s of [-1, 1]) for (const [a, b] of [[5.0, 5.9], [6.0, 6.9], [7.0, 7.8]] as const) liningFrame(t, body, s, a, b, 1.25, 2.95, 0.05);
-      });
-      m.scope("footboards", () => {
-        for (const s of [-1, 1]) for (const [a, b] of [[0.6, 1.4], [4.5, 7.9]] as const) {
-          t.sideBox("black", s, a, b, 0.42, 0.47, 1.2, 1.45);
-          t.sideBox("black", s, a, b, 0.82, 0.87, 1.2, 1.4);
-        }
-      });
-    },
-  };
-}
+// Redrawn from photographs in its own module (csdM112.ts).
 
 // named functions: a design's JS bundle imports its builder by name
 export function csd475(params?: ParamValues): MeshBuilder {
@@ -227,8 +157,8 @@ export function csd636Lod(params?: ParamValues): MeshBuilder {
 export function csd386Lod(params?: ParamValues): MeshBuilder {
   return csd386Far(resolveParams([UNIT_PARAM], params).unit!);
 }
-export function csdM112Lod(params?: ParamValues): MeshBuilder {
-  return steamLocoLod(steamSpec("proc-vehicle-csd-m112", params));
+export function csdM112Lod(): MeshBuilder {
+  return steamLocoLod(csdM112LodSpec());
 }
 
 /** Every steam design: id, title, builder, parameters and its reference folder. */
