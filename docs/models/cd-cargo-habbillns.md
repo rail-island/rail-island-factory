@@ -1,7 +1,7 @@
 # CD Cargo Habbillns
 
 **Covers** - the CD Cargo Habbillns(s) bogie sliding-wall wagon (`proc-vehicle-cd-cargo-habbillns`): what it is built on, its liveries, the published figures and photo measurements it follows, its markings, the distant model, the tests and what still differs.
-**Code** - `generator/cdCargoHabbillns.ts` (registered in `generator/czModern.ts`), the `b` and `d` glyphs in `generator/strokeFont.ts`, `test/cdCargoHabbillns.test.ts`; `assets/cd-cargo-habbillns/`
+**Code** - `generator/cdCargoHabbillns.ts`, `generator/cdCargoHabbillnsGear.ts` (registered in `generator/czModern.ts`), the `b` and `d` glyphs in `generator/strokeFont.ts`, `test/cdCargoHabbillns.test.ts`; `assets/cd-cargo-habbillns/`
 **See also** - [freight-wagons.md](freight-wagons.md) (the older Habis from vlakosimdb and the shared wagon parts), [wagons.md](wagons.md) (the `Wagon` builder), [loads.md](loads.md), [traffic.md](traffic.md), [openttd-figures.md](openttd-figures.md)
 
 ## The vehicle
@@ -10,51 +10,46 @@ A four-axle covered wagon with two aluminium sliding walls a side that open half
 for palletised goods that must stay dry. Ostravske opravny a strojirny (OOS) built it with Tatravagonka
 Poprad (underframe, bogies, paint) on Bombardier DWA Niesky drawings, with Niesky's aluminium walls:
 100 wagons for CD in 2002 (type 9-135.0, `31 54 2780 000` - `099`) and 200 in 2006 (9-135.1, lettered
-Habbillnss). They passed to CD Cargo when it was founded in 2007. The model is a **draft** (not in
-`generator/catalogModels.json`).
+Habbillnss). They passed to CD Cargo when it was founded in 2007.
 
-## Built on
+## The body
 
-The freight wagons' `Wagon` builder (`wagonParts.ts`: boxes in model coordinates with centre 0, the
-Y25-style `freightBogie`, `drawGear` with standard buffers and screw coupling, `letters`) and
-`boldText` (`freightWagonParts.ts`); the distant model on `freightWagonLod` (`lodSteam.ts`). No kit
-behaviour changed; the stroke font gained the `b` and `d` the class lettering needs (additive: every
-other design hashes the same, see "Tests").
+`cdCargoHabbillns.ts` draws body and underframe, `cdCargoHabbillnsGear.ts` the bogies, buffers and couplings. Both
+sides are laid out in u = s * x, left to right as seen from outside: the wagon is turned symmetric.
 
-- **Body**: one convex section swept along each half - the walls' foot at 1.20 m, vertical walls to the
-  spring line at 3.42 m, quarter-ellipse roof arcs to the crown at 4.20 m and the fixed roof beam to
-  4.27 m - from the centre portal (red-brown, 0.24 m) to 10.55 m, where the **end hood** begins: the walls
-  and arcs run on as a 0.1 m rim with a red-brown lip to 10.98 m, and the dark end plate stands 0.4 m
-  back inside it, with two posts, three beams, the two diagonal stays and the roof hood over the crown.
-- **Sliding walls**: per wall nine bays between profile posts (end posts wider), the light bottom and top
-  rails, four flutes of the profiled sheet, a rib over the roof arc above every post, the locking handle
-  on the end post and four roller brackets under the foot; the walls' running rail along the sole bar.
-- **Underframe**: sole bars, the fishbelly between the bogies (0.45 m deep under the rail over +-6.6 m,
-  tapering to the sole bar by +-7.4 m) with its bottom flange, centre sill, bolsters and cross members,
-  two brake cylinders, distributor, load sensor, reservoir and brake pipe, the red handbrake wheel on
-  each side (turned symmetric: +2.7 m on the +z side), steps and yellow handrails at the corners, the
-  yellow signal brackets.
-- **Running gear**: two Y25 bogies (1.8 m wheelbase, 920 mm wheels) at +-8.55 m.
+- **Section**: upright panels from the foot at 1.19 m to the bend at 3.22 m, then three flat slopes up to 4.09 m, a
+  shaded gap and the fixed roof beam to 4.27 m. Each half is one closed shell; the brown centre portal stands between them.
+- **Sliding walls**: recessed panels of four lapped planks, eight raised posts a wall with shaded flanks, the
+  two-step bottom rail, the strong bent rail under the roof, a roof rib over every post, wide end posts running
+  over the roof, two lifting lugs and two bow handles a wall. The walls do not open: no freight wagon has door clips.
+- **Boards**: two dark brown bays at the left end of each side with the number, the "do not hump" sign, load
+  table, floor area, tare, volume and card holder. The CD logo is cut to the panels and posts it is painted over.
+- **Ends**: the plate with its rim, two deep posts, three tapering beams, the hood over the roof beam's end, two stays,
+  the yellow locking handles with their cranks, and on one side of each end the handrail, bent grab rod and step.
+- **Underframe**: the flange in the walls' shade with cross member ends and roller brackets, the lifting rods, rope
+  hooks, and the fishbelly with flange, handwheel, grab bar, openings, test plate and lettering.
+- **Bogies**: the Y25 with its bowed, slotted side frame, flanges, axle box covers, coil springs, damper caps,
+  Lenoir links, keels and brake hangers.
 
 ## Parameters
 
 `livery`:
 
-- `cdCargo` "CD Cargo" (default): the keeper `54 CZ-CDC` (C with a caron) and the CD logo with "Cargo"
-  beside it in the logo's blue.
-- `cd` "CD (2002)": as delivered and as photographed in 2007 - keeper `54 CZ-CD` and the CD logo alone.
+- `cdCargo` "CD Cargo" (default): `31 54 2780 112-3` of 2006 (`photo-cd-hbbillnss.jpg`, the sign above the
+  number), with the keeper `54 CZ-CDC` (C with a caron) that CD Cargo's wagons carry.
+- `cd` "CD (2002)": `31 54 2780 000-0`, the first of the series (`photo-w2780000-3154-...jpg`), lettered
+  `54 CD` and Habbillns, the sign at the foot, the blue field round the card holder.
 
-Both carry the running number `31 54 2780 112-3` (Commons photograph, Szolnok 2007; the UIC check digit
-is tested) and the class lettering `Habbillnss`.
+Both check digits are tested.
 
 ## Figures
 
 | figure | value | source |
 |---|---|---|
 | length over buffers | 23.264 m (model 23.264) | parostroj.net data sheet |
-| width / height | 3.038 m / 4.27 m (model 3.09 with handles and rails / 4.285 with the end hoods) | parostroj.net |
-| floor | 1.202 m (model 1.20 - 1.205) | parostroj.net |
-| bogie centres | 17.1 m | measured (below) |
+| width / height | 3.038 m / 4.27 m (model 3.034 over the rails, 3.10 over the handles / 4.275) | parostroj.net |
+| floor | 1.202 m (model 1.195) | parostroj.net |
+| bogie centres | 17.70 m | type drawing; also painted on the fishbelly |
 | tare / payload | 29.84 t / 60 t; game weight 30 t | parostroj.net |
 | speed | 120 km/h empty, 100 km/h loaded; game 120 | parostroj.net |
 
@@ -64,43 +59,33 @@ covered and express, presets the default and `cd`. Year 2007 (the CD Cargo liver
 
 ## Measurements
 
-On the near side-on `photo-cd-hbbillnss.jpg` (1280 px) a 1-D projective fit through the wall ends
-(taken at +-11.0 m) and the right bogie's 1.8 m wheelbase gives 46 px/m at the far end, 54 at the centre
-and 64 at the near end; the near bogie's wheel (920 mm, 55 px) agrees. Measured: bogie centres -8.52 and
-+8.60 m (17.1 m apart; the left bogie's wheelbase comes out 1.69 m), the posts 1.1 - 1.25 m apart (nine
-bays a wall), the roof ribs over the posts, the fishbelly's deep part -6.9 to +6.3 m (taken symmetric,
-+-6.6), the handbrake wheel +2.7 m, the logo +2.9 to +5.2 m and 1.63 to 3.10 m high, the two label boards
-in the first two bays of the -x wall. Heights at the near end (60 px/m, rail at 575 px): roof 4.30 m,
-the walls' top rail 3.37 m, the walls' foot 1.17 m, the shallow sole bar's foot 0.88 m, the fishbelly's
-foot 0.45 m. The end wall and its frame were measured on `photo-w2780000-3154-stat-ctrebova2006-11.jpg`
-(about 113 px/m at the end): beams at 2.0, 2.7 and 3.1 m, the stays from +-0.15 m under the roof hood to
-+-0.8 m at 2.2 m, the roof hood +-0.6 m wide from 3.96 m.
+The type drawing on parostroj.net (31 px/m over the 23.264 m between the buffer heads; not free, not stored) gives the bogie
+centres 17.70 m apart, the posts' pitch, the brackets' places and the fishbelly. The cameras of both 2780 photographs
+were then solved together from 43 points (residuals mostly under 2 px): posts at 1.48 + k * 1.165 m,
+walls out to 10.97 m, the fishbelly deep over +-5.05 m and run out at +-6.73 m, panels 1.41 to 3.11 m high. The
+centre portal is exactly in the middle: it only looks off centre in perspective. The earlier 17.1 m between the
+bogies came from one photograph without its lens distortion. The bogie is measured on `photo-eanos-plzen3.jpg` (347 px/m).
 
 ## Distant model
 
-`cdCargoHabbillnsLod`: the shell over the section (red-brown sill band, aluminium walls and arcs, the dark
-end), the label boards, logo field and centre portal, the fishbelly plates, the bogies and the buffer
-beams; within 100 triangles.
+`cdCargoHabbillnsLod`: the shell over the section with the lighter roof, the boards, the logo as one field, the centre
+portal, the fishbelly and the bogies; 92 triangles of 100.
 
 ## Triangles
 
-About 10,900 (cdCargo) and 10,700 (cd); the distant model under 100.
+About 15,900 in either livery, against 16,000.
 
 ## What still differs
 
-- **The CD Cargo livery is not confirmed by a photograph of this type.** No free photograph of a 2780
-  in CD Cargo days was found; the keeper `CZ-CDC` follows the CD Cargo Habbins 2770 of 2017
-  (`photo-2017-09-07-...jpg`, a steel-walled type that carries no logo). Whether CD Cargo's 2780s kept the
-  CD logo, gained "Cargo" beside it or lost the logo is open; the `cd` livery is the photographed one.
-- The logo is traced from a 145 px wide photo crop as stroked centre lines: its curves are polygons.
-- The data tables and pictograms on the second board are simplified to white bars.
-- The bogie centres are measured, not published (Niesky types of this length run 17.7 m; the photo fit
-  gives 17.1 m).
-- The end hood's rim shows aluminium inside where the real recess is dark.
+- **No photograph of a 2780 0xx-299 lettered for CD Cargo was found**: the default livery combines the photographed 2780 112-3
+  with the keeper of the CD Cargo Habbins 2770 932-6 of 2017. The "Cargo" once drawn beside the logo is gone: no photograph shows it.
+- The blue field of the `cd` livery is from the works photograph of the sister 2780 001-8; graffiti hide it on 2780 000-0.
+- The small print is drawn as bars, the words at the locking handles are left out.
 
 ## Tests
 
-`test/cdCargoHabbillns.test.ts`: the registry entry, the running number's check digit, the stroke font's
+`test/face-cd-cargo-habbillns.test.ts`: the posts, rail, portal, boards, section, bogies and fishbelly where the
+photographs show them. `test/cdCargoHabbillns.test.ts`: the registry entry, the running number's check digit, the stroke font's
 lettering, per livery the length over buffers, width, height, triangle budget, no coplanar faces and the
 distant model's budget. `test/worldTrains*.test.ts` (the CZ_MODERN registry is a kit-family module:
 filed under `cz`, gauge, budget, z-fighting, LOD), `test/openttdIds.test.ts`, `test/factTable.test.ts`,
