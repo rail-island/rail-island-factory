@@ -289,6 +289,10 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Streamliner Schedules: the train of 1938 and its cars", url: "https://streamlinerschedules.com/concourse/track5/century193809.html" },
     { title: "NYCSHS: Imperial Court, builder's photograph", url: "https://nycshs.omeka.net/items/show/204781" },
     { title: "NYCSHS: Manhattan Island, the observation car", url: "https://nycshs.omeka.net/items/show/204784" },
+    { title: "NYCSHS: Century Inn, the crew and lounge car", url: "https://nycshs.omeka.net/items/show/204780" },
+    { title: "NYCSHS: City of Toledo, 17 roomettes, builder's photograph", url: "https://nycshs.omeka.net/items/show/166758" },
+    { title: "NYCSHS: Westchester County, 13 double bedrooms, builder's photograph", url: "https://nycshs.omeka.net/items/show/166759" },
+    { title: "NYCSHS: the mail and baggage car, builder's photograph", url: "https://nycshs.omeka.net/items/show/134389" },
   ],
   "proc-vehicle-nyc-hudson": [
     { title: "Wikipedia: New York Central Hudson", url: "https://en.wikipedia.org/wiki/New_York_Central_Hudson" },

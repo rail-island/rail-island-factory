@@ -1,6 +1,8 @@
 {
  "phrases": {
   "1 car": "1 節",
+  "13 bedrooms": "13間臥室",
+  "17 roomettes": "17間小包廂",
   "1st class": "頭等車廂",
   "1st class VMd": "頭等車廂 VMd",
   "1st/2nd class": "頭等／二等車廂",
@@ -450,6 +452,7 @@
   "Cream band": "奶油色飾帶",
   "Crenellated": "城垛式",
   "Creosoted": "防腐處理",
+  "Crew and lounge": "乘務休息車",
   "Crimson, cream": "深紅、奶油色",
   "Crimson, gold": "深紅、金色",
   "Crossarm levels": "橫擔層數",
@@ -822,6 +825,7 @@
   "Mack Granite Dump Truck": "Mack Granite 傾卸車",
   "Magirus Turntable Ladder": "Magirus 雲梯車",
   "Mail": "郵件",
+  "Mail and baggage": "郵政行李車",
   "Maine Lobster Boat": "緬因龍蝦船",
   "Mannerist Gable House": "矯飾主義山牆樓房",
   "Mansard": "曼薩爾式",

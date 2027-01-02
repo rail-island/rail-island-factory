@@ -1,6 +1,8 @@
 {
  "phrases": {
   "1 car": "1 kocsi",
+  "13 bedrooms": "13 hálófülke",
+  "17 roomettes": "17 roomette fülke",
   "1st class": "1. osztály",
   "1st class VMd": "1. osztály VMd",
   "1st/2nd class": "1./2. osztály",
@@ -450,6 +452,7 @@
   "Cream band": "Krémszínű sáv",
   "Crenellated": "Pártázatos",
   "Creosoted": "Kreozotos",
+  "Crew and lounge": "Személyzet, szalon",
   "Crimson, cream": "Karmazsin, krém",
   "Crimson, gold": "Bíborvörös és arany",
   "Crossarm levels": "Keresztkarszintek",
@@ -822,6 +825,7 @@
   "Mack Granite Dump Truck": "Mack Granite billencs",
   "Magirus Turntable Ladder": "Magirus magaslétra",
   "Mail": "Posta",
+  "Mail and baggage": "Posta és poggyász",
   "Maine Lobster Boat": "Maine-i homárhalászhajó",
   "Mannerist Gable House": "Manierista oromzatos ház",
   "Mansard": "Manzárdtető",

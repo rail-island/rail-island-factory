@@ -66,8 +66,8 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
   },
   "proc-vehicle-nyc-20th-century-limited": {
     seats: 22,
-    source: "1938 consist (streamlinerschedules.com): 4 compartments, 2 drawing rooms, 4 double bedrooms (22 berths); 10 roomettes, 5 double bedrooms (20); 38-seat diner; observation car with 32 lounge seats and two rooms (4)",
-    variants: [{ params: { unit: "roomette" }, seats: 20 }, { params: { unit: "dining" }, seats: 38 }, { params: { unit: "observation" }, seats: 36 }],
+    source: "1938 consist (streamlinerschedules.com): 4 compartments, 2 drawing rooms, 4 double bedrooms (22 berths); 10 roomettes, 5 double bedrooms (20); 38-seat diner; 17 roomettes; 13 double bedrooms (26); 30 lounge seats behind the crew dormitory; 60 ft railway post office and baggage car, its load size-judged; observation car with 32 lounge seats and two rooms (4)",
+    variants: [{ params: { unit: "roomette" }, seats: 20 }, { params: { unit: "roomette17" }, seats: 17 }, { params: { unit: "bedroom" }, seats: 26 }, { params: { unit: "mail" }, seats: 0, tonnes: 15, commodities: ["mail"] }, { params: { unit: "lounge" }, seats: 30 }, { params: { unit: "dining" }, seats: 38 }, { params: { unit: "observation" }, seats: 36 }],
   },
   "proc-vehicle-jnr-ohafu33": { seats: 80, source: "JNR OHaFu 33: 80 seats (Wikipedia ja: OHa 35 series; painted on OHaFu 33 2424, assets/jnr-ohafu33)" },
   "proc-vehicle-tra-blue-coach": {

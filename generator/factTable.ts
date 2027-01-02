@@ -1398,7 +1398,7 @@ export const FACTS: Readonly<Record<string, ModelFacts>> = {
     blurb: "A double-deck intercity electric multiple unit of the Dutch Railways, built mostly by Talbot in four- and six-car sets; 178 sets exist, many lengthened from the earlier DD-IRM. It is NS's main intercity train on most of the network.",
   },
   "proc-vehicle-nyc-20th-century-limited": { country: "us", maker: "Pullman-Standard", year: 1938,
-    blurb: "The cars of the New York Central's 20th Century Limited, the all-Pullman express between New York and Chicago, as Henry Dreyfuss styled them for 15 June 1938. Every train ran behind a streamlined J-3a Hudson with sleepers named after counties, cities and cascades, a dining car and a round-ended observation car of the Island series.",
+    blurb: "The cars of the New York Central's 20th Century Limited, the all-Pullman express between New York and Chicago, as Henry Dreyfuss styled them for 15 June 1938. Every train ran behind a streamlined J-3a Hudson with a mail and baggage car, a crew and lounge car, sleepers named after counties, cities and cascades, a dining car and a round-ended observation car of the Island series.",
   },
   "proc-vehicle-nyc-hudson": { country: "us", maker: "ALCO", year: 1938,
     blurb: "The J-3a Super Hudson, the last class of the New York Central's 4-6-4 Hudson passenger locomotives, which hauled the 20th Century Limited and the Empire State Express. Ten were given streamlined shrouds by Henry Dreyfuss.",

@@ -78,6 +78,37 @@ export function sideVents(m: MeshBuilder, b: SliceBody, X: Along, s: number, at:
   for (const d of at) sidePanel(m, b, X, s, "vent", d - 0.125, d + 0.125, 3.29, 3.4, 0.006, 0.003);
 }
 
+/** The mail car's own: the post office's lettering in the gap of the stripes, and at each door a grab rail, a stirrup ladder and, at the post office's two doors, the mail catcher's arm folded across. */
+export function mailFittings(m: MeshBuilder, b: SliceBody, X: Along, doors: ReadonlyArray<readonly [number, number]>, gap: readonly [number, number]): void {
+  const dm = (gap[0] + gap[1]) / 2;
+  for (const s of [1, -1]) {
+    m.scope("post office", () => {
+      sideLettering(m, b, X, s, "UNITED STATES MAIL", dm, 2.47, 0.17, "letter", 0.006, 0.03);
+      sideLettering(m, b, X, s, "RAILWAY POST OFFICE", dm, 2.2, 0.17, "letter", 0.006, 0.03);
+    });
+    const z = s * (HALF + 0.05), foot = s * (HALF - 0.03);
+    doors.forEach(([d0, d1], i) => {
+      // the leaf slides away from the rail's side: the rail on the +X side, on the baggage door behind it
+      const at = i === 2 ? d1 + 0.1 : d0 - 0.1;
+      m.scope("grab rail", () => {
+        m.rod("handrail", [X(at), 1.35, z], [X(at), 2.0, z], 0.014, 6);
+        for (const y of [1.35, 2.0]) m.rod("handrail", [X(at), y, z], [X(at), y, foot], 0.014, 5);
+      });
+      m.scope("ladder", () => {
+        const [a, e] = i === 2 ? [d1 - 0.5, d1 - 0.05] : [(d0 + d1) / 2 - 0.25, (d0 + d1) / 2 + 0.25], zl = s * (HALF - 0.01);
+        for (const d of [a, e]) m.rod("truckFrame", [X(d), 0.42, zl], [X(d), 1.03, zl], 0.016, 5);
+        for (const y of [0.44, 0.74]) m.rod("truckFrame", [X(a), y, zl], [X(e), y, zl], 0.016, 5);
+      });
+      if (i < 2) m.scope("mail catcher", () => {
+        const zc = s * (HALF + 0.085), y = 2.58;
+        m.rod("truckFrame", [X(d0 - 0.05), y, zc], [X(d1 + 0.05), y, zc], 0.02, 6);
+        m.rod("truckFrame", [X(d0 + 0.1), y, zc], [X(d1 - 0.15), y - 0.3, zc], 0.018, 5);
+        for (const d of [d0 - 0.05, d1 + 0.05]) m.rod("truckFrame", [X(d), y, zc], [X(d), y, foot], 0.02, 5);
+      });
+    });
+  }
+}
+
 /** A dark louvred opening on both flanks of the roof. */
 export function roofGrille(m: MeshBuilder, b: SliceBody, X: Along, d0: number, d1: number): void {
   for (const s of [1, -1]) {
