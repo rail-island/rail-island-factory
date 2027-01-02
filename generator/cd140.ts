@@ -54,7 +54,7 @@ const FAR: ShellSpec = {
   tip: (y) => BODY - lerpTable(PROFILE, y),
   hw: (y) => lerpTable(HALF, y),
   endPlan: (y) => { const w = lerpTable(HALF, y); return [[0, 0], [w * 0.66, 0.15], [w, 0.8]]; },
-  side: FAR_BANDS, end: FAR_BANDS, corner: "end", roof: "roof",
+  side: [[FOOT, 2.2, "blue"], [2.2, 2.345, "silver"], [2.345, 2.86, "pale"], [2.86, 3.0, "blue"], [3.0, GUTTER, "pale"], [GUTTER, CROWN, "roof"]], end: FAR_BANDS, corner: "end", roof: "roof",
 };
 
 /** CD 140 for distant views (docs/models/lod.md, lodLocos.ts). */
