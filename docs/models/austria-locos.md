@@ -1,7 +1,7 @@
 # Austria's locomotives
 
 **Covers** - the nine Austrian electric, diesel and steam locomotives: what each is built on, its liveries, the measurements that matched it to its photographs, its references and what still differs.
-**Code** - `generator/atLocos.ts` (`AT_LOCOS`), `test/obb1189.test.ts`, `test/obb1099.test.ts`, `test/face-obb-1116.test.ts`, `generator/atObb1116.ts`, `generator/atObb1116Nose.ts`, `generator/atObb1116Body.ts`, `generator/atObb1144.ts`, `generator/atObb1144Body.ts`, `generator/atObb1144Under.ts`, `test/face-obb-1144.test.ts`, `generator/atObb1142.ts`, `generator/atObb1142Body.ts`, `generator/atObb1142Under.ts`, `test/face-obb-1142.test.ts`, `generator/atObb1110.ts`, `generator/atObb1189.ts`, `generator/atObb1189Hood.ts`, `generator/atObb1189Gear.ts`, `test/face-obb-1189.test.ts`, `generator/atObb2016.ts`, `generator/atObb2016Body.ts`, `generator/atObb2016Under.ts`, `test/face-obb-2016.test.ts`, `generator/atObb2043.ts`, `generator/atObb2043Body.ts`, `generator/atObb2043Gear.ts`, `test/face-obb-2043.test.ts`, `generator/atObb1099.ts`, `generator/atObb1099Body.ts`, `generator/atObb1099Under.ts`, `test/face-obb-1099.test.ts`, `generator/atBbo214.ts` (`atBbo214Engine.ts`, `atBbo214Tender.ts`, `atBbo214Parts.ts`), `test/face-bbo-214.test.ts`; `assets/obb-1116/`, `assets/obb-1144/`, `assets/obb-1142/`, `assets/obb-1110/`, `assets/obb-1189/`, `assets/obb-2016/`, `assets/obb-2043/`, `assets/obb-1099/`, `assets/bbo-214/`
+**Code** - `generator/atLocos.ts` (`AT_LOCOS`), `test/obb1189.test.ts`, `test/obb1099.test.ts`, `test/face-obb-1116.test.ts`, `generator/atObb1116.ts`, `generator/atObb1116Nose.ts`, `generator/atObb1116Body.ts`, `generator/atObb1144.ts`, `generator/atObb1144Body.ts`, `generator/atObb1144Under.ts`, `test/face-obb-1144.test.ts`, `generator/atObb1142.ts`, `generator/atObb1142Body.ts`, `generator/atObb1142Under.ts`, `test/face-obb-1142.test.ts`, `generator/atObb1110.ts`, `generator/atObb1110Body.ts`, `generator/atObb1110Gear.ts`, `test/face-obb-1110.test.ts`, `generator/atObb1189.ts`, `generator/atObb1189Hood.ts`, `generator/atObb1189Gear.ts`, `test/face-obb-1189.test.ts`, `generator/atObb2016.ts`, `generator/atObb2016Body.ts`, `generator/atObb2016Under.ts`, `test/face-obb-2016.test.ts`, `generator/atObb2043.ts`, `generator/atObb2043Body.ts`, `generator/atObb2043Gear.ts`, `test/face-obb-2043.test.ts`, `generator/atObb1099.ts`, `generator/atObb1099Body.ts`, `generator/atObb1099Under.ts`, `test/face-obb-1099.test.ts`, `generator/atBbo214.ts` (`atBbo214Engine.ts`, `atBbo214Tender.ts`, `atBbo214Parts.ts`), `test/face-bbo-214.test.ts`; `assets/obb-1116/`, `assets/obb-1144/`, `assets/obb-1142/`, `assets/obb-1110/`, `assets/obb-1189/`, `assets/obb-2016/`, `assets/obb-2043/`, `assets/obb-1099/`, `assets/bbo-214/`
 **See also** - [austria-trains.md](austria-trains.md) (the overview), [austria-units.md](austria-units.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [mainline-electrics.md](mainline-electrics.md) (the OBB 1012 and 1040)
 
 ## OBB 1116 Taurus (`proc-vehicle-obb-1116`)
@@ -29,38 +29,11 @@
 
 ## OBB 1110 (`proc-vehicle-obb-1110`)
 
-- **Built on**: the box locomotive kit (`generator/boxLocoKit.ts`) with its own profile tables and its
-  three-axle `bogie3`, `generator/atObb1110.ts`; no kit change. The registry re-exports `obb1110` and
-  `obb1110Lod`.
-- **Parameters**: `livery` - `firGreen` (default; 1110.21 as delivered and photographed in 1964: fir green,
-  aluminium lines, silver roof, two scissor pantographs), `bloodOrange` (the preserved 1110.505, a 1110.500:
-  cream lines, black skirt, the rheostatic brake's resistor boxes over the cabs, single-arm pantographs).
-  The roof equipment follows the livery: the ten 1110.500 were rebuilt in 1974-75, in the blood orange era.
-- **Figures** (German Wikipedia "ÖBB 1110", "ÖBB 1010"): 17.86 m over buffers, 3.09 m wide (over the
-  handrails; the walls 3.0 m), 4.26 m high, bogie centres 8.6 m, bogie wheelbase 4.1 m, wheels 1.3 m;
-  `game` 106 t, 4,000 kW, 110 km/h.
-- **Shape facts**: head-on (1110 028, 226 px/m over the 3.09 m body): roof crown 4.2 m, eave 3.81 m on the face (3.88 m on the side),
-  windscreens 2.88-3.62 m at |z| 0.17-1.11, the line under them 2.67-2.8 m all round, headlights at
-  |z| 0.94, 2.14 m in pods 0.5 m across, one red tail lamp under the right-hand headlight, the top light on
-  the roof dome. The front upright to the line, the windscreen band leaning back 0.13 m to the eave, the
-  roof doming 0.72 m back to the crown; in plan a flat face with 0.38 m round corners. The skirt from
-  1.0 m, the lower line 1.46-1.51 m.
-- **Side** (1-D projective fits on 1110 003 and 1110 023, the doors taken as symmetric): a door behind
-  each cab at |x| 6.55-7.2 with its window and handrails; between them on the left side, from +x, three
-  grilles (4.36-5.2, 3.42-4.26, 2.48-3.32), two windows (0.17-1.02, -1.83 to -0.98), a grille (-3.76 to
-  -2.92), a window (-4.81 to -3.96), a grille (-5.88 to -5.04); the right side the same turned about, as
-  the photos of both sides show. Windows, grilles and the door window 2.84-3.74 m (0.9 m tall, about 0.85 m wide, from just
-  over the line to 0.14 m under the eave, as on 1110 003), the grilles' louvres in the body colour.
-- **Roof**: the pantographs at |x| 4.7 (scissor) or 4.55 (single arm), the rear raised; the roof line
-  on post insulators with the main breaker in the middle; on the 1110.500 the resistor boxes |x| 5.5-7.5,
-  0.6 m high, louvred along the sides and across the front.
-- **Front paint**: the winged wheel (ring, feathers, B and B, the Umlaut dots) and the number in white.
-- **References**: `assets/obb-1110/` - 1110.505 (three-quarter), 1110 003 and 023 (both sides), 1110 028
-  (head-on), 1110.21 in 1964 (green, roof), the 1010 sisters 1010.10 (green) and 1010 003.
-- **Deviations**: the side positions come from oblique photos (no side-on view or drawing was available);
-  the 1990s "Pflatsch" emblem and the rebuilt 1110.500 fronts are not modelled; the 1010 (130 km/h) is not
-  a separate parameter; the bogies are the kit's generic three-axle bogie.
-- **Budget**: 13,790 triangles (fir green), 14,454 (blood orange); distant model within 100.
+- **Built on** its own surfaces: `atObb1110Body.ts` (shell, cabs, sides, roof), `atObb1110Gear.ts` (running gear, heads, roof equipment), `atObb1110.ts` (liveries, distant model), measured through cameras fitted to six photographs; the measurements stand in the modules.
+- **Parameters**: `livery` - `firGreen` "Fir green" (default; 1110.21 in 1964: aluminium lines, diamond pantographs, the apron carried round to the rail), `bloodOrange` "Blood orange" (the preserved 1110.505, a 1110.500: cream lines, a brake resistor hood over each cab, single-arm pantographs, the plough).
+- **Figures** (German Wikipedia "ÖBB 1110"): 17.86 m over buffers, 3.09 m wide over the handrails, 4.26 m high, bogie centres 8.6 m, bogie wheelbase 4.1 m, wheels 1.3 m; `game` 106 t, 4,000 kW, 110 km/h.
+- **Deviations**: 1110.21's colours come from 1010.10; its tail lamp, its left end and the far roof edge are guessed; heights are good to about 5 cm (no side-on view). The "Pflatsch" liveries, the rebuilt fronts and the 1010 are not drawn.
+- **Triangles**: 15,894 (blood orange 15,994) of 16,000; distant model within 100.
 
 ## OBB 1189 Krokodil (`proc-vehicle-obb-1189`)
 

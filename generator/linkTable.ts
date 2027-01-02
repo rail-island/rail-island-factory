@@ -319,6 +319,10 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: ÖBB Class 1110.JPG", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_Class_1110.JPG" },
     { title: "Wikimedia Commons: 101010 Graz.jpg", url: "https://commons.wikimedia.org/wiki/File:101010_Graz.jpg" },
     { title: "Wikimedia Commons: Bregenz Bahnhof 1964 OS 0137-0016.webp", url: "https://commons.wikimedia.org/wiki/File:Bregenz_Bahnhof_1964_OS_0137-0016.webp" },
+    { title: "Wikimedia Commons: Bregenz Bahnhof 1964 OS 0137-0017.webp", url: "https://commons.wikimedia.org/wiki/File:Bregenz_Bahnhof_1964_OS_0137-0017.webp" },
+    { title: "Wikimedia Commons: ÖBB 1110 529 Bahnpark Augsburg.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_1110_529_Bahnpark_Augsburg.jpg" },
+    { title: "Wikimedia Commons: 1110 014-6 1992-09-17 Innsbruck.jpg", url: "https://commons.wikimedia.org/wiki/File:1110_014-6_1992-09-17_Innsbruck.jpg" },
+    { title: "Wikimedia Commons: Oebb1110.jpg", url: "https://commons.wikimedia.org/wiki/File:Oebb1110.jpg" },
   ],
   "proc-vehicle-obb-1116": [
     { title: "Wikipedia: OBB 1016/1116 (German)", url: "https://de.wikipedia.org/wiki/%C3%96BB_1016/1116" },
