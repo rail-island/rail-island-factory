@@ -79,6 +79,7 @@ const REDRAWN = [
   "renfe-333",
   "mgb-hge442",
   "obb-1142",
+  "obb-1110",
   "obb-4020",
   "obb-1099",
   "obb-1144",
