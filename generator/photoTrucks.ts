@@ -5,6 +5,8 @@ import { strokeText } from './strokeFont.ts';
 import { rollWheels } from './rolling.ts';
 import type { ProceduralDesign } from './design.ts';
 import { blockPart, profileBody, sectionBody, truckLod } from './lodRoad.ts';
+import { pragaRv, pragaRvLod } from './pragaRv.ts';
+export { pragaRv, pragaRvLod };
 import { BULK_LOOKS, LOAD_PALETTE, bulkLoads, loadLodPart } from './loadKit.ts';
 
 const palette: Record<string, MaterialSpec> = {
@@ -17,11 +19,10 @@ const palette: Record<string, MaterialSpec> = {
   canvas: { color: '#aaa38c', roughness: 1 }, silver: { color: '#bdc3c3', metallic: .3 },
   grille: { color: '#171d20' },
 };
-type Kind = 'tatra' | 'praga' | 'atego';
+type Kind = 'tatra' | 'atego';
 interface Spec { kind: Kind; rear: number[]; front: number; r: number; end: number; nose: number; hw: number; }
 const specs: Record<Kind, Spec> = {
   tatra: { kind: 'tatra', rear: [-2.28, - .96], front: 2.43, r: .57, end: -3.48, nose: 3.45, hw: 1.22 },
-  praga: { kind: 'praga', rear: [-1.9, -.75], front: 2.0, r: .51, end: -2.95, nose: 3.02, hw: .99 },
   atego: { kind: 'atego', rear: [-2.62], front: 3.05, r: .47, end: -4.5, nose: 4.28, hw: 1.15 },
 };
 const ay = (s: Spec) => s.r * Math.cos(Math.PI / 16);
@@ -55,7 +56,7 @@ function frontText(m: MeshBuilder, text: string, x: number, y: number, h: number
 }
 function chassis(m: MeshBuilder, s: Spec) {
   m.scope('chassis and running gear', () => {
-    for (const sign of [-1, 1]) block(m, 'trim', s.end + .12, s.nose - .15, .66, .86, ...side(sign, s.kind === 'praga' ? .24 : .32, s.kind === 'praga' ? .34 : .43));
+    for (const sign of [-1, 1]) block(m, 'trim', s.end + .12, s.nose - .15, .66, .86, ...side(sign, .32, .43));
     for (const x of [s.front, ...s.rear]) {
       m.scope(`axle ${x}`, () => {
         disk(m, 'trim', 'z', x, ay(s), .065, -.81, .81, 8);
@@ -147,45 +148,6 @@ function tatra(m: MeshBuilder, s: Spec) {
 /** The Tatra's bed floor, and the section of its heaps (z, y): from just above the floor to a ridge over the sides. */
 const TATRA_FLOOR = 1.48;
 const TATRA_HEAP: Ring = [[-1.12,TATRA_FLOOR+.01],[1.12,TATRA_FLOOR+.01],[1.12,2.25],[.5,2.62],[-.5,2.62],[-1.12,2.25]];
-/** The Praga's cab side profile (x, y), bonnet and canopy cross-sections (z, y). */
-const PRAGA_CAB: Ring = [[.35,1.08],[1.62,1.08],[1.62,2.41],[1.51,2.57],[.48,2.57],[.35,2.44]];
-const PRAGA_BONNET: Ring = [[-.57,1.03],[.57,1.03],[.57,1.86],[.45,2.02],[-.45,2.02],[-.57,1.86]];
-const PRAGA_CANOPY: Ring = [[-.98,1.85],[.98,1.85],[.98,2.58],[.88,2.88],[.58,3.02],[-.58,3.02],[-.88,2.88],[-.98,2.58]];
-function praga(m: MeshBuilder, s: Spec) {
-  m.scope('rounded cab',()=>{
-    const p = PRAGA_CAB;
-    m.sweep('paint','z',p,-.94,p,.94);
-    for(const sign of [-1,1]) {
-      block(m,'glass',1.61,1.64,1.87,2.42,...side(sign,.055,.83));
-      block(m,'glass',.49,1.44,1.86,2.4,...side(sign,.93,.956));
-      block(m,'trim',.5,.73,1.66,1.7,...side(sign,.94,.97));
-      block(m,'paint',.36,1.35,.73,.79,...side(sign,.65,1.02));
-      arch(m,s,s.front,sign,'paint');
-      disk(m,'paint','x',sign*.85,1.47,.19,2.77,2.96);
-      disk(m,'light','x',sign*.85,1.47,.15,2.955,2.978);
-      disk(m,'rim','x',sign*1.02,2.13,.09,1.55,1.59);
-    }
-  });
-  m.scope('long bonnet radiator and bumper',()=>{
-    const p = PRAGA_BONNET;
-    m.sweep('paint','x',p,1.6,p,2.91);
-    block(m,'grille',2.9,2.935,1.02,1.85,-.49,.49);
-    for(let z=-.43;z<.5;z+=.107) block(m,'rim',2.93,2.947,1.04,1.83,z,z+.015);
-    for(let y=1.1;y<1.85;y+=.12) block(m,'trim',2.936,2.95,y,y+.012,-.48,.48);
-    block(m,'paint',2.95,3.07,.88,.98,-1.12,1.12);
-    for(const sign of [-1,1]) for(let x=1.78;x<2.72;x+=.115) block(m,'trim',x,x+.025,1.65,1.84,...side(sign,.56,.59));
-    block(m,'trim',3.065,3.09,.69,.86,-.3,.3); frontText(m,'4.171',3.095,.73,.09,.49);
-  });
-  bed(m,s,.18,1.16,.69);
-  m.scope('canvas canopy with bows and ties',()=>{
-    const p = PRAGA_CANOPY;
-    m.sweep('canvas','x',p,s.end+.02,p,.16);
-    for(const sign of [-1,1]) for(let x=s.end+.18;x<.16;x+=.55) {
-      block(m,'trim',x,x+.025,1.72,1.95,...side(sign,.97,1.005));
-      block(m,'canvas',x,x+.035,1.96,2.56,...side(sign,.975,.995));
-    }
-  });
-}
 function atego(m: MeshBuilder,s: Spec) {
   cabover(m,s);
   m.scope('curtainside body',()=>{
@@ -207,7 +169,6 @@ function atego(m: MeshBuilder,s: Spec) {
 }
 function colorsOf(kind: Kind): Record<string, MaterialSpec> {
   const colors={...palette};
-  if(kind==='praga') { colors.paint={color:'#747762'}; colors.bed={color:'#737561'}; colors.rim={color:'#737561'}; }
   if(kind==='atego') { colors.paint={color:'#008fc5'}; colors.canvas={color:'#d5d7d5',roughness:.92}; colors.rim={color:'#b8bfc3',metallic:.3}; }
   return kind==='tatra' ? {...colors,...LOAD_PALETTE} : colors;
 }
@@ -225,14 +186,12 @@ function build(kind: Kind, draw: (m: MeshBuilder, s: Spec) => void): MeshBuilder
   return m;
 }
 export function tatra815Tipper(){return build('tatra', tatra);}
-export function pragaRv(){return build('praga', praga);}
 export function mercedesAtego1224(){return build('atego', atego);}
 
 // --- from afar (lodRoad.ts truckLod) ---------------------------------------------------------
 //
-// The cab (a cab-over's profile carried down to its bumper, or the Praga's cab
-// and bonnet), the load as masses -- the tipper's body and headboard, the
-// canopy over its bed, the curtainside box --, the chassis between the wheels,
+// The cab (a cab-over's profile carried down to its bumper), the load as masses
+// -- the tipper's body and headboard, the curtainside box --, the chassis between the wheels,
 // and a dark disc per wheel.
 
 /** The wheels of `s` as discs just outside its sides. */
@@ -258,23 +217,6 @@ export function tatra815TipperLod(): MeshBuilder {
       blockPart('headboard', 'bed', [.77, 1.14], [2.41, 2.98], [-s.hw, s.hw], { optional: 18 }),
       // the heaps over the sides, hidden load parts (docs/models/loads.md)
       ...BULK_LOOKS.map((look) => loadLodPart(look.commodities, TATRA_FLOOR, blockPart('heap', look.mat, [s.end + .09, .76], [2.41, 2.62], [-1.0, 1.0], { ends: true }))),
-    ],
-    wheels: lodWheels(s),
-  }, 100);
-}
-export function pragaRvLod(): MeshBuilder {
-  const s = specs.praga;
-  const cab = profileBody(PRAGA_CAB.map(([x, y]) => [x, y === 1.08 ? .73 : y] as [number, number]), .94, { side: [[.73, 2.57, 'paint']], roof: 'paint' });
-  return truckLod({
-    palette: colorsOf('praga'),
-    cab: { body: cab, windscreen: { half: .83, y: [1.87, 2.4] }, sideWindows: [{ x: [.49, 1.44], y: [1.86, 2.4] }] },
-    masses: [
-      { name: 'bonnet', body: sectionBody(PRAGA_BONNET, 1.6, 2.91, { side: [[1.03, 2.02, 'paint']], roof: 'paint', ends: [1] }), rects: [{ end: 1, u: [-.49, .49], y: [1.03, 1.84], mat: 'grille', optional: 16 }] },
-      { name: 'bed and canopy', body: sectionBody([[-s.hw, 1.16], [s.hw, 1.16], ...PRAGA_CANOPY.slice(2, 6), [-s.hw, 2.58]], s.end, .18, { side: [[1.16, 1.85, 'bed'], [1.85, 3.02, 'canvas']], roof: 'canvas' }) },
-    ],
-    parts: [
-      blockPart('fenders and running boards', 'paint', [.36, 2.7], [.73, 1.12], [-1.02, 1.02], { optional: 17 }),
-      blockPart('chassis', 'trim', [s.end + .12, .35], [.62, 1.16], [-.6, .6], { top: false }),
     ],
     wheels: lodWheels(s),
   }, 100);

@@ -395,6 +395,10 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: 20211211 Pioneer Zephyr locomotive.jpg", url: "https://commons.wikimedia.org/wiki/File:20211211_Pioneer_Zephyr_locomotive.jpg" },
     { title: "Wikimedia Commons: CB&Q Pioneer Zephyr observation car 20180808.jpg", url: "https://commons.wikimedia.org/wiki/File:CB%26Q_Pioneer_Zephyr_observation_car_20180808.jpg" },
   ],
+  "proc-vehicle-praga-rv": [
+    { title: "Wikipedia (cs): Praga RV", url: "https://cs.wikipedia.org/wiki/Praga_RV" },
+    { title: "Wikimedia Commons: Lesany, Praga RV, 2024-08, obr01.jpg", url: "https://commons.wikimedia.org/wiki/File:Le%C5%A1any_-_vojensk%C3%A9_muzeum,_Praga_RV,_2024-08,_obr01.jpg" },
+  ],
   "proc-vehicle-prague-metro-m1": [{ title: "Wikipedia (cs): Souprava metra M1", url: "https://cs.wikipedia.org/wiki/Souprava_metra_M1" }, { title: "Wikimedia Commons: Siemens M1 in Prague", url: "https://commons.wikimedia.org/wiki/Category:Siemens_M1_in_Prague" }],
   "proc-vehicle-ge-v8": [
     { title: "Wikipedia (pt): GE 2-C+C-2", url: "https://pt.wikipedia.org/wiki/GE_2-C%2BC-2" },

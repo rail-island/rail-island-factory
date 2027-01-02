@@ -4,6 +4,7 @@ import { DESIGNS } from "../generator/generate.ts";
 // A redrawn vehicle with a new palette once lost its lamp roles, so the game showed no red light at the tail
 // (docs/models/lamps.md). Every driving vehicle here must offer both.
 const REDRAWN = [
+  "praga-rv",
   "prague-metro-81-71m",
   "obb-2016",
   "renfe-269",
